@@ -339,3 +339,11 @@ def test_bulletins_and_other_languages_are_not_shorts():
     ok = lambda t: watch.wanted(dict(title=t, summary=""), dict(name="ReliefWeb (UN)"))
     assert not ok("Afghanistan: Humanitarian Access Snapshot (November 2026)") and not ok("Ecuador: ENOS - Lluvia e inundaciones - Flash Update No. 04")
     assert ok("UK secures £1.2 billion in fishing quota deals for 2027")
+
+
+def test_lines_that_repeat_the_headline_are_dropped():
+    from newsinshorts import watch
+    t = "Successful Development of Crew Module Up-righting System (CMUS) for Gaganyaan G1"
+    assert not watch.says_more("Successful Development of Crew Module Up-righting System (CMUS) for Gaganyaan G1 mission", t)
+    assert not watch.says_more("/ Successful Development of CMUS for Gaganyaan G1 mission", t)
+    assert watch.says_more("Ensuring up-right position of Crew Module after splashdown in sea is one of the important crew safety requirements.", t)

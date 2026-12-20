@@ -12,3 +12,4 @@ w-51dce310ce      # left out by the scanner rules
 w-572029a598      # left out by the scanner rules
 w-2a9a7c6150      # left out by the scanner rules
 w-619f5ed999      # left out by the scanner rules
+w-d61933e0cb      # not in English

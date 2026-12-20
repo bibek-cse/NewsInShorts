@@ -52,15 +52,18 @@ def teaser(s, i):
     return [x for x in out[:2] if x.lower().rstrip(".") != i["title"].lower().rstrip(".")]
 
 
+def says_more(line, title):
+    """False for a line that only repeats the headline, or is a piece of a menu."""
+    plain = lambda x: set(re.findall(r"\w{3,}", x.lower()))
+    return bool(re.match(r"[\"“‘'(]?[A-Z0-9£$€₹]", line)) and len(plain(line) & plain(title)) < .75 * len(plain(line))
+
+
 def page_lines(url):
     from urllib.parse import urlsplit
     from . import pipeline, script
     a = pipeline.read_article(url)
     host = urlsplit(a["url"]).hostname
-    plain = lambda x: set(re.findall(r"\w{3,}", x.lower()))
-    head = plain(a["title"])
-    new = lambda x: len(plain(x) & head) < .75 * len(plain(x))                       # a line that only repeats the headline says nothing
-    return [x for x in script.lines_of(a["text"]) if 7 <= len(x.split()) <= 32 and re.match(r"[\"“‘'(]?[A-Z0-9£$€₹]", x) and new(x)][:12 if GOV.search(host) else 6]
+    return [x for x in script.lines_of(a["text"]) if 7 <= len(x.split()) <= 32 and says_more(x, a["title"])][:12 if GOV.search(host) else 6]
 
 
 def shoot(cam, s, i, lines, folder):
@@ -130,6 +133,10 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     if (r := ROOT / "config" / "removed.txt").exists():
         removed = {l.split("#")[0].strip() for l in r.read_text().splitlines()}
     items = [x for x in sorted(made + wire["items"], key=lambda x: (-x["added"], -x["published"])) if x["id"] not in removed]
+    for x in items:
+        if not x["outlet"]:
+            x["lines"] = [l for l in x["lines"] if says_more(l["t"], x["title"])]
+    items = [x for x in items if x["outlet"] or x["lines"]]
     items = [x for n, x in enumerate(items) if not x["outlet"] or sum(y["outlet"] for y in items[:n]) < KEEP // 2]      # channels never take more than half
     wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:])
     live = {x["img"] for x in wire["items"]}
