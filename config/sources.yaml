@@ -54,6 +54,11 @@ domains:
     - {name: ECB, feed: "https://www.ecb.europa.eu/rss/press.html", hosts: [ecb.europa.eu], checked: true}
   Health:
     - {name: NIH, feed: "https://www.nih.gov/news-releases/feed.xml", hosts: [nih.gov], checked: true}
+# Hindi news channels, used by the scanner for the Hindi feed
+hindi:
+  - {name: BBC Hindi, domain: World, feed: "https://feeds.bbci.co.uk/hindi/rss.xml", hosts: [feeds.bbci.co.uk, bbc.co.uk, bbc.com]}
+  - {name: DW Hindi, domain: World, feed: "https://rss.dw.com/rdf/rss-hin-all", hosts: [dw.com]}
+  - {name: Amar Ujala, domain: India, feed: "https://www.amarujala.com/rss/breaking-news.xml", hosts: [amarujala.com]}
 # Used by the Explore group only (no feeds)
 reference:
   - {name: UNESCO, hosts: [whc.unesco.org, ich.unesco.org]}

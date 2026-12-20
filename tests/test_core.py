@@ -284,3 +284,45 @@ def test_routine_notices_are_not_news():
     from newsinshorts import publish
     hit = lambda t: bool(re.search(publish.ROUTINE, t, re.I))
     assert hit("Federal Reserve Board invites comment on a proposal") and hit("CISA Adds 10 Known Exploited Vulnerabilities to Catalog") and not hit("Webb sees the first stars form")
+
+
+def _post(url, title, hours=1, summary="", **k):
+    return dict(url=url, title=title, summary=summary, published=time.time() - hours * 3600, **k)
+
+
+def test_a_scan_takes_every_site_before_taking_a_second_post():
+    from newsinshorts import watch
+    now = time.time()
+    nasa = [_post(f"https://www.nasa.gov/{i}", f"NASA tells a new story number {i}", i) for i in range(1, 9)]
+    bbc = [_post("https://www.bbc.com/a", "Leaders meet for climate talks"), _post("https://www.bbc.com/b", "Man arrested over stabbing in town"), _post("https://www.bbc.com/c", "An old story from last week", 100)]
+    cisa = [_post("https://www.cisa.gov/a", "CISA Adds 10 Known Exploited Vulnerabilities to Catalog")]
+    found = [(dict(name="BBC", outlet=True), bbc, None), (dict(name="NASA"), nasa, None), (dict(name="CISA"), cisa, None)]
+    got = [i["url"][-5:] for _, i in watch.pick(found, set(), now)]
+    assert got == ["gov/1", "com/a", "gov/2", "gov/3"]
+    assert not watch.pick(found, {watch.key(i["url"]) for _, i in watch.pick(found, set(), now, per=99)}, now)
+
+
+def test_channels_give_only_their_own_feed_text():
+    from newsinshorts import watch
+    i = _post("https://www.bbc.com/a", "Leaders meet for climate talks", summary="Leaders meet for climate talks. Ministers from 40 countries arrive on Monday. Talks last two weeks in all. More text that is left out here. Continue reading...")
+    assert watch.teaser(dict(outlet=True), i) == ["Ministers from 40 countries arrive on Monday."]
+
+
+def test_hindi_channels_stay_out_of_the_long_films():
+    assert all(s["lang"] == "hi" and s["outlet"] for s in sources.hindi_sources())
+    assert not {s["name"] for s in sources.hindi_sources()} & {s["name"] for s in sources.all_sources()}
+    assert sources.source_for(sources.hindi_sources()[0]["feed"])
+
+
+def test_the_phone_agent_picks_the_right_lines():
+    import shutil, subprocess
+    from newsinshorts import ROOT
+    if not shutil.which("node"):
+        pytest.skip("needs node")
+    js = """import {choose} from './agent.mjs';
+      const T=['a b c d','e f g h','i j k l','m n o p'];
+      console.log(JSON.stringify(choose([1,0,0],[[.99,.1,0],[.99,.11,0],[.6,.8,0],[0,0,1]],T)))"""
+    import tempfile, pathlib
+    d = pathlib.Path(tempfile.mkdtemp()); shutil.copy(ROOT / "web/site/agent.js", d / "agent.mjs"); (d / "t.mjs").write_text(js)
+    out = json.loads(subprocess.run(["node", str(d / "t.mjs")], capture_output=True, text=True, check=True).stdout)
+    assert out[0] == 0 and 1 not in out and 2 in out         # close to the headline, and never the same thing twice

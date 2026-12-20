@@ -87,6 +87,8 @@ class Camera:
         s.browser.close(); s.pw.stop()
 
     def open(s, url):
+        if getattr(s, "page", None):
+            s.page.close()
         s.page, s.url = s.ctx.new_page(), url
         s.page.goto(url, wait_until="domcontentloaded", timeout=45000)
         try:

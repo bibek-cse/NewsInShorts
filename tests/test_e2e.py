@@ -109,3 +109,17 @@ def test_shop_template_in_both_languages(monkeypatch):
     st, why = pipeline.hindi(sid)
     assert st and not why and (pipeline.folder(sid) / "video-hi.mp4").exists()
     assert "₹12,345" in st["beats"][-1]["text"]
+
+
+def test_scan_makes_a_wire_with_lines_marked_on_the_page(monkeypatch, tmp_path):
+    from newsinshorts import capture, watch
+    monkeypatch.setattr(sources, "fetch", lambda u, **k: (u, HTML.encode()))
+    cam = lambda out: capture.Camera(out, _net({URL: HTML}))
+    item = dict(url=URL, title="TEST PAGE: Telescope maps the sky", summary="", published=time.time() - 3600)
+    found = [(dict(name="NASA", domain="Space"), [item], None)]
+    assert watch.scan(tmp_path, camera=cam, found=found) == 1
+    import json
+    w = json.loads((tmp_path / "wire.json").read_text())
+    x = w["items"][0]
+    assert (tmp_path / x["img"]).exists() and len(x["lines"]) >= 3 and all(l["b"] and l["b"][-1][1] < x["h"] for l in x["lines"])
+    assert watch.scan(tmp_path, camera=cam, found=found) == 0 and (tmp_path / x["img"]).exists()

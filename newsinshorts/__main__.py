@@ -8,6 +8,7 @@ def main():
     s.add_parser("check", help="test every source in sources.yaml")
     a = s.add_parser("daily", help="find stories and draft shorts for review"); a.add_argument("--limit", type=int, default=3)
     a = s.add_parser("publish", help="make new shorts and add them to the public site folder"); a.add_argument("--site", default="public"); a.add_argument("--limit", type=int, default=3); a.add_argument("--groups", default="")
+    a = s.add_parser("watch", help="scan every approved site once and save all new posts for the app"); a.add_argument("--site", default="wire"); a.add_argument("--minutes", type=float, default=12)
     a = s.add_parser("approve", help="publish shorts that were held for a person to check"); a.add_argument("--site", default="public"); a.add_argument("--held", default="held")
     a = s.add_parser("make", help="make one short from official links"); a.add_argument("urls", nargs="+"); a.add_argument("--voice"); a.add_argument("--lang", default="en")
     a = s.add_parser("render", help="render a story.json"); a.add_argument("story"); a.add_argument("out")
@@ -24,6 +25,9 @@ def main():
     elif o.cmd == "publish":
         from . import publish
         publish.run(o.site, o.limit, groups=[g for g in o.groups.split(",") if g])
+    elif o.cmd == "watch":
+        from . import watch
+        watch.scan(o.site, o.minutes)
     elif o.cmd == "approve":
         from . import publish
         publish.approve(o.site, o.held)

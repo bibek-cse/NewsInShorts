@@ -17,6 +17,11 @@ def all_sources():
     return [dict(s, domain=d) for d, ss in registry()["domains"].items() for s in ss]
 
 
+def hindi_sources():
+    """Hindi news channels. Only the scanner uses them; the long videos are written in English first."""
+    return [dict(s, lang="hi", outlet=True) for s in registry().get("hindi", [])]
+
+
 def group_of(domain):
     return next((g for g, ds in registry()["groups"].items() if domain in ds), "Tech")
 
@@ -30,7 +35,7 @@ def source_for(url):
         return None
     if p.scheme != "https" or p.username or port not in (None, 443):
         return None
-    for s in all_sources() + [dict(r, domain="Places") for r in registry().get("reference", [])]:
+    for s in all_sources() + hindi_sources() + [dict(r, domain="Places") for r in registry().get("reference", [])]:
         if any(host == h or host.endswith("." + h) for h in s["hosts"]):
             return s
     from .shop import maker_of

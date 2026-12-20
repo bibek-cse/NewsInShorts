@@ -84,3 +84,9 @@ flowchart LR
 
 Everything runs on free, open tools inside GitHub Actions: a local language model, Kokoro for the voice, Chromium for the pages, and OpenCV with FFmpeg for the film.
 - The look of the app lives in `web/site`. After a change, run `cp web/site/* .` and push: the live site updates by itself. The copy in the main folder lets the app open even if Pages is set to `main`, using the shorts from `gh-pages`.
+
+## The scanner and the phone agent
+
+- **Scan for new posts** (`watch.yml`) looks at every site in `config/sources.yaml` every 30 minutes and puts all new posts online together, on the `wire` branch: the headline, a few exact lines, and a picture of the page with the place of each line. It uses no language model. News channels give only their headline and their own feed text.
+- The app reads that list when it opens, when it comes back online and every 5 minutes. `agent.js` runs [all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) (Apache 2.0, about 23 MB, kept by the browser) on the phone. It picks the lines, and finds channels that report the same event. It never writes text. On mobile data or with Data Saver on, a simple word match does the picking unless the viewer switches the model on under More.
+- A phone browser may not read other websites directly, so the scan itself runs on GitHub.
