@@ -198,3 +198,18 @@ def test_root_copy_of_the_app_is_current():
     from newsinshorts import ROOT
     for f in (ROOT / "web" / "site").iterdir():
         assert (ROOT / f.name).read_bytes() == f.read_bytes(), f.name
+
+
+def test_hour_decides_the_first_group():
+    from newsinshorts import publish
+    assert [publish.by_time(h)[0] for h in (6, 9, 12, 15, 18, 21, 2)] == ["News", "News", "Tech", "Tech", "News", "Explore", "Explore"]
+    assert all(sorted(publish.by_time(h)) == sorted(publish.ORDER) for h in range(24))
+
+
+def test_each_short_goes_online_and_a_failed_push_does_not_stop_the_edition(tmp_path, monkeypatch):
+    from newsinshorts import publish
+    ok, bad, log = tmp_path / "ok.sh", tmp_path / "bad.sh", []
+    ok.write_text('echo "Online $1"'); bad.write_text("echo no; exit 1")
+    monkeypatch.setenv("NIS_PUSH", str(ok)); publish.put_online("site", log.append)
+    monkeypatch.setenv("NIS_PUSH", str(bad)); publish.put_online("site", log.append)
+    assert log == ["Online site", "no"]

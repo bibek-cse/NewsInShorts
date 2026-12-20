@@ -1,13 +1,11 @@
 name: New shorts
 
 on:
-  schedule:            # 6:17 am, 12:17 pm and 6:17 pm in India
-    - cron: "47 0 * * *"
-    - cron: "47 6 * * *"
-    - cron: "47 12 * * *"
+  schedule:            # India time: 6:17, 9:17, 12:17, 3:17, 6:17 and 9:17, morning to night
+    - cron: "47 0,3,6,9,12,15 * * *"
   workflow_dispatch:
     inputs:
-      limit: {description: "How many stories (each comes in English and Hindi)", default: "4"}
+      limit: {description: "How many stories (each comes in English and Hindi)", default: "2"}
       groups: {description: "Only these groups, for example Explore,Shop (empty = all)", default: ""}
       approve_run: {description: "To publish held shorts you have watched: the number in that run's web address", default: ""}
 
@@ -55,8 +53,8 @@ jobs:
         run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git || mkdir -p public
       - name: Make the shorts
         if: ${{ !inputs.approve_run }}
-        run: python -m newsinshorts publish --site public --limit "${LIMIT:-4}" --groups "$GROUPS_ONLY"
-        env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}"}
+        run: python -m newsinshorts publish --site public --limit "${LIMIT:-2}" --groups "$GROUPS_ONLY"
+        env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}"}
       - name: Publish approved shorts
         if: ${{ inputs.approve_run }}
         run: gh run download "$RUN" --name held-for-review --dir held && python -m newsinshorts approve --site public --held held
@@ -65,12 +63,8 @@ jobs:
         if: ${{ !inputs.approve_run }}
         with: {name: held-for-review, path: held, if-no-files-found: ignore, retention-days: 14}
       - name: Put the site online
-        run: |
-          # One fresh commit each time, so old videos never pile up in the history
-          test -s public/feed.json
-          cd public && git init -q -b gh-pages && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Edition $(TZ=Asia/Kolkata date '+%d %b %Y, %H:%M') IST"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
+        run: bash .github/put_online.sh public
+        env: {GH_TOKEN: "${{ github.token }}"}
       - name: Keep the schedule alive
         if: always()
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"

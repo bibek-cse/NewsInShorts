@@ -26,7 +26,7 @@ button,a{font:inherit;color:inherit}button{background:none;border:0;cursor:point
 .ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:25px}
 .info{position:absolute;left:0;right:72px;bottom:0;z-index:2;padding:0 0 15px 14px;pointer-events:none;text-shadow:0 1px 4px #000c}.info>*{pointer-events:auto;margin:0}
 .s:after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#0000,#000c);pointer-events:none}
-.info .who{font-weight:650;font-size:16.500px;display:flex;align-items:center;gap:8px}.who i{font-style:normal;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px;background:#ffffff2e}
+.info .who{font-weight:650;font-size:16.500px;display:flex;align-items:center;gap:8px}.who small{font-weight:400;font-size:14px;color:#ffffffd0}.who i{font-style:normal;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px;background:#ffffff2e}
 .info .cap{display:block;text-align:left;width:100%;font-size:15px;line-height:1.38;margin-top:5px;text-shadow:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cap b{font-weight:650}
 .info .snd{display:flex;align-items:center;gap:7px;font-size:13.500px;margin-top:6px;color:#ffffffd0}.snd svg{width:14px;flex:none}
 .rail{position:absolute;right:6px;bottom:14px;z-index:2;display:grid;gap:9px;justify-items:center}
@@ -70,7 +70,7 @@ blockquote{margin:0 0 12px;padding:0}mark{background:var(--mark);color:var(--ink
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https:\/\//.test(u)?esc(u):'#';
 const mem={get(k){try{return localStorage[k]}catch{}},set(k,v){try{localStorage[k]=v}catch{}}};
 const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9.500 5 5m0-5-5 5"/></svg>';
-const T={hi:{'For you':'आपके लिए','Tech':'टेक','Explore':'सैर','News':'समाचार','Shop':'शॉप','See the proof':'सबूत देखें','See the price':'कीमत देखें','Share':'शेयर','Like':'पसंद','Save':'सेव','Proof':'सबूत','Price':'कीमत','Home':'होम','Discover':'खोजें','Saved':'सेव किए','More':'और','more':'और पढ़ें','AI voice, original score':'एआई आवाज़, मूल संगीत','Nothing saved yet':'अभी कुछ सेव नहीं किया','Tap the bookmark on a short to keep it here.':'किसी शॉर्ट को यहाँ रखने के लिए बुकमार्क दबाएँ।','Space':'अंतरिक्ष','AI':'एआई','Science':'विज्ञान','Technology':'टेक्नोलॉजी','Defence':'रक्षा','Cybersecurity':'साइबर सुरक्षा','World':'दुनिया','India':'भारत','Economy':'अर्थव्यवस्था','Health':'स्वास्थ्य','Places':'जगहें','Nature':'प्रकृति','Culture':'संस्कृति','Food':'खानपान','Tap for sound':'आवाज़ चालू करें','What the page says':'पेज पर क्या लिखा है','What the channels report':'चैनलों ने क्या बताया','Read the originals':'मूल स्रोत पढ़ें','Photographs':'तस्वीरें','Choose a topic':'विषय चुनें','How these are made':'ये कैसे बनते हैं','Language':'भाषा','All':'सभी','Today':'आज','Yesterday':'कल','morning':'सुबह','afternoon':'दोपहर','evening':'शाम','edition':'संस्करण','Where to buy':'कहाँ से खरीदें',"See today's price":'आज की कीमत देखें','Price seen':'कीमत देखी गई','What the maker says':'कंपनी क्या कहती है','Install the app':'ऐप इंस्टॉल करें','Not now':'अभी नहीं','Link copied':'लिंक कॉपी हुआ','Nothing here yet':'अभी यहाँ कुछ नहीं है','New shorts appear here as soon as they pass the fact check.':'जाँच पूरी होते ही नए शॉर्ट यहाँ आएँगे।',
+const T={hi:{'For you':'आपके लिए','Tech':'टेक','Explore':'सैर','News':'समाचार','Shop':'शॉप','See the proof':'सबूत देखें','See the price':'कीमत देखें','Share':'शेयर','Like':'पसंद','Save':'सेव','Proof':'सबूत','Price':'कीमत','Home':'होम','Discover':'खोजें','Saved':'सेव किए','More':'और','more':'और पढ़ें','AI voice, original score':'एआई आवाज़, मूल संगीत','Nothing saved yet':'अभी कुछ सेव नहीं किया','Tap the bookmark on a short to keep it here.':'किसी शॉर्ट को यहाँ रखने के लिए बुकमार्क दबाएँ।','Space':'अंतरिक्ष','AI':'एआई','Science':'विज्ञान','Technology':'टेक्नोलॉजी','Defence':'रक्षा','Cybersecurity':'साइबर सुरक्षा','World':'दुनिया','India':'भारत','Economy':'अर्थव्यवस्था','Health':'स्वास्थ्य','Places':'जगहें','Nature':'प्रकृति','Culture':'संस्कृति','Food':'खानपान','Tap for sound':'आवाज़ चालू करें','What the page says':'पेज पर क्या लिखा है','What the channels report':'चैनलों ने क्या बताया','Read the originals':'मूल स्रोत पढ़ें','Photographs':'तस्वीरें','Choose a topic':'विषय चुनें','How these are made':'ये कैसे बनते हैं','Language':'भाषा','All':'सभी','Today':'आज','Yesterday':'कल','morning':'सुबह','afternoon':'दोपहर','evening':'शाम','edition':'संस्करण','Where to buy':'कहाँ से खरीदें',"See today's price":'आज की कीमत देखें','Price seen':'कीमत देखी गई','What the maker says':'कंपनी क्या कहती है','Install the app':'ऐप इंस्टॉल करें','Not now':'अभी नहीं','Link copied':'लिंक कॉपी हुआ','Just now':'अभी','min ago':'मिनट पहले','h ago':'घंटे पहले','new shorts':'नए शॉर्ट','new short':'नया शॉर्ट','You are offline':'आप ऑफ़लाइन हैं','New shorts will load by themselves when you are back online.':'इंटरनेट लौटते ही नए शॉर्ट अपने आप आ जाएँगे।','Could not load the shorts':'शॉर्ट लोड नहीं हो सके','Trying again shortly.':'थोड़ी देर में फिर कोशिश होगी।','Nothing here yet':'अभी यहाँ कुछ नहीं है','New shorts appear here as soon as they pass the fact check.':'जाँच पूरी होते ही नए शॉर्ट यहाँ आएँगे।',
 'Paid link. We may earn a commission.':'विज्ञापन: इस लिंक से हमें कमीशन मिल सकता है।','This is a summary of the maker\u2019s own claims. We have not tested the product.':'यह कंपनी के अपने दावों का सार है। हमने इस प्रोडक्ट को खुद टेस्ट नहीं किया है।'}};
 let lang=mem.get('lang')||'en',prompt0=null;const tr=s=>lang=='hi'&&T.hi[s]||s;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;const b=$('#inst');if(b)b.hidden=false});
@@ -86,16 +86,20 @@ let all=[],shown=[],cur=null,muted=true,topic='All',group=mem.get('group')||'All
 const feed=$('#feed'),sheet=$('#sheet');
 function when(t){const d=new Date(t*1e3),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.getHours();
  return `${k<=0?tr('Today'):k==1?tr('Yesterday'):d.toLocaleDateString(lang=='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'short'})}, ${tr(h<12?'morning':h<17?'afternoon':'evening')} ${tr('edition')}`}
+const ago=t=>{const m=Math.max(0,Math.round(Date.now()/6e4-t/60));return m<2?tr('Just now'):m<60?`${m} ${tr('min ago')}`:m<1440?`${Math.floor(m/60)} ${tr('h ago')}`:when(t).split(',').slice(0,-1).join(',')};
+// Newest half day first; inside it, what suits this hour: news in the morning and evening, places at night.
+const LIKE=h=>h>=4&&h<11?['News','Tech','Explore','Shop']:h>=11&&h<16?['Tech','Shop','News','Explore']:h>=16&&h<20?['News','Explore','Tech','Shop']:['Explore','Tech','News','Shop'];
+function timed(a){const o=LIKE(new Date().getHours()),n=Date.now()/1e3,age=s=>Math.max(0,Math.floor((n-s.added)/43200)),g=s=>o.indexOf(s.group||'Tech');return[...a].sort((x,y)=>age(x)-age(y)||g(x)-g(y)||y.added-x.added)}
 function setMute(m){muted=m;document.querySelectorAll('video').forEach(v=>v.muted=m);$('#mute').innerHTML=m?OFF:ON;$('#mute').setAttribute('aria-label',m?'Turn sound on':'Turn sound off');if(!m)$('#hint').hidden=true}
 const inLang=()=>all.filter(s=>(s.lang||'en')==lang||(lang=='hi'&&!all.some(o=>o.lang=='hi'&&o.pair==s.id)));
 function draw(id){
  const g=s=>s.group||'Tech';const link=id&&all.find(s=>s.id==id);if(link){if((link.lang||'en')!=lang)setLang(link.lang||'en');if(group!='All'&&g(link)!=group)group='All'}
  const mine=inLang();
- shown=mine.filter(s=>(group=='All'||g(s)==group)&&(topic=='All'||s.domain==topic));cur=null;
+ shown=mine.filter(s=>(group=='All'||g(s)==group)&&(topic=='All'||s.domain==topic));if(group=='All'&&topic=='All')shown=timed(shown);cur=null;
  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}"><video playsinline loop muted preload="none" poster="${base}media/${esc(s.id)}.jpg" data-src="${base}media/${esc(s.id)}.mp4"></video>
  <button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
- <div class="info"><p class="who">${esc(s.place||s.sources[0].publisher)}${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr('AI voice, original score')}</p></div>
+ <div class="info"><p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr('AI voice, original score')}</p></div>
  <div class="rail"><button class="like" aria-pressed="${has('likes',s)}">${I(HEART)}${tr('Like')}</button><button class="proof"><span>${I(s.group=='Shop'?TAG:CHECK)}</span>${tr(s.group=='Shop'?'Price':'Proof')}</button><button class="save" aria-pressed="${has('saves',s)}">${I(BOOK)}${tr('Save')}</button><button class="share">${I(SHARE)}<em style="font-style:normal">${tr('Share')}</em></button></div>
  <div class="line"><i></i></div></section>`).join('')
  :'<div class="msg"><div><h1>'+tr('Nothing here yet')+'</h1><p>'+tr('New shorts appear here as soon as they pass the fact check.')+'</p></div></div>';
@@ -133,7 +137,7 @@ document.addEventListener('click',async e=>{const t=e.target,b=t.closest('button
  if(b.classList.contains('like'))return like(s,!has('likes',s));
  if(b.classList.contains('save')){const on=!has('saves',s);flip('saves',s,on);return b.setAttribute('aria-pressed',on)}
  if(b.id=='inst')return install();if(b.dataset.lang){const w=!mem.get('met');setLang(b.dataset.lang);draw();feed.scrollTo(0,0);return w?welcome():sheet.close()}
- if(b.id=='fresh'){all=waiting;waiting=null;b.hidden=true;topic=group='All';draw();return feed.scrollTo(0,0)}
+ if(b.id=='fresh'){if(!waiting)return;topic=group='All';return swap()}
  if(b.dataset.group){group=b.dataset.group;topic='All';mem.set('group',group);if(view!='home')show('home');draw();return feed.scrollTo(0,0)}
  if(b.dataset.topic){topic=b.dataset.topic;sheet.close();draw();return feed.scrollTo(0,0)}
  if(b.classList.contains('hit')){const at=Date.now();if(at-tap<300){tap=0;clearTimeout(b.t);like(s,true);return burst(e.clientX,e.clientY)}tap=at;const v=cur.querySelector('video');
@@ -141,10 +145,23 @@ document.addEventListener('click',async e=>{const t=e.target,b=t.closest('button
  if(b.classList.contains('proof'))proof(s);
  if(b.classList.contains('share')){const l=location.href.split('#')[0]+'#'+s.id;try{if(navigator.share)await navigator.share({title:s.hook,url:l});else{await navigator.clipboard.writeText(l);const m=b.querySelector('em');m.textContent=tr('Link copied');setTimeout(()=>m.textContent=tr('Share'),1800)}}catch{}}});
 addEventListener('keydown',e=>{if(sheet.open)return;const d={ArrowDown:1,ArrowUp:-1,j:1,k:-1}[e.key];if(d&&cur){e.preventDefault();(d>0?cur.nextElementSibling:cur.previousElementSibling)?.scrollIntoView({behavior:'smooth'})}if(e.key=='m')setMute(!muted)});
-async function pull(first){try{const q='feed.json?'+Math.floor(Date.now()/6e4);let r=await fetch(base+q,{cache:'no-store'});if(!r.ok&&!base){base=RAW;r=await fetch(base+q,{cache:'no-store'})}      // works from either branch
- if(!r.ok)throw 0;const f=(await r.json()).shorts;
- if(first){all=f;draw(decodeURIComponent(location.hash.slice(1)))}else{const n=f.filter(s=>!all.some(a=>a.id==s.id)).length;if(n){waiting=f;const b=$('#fresh');b.textContent=`${n} new short${n>1?'s':''}`;b.hidden=false;$('#hint').hidden=true}}}
- catch{if(first)feed.innerHTML='<div class="msg"><div><h1>Could not load the shorts</h1><p>Check your connection and refresh the page.</p></div></div>'}}
-sheet.addEventListener('close',()=>mem.set('met',1));setLang(lang);pull(true).then(()=>{if(!mem.get('met'))welcome()});setInterval(()=>pull(),3e5);document.addEventListener('visibilitychange',()=>{const v=cur?.querySelector('video');if(document.hidden)v?.pause();else{if(v&&view=='home'&&!cur.classList.contains('paused'))play(v);pull()}});
+let busy=false,again=0;
+function swap(){all=waiting;waiting=null;$('#fresh').hidden=true;draw();feed.scrollTo(0,0);if(view!='home')show(view)}
+function note(t){const b=$('#fresh');b.textContent=t;b.hidden=!t;if(t)$('#hint').hidden=true}
+// now = the person has just come back, so new shorts go straight in. Otherwise a button offers them, and the video carries on.
+async function pull(now){if(busy)return;busy=true;clearTimeout(again);const first=!all.length;
+ try{const q='feed.json?'+Math.floor(Date.now()/6e4);let r=await fetch(base+q,{cache:'no-store'});if(!r.ok&&!base){base=RAW;r=await fetch(base+q,{cache:'no-store'})}      // works from either branch
+ if(!r.ok)throw 0;const f=(await r.json()).shorts;if(!waiting)note('');
+ if(first){all=f;draw(decodeURIComponent(location.hash.slice(1)))}
+ else{const fresh=f.filter(s=>!all.some(a=>a.id==s.id)),n=new Set(fresh.map(s=>s.pair||s.id)).size;
+  if(now&&!n&&all.some(a=>!f.some(s=>s.id==a.id))){waiting=f;if(!sheet.open)swap()}      // a short was taken down
+  if(n){waiting=f;if(now&&!sheet.open)swap();else note(`${n} ${tr(n>1?'new shorts':'new short')}`)}}}
+ catch{const off=!navigator.onLine;if(first)feed.innerHTML=`<div class="msg"><div><h1>${tr(off?'You are offline':'Could not load the shorts')}</h1><p>${tr(off?'New shorts will load by themselves when you are back online.':'Trying again shortly.')}</p></div></div>`;
+  again=setTimeout(()=>pull(now),2e4)}
+ finally{busy=false}}
+let left=0;
+addEventListener('online',()=>{note('');if(waiting)waiting=null;document.querySelectorAll('video').forEach(v=>{if(v.error){v.removeAttribute('src');v.load()}});pull(true);const v=cur?.querySelector('video');if(v&&view=='home'&&!cur.classList.contains('paused'))play(v)});
+addEventListener('offline',()=>{if(all.length)note(tr('You are offline'))});
+sheet.addEventListener('close',()=>mem.set('met',1));setLang(lang);pull().then(()=>{if(!mem.get('met'))welcome()});setInterval(()=>pull(),3e5);document.addEventListener('visibilitychange',()=>{const v=cur?.querySelector('video');if(document.hidden){left=Date.now();v?.pause()}else{if(v&&view=='home'&&!cur.classList.contains('paused'))play(v);pull(Date.now()-left>6e5)}});
 </script>
 </body></html>

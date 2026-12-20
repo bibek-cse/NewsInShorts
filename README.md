@@ -34,7 +34,7 @@
 <p align="center">
 ⏱️ <b>Under a minute.</b> One line to hook you, the facts, done.<br><br>
 🔎 <b>Proof in one tap.</b> Read the exact quote and open the original page.<br><br>
-🌅 <b>Made fresh through the day.</b> Morning, noon and evening.<br><br>
+🌅 <b>Fresh from morning to night.</b> News with your morning tea, places to dream about at night.<br><br>
 📲 <b>On your home screen.</b> Open it in Chrome and install. No app store, no sign-up.
 </p>
 

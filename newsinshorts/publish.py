@@ -98,13 +98,34 @@ def approve(site, held):
 ORDER = ["News", "Tech", "Explore", "Shop"]
 
 
+def by_time(hour):
+    """What people want at this hour in India. The first group gets the first short."""
+    if 4 <= hour < 11:
+        return ["News", "Tech", "Explore", "Shop"]
+    if 11 <= hour < 16:
+        return ["Tech", "Shop", "News", "Explore"]
+    if 16 <= hour < 20:
+        return ["News", "Explore", "Tech", "Shop"]
+    return ["Explore", "Tech", "News", "Shop"]
+
+
+def put_online(site, log=print):
+    """Publish what is ready now. If that fails, the last step of the workflow tries again."""
+    if os.environ.get("NIS_PUSH"):
+        try:
+            r = subprocess.run(["bash", os.environ["NIS_PUSH"], str(site)], capture_output=True, text=True, timeout=600)
+            log((r.stdout or r.stderr).strip()[-300:])
+        except (OSError, subprocess.TimeoutExpired) as e:
+            log(f"Could not put the site online yet ({type(e).__name__})")
+
+
 def run(site, limit=3, log=print, groups=None):
     site, held = Path(site), Path(os.environ.get("NIS_HELD", "held"))
     feed, notes, made, stop = load(site), [], 0, time.time() + 60 * float(os.environ.get("NIS_MINUTES", 80))
     _, report = sources.discover(log)
     notes += [f"Source not readable: {r['source']} ({r['error'].splitlines()[0]})" for r in report if not r["ok"]] + \
              [f"No stories found on: {r['source']}" for r in report if r["ok"] and not r["items"]]
-    groups = [g for g in ORDER if not groups or g in groups]
+    groups = [g for g in by_time(time.gmtime(time.time() + 19800).tm_hour) if not groups or g in groups]
     queues, tries, spare, looked = {}, dict.fromkeys(groups, 0), None, 0
     trust = os.environ.get("NIS_NEWS_AUTO") == "1"
     plan = [groups[i % len(groups)] for i in range(limit)]
@@ -171,6 +192,7 @@ def run(site, limit=3, log=print, groups=None):
         for v in vs[::-1]:
             add(site, *v, feed)
         save(site, feed)
+        put_online(site, log)
         made += 1
         notes.append(f"Added to {g}: {row['title']}")
         log(notes[-1])
