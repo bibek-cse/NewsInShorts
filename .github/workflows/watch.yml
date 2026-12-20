@@ -1,0 +1,28 @@
+name: Scan for new posts
+# Looks at every approved site, and puts all new posts online together. The app turns them into shorts on the phone.
+on:
+  schedule: [{cron: "13,43 * * * *"}]      # every 30 minutes; GitHub may start it late
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: scan}
+jobs:
+  scan:
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt && playwright install --with-deps chromium > /dev/null
+      - name: Get the last scan
+        run: git clone -q --depth 1 --branch wire "https://github.com/${{ github.repository }}" wire && rm -rf wire/.git || mkdir -p wire
+      - name: Scan
+        run: python -m newsinshorts watch --site wire
+      - name: Put the new posts online
+        run: bash .github/put_online.sh wire wire
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - name: Keep the schedule alive
+        if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/watch.yml/enable"
+        env: {GH_TOKEN: "${{ github.token }}"}
