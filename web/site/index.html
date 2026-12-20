@@ -87,9 +87,9 @@ const feed=$('#feed'),sheet=$('#sheet');
 function when(t){const d=new Date(t*1e3),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.getHours();
  return `${k<=0?tr('Today'):k==1?tr('Yesterday'):d.toLocaleDateString(lang=='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'short'})}, ${tr(h<12?'morning':h<17?'afternoon':'evening')} ${tr('edition')}`}
 const ago=t=>{const m=Math.max(0,Math.round(Date.now()/6e4-t/60));return m<2?tr('Just now'):m<60?`${m} ${tr('min ago')}`:m<1440?`${Math.floor(m/60)} ${tr('h ago')}`:when(t).split(',').slice(0,-1).join(',')};
-// Newest half day first; inside it, what suits this hour: news in the morning and evening, places at night.
+// Newest three hours first; inside them, what suits this hour: news in the morning and evening, places at night.
 const LIKE=h=>h>=4&&h<11?['News','Tech','Explore','Shop']:h>=11&&h<16?['Tech','Shop','News','Explore']:h>=16&&h<20?['News','Explore','Tech','Shop']:['Explore','Tech','News','Shop'];
-function timed(a){const o=LIKE(new Date().getHours()),n=Date.now()/1e3,age=s=>Math.max(0,Math.floor((n-s.added)/43200)),g=s=>o.indexOf(s.group||'Tech');return[...a].sort((x,y)=>age(x)-age(y)||g(x)-g(y)||y.added-x.added)}
+function timed(a){const o=LIKE(new Date().getHours()),n=Date.now()/1e3,age=s=>Math.max(0,Math.floor((n-s.added)/10800)),g=s=>o.indexOf(s.group||'Tech');return[...a].sort((x,y)=>age(x)-age(y)||g(x)-g(y)||y.added-x.added)}
 function setMute(m){muted=m;document.querySelectorAll('video').forEach(v=>v.muted=m);$('#mute').innerHTML=m?OFF:ON;$('#mute').setAttribute('aria-label',m?'Turn sound on':'Turn sound off');if(!m)$('#hint').hidden=true}
 const inLang=()=>all.filter(s=>(s.lang||'en')==lang||(lang=='hi'&&!all.some(o=>o.lang=='hi'&&o.pair==s.id)));
 function draw(id){
