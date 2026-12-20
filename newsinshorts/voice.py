@@ -1,4 +1,5 @@
 """Indian broadcast narration and local Kokoro voices with word timings for captions."""
+import os
 import re
 from functools import lru_cache
 import numpy as np
@@ -101,8 +102,14 @@ def broadcast(text, voice, speed, gap):
             previous = sentence
             rate = round(100 * (speed - 1)) + (len(sentence) % 5 - 3)
             pitch = -7 if sentence.endswith("?") else -12 + len(sentence) % 4
-            edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz",
-                                 connect_timeout=8, receive_timeout=20).save_sync(str(path))
+            if voice == "local-bn":
+                path = Path(tmp) / "speech.wav"
+                subprocess.run(["espeak-ng", "-v", "bn+m3", "-p", str(48 + pitch),
+                                "-s", str(round(155 * (1 + rate / 100))), "-w", str(path), "--stdin"],
+                               input=sentence.encode("utf-8"), check=True, timeout=25)
+            else:
+                edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz",
+                                     connect_timeout=8, receive_timeout=20).save_sync(str(path))
             raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", str(path),
                                            "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"])
             a = _trim(np.frombuffer(raw, dtype="<f4"))
@@ -121,7 +128,11 @@ def narrate(text, voice, speed=1.0, gap=0.28):
     """Return (audio, [(word, start, end)]). Sentences are voiced whole, so intonation
     stays natural; each sentence start is exact and words inside are spaced by phoneme length."""
     if voice.endswith("Neural"):
-        return broadcast(text, voice, speed, gap)
+        if os.environ.get("NIS_ONLINE_SPEECH") == "1":
+            return broadcast(text, voice, speed, gap)
+        if voice.startswith("bn-"):
+            return broadcast(text, "local-bn", speed, gap)
+        voice = "hm_omega" if voice.startswith("hi-") else "bm_george"
     lang = VOICES[voice][1]
     k = _kokoro()
     out, words, t = [], [], 0.0

@@ -114,7 +114,7 @@ def discover():
 
 @app.get("/api/config")
 def config():
-    return dict(voices=[dict(id=k, label=v[0], lang="hi" if v[1] == "hi" else "en") for k, v in voice.VOICES.items()], model=os.environ.get("LLM_MODEL") if os.environ.get("LLM_BASE_URL") else None,
+    return dict(voices=[dict(id=k, label=v[0], lang="hi" if v[1] == "hi" else "en") for k, v in voice.VOICES.items() if v[1] != "bn" and (not k.endswith("Neural") or os.environ.get("NIS_ONLINE_SPEECH") == "1")], model=os.environ.get("LLM_MODEL") if os.environ.get("LLM_BASE_URL") else None,
                 sources=[dict(name=s["name"], domain=s["domain"], hosts=s["hosts"]) for s in sources.all_sources()])
 
 

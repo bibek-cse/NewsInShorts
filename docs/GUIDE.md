@@ -82,7 +82,7 @@ flowchart LR
   F --> G[Live on the site]
 ```
 
-The scheduled edition uses a local language model by default, network speech with Kokoro backups for English and Hindi, Chromium for the pages, and OpenCV with FFmpeg for the film.
+The scheduled edition uses a local language model by default, local Kokoro and eSpeak NG narration with optional network speech, Chromium for the pages, and OpenCV with FFmpeg for the film.
 - The look of the app lives in `web/site`. After a change, run `cp web/site/* .` and push: the live site updates by itself. The copy in the main folder lets the app open even if Pages is set to `main`, using the shorts from `gh-pages`.
 
 ## The scanner and the phone agent

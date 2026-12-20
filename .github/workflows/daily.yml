@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 150
     env:
       YT_VISIBILITY: ${{ vars.YT_VISIBILITY }}
+      NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH }}
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
@@ -38,7 +39,7 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - name: Install
         run: |
-          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg espeak-ng
           pip install -q -r requirements.txt
           playwright install --with-deps chromium
       - uses: actions/cache@v4

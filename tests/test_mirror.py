@@ -51,3 +51,9 @@ def test_mirror(tmp_path, interrupted):
     assert "https://example.org" in body["snippet"]["description"]
     assert body["status"]["privacyStatus"] == "public"
     assert json.loads(feed.read_text())["shorts"][1]["youtube"] == ("sending" if interrupted else "vid")
+
+
+def test_default_voice_is_offline(monkeypatch):
+    monkeypatch.delenv("NIS_ONLINE_SPEECH", raising=False)
+    monkeypatch.setattr(voice, "broadcast", lambda text, v, *args: v)
+    assert voice.narrate("খবর", "bn-IN-BashkarNeural") == "local-bn"
