@@ -23,7 +23,7 @@ def test_curly_quotes_still_match():
 def test_bad_hook_number_is_caught():
     assert script.check(story("Four run it.", "restored with the four satellites", "99 satellites are back."), [PAGE])
 
-def test_model_gets_one_retry_then_bad_beats_are_dropped():
+def test_bad_lines_are_dropped_and_thin_stories_rewritten():
     good = dict(text="Four satellites run it.", source=0, quote="restored with the four satellites")
     calls = []
     def ask(p):
@@ -32,9 +32,18 @@ def test_model_gets_one_retry_then_bad_beats_are_dropped():
         calls.append(p)
         return dict(hook="It is back.", hook_lines=["nope"], beats=[good, good, good, dict(text="9 more.", source=0, quote="made up words go here")])
     st = script.write([dict(publisher="ISRO", title="t", url="u", date="d", text=PAGE)], ask=ask)
-    assert len(calls) == 3 and "failed these checks" in calls[1] and len(st["beats"]) == 3 and " ".join(st["hook_lines"]) == "It is back."
+    assert len(calls) == 1 and len(st["beats"]) == 3 and " ".join(st["hook_lines"]) == "It is back."
 
-@pytest.mark.parametrize("u", ["http://www.nasa.gov/x", "https://nasa.gov.evil.com/", "https://evilnasa.gov/", "https://127.0.0.1/", "file:///etc/passwd",
+def test_thin_story_is_rewritten_then_refused():
+    calls = []
+    def ask(p):
+        calls.append(p)
+        return dict(hook="It is back.", beats=[dict(text="9 more.", source=0, quote="made up words go here")])
+    with pytest.raises(ValueError, match="fact check"):
+        script.write([dict(publisher="ISRO", title="t", url="u", date="d", text=PAGE)], ask=ask)
+    assert len(calls) == 3 and "failed these checks" in calls[1]
+
+@pytest.mark.parametrize("u", ["http://www.nasa.gov/x", "https://nasa.gov.evil.com/", "https://evilesa.int/", "https://127.0.0.1/", "file:///etc/passwd",
                                "https://nasa.gov@evil.com/", "https://www.nasa.gov:8443/", "https://user@www.nasa.gov/"])
 def test_only_official_hosts(u):
     assert sources.source_for(u) is None
@@ -101,3 +110,28 @@ def test_ranking_survives_a_bad_answer():
     c = [dict(domain="A", title=str(i), items=[dict(summary="")]) for i in range(3)]
     assert [x["title"] for x in script.choose(c, 2, lambda p: dict(picks=[2, 99, 2]))] == ["2", "0", "1"]
     assert len(script.choose(c, 2, lambda p: {})) == 3
+
+
+def test_difference_needs_exact_quotes_from_both_sides():
+    S = [dict(text="The agency confirmed 42 people were rescued on Friday.", outlet=False), dict(text="Officials rescued 47 people on Friday, reports said.", outlet=True)]
+    d = dict(about="rescued", news=dict(source=1, quote="Officials rescued 47 people on Friday"), official=dict(source=0, quote="The agency confirmed 42 people were rescued"))
+    assert len(script.real_differences([d], S)) == 1
+    assert not script.real_differences([dict(d, news=dict(source=1, quote="Officials rescued 52 people on Friday"))], S)      # invented
+    assert not script.real_differences([dict(d, news=d["official"])], S)                                                     # not a channel
+    assert not script.real_differences("none", S)
+
+def test_only_open_licences():
+    from newsinshorts import explore
+    mk = lambda lic, i, **k: dict(index=i, title=f"File:P{i}.jpg", imageinfo=[dict(dict(mime="image/jpeg", width=3000, height=2000, url="u", descriptionurl="d", extmetadata=dict(LicenseShortName=dict(value=lic), Artist=dict(value=f"<a>A{i}</a>"))), **k)])
+    ls = ["CC BY-SA 4.0", "CC BY 2.0", "CC0", "Public domain", "CC BY-NC 2.0", "CC BY-ND 4.0", "Fair use", ""]
+    got = explore.choose_photos([mk(l, i) for i, l in enumerate(ls)] + [mk("CC0", 20, width=600)], 20)
+    assert [g["licence"] for g in got] == ls[:4] and got[0]["credit"] == "Photo: A0, CC BY-SA 4.0"
+
+def test_private_crime_is_never_automated():
+    import re
+    assert re.search(sources.SENSITIVE, "Man arrested over stabbing", re.I) and not re.search(sources.SENSITIVE, "Central bank cuts rates", re.I)
+
+def test_every_subject_has_an_approved_page():
+    from newsinshorts import explore
+    subs = explore.subjects()
+    assert len({s["page"] for s in subs}) == len(subs) and all(sources.source_for(s["page"]) and sources.group_of(s["domain"]) == "Explore" for s in subs)

@@ -17,6 +17,10 @@ def all_sources():
     return [dict(s, domain=d) for d, ss in registry()["domains"].items() for s in ss]
 
 
+def group_of(domain):
+    return next((g for g, ds in registry()["groups"].items() if domain in ds), "Tech")
+
+
 def source_for(url):
     """The registered source that owns this URL, or None. This is the SSRF guard."""
     try:
@@ -26,9 +30,11 @@ def source_for(url):
         return None
     if p.scheme != "https" or p.username or port not in (None, 443):
         return None
-    for s in all_sources():
+    for s in all_sources() + [dict(r, domain="Places") for r in registry().get("reference", [])]:
         if any(host == h or host.endswith("." + h) for h in s["hosts"]):
             return s
+    if any(host == x or host.endswith("." + x) for x in registry().get("official_suffixes", [])):
+        return dict(name=host.removeprefix("www."), domain="World", hosts=[host])
     return None
 
 
@@ -145,13 +151,32 @@ def cluster(items, threshold=0.3):
         score = 40 * max(0, 1 - age / 5) + 25 * min(2, len(pubs) - 1) + 10 * bool(re.search(r"\d", text)) \
             + 15 * bool(re.search(r"\b(first|new|record|largest|launch\w*|discover\w*|reveal\w*|restor\w*|approv\w*|success\w*)\b", text, re.I))
         score -= 30 * bool(re.search(r"\b(vacanc|tender|recruit|auction|meeting|webinar|newsletter|solicitation|apod|appoint|performance data|volume|data report)", text, re.I))
-        out.append(dict(domain=m[0]["domain"], title=m[0]["title"], items=m[:4], publishers=sorted(pubs), score=round(max(0, min(100, score)))))
+        out.append(dict(domain=m[0]["domain"], title=m[0]["title"], items=m[:4], items_all=m, publishers=sorted(pubs), score=round(max(0, min(100, score)))))
     return sorted(out, key=lambda c: -c["score"])
+
+
+def news_stories(skip=()):
+    """The same event in at least two news channels, newest and most widely reported first."""
+    days = 3
+    pool = [i for i in db.recent(days) if group_of(i["domain"]) == "News" or i["domain"] == "World"][:500]
+    out = []
+    for c in cluster(pool, 0.2):
+        items = c["items_all"]
+        outlets = {i["publisher"] for i in items if (source_for(i["url"]) or {}).get("outlet")}
+        text = " ".join(i["title"] for i in items)
+        if len(outlets) < 2 or any(i["url"] in skip for i in items) or re.search(SENSITIVE, text, re.I):
+            continue
+        out.append(dict(c, outlets=sorted(outlets), items=items, score=c["score"] + 12 * len(outlets)))
+    return sorted(out, key=lambda c: -c["score"])
+
+
+# Never automated: crimes against private people, and anything where a mistake could hurt someone.
+SENSITIVE = r"\b(rap(e|ed|ist)|sexual\w*|molest\w*|suicide|self-harm|murder\w*|stabb\w*|minor (girl|boy)|teen(ager)?s?|pocso|accused|arrest\w*|alleg\w*|affair|divorce)\b"
 
 
 def topics(per_domain=8, skip=()):
     used, seen = db.used_urls() | set(skip), {}
-    for c in cluster(db.recent(registry().get("max_age_days", 5))[:400]):
+    for c in cluster([i for i in db.recent(registry().get("max_age_days", 5)) if not (source_for(i["url"]) or {}).get("outlet")][:400]):
         if not any(i["url"] in used for i in c["items"]) and len(seen.setdefault(c["domain"], [])) < per_domain:
             seen[c["domain"]].append(c)
     return seen

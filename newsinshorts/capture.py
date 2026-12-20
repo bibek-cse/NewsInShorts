@@ -14,7 +14,7 @@ FIND = r"""(quote) => {
   let last = null;
   while (w.nextNode()) {
     const n = w.currentNode, p = n.parentElement;
-    if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || !p.getClientRects().length) continue;
+    if (!p || p.closest('sup.reference, .mw-editsection') || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || !p.getClientRects().length) continue;
     const b = p.closest('p,li,h1,h2,h3,h4,td,div,figcaption,blockquote');
     if (last && b !== last && s && !s.endsWith(' ')) put(' ', n, 0);
     last = b;

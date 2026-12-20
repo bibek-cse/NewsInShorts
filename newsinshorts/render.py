@@ -11,7 +11,7 @@ from . import FONTS, voice as V, sound
 W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
 TINT = {"Space": (38, 62, 128), "AI": (104, 52, 122), "Science": (20, 104, 104), "Economy": (30, 104, 62), "India": (132, 72, 24),
-        "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122)}
+        "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122), "World": (96, 34, 40), "Technology": (24, 84, 140), "Defence": (62, 78, 44)}
 GAP, XF, END = 0.38, 9, 2.6       # pause between beats, crossfade frames, source card seconds
 CAP_Y = 1330                       # caption centre: clear of the Shorts buttons and title
 
@@ -20,7 +20,7 @@ CAP_Y = 1330                       # caption centre: clear of the Shorts buttons
 def font(kind, size, lang="en"):
     if lang in ("hi", "bn"):
         return ImageFont.truetype(str(FONTS / f"NotoSans-{'devanagari' if lang == 'hi' else 'bengali'}.ttf"), int(size * .92))
-    return ImageFont.truetype(str(FONTS / {"head": "Anton.ttf", "cap": "InterDisplay-ExtraBold.otf",
+    return ImageFont.truetype(str(FONTS / {"head": "Anton.ttf", "serif": "Gloock.ttf", "cap": "InterDisplay-ExtraBold.otf",
                               "label": "InterDisplay-SemiBold.otf", "text": "InterDisplay-Medium.otf"}[kind]), size)
 
 
@@ -91,6 +91,18 @@ class ImageShot:
         return cv2.multiply(f, shades()[0], scale=1 / 255)
 
 
+def backdrop(root, d, page):
+    if d.get("bg"):
+        bg = cover(cv2.imread(str(root / d["bg"])))
+    else:                                         # no licensed picture: a lit wall in the topic's colour
+        y, x = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
+        glow = np.exp(-(((x / W - (.3 if d.get("tilt", 1) > 0 else .7)) / .62) ** 2 + ((y / H - .36) / .34) ** 2))[..., None]
+        bg = cv2.resize((glow * np.float32(TINT.get(d.get("domain"), (70, 90, 120))[::-1]) * 1.35 + 12).clip(0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
+    small = cv2.GaussianBlur(cv2.resize(bg, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 9)
+    bg = cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC)
+    return cv2.multiply(cv2.convertScaleAbs(bg, alpha=.42 if d.get("bg") else .8), shades()[0], scale=1 / 255)
+
+
 class PageShot:
     """A real capture laid on a dark desk. Pixels are never redrawn: only a highlighter is added."""
     PAD = 70
@@ -116,15 +128,7 @@ class PageShot:
         mask = np.zeros((ph + 2 * s.PAD, pw + 2 * s.PAD), np.uint8)
         cv2.rectangle(mask, (s.PAD, s.PAD + 18), (s.PAD + pw, s.PAD + ph + 18), 255, -1)
         s.shadow = cv2.GaussianBlur(mask, (0, 0), 26)
-        if d.get("bg"):
-            bg = cover(cv2.imread(str(root / d["bg"])))
-        else:                                     # no licensed picture: a lit wall in the topic's colour
-            y, x = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
-            glow = np.exp(-(((x / W - (.3 if d.get("tilt", 1) > 0 else .7)) / .62) ** 2 + ((y / H - .36) / .34) ** 2))[..., None]
-            bg = cv2.resize((glow * np.float32(TINT.get(d.get("domain"), (70, 90, 120))[::-1]) * 1.35 + 12).clip(0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
-        small = cv2.GaussianBlur(cv2.resize(bg, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 9)
-        bg = cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC)
-        s.bg = cv2.multiply(cv2.convertScaleAbs(bg, alpha=.42 if d.get("bg") else .8), shades()[0], scale=1 / 255)
+        s.bg = backdrop(root, d, page)
         s.side = d.get("tilt", 1)
 
     def frame(s, t, dur):
@@ -179,6 +183,62 @@ def hook_shade(top, k):
     v = 1 - k * np.clip((y - top + 220) / 320, 0, 1)
     col = np.repeat((v * 255).astype(np.uint8)[:, None], W, 1)
     return cv2.merge([col] * 3)
+
+
+class Montage:
+    """Several pictures inside one sentence, cut on an even beat. Keeps Explore shorts moving."""
+    def __init__(s, root, d):
+        s.parts = [ImageShot(root, x) for x in d["shots"]]
+        s.credits = [x.get("credit", "") for x in d["shots"]]
+
+    def at(s, t, dur):
+        n = len(s.parts)
+        return min(n - 1, int(max(0, t) / dur * n))
+
+    def frame(s, t, dur):
+        k, each = s.at(t, dur), dur / len(s.parts)
+        f = s.parts[k].frame(max(0, t - k * each), each)
+        if k and t - k * each < .2:
+            a = ease((t - k * each) / .2)
+            f = cv2.addWeighted(s.parts[k - 1].frame(t - (k - 1) * each, each), 1 - a, f, a, 0)
+        return f
+
+    def credit(s, t, dur):
+        return s.credits[s.at(t, dur)]
+
+
+class Wall:
+    """Headlines from different channels landing one after another, each under its own name."""
+    def __init__(s, root, d):
+        s.bg = backdrop(root, d, None)
+        s.cards, y = [], d.get("y", 400)
+        for k, c in enumerate(d["cards"][:3]):
+            im = cv2.imread(str(root / c["file"]))
+            w = 900
+            k2 = min(w / im.shape[1], 340 / im.shape[0])                  # shrink to fit: a cut headline could mislead
+            im = cv2.resize(im, None, fx=k2, fy=k2, interpolation=cv2.INTER_AREA)
+            im = cv2.copyMakeBorder(im, 0, 0, 0, max(0, w - im.shape[1]), cv2.BORDER_CONSTANT, value=[int(c) for c in im[3, -3]])[:, :w]
+            tab = Image.new("RGB", (w, 70), PAPER)
+            ImageDraw.Draw(tab).text((30, 17), c["name"], font=font("label", 34), fill=INK)
+            face = np.vstack([np.array(tab)[..., ::-1], im])
+            h, pad = face.shape[0], 60
+            layer = np.zeros((h + 2 * pad, w + 2 * pad, 4), np.uint8)
+            mask = np.zeros(layer.shape[:2], np.uint8)
+            mask[pad:pad + h, pad:pad + w] = 255
+            layer[..., 3] = cv2.GaussianBlur(mask, (0, 0), 22) // 2
+            layer[pad:pad + h, pad:pad + w, :3] = face[..., ::-1]
+            layer[pad:pad + h, pad:pad + w, 3] = 255
+            M = cv2.getRotationMatrix2D((w / 2 + pad, h / 2 + pad), (1.6, -1.3, .8)[k], 1)
+            s.cards.append((cv2.warpAffine(layer, M, (w + 2 * pad, h + 2 * pad), flags=cv2.INTER_LINEAR), y - pad, .15 + k * .55))
+            y += h + 44
+
+    def frame(s, t, dur):
+        f = s.bg.copy()
+        for L, y, at in s.cards:
+            p = out_expo(min(1, max(0, (t - at) / .6)))
+            if p > 0:
+                blend(f, L, (W - L.shape[1]) // 2, int(y + 190 * (1 - p) - 14 * t / dur), p)
+        return f
 
 
 def text_layer(draw_fn, w, h, shadow=True):
@@ -238,12 +298,12 @@ def caption_layer(texts, active, lang):
 
 
 @lru_cache(64)
-def stamp_layer(domain, publisher, date):
+def stamp_layer(domain, publisher, date, fill=MARK):
     def d(dr):
         f1, f2 = font("label", 33), font("text", 33)
         x = 64
         w = dr.textlength(domain.upper(), f1)
-        dr.rectangle((x, 12, x + w + 32, 64), fill=MARK + (255,))
+        dr.rectangle((x, 12, x + w + 32, 64), fill=fill + (255,))
         dr.text((x + 16, 19), domain.upper(), font=f1, fill=INK + (255,))
         x += w + 54
         dr.text((x, 19), publisher, font=f1, fill=PAPER + (255,))
@@ -259,14 +319,14 @@ def credit_layer(text):
 
 
 @lru_cache(32)
-def head_layer(line, size, mark, lang):
-    f = font("head", size, lang)
+def head_layer(line, size, mark, lang, face="head"):
+    f = font(face, size, lang)
     return text_layer(lambda dr: dr.text((64, 30), line, font=f, fill=(MARK if mark else PAPER) + (255,)), W, int(size * 1.5) + 50)
 
 
-def head_size(lines, lang):
+def head_size(lines, lang, face="head"):
     for size in range(210, 90, -4):
-        if max(font("head", size, lang).getlength(l) for l in lines) <= W - 150:
+        if max(font(face, size, lang).getlength(l) for l in lines) <= W - 150:
             return size
     return 90
 
@@ -281,7 +341,7 @@ def end_layer(story):
             y += 62
             for l in textwrap.wrap(s["title"], 42)[:2]:
                 dr.text((64, y), l, font=font("text", 40), fill=PAPER + (255,)); y += 52
-            dr.text((64, y + 2), f"{s['url'].split('/')[2].removeprefix('www.')}  ·  {s['date']}", font=font("text", 33), fill=PAPER + (190,))
+            dr.text((64, y + 2), "  ·  ".join(x for x in (s["url"].split("/")[2].removeprefix("www."), s["date"]) if x), font=font("text", 33), fill=PAPER + (190,))
             y += 92
     return text_layer(d, W, H, shadow=False)
 
@@ -307,7 +367,8 @@ class Film:
     def __init__(s, story, root):
         s.story, s.root, s.lang = story, Path(root), story.get("lang", "en")
         s.audio, s.cuts, s.total = plan(story)
-        s.shots = [(ImageShot if b["shot"]["type"] == "image" else PageShot)(s.root, dict(b["shot"], domain=story["domain"])) for b in story["beats"]]
+        s.kind = story.get("template", "tech")
+        s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"])) for b in story["beats"]]
         s.chunks = [chunk(b["_words"]) for b in story["beats"]]
         last = s.shots[-1]
         s.endbg = cv2.convertScaleAbs(cv2.GaussianBlur(cv2.resize(last.frame(.1, 1), (W // 4, H // 4)), (0, 0), 12), alpha=.35)
@@ -336,10 +397,17 @@ class Film:
     def overlay(s, f, i, t):
         b, st = s.story["beats"][i], s.story
         src = st["sources"][b["evidence"]["source"]]
-        blend(f, stamp_layer(st["domain"], src["publisher"], src["date"]), 0, 150)
+        if s.kind == "explore":
+            tag = stamp_layer(st.get("place", st["domain"]), src["publisher"], "", PAPER)
+        elif s.kind == "news":
+            tag = stamp_layer("Reported", src["publisher"], src["date"], PAPER) if src.get("outlet") else stamp_layer("Official", src["publisher"], src["date"])
+        else:
+            tag = stamp_layer(st["domain"], src["publisher"], src["date"])
+        blend(f, tag, 0, 150)
         if i == 0:
-            lines = [l.upper() if s.lang == "en" else l for l in st["hook_lines"]]
-            size = head_size(lines, s.lang)
+            face = "serif" if s.kind == "explore" and s.lang == "en" else "head"
+            lines = [l.upper() if s.lang == "en" and face == "head" else l for l in st["hook_lines"]]
+            size = min(head_size(lines, s.lang, face), 190 if face == "serif" else 210)
             lh = int(size * (1.22 if s.lang == "en" else 1.5))
             y = 1400 - lh * len(lines)
             k = 0
@@ -352,17 +420,18 @@ class Film:
                 k += len(l.split())
                 p = out_expo(min(1, max(0, (t - at + .08) / .55)))
                 if p > 0:
-                    blend(f, head_layer(l, size, j == len(lines) - 1, s.lang), 0, int(y + j * lh + 70 * (1 - p)), p)
+                    blend(f, head_layer(l, size, j == len(lines) - 1 and face == "head", s.lang, face), 0, int(y + j * lh + 70 * (1 - p)), p)
         else:
             for c in s.chunks[i]:
                 nxt = min([d[0][1] for d in s.chunks[i] if d[0][1] > c[0][1]], default=b["_start"] + b["_dur"] - .05)
                 if c[0][1] <= t < nxt:
-                    act = max([j for j, w in enumerate(c) if w[1] <= t], default=0)
+                    act = max([j for j, w in enumerate(c) if w[1] <= t], default=0) if s.kind != "explore" else -1     # calmer captions
                     L = caption_layer(tuple(w[0] for w in c), act, s.lang)
                     blend(f, L, 0, CAP_Y - L.shape[0] // 2, min(1, (t - c[0][1]) / .08 + .35))
                     break
-        if b["shot"].get("credit"):
-            blend(f, credit_layer(b["shot"]["credit"]), 0, 1490)
+        credit = s.shots[i].credit(t - b["_start"], b["_dur"] + XF / FPS) if b["shot"]["type"] == "montage" else b["shot"].get("credit")
+        if credit:
+            blend(f, credit_layer(credit), 0, 1490)
 
 
 def render(story_path, out, progress=lambda p: None, stills=None):
@@ -377,7 +446,7 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     work = out.with_suffix("")
     v, m, tmp = f"{work}.voice.wav", f"{work}.music.wav", f"{work}.part.mp4"
     V.save(v, film.audio)
-    sf.write(m, sound.score(film.total, film.cuts), sound.SR)
+    sf.write(m, sound.score(film.total, film.cuts, mood=film.kind), sound.SR)
     mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,"
            "equalizer=f=3200:t=q:w=1.2:g=2,aformat=channel_layouts=stereo,asplit[v][k];"
            "[2:a]volume=0.55[m];[m][k]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=450[d];"

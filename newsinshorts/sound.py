@@ -9,14 +9,19 @@ def _lowpass(x, hz):
     return np.fft.irfft(f / (1 + (fr / hz) ** 4), x.shape[-1], axis=-1)
 
 
-def score(dur, cuts, seed=7, root=55.0):
+def score(dur, cuts, seed=7, root=55.0, mood="tech"):
     """Slow minor pad + soft pulse, an impact on the hook and an air whoosh on each cut."""
     n = int(dur * SR)
     t = np.arange(n) / SR
     rng = np.random.default_rng(seed)
     out = np.zeros((2, n))
     chords = [(1, 1.5, 2.4, 3), (0.8, 1.6, 2.4, 3.2), (1.2, 1.5, 2.4, 3.6), (0.9, 1.35, 2.25, 2.7)]
-    bar = 6.0
+    bar, step, hit = 6.0, 1.0, .16
+    if mood == "explore":            # warm major chords, wide and slow, almost no pulse
+        root, bar, hit = 49.0, 7.5, .05
+        chords = [(1, 1.5, 2.5, 3.75), (4 / 3, 2, 2.5, 10 / 3), (5 / 6, 1.25, 2.5, 3), (1.5, 1.875, 2.25, 3)]
+    elif mood == "news":             # tighter, with a quiet clock
+        bar, step, hit = 4.0, .5, .12
     for i in range(int(dur / bar) + 2):
         env = np.clip(1 - np.abs(t - i * bar) / bar, 0, 1) ** 1.2
         if not env.any():
@@ -26,8 +31,8 @@ def score(dur, cuts, seed=7, root=55.0):
                 w = 2 * np.pi * root * 2 * r * det * t
                 out[ch] += env * (np.sin(w) + 0.35 * np.sin(2 * w + j) + 0.12 * np.sin(3 * w)) * 0.05 / (1 + 0.25 * j)
     out += np.sin(2 * np.pi * root * t) * 0.07                       # drone
-    beat = (t % 1.0)                                                 # soft heartbeat pulse
-    pulse = np.sin(2 * np.pi * (48 + 40 * np.exp(-beat * 30)) * beat) * np.exp(-beat * 9) * 0.16
+    beat = (t % step)                                                 # soft heartbeat pulse
+    pulse = np.sin(2 * np.pi * (48 + 40 * np.exp(-beat * 30)) * beat) * np.exp(-beat * 9) * hit
     out += pulse * np.clip((t - 2.0) / 3, 0, 1)
 
     def add(sig, at, gain):

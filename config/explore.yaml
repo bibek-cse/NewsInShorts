@@ -1,0 +1,48 @@
+# Subjects for the Explore group. One is used per edition and none repeats until it leaves the site's memory.
+# page: where the facts come from (UNESCO or Wikipedia)   photos: what to search for on Wikimedia Commons
+- {domain: Places, name: "Hampi", page: "https://whc.unesco.org/en/list/241", photos: "Hampi Karnataka"}
+- {domain: Places, name: "Ellora Caves", page: "https://whc.unesco.org/en/list/243", photos: "Ellora Caves Kailasa temple"}
+- {domain: Places, name: "Petra", page: "https://whc.unesco.org/en/list/326", photos: "Petra Jordan Treasury"}
+- {domain: Places, name: "Machu Picchu", page: "https://whc.unesco.org/en/list/274", photos: "Machu Picchu Peru"}
+- {domain: Places, name: "Angkor", page: "https://whc.unesco.org/en/list/668", photos: "Angkor Wat temple"}
+- {domain: Places, name: "Konark Sun Temple", page: "https://whc.unesco.org/en/list/246", photos: "Konark Sun Temple"}
+- {domain: Places, name: "Taj Mahal", page: "https://whc.unesco.org/en/list/252", photos: "Taj Mahal Agra"}
+- {domain: Places, name: "Cappadocia", page: "https://whc.unesco.org/en/list/357", photos: "Cappadocia Goreme"}
+- {domain: Places, name: "Ajanta Caves", page: "https://whc.unesco.org/en/list/242", photos: "Ajanta Caves"}
+- {domain: Places, name: "Majuli", page: "https://en.wikipedia.org/wiki/Majuli", photos: "Majuli Assam"}
+- {domain: Places, name: "Varanasi", page: "https://en.wikipedia.org/wiki/Varanasi", photos: "Varanasi ghats"}
+- {domain: Places, name: "Rani ki Vav", page: "https://whc.unesco.org/en/list/922", photos: "Rani ki vav Patan"}
+- {domain: Places, name: "Borobudur", page: "https://whc.unesco.org/en/list/592", photos: "Borobudur temple"}
+- {domain: Places, name: "Venice", page: "https://whc.unesco.org/en/list/394", photos: "Venice Grand Canal"}
+- {domain: Nature, name: "Sundarbans", page: "https://whc.unesco.org/en/list/452", photos: "Sundarbans mangrove"}
+- {domain: Nature, name: "Kaziranga", page: "https://whc.unesco.org/en/list/337", photos: "Kaziranga rhinoceros"}
+- {domain: Nature, name: "Valley of Flowers", page: "https://whc.unesco.org/en/list/335", photos: "Valley of Flowers National Park"}
+- {domain: Nature, name: "Western Ghats", page: "https://whc.unesco.org/en/list/1342", photos: "Western Ghats landscape"}
+- {domain: Nature, name: "Galápagos", page: "https://whc.unesco.org/en/list/1", photos: "Galapagos islands wildlife"}
+- {domain: Nature, name: "Great Barrier Reef", page: "https://whc.unesco.org/en/list/154", photos: "Great Barrier Reef"}
+- {domain: Nature, name: "Ha Long Bay", page: "https://whc.unesco.org/en/list/672", photos: "Ha Long Bay"}
+- {domain: Nature, name: "Living root bridge", page: "https://en.wikipedia.org/wiki/Living_root_bridge", photos: "Living root bridge Meghalaya"}
+- {domain: Nature, name: "Serengeti", page: "https://whc.unesco.org/en/list/156", photos: "Serengeti wildebeest"}
+- {domain: Nature, name: "Bioluminescence", page: "https://en.wikipedia.org/wiki/Bioluminescence", photos: "Bioluminescence sea"}
+- {domain: Nature, name: "Aurora", page: "https://en.wikipedia.org/wiki/Aurora", photos: "Aurora borealis"}
+- {domain: Culture, name: "Durga Puja", page: "https://en.wikipedia.org/wiki/Durga_Puja_in_Kolkata", photos: "Durga Puja Kolkata"}
+- {domain: Culture, name: "Kathakali", page: "https://en.wikipedia.org/wiki/Kathakali", photos: "Kathakali performer"}
+- {domain: Culture, name: "Baul", page: "https://en.wikipedia.org/wiki/Baul", photos: "Baul singer"}
+- {domain: Culture, name: "Theyyam", page: "https://en.wikipedia.org/wiki/Theyyam", photos: "Theyyam Kerala"}
+- {domain: Culture, name: "Chhau dance", page: "https://en.wikipedia.org/wiki/Chhau_dance", photos: "Chhau dance"}
+- {domain: Culture, name: "Madhubani art", page: "https://en.wikipedia.org/wiki/Madhubani_art", photos: "Madhubani painting"}
+- {domain: Culture, name: "Terracotta Army", page: "https://en.wikipedia.org/wiki/Terracotta_Army", photos: "Terracotta Army Xian"}
+- {domain: Culture, name: "Hornbill Festival", page: "https://en.wikipedia.org/wiki/Hornbill_Festival", photos: "Hornbill Festival Nagaland"}
+- {domain: Culture, name: "Day of the Dead", page: "https://en.wikipedia.org/wiki/Day_of_the_Dead", photos: "Dia de Muertos altar"}
+- {domain: Culture, name: "Banarasi sari", page: "https://en.wikipedia.org/wiki/Banarasi_sari", photos: "Banarasi sari weaving"}
+- {domain: Food, name: "Biryani", page: "https://en.wikipedia.org/wiki/Biryani", photos: "Biryani"}
+- {domain: Food, name: "Rasgulla", page: "https://en.wikipedia.org/wiki/Rasgulla", photos: "Rasgulla"}
+- {domain: Food, name: "Masala chai", page: "https://en.wikipedia.org/wiki/Masala_chai", photos: "Masala chai"}
+- {domain: Food, name: "Dosa", page: "https://en.wikipedia.org/wiki/Dosa_(food)", photos: "Dosa food"}
+- {domain: Food, name: "Saffron", page: "https://en.wikipedia.org/wiki/Saffron", photos: "Saffron harvest crocus"}
+- {domain: Food, name: "Sushi", page: "https://en.wikipedia.org/wiki/Sushi", photos: "Sushi"}
+- {domain: Food, name: "Neapolitan pizza", page: "https://en.wikipedia.org/wiki/Neapolitan_pizza", photos: "Neapolitan pizza"}
+- {domain: Food, name: "Panipuri", page: "https://en.wikipedia.org/wiki/Panipuri", photos: "Panipuri"}
+- {domain: Food, name: "Kimchi", page: "https://en.wikipedia.org/wiki/Kimchi", photos: "Kimchi"}
+- {domain: Food, name: "Litti chokha", page: "https://en.wikipedia.org/wiki/Litti_(dish)", photos: "Litti chokha"}
+- {domain: Food, name: "Chocolate", page: "https://en.wikipedia.org/wiki/History_of_chocolate", photos: "Cocoa pods chocolate"}

@@ -41,3 +41,50 @@ def test_page_to_video(monkeypatch):
     assert len(marked) >= 2 and all(len(m["highlights"]) >= 2 for m in marked)
     assert (pipeline.folder(sid) / "video.mp4").stat().st_size > 500_000
     print(sid)
+
+
+def _net(pages):
+    def net(route):
+        u = route.request.url
+        route.fulfill(body=pages[u], content_type="text/html; charset=utf-8") if u in pages else route.abort()
+    return net
+
+
+def test_explore_template(monkeypatch):
+    import shutil
+    u = "https://en.wikipedia.org/wiki/Hampi"
+    page = HTML.replace("TEST PAGE: Telescope maps the sky", "Hampi").replace('<meta property="article:published_time" content="2026-12-18">', "")
+    monkeypatch.setattr(sources, "fetch", lambda x, **k: (x, page.encode()))
+    def finder(q, folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        out = []
+        for i, f in enumerate(["roman/shots/img_mosaic.jpg", "roman/shots/img_core.jpg", "navic/shots/img_liftoff.jpg", "navic/shots/img_wide.jpg", "navic/shots/img_sat.jpg", "roman/shots/hero_page.jpg"]):
+            shutil.copy(ROOT / "examples" / f, folder / f"photo_{i}.jpg")
+            out.append(dict(file=f"photo_{i}.jpg", w=900, h=900 if i % 2 else 1400, credit=f"Photo: Test {i}, CC0", page="https://commons.wikimedia.org/x", title="t"))
+        return out
+    sid = pipeline.create([u], "Hampi", "Places", voice_id="bm_george", kind="explore", place="Hampi", photos="x")
+    pipeline.run(sid, ask=ask, setup=_net({u: page}), finder=finder)
+    r = db.shorts(sid)[0]
+    assert r["status"] == "review", r["error"]
+    assert {b["shot"]["type"] for b in pipeline.load(sid)["beats"]} == {"montage", "page"}
+
+
+def test_news_template():
+    pages = {"https://www.nasa.gov/test-page/": HTML, "https://www.bbc.com/news/test-one-story": HTML.replace("TEST PAGE: Telescope maps the sky", "TEST: Giant sky map revealed by telescope team"),
+             "https://www.dw.com/en/test-two-story": HTML.replace("TEST PAGE: Telescope maps the sky", "TEST: New map shows hundreds of millions of stars")}
+    import re
+    body = re.sub(r"<[^>]+>", "", HTML[HTML.index("<p>"):HTML.index("</article>")]).replace("&nbsp;", " ")
+    arts = [dict(publisher=p, title="TEST", url=u, date="18 Dec 2026", outlet=o, text=t) for (u, p, o, t) in zip(pages, ("NASA", "BBC News", "DW"), (False, True, True), (body, body + " It holds 350 million stars, the team said.", body))]
+    def say(prompt):
+        if "fact checker" in prompt:
+            return ask(prompt)
+        r = ask(prompt)
+        r["beats"].insert(0, dict(text="BBC News reports a 10-gigapixel map of the sky.", source=1, quote="captured a 10-gigapixel image in under a day, the team said"))
+        r["differences"] = [dict(about="stars", news=dict(source=1, quote="It holds 350 million stars, the team said"), official=dict(source=0, quote="The map holds more than 300 million stars"))]
+        return r
+    sid = pipeline.create(list(pages), "Sky map", "World", voice_id="am_michael", kind="news")
+    pipeline.run(sid, ask=say, setup=_net(pages), arts=arts)
+    r = db.shorts(sid)[0]
+    assert r["status"] == "review", r["error"]
+    b = pipeline.load(sid)["beats"]
+    assert b[0]["shot"]["type"] == "wall" and any("350" in x["text"] and "300" in x["text"] for x in b if x.get("compare")) and pipeline.problems(sid) == []

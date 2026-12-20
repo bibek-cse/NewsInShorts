@@ -25,9 +25,10 @@ button,a{font:inherit;color:inherit}button{background:none;border:0;cursor:point
 .bar{display:flex;justify-content:space-between;align-items:center}
 .logo{font:400 21px/1 Anton;text-decoration:none}.logo i{font-style:normal;background:var(--mark);color:var(--ink);padding:1px 6px;margin-left:4px}
 .ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:25px}
-.foot{position:absolute;inset:auto 0 0;z-index:2;padding:60px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000d 62%);pointer-events:none}
+.foot{position:absolute;inset:auto 0 0;z-index:2;padding:44px 16px calc(60px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000d 55%);pointer-events:none}
 .foot>*{pointer-events:auto}
-.when{margin:0 0 10px;color:var(--dim);font-size:14px}
+.when{color:var(--dim);font-size:14px;margin:0 0 14px}
+.tabs{position:absolute;inset:auto 0 0;z-index:4;display:flex;padding:0 8px env(safe-area-inset-bottom);background:#0c0d10}.tabs button{flex:1;height:50px;color:var(--dim);font-weight:650;font-size:15px}.tabs [aria-current=page]{color:var(--mark)}
 .acts{display:flex;gap:10px}
 .acts button{flex:1;height:46px;border-radius:9px;border:1px solid var(--line);background:#15161ac9;font-weight:650}.acts .proof{flex:2;background:var(--mark);color:var(--ink);border-color:var(--mark)}
 .line{height:3px;background:#ffffff30;margin-bottom:12px;border-radius:2px;overflow:hidden}.line i{display:block;height:100%;width:100%;background:var(--mark);transform:scaleX(0);transform-origin:0}
@@ -46,6 +47,7 @@ blockquote{margin:0 0 12px;padding:0}mark{background:var(--mark);color:var(--ink
 <div id="app">
  <div class="top"><div class="bar"><a class="logo" href="./">News<i>InShorts</i></a><div style="display:flex"><button class="ic" id="mute" aria-label="Turn sound on"></button><button class="ic" id="menu" aria-label="Choose topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button></div></div></div>
  <button class="sound" id="hint" hidden>Tap for sound</button><button class="sound" id="fresh" hidden></button>
+ <nav class="tabs" aria-label="Groups"><button data-group="All">For you</button><button data-group="Tech">Tech</button><button data-group="Explore">Explore</button><button data-group="News">News</button></nav>
  <div id="feed" tabindex="0" aria-label="News shorts"><div class="msg"><p>Loading</p></div></div>
 </div>
 <dialog id="sheet"></dialog>
@@ -53,17 +55,18 @@ blockquote{margin:0 0 12px;padding:0}mark{background:var(--mark);color:var(--ink
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https:\/\//.test(u)?esc(u):'#';
 const mem={get(k){try{return localStorage[k]}catch{}},set(k,v){try{localStorage[k]=v}catch{}}};
 const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9.500 5 5m0-5-5 5"/></svg>';
-let all=[],shown=[],cur=null,muted=true,topic=mem.get('topic')||'All',waiting=null;
+let all=[],shown=[],cur=null,muted=true,topic='All',group=mem.get('group')||'All',waiting=null;
 const feed=$('#feed'),sheet=$('#sheet');
 function when(t){const d=new Date(t*1e3),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.getHours();
  return `${k<=0?'Today':k==1?'Yesterday':d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})}, ${h<12?'morning':h<17?'afternoon':'evening'} edition`}
 function setMute(m){muted=m;document.querySelectorAll('video').forEach(v=>v.muted=m);$('#mute').innerHTML=m?OFF:ON;$('#mute').setAttribute('aria-label',m?'Turn sound on':'Turn sound off');if(!m)$('#hint').hidden=true}
 function draw(id){
- shown=topic=='All'?all:all.filter(s=>s.domain==topic);if(!shown.length){topic='All';shown=all}
+ const g=s=>s.group||'Tech';if(id&&!all.some(s=>s.id==id&&(group=='All'||g(s)==group)))group='All';shown=all.filter(s=>(group=='All'||g(s)==group)&&(topic=='All'||s.domain==topic));cur=null;
+ document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}"><video playsinline loop muted preload="none" poster="media/${esc(s.id)}.jpg" data-src="media/${esc(s.id)}.mp4"></video>
  <button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
- <div class="foot"><p class="when">${esc(when(s.added))}</p><div class="line"><i></i></div><div class="acts"><button class="proof">See the proof</button><button class="share">Share</button></div></div></section>`).join('')
- :'<div class="msg"><div><h1>The first edition is on its way</h1><p>New shorts appear here as soon as they pass the fact check.</p></div></div>';
+ <div class="foot"><div class="line"><i></i></div><div class="acts"><button class="proof">See the proof</button><button class="share">Share</button></div></div></section>`).join('')
+ :'<div class="msg"><div><h1>Nothing here yet</h1><p>New shorts appear here as soon as they pass the fact check.</p></div></div>';
  document.querySelectorAll('.s').forEach(e=>io.observe(e));setMute(muted);
  if(id){const e=document.getElementById(id);e&&e.scrollIntoView()}}
 const load=v=>{if(v&&!v.src)v.src=v.dataset.src};
@@ -73,13 +76,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelec
 const play=v=>v.play().then(()=>v.closest('.s').classList.remove('paused')).catch(()=>{if(!v.muted){setMute(true);v.play().catch(()=>v.closest('.s')?.classList.add('paused'))}else v.closest('.s')?.classList.add('paused')});
 (function tick(){const v=cur?.querySelector('video');if(v?.duration)cur.querySelector('.line i').style.transform=`scaleX(${v.currentTime/v.duration})`;requestAnimationFrame(tick)})();
 const X='<button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>';
-function proof(s){sheet.innerHTML=`${X}<h2>${esc(s.hook)}</h2><p>${esc(s.text)}</p><h3>What the official page says</h3>${s.proof.map(p=>`<blockquote><mark>${esc(p.quote)}</mark></blockquote>`).join('')}<h3>Read the originals</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>, ${esc(o.date)}<span>${esc(o.title)}</span></a>`).join('')}`;sheet.showModal()}
-function menu(){const c={};all.forEach(s=>c[s.domain]=(c[s.domain]||0)+1);sheet.innerHTML=`${X}<h2>Choose a topic</h2><div class="pick">${['All',...Object.keys(c).sort()].map(d=>`<button data-topic="${esc(d)}" aria-pressed="${d==topic}">${esc(d)}</button>`).join('')}</div><h3>How these are made</h3><p>Software reads official sites, writes a short script and checks every sentence against an exact quote from the page. The voice is synthetic. The pages you see are real captures; only the yellow highlight is added.</p>`;sheet.showModal()}
+function proof(s){sheet.innerHTML=`${X}<h2>${esc(s.hook)}</h2><p class="when">${esc(when(s.added))}</p><p>${esc(s.text)}</p>${[[0,'What the page says'],[1,'What the channels report']].map(([o,h])=>{const q=s.proof.filter(p=>!!s.sources[p.source].outlet==!!o);return q.length?`<h3>${h}</h3>`+q.map(p=>`${p.differs?`<p style="margin:0 0 6px">${esc(s.sources[p.differs.source].publisher)} reports: “${esc(p.differs.quote)}”<br>The official page says:</p>`:o?`<p style="margin:0 0 4px">${esc(s.sources[p.source].publisher)}</p>`:''}<blockquote><mark>${esc(p.quote)}</mark></blockquote>`).join(''):''}).join('')}<h3>Read the originals</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>${o.date?', '+esc(o.date):''}<span>${esc(o.title)}</span></a>`).join('')}${(s.photos||[]).length?`<h3>Photographs</h3>${s.photos.map(p=>`<a class="src" href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span>${esc(p.credit)}. Cropped and animated.</span></a>`).join('')}`:''}`;sheet.showModal()}
+function menu(){const c={};all.filter(s=>group=='All'||(s.group||'Tech')==group).forEach(s=>c[s.domain]=(c[s.domain]||0)+1);sheet.innerHTML=`${X}<h2>Choose a topic</h2><div class="pick">${['All',...Object.keys(c).sort()].map(d=>`<button data-topic="${esc(d)}" aria-pressed="${d==topic}">${esc(d)}</button>`).join('')}</div><h3>How these are made</h3><p>Software reads official sites, writes a short script and checks every sentence against an exact quote from the page. The voice is synthetic. The pages you see are real captures; only the yellow highlight is added. In News, the headlines belong to the channels named, and the facts are checked against the official page.</p>`;sheet.showModal()}
 document.addEventListener('click',async e=>{const t=e.target,b=t.closest('button'),s=cur&&all.find(x=>x.id==cur.id);
  if(t==sheet||t.closest('.x'))return sheet.close();if(!b)return;
  if(b.id=='mute'||b.id=='hint'){mem.set('heard',1);return setMute(b.id=='hint'?false:!muted)}
- if(b.id=='menu')return menu();if(b.id=='fresh'){all=waiting;waiting=null;b.hidden=true;topic='All';draw();return feed.scrollTo(0,0)}
- if(b.dataset.topic){topic=b.dataset.topic;mem.set('topic',topic);sheet.close();draw();return feed.scrollTo(0,0)}
+ if(b.id=='menu')return menu();if(b.id=='fresh'){all=waiting;waiting=null;b.hidden=true;topic=group='All';draw();return feed.scrollTo(0,0)}
+ if(b.dataset.group){group=b.dataset.group;topic='All';mem.set('group',group);draw();return feed.scrollTo(0,0)}
+ if(b.dataset.topic){topic=b.dataset.topic;sheet.close();draw();return feed.scrollTo(0,0)}
  if(b.classList.contains('hit')){const v=cur.querySelector('video');v.paused?play(v):(v.pause(),cur.classList.add('paused'))}
  if(b.classList.contains('proof'))proof(s);
  if(b.classList.contains('share')){const l=location.href.split('#')[0]+'#'+s.id;try{if(navigator.share)await navigator.share({title:s.hook,url:l});else{await navigator.clipboard.writeText(l);b.textContent='Link copied';setTimeout(()=>b.textContent='Share',1800)}}catch{}}});

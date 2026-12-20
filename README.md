@@ -12,13 +12,23 @@ Each short opens with one line worth stopping for. Then it takes you to the orig
 
 ## Why people keep swiping
 
-- **Straight from the source.** Space agencies, central banks, standards bodies and research labs. No rewrites of rewrites.
+- **Straight from the source.** Space agencies, central banks, UNESCO and research labs. No rewrites of rewrites.
 - **You can check it.** Tap *See the proof* on any short for the exact quotes and links to the original pages.
-- **It looks like a documentary.** Slow camera moves, a natural voice, an original score and captions that follow every word.
-- **It's always fresh.** New editions arrive morning, noon and evening, with no one pressing a button.
+- **It looks like a documentary.** Slow camera moves, a natural voice, an original score and clear captions.
+- **It's always fresh.** New editions arrive morning, noon and evening, with something from each group.
 - **Made for your phone.** Swipe up for the next story, pick your topics, share in one tap. Add it to your home screen and it opens like an app.
 
 <p align="center"><img src="docs/img/frames.jpg" alt="Four frames: a hook, a highlighted ISRO page, a highlighted NASA quote, and the Milky Way" width="100%"></p>
+
+## Three ways to see the world
+
+| | What you get | How it looks |
+| --- | --- | --- |
+| **Tech** | AI, science, space, defence, technology and cybersecurity | One sharp hook, then a highlighter on the original announcement |
+| **Explore** | Places, nature, culture and food, from Hampi and the Sundarbans to biryani and Baul music | Full-screen photography, calm serif titles and a warm score |
+| **News** | World, India, economy and health | Headlines from different channels side by side, then what the official record says |
+
+**When a channel and the record disagree,** the short puts both figures on screen with the exact quotes. It doesn't go out until a person has watched it and agreed.
 
 ## If it can't be proved, it doesn't run
 
@@ -37,8 +47,11 @@ The voice is synthetic. The pages are real captures, and the yellow highlight is
 
 ```mermaid
 flowchart LR
-  A[Official sites] --> B[Group reports of the same story]
-  B --> C[Write hook and script]
+  A[Official sites] --> C[Write hook and script]
+  U[UNESCO, Wikipedia and open photographs] --> C
+  N[News channels] --> B[Match reports of one story] --> O{Official page found?}
+  O -- yes --> C
+  O -- no --> X
   C --> D{Every line proved?}
   D -- no --> X[Dropped]
   D -- yes --> E[Photograph the real pages]
@@ -62,10 +75,13 @@ For sharper writing, use a larger hosted model: add the secrets `LLM_BASE_URL`, 
 
 | To change | Edit |
 | --- | --- |
-| Sources and topics | `config/sources.yaml` |
+| Sources, channels and topics | `config/sources.yaml` |
+| Places, dishes and traditions for Explore | `config/explore.yaml` |
 | How names are spoken | `config/pronounce.yaml` |
 | Publishing times and number of shorts | `.github/workflows/daily.yml` |
 | Take a short offline | add its id to `config/removed.txt`, then run the workflow |
+
+**Held shorts.** When a news short finds a difference, the run's summary shows both quotes. Download `held-for-review` from that run and watch it. To publish, run the workflow again with that run's number (from its web address) in *approve_run*.
 
 ### Your own studio
 
@@ -89,6 +105,8 @@ Optional, and not yet tested against a live channel. Run `pip install google-api
 
 - Publisher pictures are used only where `images: true` is set, and always with credit. Everything else is a capture of the page being quoted. Check each publisher's terms before adding a source.
 - Feeds marked `checked: true` were confirmed live on 20 December 2026. Sites redesign and block robots, so a source can stop working. Each run lists any it could not read.
+- News channels appear as a headline with their name, for comparison. Their articles, photos and video are not reproduced. Stories about crimes against private people are left out.
+- Explore photographs come from Wikimedia Commons under open licences that allow reuse. The photographer and licence are named on screen and linked under *See the proof*. UNESCO and Wikipedia text is used under CC BY-SA.
 - The newest 60 shorts stay online.
 - Spotted a mistake? [Open an issue](https://github.com/bibek-cse/NewsInShorts/issues) with the link to the short.
 

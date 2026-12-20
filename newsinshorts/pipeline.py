@@ -20,7 +20,7 @@ def store(sid, story):
     tmp.replace(f)
 
 
-def create(urls, title=None, domain=None, lang="en", voice_id=None):
+def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="tech", **extra):
     urls = list(dict.fromkeys(urls))[:3]
     owners = [sources.source_for(u) for u in urls]
     if not urls or not all(owners):
@@ -31,7 +31,7 @@ def create(urls, title=None, domain=None, lang="en", voice_id=None):
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"
     sid = f"{slug}-{uuid.uuid4().hex[:6]}"
     folder(sid).mkdir(parents=True)
-    (folder(sid) / "request.json").write_text(json.dumps(dict(urls=urls, lang=lang, voice=voice_id, domain=domain or owners[0]["domain"])))
+    (folder(sid) / "request.json").write_text(json.dumps(dict(urls=urls, lang=lang, voice=voice_id, domain=domain or owners[0]["domain"], kind=kind, **extra)))
     db.new_short(sid, domain or owners[0]["domain"], title or urls[0], urls)
     return sid
 
@@ -52,9 +52,13 @@ def read_article(url):
     if not d and row:
         t = time.gmtime(row["published"])
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"
-    if not d:
+    owner = sources.source_for(final)
+    reference = any(owner["name"] == r["name"] for r in sources.registry().get("reference", []))
+    if reference:                            # encyclopaedia and heritage pages are not dated news
+        d, text = "", re.sub(r"\[(\d+|[a-z]|note \d+|citation needed)\]", "", text)
+    elif not d:
         raise ValueError(f"No publication date found for {url}")
-    return dict(publisher=sources.source_for(final)["name"], title=(row and row["title"]) or (m and m.title) or final, url=final, date=d, text=text)
+    return dict(publisher=owner["name"], outlet=bool(owner.get("outlet")), title=(row and row["title"]) or (m and m.title) or final, url=final, date=d, text=text)
 
 
 def shoot(sid, story, setup=None):
@@ -66,12 +70,14 @@ def shoot(sid, story, setup=None):
     with Camera(root, setup) as cam:
         for si, s in enumerate(story["sources"]):
             mine = [(i, b) for i, b in enumerate(story["beats"]) if b["evidence"]["source"] == si]
-            if not mine and si:
+            if not mine and si and not s.get("outlet"):
                 continue
             cam.open(s["url"])
             heads[si] = cam.headline(f"head_{si}")
             if sources.source_for(s["url"]).get("images"):
                 pics += [dict(p, source=si) for p in cam.images(f"img_{si}", s["publisher"])]
+            if s.get("outlet"):
+                continue
             for i, b in mine:
                 b["_q"] = cam.quote(f"quote_{i}", b["evidence"]["quote"])
         cam.save_log()
@@ -82,6 +88,15 @@ def shoot(sid, story, setup=None):
         if bg:
             page["bg"] = bg
         b["shot"] = page
+    if story.get("template") == "news":
+        cards = [dict(file=f"shots/{heads[i]}", name=s["publisher"]) for i, s in enumerate(story["sources"]) if s.get("outlet") and i in heads]
+        for i, b in enumerate(story["beats"]):
+            if i == 0 and len(cards) > 1:
+                b["shot"] = dict(type="wall", cards=cards[:2], y=270)
+            elif story["sources"][b["evidence"]["source"]].get("outlet"):
+                b["shot"] = dict(type="wall", cards=cards, y=330) if i == 1 and len(cards) > 1 else \
+                    dict(type="page", file=f"shots/{heads[b['evidence']['source']]}", highlights=[], tilt=1)     # a channel's headline only, never its article
+        return story
     n = len(story["beats"])
     moves = [([.5, .5, 1.22], [.5, .5, 1.02]), ([.45, .5, 1.0], [.55, .5, 1.16]), ([.5, .42, 1.05], [.5, .55, 1.2])]
     for k, p in enumerate(pics[:3]):                 # pictures carry the hook, the close, and one middle beat
@@ -96,10 +111,51 @@ def shoot(sid, story, setup=None):
     return story
 
 
+def explore_shots(sid, story, setup=None, finder=None):
+    """Licensed photographs on every beat, and one look at the page itself behind the middle fact."""
+    from . import explore
+    rq = json.loads((folder(sid) / "request.json").read_text())
+    root = folder(sid) / "shots"
+    pics = (finder or explore.photos)(rq["photos"], root)
+    if len(pics) < 5:
+        raise ValueError("Fewer than 5 openly licensed photographs were found")
+    beats = story["beats"]
+    proof = None
+    try:
+        from .capture import Camera
+        with Camera(root, setup) as cam:
+            cam.open(story["sources"][0]["url"])
+            for i in [k for k in (3, 2, 4, 1) if k < len(beats) - 1]:
+                q = cam.quote(f"quote_{i}", beats[i]["evidence"]["quote"])
+                if q:
+                    proof = (i, q); break
+            cam.save_log()
+    except Exception as e:
+        print("page capture skipped:", e)
+    slots = [i for i in range(len(beats)) if not proof or i != proof[0]]
+    share = {i: [] for i in slots}
+    for k, p in enumerate(pics[:2 * len(slots)]):
+        share[slots[k % len(slots)]].append(p)
+    for k, i in enumerate(slots):
+        shots = []
+        for j, p in enumerate(share[i] or [pics[k % len(pics)]]):
+            wide = p["w"] / p["h"] > 1.1
+            a, z = [([.5, .5, 1.02], [.5, .48, 1.16]), ([.36, .5, 1.08], [.64, .5, 1.08]), ([.5, .55, 1.2], [.5, .45, 1.03]), ([.62, .5, 1.1], [.4, .5, 1.1])][(k + j) % 4]
+            if not wide:
+                a, z = [.5, a[1], a[2]], [.5, z[1], z[2]]
+            shots.append({"type": "image", "file": f"shots/{p['file']}", "from": a, "to": z, "credit": p["credit"]})
+        beats[i]["shot"] = dict(type="montage", shots=shots)
+    if proof:
+        i, q = proof
+        beats[i]["shot"] = dict(type="page", max_h=860, file=f"shots/{q[0]}", highlights=q[1], bg=f"shots/{pics[i % len(pics)]['file']}")
+    story["photos"] = [dict(credit=p["credit"], url=p["page"], title=p["title"]) for p in pics]
+    return story
+
+
 def meta(story):
     """Title, description and tags for the upload, with every source linked."""
-    src = "\n".join(f"{s['publisher']} ({s['date']}): {s['title']}\n{s['url']}" for s in story["sources"])
-    cred = sorted({b["shot"]["credit"] for b in story["beats"] if b.get("shot", {}).get("credit")})
+    src = "\n".join(f"{s['publisher']}{' (' + s['date'] + ')' if s['date'] else ''}: {s['title']}\n{s['url']}" for s in story["sources"])
+    cred = sorted({b["shot"]["credit"] for b in story["beats"] if b.get("shot", {}).get("credit")} | {f"{p['credit']} {p['url']}" for p in story.get("photos", [])})
     return dict(title=story["hook"][:95], tags=[story["domain"], "news", "shorts"] + [s["publisher"] for s in story["sources"]],
                 description="\n".join(b["text"] for b in story["beats"][1:]) + f"\n\nSources\n{src}\n" + ("\n" + "\n".join(cred) if cred else "")
                 + "\n\nNarration uses a synthetic voice. Page captures are unaltered apart from the yellow highlight.\n#shorts")
@@ -114,28 +170,35 @@ def problems(sid, story=None):
     return out
 
 
-def run(sid, from_stage="read", ask=None, setup=None):
+def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
     d = folder(sid)
     step = lambda s, p: db.update(sid, status="working", stage=s, progress=p, error=None)
     try:
         if from_stage == "read":
             rq = json.loads((d / "request.json").read_text())
             step("Reading official pages", .05)
-            arts = [read_article(u) for u in rq["urls"]]
+            kind = rq.get("kind", "tech")
+            arts = arts or [read_article(u) for u in rq["urls"]]
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
             if ask or os.environ.get("LLM_BASE_URL"):
-                st = script.write(arts, rq["lang"], ask or script.llm)
+                st = script.write(arts, rq["lang"], ask or script.llm, kind)
             else:
                 st = script.outline(arts)
             hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
             story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.05, hook=st["hook"],
-                         hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date")} for a in arts])
+                         hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template=kind)
+            if rq.get("place"):
+                story["place"] = rq["place"]
+            for x in st.get("differences") or []:
+                a, b = arts[x["news"]["source"]]["publisher"], arts[x["official"]["source"]]["publisher"]
+                na, nb = (" and ".join(sorted(script.numbers(x[k]["quote"]))) for k in ("news", "official"))
+                story["beats"].insert(-1, dict(text=f"One detail differs. {a} gives {na}, while {b} gives {nb}.", evidence=x["official"], compare=x))
             if st.get("needs_rewrite"):
                 story["needs_rewrite"] = True
             store(sid, story)
             step("Photographing sources", .3)
-            store(sid, shoot(sid, story, setup))
+            store(sid, explore_shots(sid, story, setup, finder) if kind == "explore" else shoot(sid, story, setup))
         from .render import render
         step("Rendering", .45)
         last = [0]
