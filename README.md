@@ -12,7 +12,7 @@
 
 **🚀 Tech.** AI, science, space and defence, from the people who made the news.
 
-**🌿 Explore.** Hampi at sunrise. Biryani. The Sundarbans. Little films about big places.
+**🌿 Explore.** Hampi. Biryani. The Sundarbans. Little films about big places.
 
 **🌍 News.** What the channels say, next to what the official record says.
 
