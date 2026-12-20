@@ -1,2 +1,4 @@
 # Take a short offline: put its id here (it is in the page link after #), one per line, and run the workflow.
 tilt-wing-test-rig-test-1-twtr1-performa-34443b   # told a finished test as a planned one
+nasa-supported-mission-to-test-cryogenic-a2e388       # opens without naming its subject
+nasa-supported-mission-to-test-cryogenic-a2e388-hi    # Hindi translation was garbled

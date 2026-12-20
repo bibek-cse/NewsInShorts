@@ -213,3 +213,39 @@ def test_each_short_goes_online_and_a_failed_push_does_not_stop_the_edition(tmp_
     monkeypatch.setenv("NIS_PUSH", str(ok)); publish.put_online("site", log.append)
     monkeypatch.setenv("NIS_PUSH", str(bad)); publish.put_online("site", log.append)
     assert log == ["Online site", "no"]
+
+
+def test_a_numbered_line_becomes_an_exact_quote():
+    """Regression: small models miscopied quotes, so 10 of 11 stories were thrown away."""
+    L = [script.lines_of(PAGE)]
+    assert len(L[0]) == 3 and all(script.norm(x) in script.norm(PAGE) for x in L[0])
+    assert script.cited("[0.1]", L) == dict(source=0, quote="The PNT service is restored with the four satellites.")
+    assert script.cited("0.9", L)["source"] == script.cited(None, L)["source"] == script.cited("2.0", L)["source"] == -1
+    long = "The team flew the rig in the tunnel for nine days, and it measured the loads on each blade while the wing turned, which had not been tried before at this size; the data is open."
+    assert len(script.lines_of(long)) == 2 and " ".join(script.lines_of(long)) == long
+    assert script.lines_of("It was built by the U.S. Navy in a small yard.") == ["It was built by the U.S. Navy in a small yard."]
+
+
+def test_only_the_hook_is_rewritten_and_orphans_are_refused():
+    def ask(p):
+        if "fact checker" in p:
+            return dict(verdicts=[dict(id=i, supported=not (i == 0 and "CLAIM: Amazing news" in p)) for i in range(9)])
+        if "Write one eye-catching line" in p:
+            return dict(hook="India's satellites are back.")
+        return dict(hook="Amazing news", beats=[dict(text=t, cite=c) for t, c in ((first, "0.1"), ("Service began on December 03, 2026.", "0.0"), ("Coverage reaches about 1,500 km.", "0.2"))])
+    src = [dict(publisher="ISRO", title="t", url="u", date="d", text=PAGE)]
+    first = "The PNT service runs on four satellites."
+    assert script.write(src, ask=ask)["hook"] == "India's satellites are back."
+    first = "It runs on four satellites."
+    with pytest.raises(ValueError, match="does not say who"):
+        script.write(src, ask=ask)
+
+
+def test_broken_hindi_does_not_survive_the_way_back():
+    """Regression: a live Hindi short said 'bear' where the English said 'mission'."""
+    from newsinshorts import hindi as H
+    st = dict(id="a", hook="It is back.", beats=[dict(text="It is back."), dict(text="4 satellites run it now.")])
+    tr = lambda t, a="English (en)", b="Hindi (hi)": ("यह 4 भालू वापस आ गया।" if "4" in t else "यह वापस आ गया।") if b.startswith("Hindi") else t
+    assert H.edition(st, lambda p: dict(verdicts=[dict(id=0, same=True), dict(id=1, same=True)]), tr)["lang"] == "hi"
+    with pytest.raises(ValueError, match="bear"):
+        H.edition(st, lambda p: dict(verdicts=[dict(id=0, same=True), dict(id=1, same=False, reason="satellites became a bear")]), tr)

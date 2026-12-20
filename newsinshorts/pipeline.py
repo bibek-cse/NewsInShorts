@@ -203,7 +203,7 @@ def hindi(sid, ask=None):
     try:
         if not (ask or os.environ.get("LLM_BASE_URL")) and not all(b.get("text_hi") for b in load(sid)["beats"]):
             raise ValueError("No language model is set")
-        st = H.edition(load(sid), ask or script.llm)
+        st = H.edition(load(sid), ask or script.llm, script.translate if not ask and os.environ.get("LLM_TRANSLATOR") else None)
     except (ValueError, KeyError, TypeError) as e:
         return None, f"Hindi skipped: {e}"
     for b in st["beats"]:
