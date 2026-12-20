@@ -27,7 +27,8 @@ def look(s):
 
 def wanted(i, s):
     t = i["title"] + " " + i["summary"]
-    return len(i["title"].split()) >= 4 and not re.search(sources.SENSITIVE, t, re.I) and (s.get("outlet") or not re.search(ROUTINE, i["title"], re.I))
+    from .script import english
+    return len(i["title"].split()) >= 4 and (s.get("lang") == "hi" or english(i["title"])) and not re.search(sources.SENSITIVE, t, re.I) and (s.get("outlet") or not re.search(ROUTINE, i["title"], re.I))
 
 
 def pick(found, known, now, batch=BATCH, per=PER_SOURCE):
@@ -56,7 +57,10 @@ def page_lines(url):
     from . import pipeline, script
     a = pipeline.read_article(url)
     host = urlsplit(a["url"]).hostname
-    return [x for x in script.lines_of(a["text"]) if 7 <= len(x.split()) <= 32][:12 if GOV.search(host) else 6]
+    plain = lambda x: set(re.findall(r"\w{3,}", x.lower()))
+    head = plain(a["title"])
+    new = lambda x: len(plain(x) & head) < .75 * len(plain(x))                       # a line that only repeats the headline says nothing
+    return [x for x in script.lines_of(a["text"]) if 7 <= len(x.split()) <= 32 and re.match(r"[\"“‘'(]?[A-Z0-9£$€₹]", x) and new(x)][:12 if GOV.search(host) else 6]
 
 
 def shoot(cam, s, i, lines, folder):

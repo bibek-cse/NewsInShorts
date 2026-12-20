@@ -332,3 +332,10 @@ def test_private_tragedy_in_hindi_is_never_automated():
     import re
     hit = lambda t: bool(re.search(sources.SENSITIVE, t, re.I))
     assert hit("सातवीं मंजिल से गिरी तीन साल की बच्ची, मौके पर हुई मौत") and hit("युवक की हत्या, दो गिरफ्तार") and not hit("भारत ने नया उपग्रह लॉन्च किया")
+
+
+def test_bulletins_and_other_languages_are_not_shorts():
+    from newsinshorts import watch
+    ok = lambda t: watch.wanted(dict(title=t, summary=""), dict(name="ReliefWeb (UN)"))
+    assert not ok("Afghanistan: Humanitarian Access Snapshot (November 2026)") and not ok("Ecuador: ENOS - Lluvia e inundaciones - Flash Update No. 04")
+    assert ok("UK secures £1.2 billion in fishing quota deals for 2027")
