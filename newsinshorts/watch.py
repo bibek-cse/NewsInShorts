@@ -8,7 +8,7 @@ from pathlib import Path
 from . import sources
 from .publish import ROUTINE
 
-KEEP, HOURS, PER_SOURCE, BATCH = 60, 36, 3, 24
+KEEP, HOURS, OFFICIAL_HOURS, PER_SOURCE, BATCH = 60, 36, 96, 3, 24      # official sites post less often, so their posts stay longer
 GOV = re.compile(r"\.(gov|mil|gov\.\w\w|europa\.eu|nic\.in)$|^(www\.)?(isro\.gov\.in|rbi\.org\.in|esa\.int)$")
 
 
@@ -35,7 +35,7 @@ def pick(found, known, now, batch=BATCH, per=PER_SOURCE):
     """The newest post of every source first, then the second newest, so one busy site cannot fill the batch."""
     rows, titles = [], set()
     for s, items, _ in found:
-        new = [i for i in items if key(i["url"]) not in known and i["published"] and now - HOURS * 3600 < i["published"] < now + 3600 and wanted(i, s)]
+        new = [i for i in items if key(i["url"]) not in known and i["published"] and now - (HOURS if s.get("outlet") else OFFICIAL_HOURS) * 3600 < i["published"] < now + 3600 and wanted(i, s)]
         rows += [(n, s.get("outlet", False), -i["published"], s, i) for n, i in enumerate(sorted(new, key=lambda i: -i["published"])[:per])]
     out = []
     for _, _, _, s, i in sorted(rows, key=lambda r: r[:3]):
@@ -130,6 +130,7 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     if (r := ROOT / "config" / "removed.txt").exists():
         removed = {l.split("#")[0].strip() for l in r.read_text().splitlines()}
     items = [x for x in sorted(made + wire["items"], key=lambda x: (-x["added"], -x["published"])) if x["id"] not in removed]
+    items = [x for n, x in enumerate(items) if not x["outlet"] or sum(y["outlet"] for y in items[:n]) < KEEP // 2]      # channels never take more than half
     wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:])
     live = {x["img"] for x in wire["items"]}
     for p in site.glob("*.webp"):
