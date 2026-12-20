@@ -1,0 +1,29 @@
+# Official sources only, grouped by domain. A page can be fetched, quoted or screenshotted
+# only if its host is listed here, so this file is also the security allowlist.
+#   feed: RSS/Atom URL          listing: page of links (for sites without a feed), with a link pattern
+#   images: true = the publisher allows its own pictures to be reused with credit. Without it,
+#                  only captures of the page itself are used. Third-party pictures are never covered.
+#   checked: true = the feed was confirmed live and current on 20 Dec 2026
+# Run `python -m newsinshorts check` to test every entry from your own connection.
+max_age_days: 5
+domains:
+  Space:
+    - {name: ISRO, listing: "https://www.isro.gov.in/index.html", pattern: "isro\\.gov\\.in/[A-Za-z0-9_\\-]{12,}\\.html$", hosts: [isro.gov.in], images: true}
+    - {name: NASA, feed: "https://www.nasa.gov/feed/", hosts: [nasa.gov], images: true, checked: true}
+    - {name: ESA, feed: "https://www.esa.int/rssfeed/Our_Activities/Space_Science", hosts: [esa.int], checked: true}
+  AI:
+    - {name: OpenAI, feed: "https://openai.com/news/rss.xml", hosts: [openai.com], checked: true}
+    - {name: Google DeepMind, feed: "https://deepmind.google/blog/rss.xml", hosts: [deepmind.google, blog.google], checked: true}
+    - {name: Anthropic, listing: "https://www.anthropic.com/news", pattern: "anthropic\\.com/news/[a-z0-9\\-]+$", hosts: [anthropic.com]}
+  Science:
+    - {name: NIST, feed: "https://www.nist.gov/news-events/news/rss.xml", hosts: [nist.gov], checked: true}
+    - {name: CERN, listing: "https://home.cern/news", pattern: "home\\.cern/news/.+/.+", hosts: [home.cern]}
+  Economy:
+    - {name: RBI, feed: "https://rbi.org.in/pressreleases_rss.xml", hosts: [rbi.org.in], checked: true}
+    - {name: US Federal Reserve, feed: "https://www.federalreserve.gov/feeds/press_all.xml", hosts: [federalreserve.gov]}
+  India:
+    - {name: PIB, listing: "https://www.pib.gov.in/allRel.aspx", pattern: "PRID=\\d+", hosts: [pib.gov.in]}
+  Cybersecurity:
+    - {name: CISA, feed: "https://www.cisa.gov/cybersecurity-advisories/all.xml", hosts: [cisa.gov]}
+  Health:
+    - {name: WHO, listing: "https://www.who.int/news", pattern: "who\\.int/news/item/.+", hosts: [who.int]}

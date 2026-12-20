@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NewsInShorts</title>
+<style>
+@font-face{font-family:Anton;src:url(/fonts/Anton.ttf)}
+@font-face{font-family:UI;src:url(/fonts/InterDisplay-Medium.otf);font-weight:500}
+@font-face{font-family:UI;src:url(/fonts/InterDisplay-SemiBold.otf);font-weight:650}
+:root{--bg:#101114;--card:#191b20;--line:#2b2e36;--ink:#f4f2ec;--dim:#a3a6ae;--mark:#ffd60a;--bad:#ff8a75;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 UI,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 10px;max-width:1120px;margin:auto}
+header b{font:400 25px/1 Anton;letter-spacing:.2px}header b i{font-style:normal;background:var(--mark);color:#101114;padding:1px 7px;margin-left:5px}
+main{max-width:1120px;margin:auto;padding:6px 18px 30px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px}
+button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover{border-color:var(--dim)}button.go{background:var(--mark);border-color:var(--mark);color:#101114}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+textarea{width:100%;resize:vertical;min-height:72px;line-height:1.4}
+nav{position:fixed;inset:auto 0 0;background:#15161ae8;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:190px;background:none;border:0;color:var(--dim)}nav button[aria-current=page]{color:var(--mark)}
+h2{font:400 22px/1.2 Anton;margin:28px 0 6px}
+.note{color:var(--dim);margin:6px 0 14px;max-width:62ch}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topic{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.topic h3{margin:0;font-size:17px;line-height:1.35;font-weight:650;text-wrap:pretty}.topic p{margin:0;color:var(--dim);font-size:14px}.topic a{color:inherit}
+.two{color:var(--mark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
+.tile{padding:0;border:0;background:none;text-align:left;white-space:normal;display:block;width:100%}
+.frame{aspect-ratio:9/16;border-radius:10px;background:var(--card) center/cover;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--dim);font-size:14px;padding:14px;text-align:center}
+.tile strong{display:block;margin-top:8px;line-height:1.3;font-weight:650}.tile small{color:var(--dim)}
+progress{width:100%;height:5px;accent-color:var(--mark);margin-top:10px}
+.edit{display:grid;gap:26px}@media(min-width:820px){.edit{grid-template-columns:340px 1fr}.stick{position:sticky;top:16px;align-self:start}}
+video{width:100%;max-width:340px;border-radius:12px;background:#000;display:block;aspect-ratio:9/16}
+.beat{border-top:1px solid var(--line);padding:16px 0}.beat label{font-size:14px;color:var(--dim);display:block;margin-bottom:6px}
+.beat blockquote{margin:10px 0 0;font-size:14px;color:var(--dim)}.beat blockquote mark{background:var(--mark);color:#101114;padding:1px 3px}
+.beat img{display:block;margin-top:10px;max-width:100%;max-height:190px;border-radius:6px}
+.err{color:var(--bad);font-size:14px;margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#101114;padding:11px 16px;border-radius:8px;max-width:88vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>News<i>InShorts</i></b><button id="scan">Find stories</button></header>
+<main id="view" aria-live="polite"></main>
+<nav><button data-tab="topics">Stories</button><button data-tab="review">Review</button><button data-tab="done">Approved</button></nav>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const safe=u=>/^https:\/\//.test(u)?esc(u):'#';
+let tab='topics',open=null,cfg={voices:[],sources:[]},timer,topics={},flags=[];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),4200)};
+async function api(p,method='GET',body){const r=await fetch('/api'+p,{method,headers:{'x-newsinshorts':'1','content-type':'application/json'},body:body&&JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));if(!r.ok){const m=typeof j.detail==='string'?j.detail:'The server could not do that';toast(m);throw Error(m)}return j}
+const voices=(sel,lang)=>cfg.voices.filter(v=>v.lang==lang).map(v=>`<option value="${v.id}" ${v.id==sel?'selected':''}>${esc(v.label)}</option>`).join('');
+async function showTopics(){
+ const t=topics=await api('/topics');if(tab!='topics'||open)return;
+ $('#scan').disabled=t.discovering;$('#scan').textContent=t.discovering?'Checking sources':'Find stories';
+ const typing=document.activeElement?.id=='url';if(typing)return;
+ const keep=$('#url')?.value||'';
+ const failed=t.report.filter(r=>!r.ok);
+ $('#view').innerHTML=`<form class="row" id="link"><input id="url" type="url" required placeholder="Paste a link from an official site" aria-label="Official link" style="flex:1;min-width:220px" value="${esc(keep)}"><button class="go">Make short</button></form>
+ ${cfg.model?'':'<p class="note err">No language model is set, so drafts copy the official sentences and must be rewritten by you. See "Your own studio" in the README.</p>'}
+ ${failed.length?`<p class="note">Could not read: ${failed.map(r=>esc(r.source)).join(', ')}. Stories from the others are shown.</p>`:''}
+ ${t.order.map(d=>(t.domains[d]||[]).length?`<h2>${esc(d)}</h2>`+t.domains[d].map((c,i)=>`<div class="topic"><div><h3><a href="${safe(c.items[0].url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3>
+  <p>${c.publishers.length>1?`<span class="two">Confirmed by ${c.publishers.map(esc).join(' and ')}</span>`:esc(c.publishers[0])}, ${new Date(c.items[0].published*1e3).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</p></div><button data-make="${esc(d)}|${i}">Make short</button></div>`).join(''):'').join('')
+  ||`<h2>No stories yet</h2><p class="note">${t.discovering?'Reading every official source. This takes a minute or two.':'Press Find stories to read the official sources in config/sources.yaml.'}</p>`}`}
+async function showGrid(){
+ const all=await api('/shorts');if(open||tab=='topics')return;
+ const s=all.filter(x=>tab=='done'?x.status=='approved':['queued','working','review','failed'].includes(x.status));
+ $('#view').innerHTML=s.length?`<div class="grid" style="margin-top:14px">${s.map(x=>{const pic=['review','approved'].includes(x.status);
+ return `<button class="tile" data-open="${esc(x.id)}"><div class="frame" ${pic?`style="background-image:url(/files/${esc(x.id)}/video.jpg?${x.updated})"`:''}>${pic?'':esc(x.status=='failed'?'Did not finish':x.stage)}</div>${x.status=='working'?`<progress value="${x.progress}" aria-label="Progress"></progress>`:''}<strong>${esc(x.title)}</strong><small>${esc(x.domain)}${x.published_url?', uploaded':''}</small></button>`}).join('')}</div>`
+ :`<h2>${tab=='done'?'Nothing approved yet':'Nothing to review'}</h2><p class="note">${tab=='done'?'Shorts you approve appear here, ready to download or upload.':'Choose Make short on a story and it will appear here.'}</p>`}
+async function showOne(id){
+ const x=await api('/shorts/'+id);if(open!=id)return;const st=x.story,live=['queued','working'].includes(x.status);
+ if(live||!st){$('#view').innerHTML=`<p><button data-back>Back</button></p><h2>${esc(x.title)}</h2><p>${esc(x.error||x.stage)}</p>${live?`<progress value="${x.progress}" aria-label="Progress"></progress>`:`<p class="row"><button class="go" data-act="retry">Retry</button><button data-act="reject">Remove</button></p>`}`;return live&&loop(2500)}
+ const warn=i=>[...x.problems,...flags].filter((p,k,a)=>p.beat==i&&a.findIndex(q=>q.beat==i&&q.message==p.message)==k).map(p=>`<p class="err">Check this: ${esc(p.message)}</p>`).join('');
+ const ok=x.status=='approved';
+ $('#view').innerHTML=`<p><button data-back>Back</button></p><div class="edit"><div class="stick"><video controls playsinline poster="/files/${x.id}/video.jpg?${x.updated}" src="/files/${x.id}/video.mp4?${x.updated}"></video>
+ ${x.error?`<p class="err">${esc(x.error)}</p>`:''}<p class="row">${ok?`<a href="/files/${x.id}/video.mp4" download="${x.id}.mp4"><button class="go">Download</button></a>${x.published_url?`<a href="${safe(x.published_url)}" target="_blank" rel="noopener noreferrer"><button>Open on YouTube</button></a>`:'<button data-act="upload">Upload as private</button>'}`:'<button class="go" data-act="approve">Approve</button>'}<button data-act="reject">Reject</button></p></div>
+ <form id="ed"><div class="beat"><label for="hook">Hook</label><textarea id="hook" maxlength="120">${esc(st.hook)}</textarea>${warn(0)}</div>
+ ${st.beats.slice(1).map((b,i)=>{const s=st.sources[b.evidence.source];return `<div class="beat"><label for="b${i}">Sentence ${i+1}</label><textarea id="b${i}" class="line">${esc(b.text)}</textarea>${warn(i+1)}<blockquote><a href="${safe(s.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(s.publisher)}, ${esc(s.date)}</a>: <mark>${esc(b.evidence.quote)}</mark></blockquote>${b.shot?`<img loading="lazy" alt="Capture used for this sentence" src="/files/${x.id}/${esc(b.shot.file)}">`:''}</div>`}).join('')}
+ <div class="beat row"><select id="voice" aria-label="Voice">${voices(st.voice,st.lang)}</select><select id="speed" aria-label="Pace">${[[.95,'Slow pace'],[1.05,'Normal pace'],[1.15,'Fast pace']].map(([v,l])=>`<option value="${v}" ${Math.abs(v-st.speed)<.05?'selected':''}>${l}</option>`).join('')}</select><button>Save and render</button></div></form></div>`}
+function loop(ms){clearTimeout(timer);timer=setTimeout(draw,ms)}
+async function draw(){clearTimeout(timer);document.querySelectorAll('nav button').forEach(b=>b.dataset.tab==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ try{if(open)await showOne(open);else if(tab=='topics'){await showTopics();loop(topics.discovering?3000:60000)}else{await showGrid();loop(3000)}}catch(e){if(!$('#view').innerHTML)$('#view').innerHTML=`<p class="err">${esc(e.message)}</p>`;loop(8000)}}
+const start=async b=>{const r=await api('/shorts','POST',b);toast('Started. It will appear in Review.');open=r.id;tab='review';draw()};
+addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;open=null;flags=[];$('#view').innerHTML='';draw()}
+ else if(b.id=='scan'){await api('/discover','POST');tab='topics';open=null;draw()}
+ else if('back' in d){open=null;flags=[];$('#view').innerHTML='';draw()}
+ else if(d.open){open=d.open;flags=[];draw()}
+ else if(d.make){const [k,i]=d.make.split('|'),c=topics.domains[k][i],seen=new Set();b.disabled=true;start({urls:c.items.filter(x=>!seen.has(x.publisher)&&seen.add(x.publisher)).map(x=>x.url).slice(0,3),title:c.title,domain:k}).catch(()=>b.disabled=false)}
+ else if(d.act){b.disabled=true;try{await api(`/shorts/${open}/${d.act}`,'POST');toast({approve:'Approved',reject:'Rejected',retry:'Trying again',upload:'Uploaded as private'}[d.act]);if(d.act=='reject')open=null;if(d.act=='approve')tab='done';draw()}catch{b.disabled=false}}});
+addEventListener('submit',async e=>{e.preventDefault();if(e.target.id=='link')start({urls:[$('#url').value.trim()]}).catch(()=>{});
+ else{const r=await api('/shorts/'+open,'PATCH',{hook:$('#hook').value.trim(),beats:[...document.querySelectorAll('.line')].map(t=>t.value.trim()),voice:$('#voice').value,speed:+$('#speed').value});
+ flags=r.problems;if(flags.length)toast('Saved, but the fact check found a problem');draw()}});
+api('/config').then(c=>{cfg=c;draw()}).catch(()=>draw());
+</script>
+</body></html>

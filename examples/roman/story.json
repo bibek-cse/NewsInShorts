@@ -1,0 +1,176 @@
+{
+ "id": "roman",
+ "domain": "Space",
+ "title": "Roman telescope images the Milky Way core",
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "hook": "300 million stars. One picture.",
+ "hook_lines": [
+  "300 million",
+  "stars.",
+  "One picture."
+ ],
+ "sources": [
+  {
+   "publisher": "NASA",
+   "title": "NASA's Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
+   "date": "7 Dec 2026"
+  }
+ ],
+ "beats": [
+  {
+   "text": "300 million stars. One picture.",
+   "evidence": {
+    "source": 0,
+    "quote": "contains a staggering 300 million stars"
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_mosaic.jpg",
+    "from": [
+     0.42,
+     0.62,
+     2.0
+    ],
+    "to": [
+     0.45,
+     0.55,
+     1.15
+    ],
+    "credit": "Image: NASA, STScI, Caltech/IPAC"
+   }
+  },
+  {
+   "text": "This is the heart of our Milky Way, seen by NASA's new Roman Space Telescope.",
+   "evidence": {
+    "source": 0,
+    "quote": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole"
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/hero_page.jpg",
+    "bg": "shots/img_mosaic.jpg",
+    "y": 735,
+    "highlights": [],
+    "crop": [
+     0,
+     250,
+     1011,
+     1188
+    ],
+    "width": 930
+   }
+  },
+  {
+   "text": "It took under a day to capture, and it's a 10-gigapixel image.",
+   "evidence": {
+    "source": 0,
+    "quote": "In under a day, we captured a 10-gigapixel image containing over 300 million stars"
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/ev_gigapixel.jpg",
+    "crop": [
+     0,
+     0,
+     1510,
+     413
+    ],
+    "margin": 40,
+    "width": 1060,
+    "bg": "shots/img_mosaic.jpg",
+    "tilt": -1,
+    "highlights": [
+     [
+      88,
+      20,
+      1315,
+      36
+     ],
+     [
+      72,
+      90,
+      253,
+      36
+     ]
+    ],
+    "push": 0.06
+   }
+  },
+  {
+   "text": "Zoom into that orange speck, and you find a sea of stars, with a monster black hole hidden in the middle.",
+   "evidence": {
+    "source": 0,
+    "quote": "Lurking unseen in the very center is a monster black hole."
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_core.jpg",
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.35
+    ],
+    "credit": "Image: NASA, STScI, Caltech/IPAC"
+   }
+  },
+  {
+   "text": "And here's the twist. The telescope's focus hadn't even been precisely tuned yet.",
+   "evidence": {
+    "source": 0,
+    "quote": "collected before its focus was precisely tuned"
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/ev_focus.jpg",
+    "crop": [
+     0,
+     0,
+     1510,
+     276
+    ],
+    "margin": 40,
+    "width": 1040,
+    "bg": "shots/img_mosaic.jpg",
+    "highlights": [
+     [
+      71,
+      87,
+      880,
+      38
+     ]
+    ],
+    "push": 0.5
+   }
+  },
+  {
+   "text": "Next, Roman will come back to the galaxy's centre, looking every 12 minutes, hunting for new planets.",
+   "evidence": {
+    "source": 0,
+    "quote": "Roman will view slices of the center of our galaxy every 12 minutes"
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_mosaic.jpg",
+    "from": [
+     0.6,
+     0.35,
+     1.5
+    ],
+    "to": [
+     0.42,
+     0.6,
+     1.1
+    ],
+    "credit": "Image: NASA, STScI, Caltech/IPAC"
+   }
+  }
+ ]
+}

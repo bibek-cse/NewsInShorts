@@ -1,0 +1,63 @@
+name: New shorts
+
+on:
+  schedule:            # 6:17 am, 12:17 pm and 6:17 pm in India
+    - cron: "47 0 * * *"
+    - cron: "47 6 * * *"
+    - cron: "47 12 * * *"
+  workflow_dispatch:
+    inputs:
+      limit: {description: How many shorts, default: "3"}
+
+permissions:
+  contents: write      # updates the gh-pages branch
+  actions: write       # keeps the schedule switched on
+
+concurrency: {group: edition}
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env:
+      KOKORO_DIR: ${{ github.workspace }}/../kokoro
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL || 'qwen2.5:7b' }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
+      OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with: {path: "${{ github.workspace }}/../kokoro", key: kokoro-v1}
+      - name: Start the local writer
+        if: env.OWN_LLM != 'true'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          OLLAMA_CONTEXT_LENGTH=12000 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
+          ollama pull "$LLM_MODEL"
+          echo "LLM_SOURCE_CHARS=5000" >> "$GITHUB_ENV"
+      - name: Get the current site
+        run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git || mkdir -p public
+      - name: Make the shorts
+        run: python -m newsinshorts publish --site public --limit "${LIMIT:-3}"
+        env: {LIMIT: "${{ inputs.limit }}"}
+      - name: Put the site online
+        run: |
+          # One fresh commit each time, so old videos never pile up in the history
+          test -s public/feed.json
+          cd public && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Edition $(TZ=Asia/Kolkata date '+%d %b %Y, %H:%M') IST"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
+      - name: Keep the schedule alive
+        if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"
+        env: {GH_TOKEN: "${{ github.token }}"}

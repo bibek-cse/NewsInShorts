@@ -1,0 +1,164 @@
+"""Photograph the real page at phone width and find the exact on-screen position of each quote."""
+import hashlib, ipaddress, json, re, socket, time
+from functools import lru_cache
+from urllib.parse import urlsplit
+from .sources import source_for
+
+VW, SCALE = 430, 2.6        # narrow page + dense pixels = readable text in a vertical video
+
+FIND = r"""(quote) => {
+  const map = {'\u2019':"'",'\u2018':"'",'\u201c':'"','\u201d':'"','\u2013':'-','\u2014':'-','\u00a0':' ','\u2011':'-'};
+  const root = document.querySelector('main, article, [role=main]') || document.body;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), pos = []; let s = '';
+  const put = (c, n, i) => { s += c; pos.push([n, i]); };
+  let last = null;
+  while (w.nextNode()) {
+    const n = w.currentNode, p = n.parentElement;
+    if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || !p.getClientRects().length) continue;
+    const b = p.closest('p,li,h1,h2,h3,h4,td,div,figcaption,blockquote');
+    if (last && b !== last && s && !s.endsWith(' ')) put(' ', n, 0);
+    last = b;
+    for (let i = 0; i < n.data.length; i++) {
+      let c = n.data[i]; if (c === '\u00ad') continue; c = map[c] || c;
+      if (/\s/.test(c)) { if (s.endsWith(' ')) continue; c = ' '; }
+      for (const d of c.toLowerCase()) put(d, n, i);
+    }
+  }
+  const at = s.indexOf(quote); if (at < 0) return null;
+  const r = document.createRange(), a = pos[at], z = pos[at + quote.length - 1];
+  r.setStart(a[0], a[1]); r.setEnd(z[0], z[1] + 1);
+  const el = a[0].parentElement.closest('p,li,h1,h2,h3,td,figcaption,blockquote') || a[0].parentElement;
+  const box = el.getBoundingClientRect(), y = scrollY, lines = [];
+  for (const q of r.getClientRects()) {
+    if (q.width < 3 || q.height < 6) continue;
+    const l = lines.find(l => Math.abs(l[1] + l[3] / 2 - (q.top + y + q.height / 2)) < q.height * .5);
+    if (l) { const x1 = Math.max(l[0] + l[2], q.right); l[0] = Math.min(l[0], q.left); l[2] = x1 - l[0]; }
+    else lines.push([q.left, q.top + y, q.width, q.height]);
+  }
+  return {lines, top: box.top + y, bottom: box.bottom + y};
+}"""
+
+TIDY = """() => { for (const e of document.querySelectorAll('body *')) {
+  const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') e.style.setProperty(p === 'fixed' ? 'display' : 'position', p === 'fixed' ? 'none' : 'static', 'important'); } }"""
+
+IMAGES = """() => [...(document.querySelector('main, article, [role=main]') || document.body).querySelectorAll('img')]
+  .filter(i => i.naturalWidth >= 800 && i.naturalHeight >= 450 && i.getClientRects().length)
+  .map(i => ({src: i.currentSrc || i.src, w: i.naturalWidth, h: i.naturalHeight, cap: (i.closest('figure')?.innerText || i.alt || '').slice(0, 400)}))"""
+
+
+@lru_cache(512)
+def public_host(host):
+    try:
+        return all(ipaddress.ip_address(a[4][0]).is_global for a in socket.getaddrinfo(host, 443))
+    except OSError:
+        return False
+
+
+def guard(route):
+    """Main navigation stays on official hosts; nothing on the page may reach a private address."""
+    rq = route.request
+    u = urlsplit(rq.url)
+    if u.scheme in ("data", "blob"):
+        return route.continue_()
+    ok = u.scheme == "https" and (source_for(rq.url) if rq.is_navigation_request() and rq.frame.parent_frame is None else True)
+    return route.continue_() if ok and public_host(u.hostname) else route.abort()
+
+
+def credit_of(cap, publisher):
+    m = re.search(r"credits?:\s*([^;\n]{3,60})", cap, re.I)
+    return f"Image: {m.group(1).strip() if m else publisher}"
+
+
+class Camera:
+    def __init__(s, out, setup=None):
+        from playwright.sync_api import sync_playwright
+        s.out, s.log = out, []
+        out.mkdir(parents=True, exist_ok=True)
+        s.pw = sync_playwright().start()
+        s.browser = s.pw.chromium.launch()
+        s.ctx = s.browser.new_context(viewport={"width": VW, "height": 900}, device_scale_factor=SCALE, service_workers="block",
+                                      user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36")
+        s.ctx.route("**/*", setup or guard)
+
+    def __enter__(s):
+        return s
+
+    def __exit__(s, *a):
+        s.browser.close(); s.pw.stop()
+
+    def open(s, url):
+        s.page, s.url = s.ctx.new_page(), url
+        s.page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        try:
+            s.page.wait_for_load_state("networkidle", timeout=8000)
+        except Exception:
+            pass
+        for name in ("Reject all", "Reject optional", "Reject", "Decline", "Only necessary", "Necessary only"):
+            b = s.page.get_by_role("button", name=name)
+            if b.count():
+                try:
+                    b.first.click(timeout=1500); break
+                except Exception:
+                    pass
+        h = s.page.evaluate("document.documentElement.scrollHeight")      # let lazy parts load
+        for y in range(0, min(h, 12000), 800):
+            s.page.evaluate(f"scrollTo(0,{y})"); s.page.wait_for_timeout(90)
+        s.page.evaluate("scrollTo(0,0)")
+        s.page.evaluate(TIDY)
+        s.page.wait_for_timeout(500)
+
+    def _shoot(s, name, top, bottom, kind, quote=None):
+        f = s.out / f"{name}.png"
+        h = s.page.evaluate("document.documentElement.scrollHeight")
+        top, bottom = max(0, top), min(h, bottom)
+        s.page.screenshot(path=str(f), full_page=True, animations="disabled",
+                          clip=dict(x=0, y=top, width=VW, height=bottom - top))
+        s._record(f, kind, quote)
+        return f.name, top
+
+    def _record(s, f, kind, quote=None, src=None):
+        s.log.append(dict(file=f.name, kind=kind, page=s.url, image_url=src, quote=quote,
+                          captured=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+
+    def headline(s, name):
+        b = s.page.evaluate("() => { const h = [...document.querySelectorAll('h1')].find(h => h.getClientRects().length && h.innerText.trim().length > 8); if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
+        top, bottom = b or [0, 220]
+        return s._shoot(name, top - 46, max(bottom + 40, top + 170), "headline")[0]
+
+    def quote(s, name, q):
+        """Capture the paragraph holding the quote. Returns (file, highlight boxes in image pixels) or None."""
+        from .script import norm
+        r = s.page.evaluate(FIND, norm(q).strip('"'))
+        if not r or not r["lines"]:
+            return None
+        l0, l1 = r["lines"][0][1], r["lines"][-1][1] + r["lines"][-1][3]
+        top, bottom = max(r["top"], l0 - 170) - 14, min(r["bottom"], l1 + 170) + 14
+        if bottom - top < 190:                     # very short paragraph: show what surrounds it
+            top, bottom = top - (190 - bottom + top) / 2, bottom + (190 - bottom + top) / 2
+        f, top = s._shoot(name, top, bottom, "quote", q)
+        return f, [[round(x * SCALE), round((y - top) * SCALE), round(w * SCALE), round(h * SCALE)] for x, y, w, h in r["lines"]]
+
+    def images(s, prefix, publisher, limit=3):
+        out = []
+        for im in sorted(s.page.evaluate(IMAGES), key=lambda i: -min(i["w"] * i["h"], 4e6)):
+            u = urlsplit(im["src"])
+            if len(out) == limit or any(o["src"] == im["src"] for o in out):
+                continue
+            if not source_for(im["src"]) or not public_host(u.hostname):     # pictures only from the publisher's own hosts
+                continue
+            r = s.ctx.request.get(im["src"], timeout=60000)
+            if not r.ok:
+                continue
+            f = s.out / f"{prefix}_{len(out)}.jpg"
+            import cv2, numpy as np
+            a = cv2.imdecode(np.frombuffer(r.body(), np.uint8), cv2.IMREAD_COLOR)
+            if a is None:
+                continue
+            k = min(1, 3200 / max(a.shape[:2]))
+            cv2.imwrite(str(f), cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else a, [1, 94])
+            s._record(f, "image", src=im["src"])
+            out.append(dict(file=f.name, credit=credit_of(im["cap"], publisher), src=im["src"], w=im["w"], h=im["h"]))
+        return out
+
+    def save_log(s):
+        (s.out / "evidence.json").write_text(json.dumps(s.log, indent=1, ensure_ascii=False), encoding="utf-8")

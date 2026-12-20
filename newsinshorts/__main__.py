@@ -1,0 +1,38 @@
+import argparse, os, sys
+
+
+def main():
+    p = argparse.ArgumentParser(prog="newsinshorts")
+    s = p.add_subparsers(dest="cmd", required=True)
+    a = s.add_parser("serve", help="open the dashboard"); a.add_argument("--host", default="127.0.0.1"); a.add_argument("--port", type=int, default=8000)
+    s.add_parser("check", help="test every source in sources.yaml")
+    a = s.add_parser("daily", help="find stories and draft shorts for review"); a.add_argument("--limit", type=int, default=3)
+    a = s.add_parser("publish", help="make new shorts and add them to the public site folder"); a.add_argument("--site", default="public"); a.add_argument("--limit", type=int, default=3)
+    a = s.add_parser("make", help="make one short from official links"); a.add_argument("urls", nargs="+"); a.add_argument("--voice"); a.add_argument("--lang", default="en")
+    a = s.add_parser("render", help="render a story.json"); a.add_argument("story"); a.add_argument("out")
+    o = p.parse_args()
+    from . import db, pipeline, sources
+    if o.cmd == "serve":
+        if o.host != "127.0.0.1" and not os.environ.get("NIS_PASSWORD"):
+            sys.exit("Set NIS_PASSWORD before opening the dashboard to your network.")
+        import uvicorn
+        uvicorn.run("newsinshorts.app:app", host=o.host, port=o.port)
+    elif o.cmd == "check":
+        for r in sources.discover(lambda r: print(f"{'OK  ' if r['ok'] else 'FAIL'} {r['domain']:<14}{r['source']:<20}", f"{r['items']} items, {r['fresh']} fresh" if r["ok"] else r["error"]))[1]:
+            pass
+    elif o.cmd == "publish":
+        from . import publish
+        publish.run(o.site, o.limit)
+    elif o.cmd == "daily":
+        pipeline.daily(o.limit)
+    elif o.cmd == "make":
+        sid = pipeline.create(o.urls, lang=o.lang, voice_id=o.voice)
+        pipeline.run(sid)
+        r = db.shorts(sid)[0]
+        print(r["status"], r["error"] or pipeline.folder(sid) / "video.mp4")
+    elif o.cmd == "render":
+        from .render import render
+        render(o.story, o.out, lambda p: print(f"\r{p:.0%}", end="", flush=True)); print()
+
+
+main()
