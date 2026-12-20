@@ -84,7 +84,25 @@ blockquote{margin:0 0 12px;padding:0}mark{background:var(--mark);color:var(--ink
 .tiles{gap:6px;padding:0 10px}.tiles button{border-radius:9px;color:white}
 .sound{top:calc(var(--head) + 10px)}
 mark,nis-film .page i{background:#ffe279;color:#11203b}
-nis-film .tag{top:4%}
+nis-film .tag{top:3%;right:32%;display:block;background:#090a0ee6;border-left:4px solid #ff4545;padding:8px 10px;line-height:1.25;font-size:clamp(11px,3.2cqw,16px)}
+nis-film .tag b{display:block;background:none;color:white;padding:0;font-size:1em;letter-spacing:.06em}
+nis-film .tag small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ddd;margin-top:4px;font-size:1em}
+nis-film .tag i{position:absolute;bottom:-3px;left:-4px;height:3px;background:#ff4545}
+nis-film .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(black 22%,transparent 75%)}
+nis-film .photo.detail{top:18%;height:37%;object-fit:contain;mask-image:none}
+nis-film .credit{position:absolute;top:55%;left:5%;color:#dedee3;font-size:3cqw}
+nis-film .card{top:18%;height:37%;left:5%;right:15%}
+nis-film .say{top:59%;left:5%;right:19%;padding:2cqw 3cqw;font-size:5.1cqw;line-height:1.3;background:#090b10ef;border-left:4px solid #ff4545}
+nis-film h2,nis-film .end b{font-family:UI,system-ui,sans-serif;font-weight:650;letter-spacing:-.03em;line-height:1.09}
+nis-film h2{font-size:10.5cqw;overflow-wrap:anywhere;border-top:4px solid #ff4545;padding-top:3cqw}
+nis-film h2 .y{color:#fff}
+nis-film h2:lang(bn),nis-film h2:lang(hi){line-height:1.35;letter-spacing:0}
+nis-film .end{top:21%;left:5%;font-size:4.2cqw;overflow-wrap:anywhere}
+nis-film .end b{font-size:1.65em}nis-film .end p{margin:12px 0;color:#dedee3}
+nis-film .end strong{color:#ff938e}
+.s:has(nis-film) .info .cap{display:none}
+.s:has(nis-film) .info .snd{font-size:12px}
+@media(prefers-reduced-motion:reduce){nis-film h2 span{opacity:1;transform:none}}
 @media(max-width:355px){.tabs{justify-content:flex-start}.pick{gap:6px}.pick button{padding:0 10px}}
 #front{height:100dvh;overflow:auto;scrollbar-color:#33353e transparent}
 .wrap{width:min(90%,1260px);margin:auto}
@@ -152,6 +170,15 @@ nis-film .tag{top:4%}
 .channels button{aspect-ratio:1.55}.stories b,.stories small{margin-left:10px;margin-right:10px;font-size:15px}.stories small{font-size:12px}
 .tools{gap:10px}.brand{font-size:19px;gap:6px}.tools button{gap:4px}.tools a{padding:6px}
 }
+.brief{margin:0 0 18px;padding:16px;border-left:3px solid var(--mark);background:#212229;line-height:1.55;border-radius:0 10px 10px 0}
+.brief p{margin:0}.brief p+p{margin-top:12px}
+.sheet-kicker{font-size:13px;color:#ff8d86;letter-spacing:.06em;margin-bottom:12px;padding-right:38px}
+#sheet h2{font-family:UI,system-ui,sans-serif;font-weight:650}
+#sheet blockquote{background:#202127;border-radius:10px;padding:16px;line-height:1.52;overflow-wrap:anywhere}
+#sheet blockquote small{display:block;color:#bec3d2;margin:0 0 9px;font-size:14px}
+#sheet blockquote mark{background:none;color:#f6f6fb;padding:0}
+.info .notes{display:flex;gap:7px;align-items:center;background:#101216e6;border:1px solid #ffffff38;padding:8px 12px;border-radius:8px;margin:0 0 10px;font-size:14px;font-weight:650}
+.notes svg{width:16px;color:#ff6b64}
 </style>
 </head>
 <body>
@@ -171,7 +198,7 @@ const mem={get(k){try{return localStorage[k]}catch{}},set(k,v){try{localStorage[
 const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9.500 5 5m0-5-5 5"/></svg>';
 const T={hi:{'For you':'आपके लिए','Tech':'टेक','Explore':'सैर','News':'समाचार','Shop':'शॉप','See the proof':'सबूत देखें','See the price':'कीमत देखें','Share':'शेयर','Like':'पसंद','Save':'सेव','Proof':'सबूत','Price':'कीमत','Home':'होम','Discover':'खोजें','Saved':'सेव किए','More':'और','more':'और पढ़ें','AI voice, original score':'एआई आवाज़, मूल संगीत','Nothing saved yet':'अभी कुछ सेव नहीं किया','Tap the bookmark on a short to keep it here.':'किसी शॉर्ट को यहाँ रखने के लिए बुकमार्क दबाएँ।','Space':'अंतरिक्ष','AI':'एआई','Science':'विज्ञान','Technology':'टेक्नोलॉजी','Defence':'रक्षा','Cybersecurity':'साइबर सुरक्षा','World':'दुनिया','India':'भारत','Economy':'अर्थव्यवस्था','Health':'स्वास्थ्य','Places':'जगहें','Nature':'प्रकृति','Culture':'संस्कृति','Food':'खानपान','Tap for sound':'आवाज़ चालू करें','What the page says':'पेज पर क्या लिखा है','What the channels report':'चैनलों ने क्या बताया','Read the originals':'मूल स्रोत पढ़ें','Photographs':'तस्वीरें','Choose a topic':'विषय चुनें','How these are made':'ये कैसे बनते हैं','Language':'भाषा','All':'सभी','Today':'आज','Yesterday':'कल','morning':'सुबह','afternoon':'दोपहर','evening':'शाम','edition':'संस्करण','Where to buy':'कहाँ से खरीदें',"See today's price":'आज की कीमत देखें','Price seen':'कीमत देखी गई','What the maker says':'कंपनी क्या कहती है','Install the app':'ऐप इंस्टॉल करें','Not now':'अभी नहीं','Link copied':'लिंक कॉपी हुआ','Official':'आधिकारिक','Reported by':'खबर','Posted by':'जारी किया','Original page':'मूल पेज','Also reported by':'यह खबर इन्होंने भी दी','Made on this phone, device voice':'इसी फ़ोन पर बना, फ़ोन की आवाज़','Smart picking on this phone':'इस फ़ोन पर स्मार्ट चयन','Just now':'अभी','min ago':'मिनट पहले','h ago':'घंटे पहले','new shorts':'नए शॉर्ट','new short':'नया शॉर्ट','You are offline':'आप ऑफ़लाइन हैं','New shorts will load by themselves when you are back online.':'इंटरनेट लौटते ही नए शॉर्ट अपने आप आ जाएँगे।','Could not load the shorts':'शॉर्ट लोड नहीं हो सके','Trying again shortly.':'थोड़ी देर में फिर कोशिश होगी।','Nothing here yet':'अभी यहाँ कुछ नहीं है','New shorts appear here as soon as they pass the fact check.':'जाँच पूरी होते ही नए शॉर्ट यहाँ आएँगे।',
 'Paid link. We may earn a commission.':'विज्ञापन: इस लिंक से हमें कमीशन मिल सकता है।','This is a summary of the maker\u2019s own claims. We have not tested the product.':'यह कंपनी के अपने दावों का सार है। हमने इस प्रोडक्ट को खुद टेस्ट नहीं किया है।'}};
-let lang=mem.get('lang')||'en',prompt0=null;T.bn={'For you':'আপনার জন্য',Tech:'প্রযুক্তি',Explore:'ভ্রমণ',News:'খবর',Shop:'কেনাকাটা',Home:'হোম',Discover:'খুঁজুন',Saved:'সংরক্ষিত',More:'আরও',Language:'ভাষা',All:'সব',Proof:'সূত্র',Share:'শেয়ার',Save:'রাখুন','Tap for sound':'শুনতে চাপুন','Nothing here yet':'এখনও বাংলা ভিডিও নেই','New shorts appear here as soon as they pass the fact check.':'যাচাই শেষ হলেই এখানে নতুন ভিডিও দেখা যাবে।'};
+let lang=mem.get('lang')||'en',prompt0=null;T.bn={'Read the originals':'মূল সূত্র দেখুন','Reported by':'প্রতিবেদন','For you':'আপনার জন্য',Tech:'প্রযুক্তি',Explore:'ভ্রমণ',News:'খবর',Shop:'কেনাকাটা',Home:'হোম',Discover:'খুঁজুন',Saved:'সংরক্ষিত',More:'আরও',Language:'ভাষা',All:'সব',Proof:'সূত্র',Share:'শেয়ার',Save:'রাখুন','Tap for sound':'শুনতে চাপুন','Nothing here yet':'এখনও বাংলা ভিডিও নেই','New shorts appear here as soon as they pass the fact check.':'যাচাই শেষ হলেই এখানে নতুন ভিডিও দেখা যাবে।'};
 const tr=s=>T[lang]?.[s]||s;
 const nextLanguage=()=>({en:'hi',hi:'bn',bn:'en'})[lang];
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;const b=$('#inst');if(b)b.hidden=false});
@@ -190,22 +217,43 @@ class Film extends HTMLElement{
  connectedCallback(){const s=all.find(x=>x.id==this.dataset.id);if(!s)return;const w=s.live,L=w.lang,say=t=>Math.max(1.8,t.split(/\s+/).length*(L=='hi'?.4:.37)+.7);this.s=s;
   const sc=[{k:'hook',say:w.title,d:Math.max(2.8,say(w.title))}];
   if(w.outlet){sc.push({k:'page',y:0,b:[],cap:`${tr('Reported by')} ${w.publisher}`,say:L=='hi'?`यह खबर ${w.publisher} ने दी है।`:`Reported by ${w.publisher}.`,d:3});for(const l of w.lines)sc.push({k:'line',cap:l.t,say:l.t,d:say(l.t)})}
-  else for(const i of s.picks){const l=w.lines[i];sc.push({k:'page',b:l.b,cap:l.t,say:l.t,d:say(l.t)})}
-  sc.push({k:'end',d:2.6,say:''});let a=0;for(const x of sc){x.a=a;a=x.z=a+x.d}this.scenes=sc;
-  const img=w.img?`${s.at}${encodeURIComponent(w.img)}`:'';const hue={Space:232,AI:262,Science:190,Technology:205,Defence:95,Cybersecurity:165,World:345,India:22,Economy:150,Health:330}[s.domain]??220;this.style.background=`radial-gradient(120% 70% at 25% 12%,hsl(${hue} 62% 30%),hsl(${hue} 55% 13%) 55%,#08090c)`;this.innerHTML=`<div class="back"></div><div class="tag"><b>${esc(w.outlet?w.publisher:tr('Official'))}</b>${w.outlet?'':esc(w.publisher)}</div><div class="stage"></div>`;this.img=img;this.at=null;this.draw()}
+  else for(const i of s.picks){const l=w.lines[i];sc.push({k:l.photo?'photo':'page',b:l.b||[],cap:l.t,say:l.t,d:say(l.t),photo:l.photo,credit:l.credit,source:l.source||0})}
+  sc.push({k:'end',d:Math.max(4,3*s.sources.length),say:''});let a=0;for(const x of sc){x.a=a;a=x.z=a+x.d}this.scenes=sc;
+  const img=w.img?`${s.at}${encodeURIComponent(w.img)}`:'';this.style.background='linear-gradient(155deg,#242932,#0b0c10 70%)';
+  this.innerHTML='<div class="back"></div><div class="tag"></div><div class="stage"></div>';this.img=img;this.at=null;this.draw()}
  draw(){if(!this.scenes)return;const n=this.scenes.findIndex(x=>this.t<x.z),i=n<0?this.scenes.length-1:n,x=this.scenes[i],w=this.s.live,st=this.querySelector('.stage'),p=Math.min(1,(this.t-x.a)/x.d);
   if(i!=this.at){this.at=i;const W=x.k=='hook'?w.title.split(/\s+/):[],back=this.querySelector('.back');if(this.seen&&!back.style.backgroundImage&&this.img)back.style.backgroundImage=`url(${this.img})`;
-   st.innerHTML=x.k=='hook'?`<h2 lang="${w.lang}" class="${w.title.length>78?'l':w.title.length>46?'m':''}">${W.map((q,k)=>`<span class="${k>=W.length-Math.ceil(W.length/3)?'y':''}">${esc(q)}</span>`).join(' ')}</h2>`
+   const src=this.s.sources[x.source||0],num=v=>String(v).padStart(2,'0');
+   const info=this.closest('.s')?.querySelector('.who');
+   if(info&&this.s.archive)info.textContent=src.publisher;
+   this.querySelector('.tag').innerHTML=`<b>${esc(tr(this.s.domain||this.s.group||"News"))} &nbsp; / &nbsp; ${num(i+1)} / ${num(this.scenes.length)}</b><small>${esc([src.outlet?tr('Reported by'):'',src.publisher,src.date].filter(Boolean).join(' · '))}</small><i style="width:${100*(i+1)/this.scenes.length}%"></i>`;
+   st.innerHTML=x.k=='hook'?`${this.s.cover?`<img class="photo" alt="" src="${esc(this.s.cover)}">`:''}<h2 lang="${w.lang}" class="${w.title.length>78?'l':w.title.length>46?'m':''}">${W.map((q,k)=>`<span class="${k>=W.length-Math.ceil(W.length/3)?'y':''}">${esc(q)}</span>`).join(' ')}</h2>`
+    :x.k=='photo'?`<img class="photo detail" alt="" src="${esc(x.photo)}"><small class="credit">${esc(x.credit)}</small><p class="say"></p>`
     :x.k=='page'?`<div class="card"><div class="page"><img alt="" src="${this.img}">${x.b.map(b=>`<i style="left:${b[0]/w.w*100}%;top:${b[1]/w.h*100}%;width:${b[2]/w.w*100}%;height:${b[3]/w.h*100}%;transform:scaleX(0)"></i>`).join('')}</div></div><p class="say"></p>`
     :x.k=='line'?`<h2 lang="${w.lang}" class="l">${x.cap.split(/\s+/).map(q=>`<span>${esc(q)}</span>`).join(' ')}</h2>`
-    :`<div class="end"><b>${esc(w.publisher)}</b>${tr('Original page')}: ${esc(new URL(w.url).hostname.replace('www.',''))}${this.s.also?.length?`<br>${tr('Also reported by')}: ${esc(this.s.also.join(', '))}`:''}</div>`;
+    :`<div class="end"><b>${tr('Read the originals')}</b>${this.s.sources.map(o=>`<p><strong>${esc(o.publisher)}</strong> · ${esc(o.date)}<br>${esc(o.title)}<br>${esc(url(o.url)=='#'?'':new URL(o.url).hostname)}</p>`).join('')}</div>`;
+   if(x.k=='page'||x.k=='photo'){
+    const words=x.cap.trim().split(/\s+/),groups=Math.ceil(words.length/7);
+    x.captions=Array.from({length:groups},(_,j)=>words.slice(Math.round(j*words.length/groups),Math.round((j+1)*words.length/groups)).join(' '));
+   }
+   const headline=st.querySelector('h2,.end');
+   if(headline&&this.clientHeight){
+    let size=parseFloat(getComputedStyle(headline).fontSize);
+    while(headline.offsetHeight>this.clientHeight*.49&&size>12)headline.style.fontSize=--size+'px';
+   }
    if(x.k=='page'){const g=st.querySelector('img');g.onerror=()=>st.querySelector('.card').remove()}}
-  const ws=st.querySelectorAll('h2 span');if(ws.length)ws.forEach((e,k)=>e.classList.toggle('on',p*x.d>k*Math.min(.3,(x.d-.9)/ws.length)));
-  if(x.k=='page'){const c=st.querySelector('.card');if(c){const pg=c.firstChild,H=c.clientHeight,Z=c.clientWidth/w.w,u=1.04+.07*p,mid=x.b.length?(x.b[0][1]+x.b.at(-1)[1]+x.b.at(-1)[3])/2:w.head/2,full=w.h*Z*u;
+  const ws=st.querySelectorAll('h2 span');if(ws.length)ws.forEach((e,k)=>e.classList.toggle('on',p*x.d>=k*Math.min(.085,(x.d-.9)/ws.length)));
+  if(x.k=='page'){const c=st.querySelector('.card');if(c){const pg=c.firstChild,H=c.clientHeight,Z=c.clientWidth/w.w,u=1.04+.07*p,mid=x.b.length?(x.b[0][1]+x.b.at(-1)[1]+x.b.at(-1)[3])/2:(this.s.archive&&w.publisher=='NASA'?w.h*.77:w.head/2),full=w.h*Z*u;
     c.style.transform=`perspective(900px) translateY(${(1-Math.min(1,p*7))**3*60}px) rotateY(${(1-p)*5-2}deg)`;if(full<H)c.style.height=full+'px';
     pg.style.transform=`translate(${-(u-1)/2*c.clientWidth}px,${-Math.max(0,Math.min(full-H,mid*Z*u-H/2))}px) scale(${u})`;
     const N=x.b.reduce((a,b)=>a+b[2],0);let q=Math.max(0,(p-.08)/.42)*N;c.querySelectorAll('i').forEach((e,k)=>{e.style.transform=`scaleX(${Math.max(0,Math.min(1,q/x.b[k][2]))})`;q-=x.b[k][2]})}
-   const t=x.cap.split(/\s+/),per=6,n=Math.ceil(t.length/per),k=Math.min(n-1,Math.floor(p*n)),e=st.querySelector('.say'),v=t.slice(k*per,k*per+per).join(' ');if(e.textContent!=v)e.textContent=v}}
+  }
+  if(x.k=='page'||x.k=='photo'){
+   const n=x.captions.length,e=st.querySelector('.say'),v=x.captions[Math.min(n-1,Math.floor(p*n))];if(e.textContent!=v){
+     e.textContent=v;e.style.fontSize='';
+     let size=parseFloat(getComputedStyle(e).fontSize);
+     while((e.offsetHeight>this.clientHeight*.21||e.scrollWidth>e.clientWidth)&&size>12)e.style.fontSize=--size+'px';
+   }}}
  talk(){const x=this.scenes?.[this.at];if(this._m||!x?.say||this.said==this.at||!window.speechSynthesis)return;this.said=this.at;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say),L=this.s.live.lang;u.lang=L+'-IN';u.rate=[.94,1,.97,.96][this.at%4];u.pitch=.88;
   const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(L));u.voice=vs.find(v=>/prabhat|madhur|bashkar|ravi|hemant|\bmale\b/i.test(v.name)&&v.lang.slice(3)=='IN')||vs.find(v=>v.lang.slice(3)=='IN')||vs[0]||null;
   this.busy=performance.now()+x.d*1900+1500;u.onend=u.onerror=()=>{if(this.u==u)this.busy=0};this.u=u;speechSynthesis.speak(u)}
@@ -236,7 +284,7 @@ function draw(id){
  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}">${s.live?`<nis-film data-id="${esc(s.id)}"></nis-film>`:`<video playsinline loop muted preload="none" poster="${base}media/${esc(s.id)}.jpg" data-src="${base}media/${esc(s.id)}.mp4"></video>`}
  <button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
- <div class="info"><p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr(s.live?'Made on this phone, device voice':'AI voice, original score')}</p></div>
+ <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr(s.live?'Made on this phone, device voice':'AI voice, original score')}</p></div>
  <div class="rail"><button class="like" aria-pressed="${has('likes',s)}">${I(HEART)}${tr('Like')}</button><button class="proof"><span>${I(s.group=='Shop'?TAG:CHECK)}</span>${tr(s.group=='Shop'?'Price':'Proof')}</button><button class="save" aria-pressed="${has('saves',s)}">${I(BOOK)}${tr('Save')}</button><button class="share">${I(SHARE)}<em style="font-style:normal">${tr('Share')}</em></button></div>
  <div class="line"><i></i></div></section>`).join('')
  :'<div class="msg"><div><h1>'+tr('Nothing here yet')+'</h1><p>'+tr('New shorts appear here as soon as they pass the fact check.')+'</p></div></div>';
@@ -261,7 +309,11 @@ function shopBox(s){if(!(s.stores||[]).length)return'';const fresh=d=>d&&Date.no
 async function install(){if(!prompt0)return;prompt0.prompt();await prompt0.userChoice;prompt0=null;sheet.close()}
 function how(){return installed()?'':`<button class="big" id="inst" ${prompt0?'':'hidden'}>${tr('Install the app')}</button>${/iPhone|iPad/.test(navigator.userAgent)?`<p class="when" style="margin-top:12px">${lang=='hi'?'ऐप की तरह रखने के लिए Safari में शेयर दबाएँ, फिर Add to Home Screen चुनें।':'To keep it like an app, tap Share in Safari, then Add to Home Screen.'}</p>`:''}`}
 function welcome(){const first=!mem.get('met');sheet.innerHTML=`${X}<h2>${lang=='bn'?'এক মিনিটে খবর':lang=='hi'?'समाचार, एक मिनट से भी कम में':'The news in under a minute'}</h2><p>${lang=='bn'?'ভাষা বেছে নিন':lang=='hi'?'अपनी भाषा चुनें।':'Choose your language.'}</p><div class="pick"><button data-lang="en" aria-pressed="${lang=='en'}">English</button><button data-lang="hi" aria-pressed="${lang=='hi'}">हिन्दी</button><button data-lang="bn" aria-pressed="${lang=='bn'}">বাংলা</button></div><h3>${lang=='hi'?'फ़ोन पर ऐप की तरह रखें':'Keep it on your phone'}</h3><p style="margin:0">${lang=='hi'?'होम स्क्रीन से एक टैप में खुलेगा, पूरी स्क्रीन पर।':'Opens from your home screen in one tap, full screen. No app store needed.'}</p>${how()}<button class="big alt" data-close>${first?(lang=='hi'?'देखना शुरू करें':'Start watching'):tr('Not now')}</button>`;if(!sheet.open)sheet.showModal()}
-function proof(s){sheet.innerHTML=`${X}<h2>${esc(s.hook)}</h2><p class="when">${esc(when(s.added))}</p><p>${esc(s.text)}</p>${/^[a-zA-Z0-9_-]{11}$/.test(s.youtube||'')?`<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/${s.youtube}">▶ YouTube</a>`:''}${shopBox(s)}${[[0,tr(s.group=='Shop'?'What the maker says':'What the page says')],[1,tr('What the channels report')]].map(([o,h])=>{const q=s.proof.filter(p=>!!s.sources[p.source].outlet==!!o);return q.length?`<h3>${h}</h3>`+q.map(p=>`${p.differs?`<p style="margin:0 0 6px">${esc(s.sources[p.differs.source].publisher)} reports: “${esc(p.differs.quote)}”<br>The official page says:</p>`:o?`<p style="margin:0 0 4px">${esc(s.sources[p.source].publisher)}</p>`:''}<blockquote><mark>${esc(p.quote)}</mark></blockquote>`).join(''):''}).join('')}<h3>${tr('Read the originals')}</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>${o.date?', '+esc(o.date):''}<span>${esc(o.title)}</span></a>`).join('')}${(s.photos||[]).length?`<h3>${tr('Photographs')}</h3>${s.photos.map(p=>`<a class="src" href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span>${esc(p.credit)}. Cropped and animated.</span></a>`).join('')}`:''}`;sheet.showModal()}
+function storyNotes(s){
+ const lines=s.archive?s.live.lines.map(l=>l.t):s.live?(s.live.outlet?s.live.lines:s.picks.map(i=>s.live.lines[i])).map(l=>l.t):[s.text];
+ return `<div class="brief">${lines.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+}
+function proof(s){sheet.innerHTML=`${X}<div class="sheet-kicker">${esc(tr(s.domain||s.group||'News'))} &nbsp; / &nbsp; ${local('Story notes','विस्तार से','বিস্তারিত')}</div><h2>${esc(s.hook)}</h2><p class="when">${esc(when(s.added))}</p>${storyNotes(s)}${/^[a-zA-Z0-9_-]{11}$/.test(s.youtube||'')?`<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/${s.youtube}">▶ YouTube</a>`:''}${shopBox(s)}${[[0,tr(s.group=='Shop'?'What the maker says':'What the page says')],[1,tr('What the channels report')]].map(([o,h])=>{const q=s.proof.filter(p=>!!s.sources[p.source].outlet==!!o);return q.length?`<h3>${h}</h3>`+q.map(p=>`${p.differs?`<p style="margin:0 0 6px">${esc(s.sources[p.differs.source].publisher)} reports: “${esc(p.differs.quote)}”<br>The official page says:</p>` :''}<blockquote><small>${esc([s.sources[p.source].publisher,s.sources[p.source].date].filter(Boolean).join(' · '))}</small><mark>${esc(p.quote)}</mark></blockquote>`).join(''):''}).join('')}<h3>${tr('Read the originals')}</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>${o.date?', '+esc(o.date):''}<span>${esc(o.title)}</span></a>`).join('')}${(s.photos||[]).length?`<h3>${tr('Photographs')}</h3>${s.photos.map(p=>`<a class="src" href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span>${esc(p.credit)}. Cropped and animated.</span></a>`).join('')}`:''}`;sheet.showModal();sheet.scrollTop=0}
 function menu(){sheet.innerHTML=`${X}<h2 style="font-family:Anton">News In Shorts</h2><h3>${tr('Language')}</h3><div class="pick"><button data-lang="en" aria-pressed="${lang=='en'}">English</button><button data-lang="hi" aria-pressed="${lang=='hi'}">हिन्दी</button><button data-lang="bn" aria-pressed="${lang=='bn'}">বাংলা</button></div>${how()}<h3>${tr('Smart picking on this phone')}</h3><button class="sw" id="ag" role="switch" aria-checked="${smart()}"><span>${lang=='hi'?'एक छोटा ओपन मॉडल आपके फ़ोन पर हर नई खबर से सबसे ज़रूरी पंक्तियाँ चुनता है।':'A small open model on your phone picks the lines that matter from each new post.'}<small>${lang=='hi'?'एक बार में करीब 23 MB डाउनलोड।':'About 23 MB, downloaded once.'}${state=='working'?' Working now.':state=='error'?' It could not load, so a simpler pick is used.':''}</small></span><em></em></button><h3>${tr('How these are made')}</h3><p>Quick shorts are put together on your phone: the headline, the page picture and the highlighted lines come straight from the source, word for word. The longer films are made on a server. For those, software reads official sites, writes a short script and checks every sentence against an exact quote from the page. The voice is synthetic. The pages you see are real captures; only the yellow highlight is added. In News, the headlines belong to the channels named, and the facts are checked against the official page. Hindi and Bangla versions are translated by software and checked against the English.</p>`;sheet.showModal()}
 const features=[
  {
@@ -273,13 +325,19 @@ const features=[
   "domain": "Space",
   "place": "ISRO",
   "hook": "India's answer to GPS is back.",
-  "text": "On December 3, a new satellite, NVS-03, officially went into service. And ISRO says positioning, navigation and timing are restored, running on four satellites.",
+  "text": "On December 3, a new satellite, NVS-03, officially went into service. And ISRO says positioning, navigation and timing are restored, running on four satellites. It lifted off from Sriharikota on the night of October 30. On board is an atomic clock developed in India, because navigation runs on exact time. The system is called NavIC. It covers all of India, and about 1,500 kilometres beyond.",
   "sources": [
    {
     "publisher": "ISRO",
     "title": "Update on GSLV-F18/NVS-03 Mission",
     "url": "https://www.isro.gov.in/Update_on_GSLV_F18_NVS_03.html",
     "date": "4 Dec 2026"
+   },
+   {
+    "publisher": "PIB",
+    "title": "GSLV-F18/NVS-03 Mission: Strengthening India's Indigenous Navigation Capabilities",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331077",
+    "date": "1 Nov 2026"
    }
   ],
   "proof": [
@@ -290,6 +348,18 @@ const features=[
    {
     "source": 0,
     "quote": "The PNT service is restored with the four satellites."
+   },
+   {
+    "source": 1,
+    "quote": "GSLV-F18/NVS-03 mission on 30 October 2026 at 23:51 hours from the Satish Dhawan Space Centre (SDSC), Sriharikota."
+   },
+   {
+    "source": 1,
+    "quote": "NVS-03 carries an indigenously developed atomic clock alongside procured atomic clocks. These clocks provide highly precise time references for navigation signal generation."
+   },
+   {
+    "source": 1,
+    "quote": "NavIC covers the Indian landmass and a region extending approximately 1,500 km beyond India's geopolitical boundary."
    }
   ],
   "added": 1796342400,
@@ -297,7 +367,10 @@ const features=[
   "at": "",
   "picks": [
    0,
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "live": {
    "title": "India's answer to GPS is back.",
@@ -311,11 +384,55 @@ const features=[
    "lines": [
     {
      "t": "On December 3, a new satellite, NVS-03, officially went into service.",
-     "b": []
+     "b": [
+      [
+       591,
+       693,
+       497,
+       33
+      ],
+      [
+       54,
+       744,
+       322,
+       33
+      ]
+     ]
     },
     {
      "t": "And ISRO says positioning, navigation and timing are restored, running on four satellites.",
-     "b": []
+     "b": [
+      [
+       401,
+       744,
+       689,
+       32
+      ],
+      [
+       53,
+       795,
+       136,
+       30
+      ]
+     ]
+    },
+    {
+     "t": "It lifted off from Sriharikota on the night of October 30.",
+     "photo": "launch.jpg",
+     "source": 1,
+     "credit": "Photo: ISRO"
+    },
+    {
+     "t": "On board is an atomic clock developed in India, because navigation runs on exact time.",
+     "photo": "clock.jpg",
+     "source": 1,
+     "credit": ""
+    },
+    {
+     "t": "The system is called NavIC. It covers all of India, and about 1,500 kilometres beyond.",
+     "photo": "satellite.jpg",
+     "source": 1,
+     "credit": "NVS-03 before launch. Photo: ISRO"
     }
    ]
   }
@@ -329,13 +446,19 @@ const features=[
   "domain": "Space",
   "place": "ISRO",
   "hook": "GPS का भारतीय जवाब फिर चालू।",
-  "text": "3 दिसंबर को नया उपग्रह NVS-03 आधिकारिक रूप से सेवा में आ गया। ISRO के मुताबिक, पोज़िशनिंग, नेविगेशन और टाइमिंग सेवा चार उपग्रहों के साथ बहाल हो गई है।",
+  "text": "3 दिसंबर को नया उपग्रह NVS-03 आधिकारिक रूप से सेवा में आ गया। ISRO के मुताबिक, पोज़िशनिंग, नेविगेशन और टाइमिंग सेवा चार उपग्रहों के साथ बहाल हो गई है। इसे 30 अक्टूबर की रात श्रीहरिकोटा से छोड़ा गया था। इसमें भारत में बनी परमाणु घड़ी लगी है, क्योंकि नेविगेशन सटीक समय पर ही चलता है। इस सिस्टम का नाम है NavIC। यह पूरे भारत और उसके करीब 1,500 किलोमीटर आगे तक काम करता है।",
   "sources": [
    {
     "publisher": "ISRO",
     "title": "Update on GSLV-F18/NVS-03 Mission",
     "url": "https://www.isro.gov.in/Update_on_GSLV_F18_NVS_03.html",
     "date": "4 Dec 2026"
+   },
+   {
+    "publisher": "PIB",
+    "title": "GSLV-F18/NVS-03 Mission: Strengthening India's Indigenous Navigation Capabilities",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331077",
+    "date": "1 Nov 2026"
    }
   ],
   "proof": [
@@ -346,6 +469,18 @@ const features=[
    {
     "source": 0,
     "quote": "The PNT service is restored with the four satellites."
+   },
+   {
+    "source": 1,
+    "quote": "GSLV-F18/NVS-03 mission on 30 October 2026 at 23:51 hours from the Satish Dhawan Space Centre (SDSC), Sriharikota."
+   },
+   {
+    "source": 1,
+    "quote": "NVS-03 carries an indigenously developed atomic clock alongside procured atomic clocks. These clocks provide highly precise time references for navigation signal generation."
+   },
+   {
+    "source": 1,
+    "quote": "NavIC covers the Indian landmass and a region extending approximately 1,500 km beyond India's geopolitical boundary."
    }
   ],
   "added": 1796342400,
@@ -353,7 +488,10 @@ const features=[
   "at": "",
   "picks": [
    0,
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "live": {
    "title": "GPS का भारतीय जवाब फिर चालू।",
@@ -367,11 +505,55 @@ const features=[
    "lines": [
     {
      "t": "3 दिसंबर को नया उपग्रह NVS-03 आधिकारिक रूप से सेवा में आ गया।",
-     "b": []
+     "b": [
+      [
+       591,
+       693,
+       497,
+       33
+      ],
+      [
+       54,
+       744,
+       322,
+       33
+      ]
+     ]
     },
     {
      "t": "ISRO के मुताबिक, पोज़िशनिंग, नेविगेशन और टाइमिंग सेवा चार उपग्रहों के साथ बहाल हो गई है।",
-     "b": []
+     "b": [
+      [
+       401,
+       744,
+       689,
+       32
+      ],
+      [
+       53,
+       795,
+       136,
+       30
+      ]
+     ]
+    },
+    {
+     "t": "इसे 30 अक्टूबर की रात श्रीहरिकोटा से छोड़ा गया था।",
+     "photo": "launch.jpg",
+     "source": 1,
+     "credit": "Photo: ISRO"
+    },
+    {
+     "t": "इसमें भारत में बनी परमाणु घड़ी लगी है, क्योंकि नेविगेशन सटीक समय पर ही चलता है।",
+     "photo": "clock.jpg",
+     "source": 1,
+     "credit": ""
+    },
+    {
+     "t": "इस सिस्टम का नाम है NavIC। यह पूरे भारत और उसके करीब 1,500 किलोमीटर आगे तक काम करता है।",
+     "photo": "satellite.jpg",
+     "source": 1,
+     "credit": "NVS-03 before launch. Photo: ISRO"
     }
    ]
   }
@@ -385,13 +567,19 @@ const features=[
   "domain": "Space",
   "place": "ISRO",
   "hook": "ভারতের নিজস্ব জিপিএস আবার সচল।",
-  "text": "ইসরোর নতুন উপগ্রহ এনভিএস-০৩ ৩ ডিসেম্বর থেকে পরিষেবা দিতে শুরু করেছে। চারটি উপগ্রহের সাহায্যে অবস্থান নির্ণয়, দিকনির্দেশ ও সময় পরিষেবা আবার চালু হয়েছে।",
+  "text": "ইসরোর নতুন উপগ্রহ এনভিএস-০৩ ৩ ডিসেম্বর থেকে পরিষেবা দিতে শুরু করেছে। চারটি উপগ্রহের সাহায্যে অবস্থান নির্ণয়, দিকনির্দেশ ও সময় পরিষেবা আবার চালু হয়েছে। ৩০ অক্টোবর রাতে শ্রীহরিকোটা থেকে উপগ্রহটি উৎক্ষেপণ করা হয়। সময় নির্ভুল রাখতে উপগ্রহে ভারতের তৈরি একটি পারমাণবিক ঘড়ি রয়েছে। নাভিক গোটা ভারত এবং সীমানার বাইরে প্রায় ১,৫০০ কিলোমিটার পর্যন্ত পরিষেবা দেয়।",
   "sources": [
    {
     "publisher": "ISRO",
     "title": "Update on GSLV-F18/NVS-03 Mission",
     "url": "https://www.isro.gov.in/Update_on_GSLV_F18_NVS_03.html",
     "date": "4 Dec 2026"
+   },
+   {
+    "publisher": "PIB",
+    "title": "GSLV-F18/NVS-03 Mission: Strengthening India's Indigenous Navigation Capabilities",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331077",
+    "date": "1 Nov 2026"
    }
   ],
   "proof": [
@@ -402,6 +590,18 @@ const features=[
    {
     "source": 0,
     "quote": "The PNT service is restored with the four satellites."
+   },
+   {
+    "source": 1,
+    "quote": "GSLV-F18/NVS-03 mission on 30 October 2026 at 23:51 hours from the Satish Dhawan Space Centre (SDSC), Sriharikota."
+   },
+   {
+    "source": 1,
+    "quote": "NVS-03 carries an indigenously developed atomic clock alongside procured atomic clocks. These clocks provide highly precise time references for navigation signal generation."
+   },
+   {
+    "source": 1,
+    "quote": "NavIC covers the Indian landmass and a region extending approximately 1,500 km beyond India's geopolitical boundary."
    }
   ],
   "added": 1796342400,
@@ -409,7 +609,10 @@ const features=[
   "at": "",
   "picks": [
    0,
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "live": {
    "title": "ভারতের নিজস্ব জিপিএস আবার সচল।",
@@ -423,11 +626,55 @@ const features=[
    "lines": [
     {
      "t": "ইসরোর নতুন উপগ্রহ এনভিএস-০৩ ৩ ডিসেম্বর থেকে পরিষেবা দিতে শুরু করেছে।",
-     "b": []
+     "b": [
+      [
+       591,
+       693,
+       497,
+       33
+      ],
+      [
+       54,
+       744,
+       322,
+       33
+      ]
+     ]
     },
     {
      "t": "চারটি উপগ্রহের সাহায্যে অবস্থান নির্ণয়, দিকনির্দেশ ও সময় পরিষেবা আবার চালু হয়েছে।",
-     "b": []
+     "b": [
+      [
+       401,
+       744,
+       689,
+       32
+      ],
+      [
+       53,
+       795,
+       136,
+       30
+      ]
+     ]
+    },
+    {
+     "t": "৩০ অক্টোবর রাতে শ্রীহরিকোটা থেকে উপগ্রহটি উৎক্ষেপণ করা হয়।",
+     "photo": "launch.jpg",
+     "source": 1,
+     "credit": "Photo: ISRO"
+    },
+    {
+     "t": "সময় নির্ভুল রাখতে উপগ্রহে ভারতের তৈরি একটি পারমাণবিক ঘড়ি রয়েছে।",
+     "photo": "clock.jpg",
+     "source": 1,
+     "credit": ""
+    },
+    {
+     "t": "নাভিক গোটা ভারত এবং সীমানার বাইরে প্রায় ১,৫০০ কিলোমিটার পর্যন্ত পরিষেবা দেয়।",
+     "photo": "satellite.jpg",
+     "source": 1,
+     "credit": "NVS-03 before launch. Photo: ISRO"
     }
    ]
   }
@@ -441,7 +688,7 @@ const features=[
   "domain": "Space",
   "place": "NASA",
   "hook": "300 million stars. One picture.",
-  "text": "This is the heart of our Milky Way, seen by NASA's new Roman Space Telescope. It took under a day to capture, and it's a 10-gigapixel image.",
+  "text": "This is the heart of our Milky Way, seen by NASA's new Roman Space Telescope. It took under a day to capture, and it's a 10-gigapixel image. Zoom into that orange speck, and you find a sea of stars, with a monster black hole hidden in the middle. And here's the twist. The telescope's focus hadn't even been precisely tuned yet. Next, Roman will come back to the galaxy's centre, looking every 12 minutes, hunting for new planets.",
   "sources": [
    {
     "publisher": "NASA",
@@ -458,6 +705,18 @@ const features=[
    {
     "source": 0,
     "quote": "In under a day, we captured a 10-gigapixel image containing over 300 million stars"
+   },
+   {
+    "source": 0,
+    "quote": "Lurking unseen in the very center is a monster black hole."
+   },
+   {
+    "source": 0,
+    "quote": "collected before its focus was precisely tuned"
+   },
+   {
+    "source": 0,
+    "quote": "Roman will view slices of the center of our galaxy every 12 minutes"
    }
   ],
   "added": 1796601600,
@@ -465,7 +724,10 @@ const features=[
   "at": "",
   "picks": [
    0,
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "live": {
    "title": "300 million stars. One picture.",
@@ -483,7 +745,26 @@ const features=[
     },
     {
      "t": "It took under a day to capture, and it's a 10-gigapixel image.",
-     "b": []
+     "b": [],
+     "photo": "resolution.jpg"
+    },
+    {
+     "t": "Zoom into that orange speck, and you find a sea of stars, with a monster black hole hidden in the middle.",
+     "photo": "stars.webp",
+     "source": 0,
+     "credit": "Image: NASA, STScI, Caltech/IPAC"
+    },
+    {
+     "t": "And here's the twist. The telescope's focus hadn't even been precisely tuned yet.",
+     "photo": "focus.jpg",
+     "source": 0,
+     "credit": ""
+    },
+    {
+     "t": "Next, Roman will come back to the galaxy's centre, looking every 12 minutes, hunting for new planets.",
+     "photo": "stars.webp",
+     "source": 0,
+     "credit": "Image: NASA, STScI, Caltech/IPAC"
     }
    ]
   }
@@ -497,7 +778,7 @@ const features=[
   "domain": "Space",
   "place": "NASA",
   "hook": "30 करोड़ तारे। एक तस्वीर।",
-  "text": "यह हमारी आकाशगंगा का दिल है, जिसे NASA के नए रोमन स्पेस टेलीस्कोप ने देखा। इसे लेने में एक दिन से भी कम लगा, और यह 10 गीगापिक्सल की तस्वीर है।",
+  "text": "यह हमारी आकाशगंगा का दिल है, जिसे NASA के नए रोमन स्पेस टेलीस्कोप ने देखा। इसे लेने में एक दिन से भी कम लगा, और यह 10 गीगापिक्सल की तस्वीर है। उस नारंगी बिंदु को पास से देखें, तो तारों का समंदर दिखता है, जिसके बीच छिपा है एक विशाल ब्लैक होल। और असली बात यह है: तब तक टेलीस्कोप का फ़ोकस पूरी तरह सेट भी नहीं हुआ था। अब रोमन आकाशगंगा के केंद्र को हर 12 मिनट में देखेगा, नए ग्रहों की तलाश में।",
   "sources": [
    {
     "publisher": "NASA",
@@ -514,6 +795,18 @@ const features=[
    {
     "source": 0,
     "quote": "In under a day, we captured a 10-gigapixel image containing over 300 million stars"
+   },
+   {
+    "source": 0,
+    "quote": "Lurking unseen in the very center is a monster black hole."
+   },
+   {
+    "source": 0,
+    "quote": "collected before its focus was precisely tuned"
+   },
+   {
+    "source": 0,
+    "quote": "Roman will view slices of the center of our galaxy every 12 minutes"
    }
   ],
   "added": 1796601600,
@@ -521,7 +814,10 @@ const features=[
   "at": "",
   "picks": [
    0,
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "live": {
    "title": "30 करोड़ तारे। एक तस्वीर।",
@@ -539,7 +835,26 @@ const features=[
     },
     {
      "t": "इसे लेने में एक दिन से भी कम लगा, और यह 10 गीगापिक्सल की तस्वीर है।",
-     "b": []
+     "b": [],
+     "photo": "resolution.jpg"
+    },
+    {
+     "t": "उस नारंगी बिंदु को पास से देखें, तो तारों का समंदर दिखता है, जिसके बीच छिपा है एक विशाल ब्लैक होल।",
+     "photo": "stars.webp",
+     "source": 0,
+     "credit": "Image: NASA, STScI, Caltech/IPAC"
+    },
+    {
+     "t": "और असली बात यह है: तब तक टेलीस्कोप का फ़ोकस पूरी तरह सेट भी नहीं हुआ था।",
+     "photo": "focus.jpg",
+     "source": 0,
+     "credit": ""
+    },
+    {
+     "t": "अब रोमन आकाशगंगा के केंद्र को हर 12 मिनट में देखेगा, नए ग्रहों की तलाश में।",
+     "photo": "stars.webp",
+     "source": 0,
+     "credit": "Image: NASA, STScI, Caltech/IPAC"
     }
    ]
   }
@@ -553,7 +868,7 @@ const features=[
   "domain": "Space",
   "place": "NASA",
   "hook": "৩০ কোটি তারা। এক ছবি।",
-  "text": "নাসার রোমান স্পেস টেলিস্কোপে ধরা পড়েছে আমাদের আকাশগঙ্গার কেন্দ্র। এক দিনেরও কম সময়ে তোলা এই ছবির রেজোলিউশন ১০ গিগাপিক্সেল।",
+  "text": "নাসার রোমান স্পেস টেলিস্কোপে ধরা পড়েছে আমাদের আকাশগঙ্গার কেন্দ্র। এক দিনেরও কম সময়ে তোলা এই ছবির রেজোলিউশন ১০ গিগাপিক্সেল। ছবির কেন্দ্রে তারার মাঝে লুকিয়ে আছে একটি বিশাল ব্ল্যাক হোল। ছবিটি তোলার সময় টেলিস্কোপের ফোকাস তখনও পুরোপুরি ঠিক করা হয়নি। নতুন গ্রহের খোঁজে রোমান প্রতি ১২ মিনিটে ছায়াপথের কেন্দ্র পর্যবেক্ষণ করবে।",
   "sources": [
    {
     "publisher": "NASA",
@@ -570,6 +885,18 @@ const features=[
    {
     "source": 0,
     "quote": "In under a day, we captured a 10-gigapixel image containing over 300 million stars"
+   },
+   {
+    "source": 0,
+    "quote": "Lurking unseen in the very center is a monster black hole."
+   },
+   {
+    "source": 0,
+    "quote": "collected before its focus was precisely tuned"
+   },
+   {
+    "source": 0,
+    "quote": "Roman will view slices of the center of our galaxy every 12 minutes"
    }
   ],
   "added": 1796601600,
@@ -577,7 +904,10 @@ const features=[
   "at": "",
   "picks": [
    0,
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "live": {
    "title": "৩০ কোটি তারা। এক ছবি।",
@@ -595,7 +925,26 @@ const features=[
     },
     {
      "t": "এক দিনেরও কম সময়ে তোলা এই ছবির রেজোলিউশন ১০ গিগাপিক্সেল।",
-     "b": []
+     "b": [],
+     "photo": "resolution.jpg"
+    },
+    {
+     "t": "ছবির কেন্দ্রে তারার মাঝে লুকিয়ে আছে একটি বিশাল ব্ল্যাক হোল।",
+     "photo": "stars.webp",
+     "source": 0,
+     "credit": "Image: NASA, STScI, Caltech/IPAC"
+    },
+    {
+     "t": "ছবিটি তোলার সময় টেলিস্কোপের ফোকাস তখনও পুরোপুরি ঠিক করা হয়নি।",
+     "photo": "focus.jpg",
+     "source": 0,
+     "credit": ""
+    },
+    {
+     "t": "নতুন গ্রহের খোঁজে রোমান প্রতি ১২ মিনিটে ছায়াপথের কেন্দ্র পর্যবেক্ষণ করবে।",
+     "photo": "stars.webp",
+     "source": 0,
+     "credit": "Image: NASA, STScI, Caltech/IPAC"
     }
    ]
   }
@@ -690,17 +1039,17 @@ document.addEventListener('click',async e=>{const t=e.target,b=t.closest('button
  if(b.classList.contains('proof'))proof(s);
  if(b.classList.contains('share')){const l=location.href.split('#')[0]+'#'+s.id;try{if(navigator.share)await navigator.share({title:s.hook,url:l});else{await navigator.clipboard.writeText(l);const m=b.querySelector('em');m.textContent=tr('Link copied');setTimeout(()=>m.textContent=tr('Share'),1800)}}catch{}}});
 addEventListener('keydown',e=>{if(sheet.open||view=='front')return;if(e.key=='Escape')return home();const d={ArrowDown:1,ArrowUp:-1,j:1,k:-1}[e.key];if(d&&cur){e.preventDefault();(d>0?cur.nextElementSibling:cur.previousElementSibling)?.scrollIntoView({behavior:'smooth'})}if(e.key=='m')setMute(!muted)});
-let busy=false,again=0,agent=null,asked=new Set(),made=(()=>{try{return JSON.parse(mem.get('made')||'{}')}catch{return{}}})();
-const quick=w=>{const k=new Set(w.title.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]);return w.lines.map((l,i)=>[i,(l.t.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(x=>k.has(x)).length-i*.3]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).sort((a,b)=>a-b)};
+let busy=false,again=0,agent=null,asked=new Set(),made=(()=>{try{return JSON.parse(mem.get('made-v2')||'{}')}catch{return{}}})();
+const quick=w=>{const k=new Set(w.title.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]);return w.lines.map((l,i)=>[i,(l.t.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(x=>k.has(x)).length-i*.3]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]).sort((a,b)=>a-b)};
 function short(w,at){const m=made[w.id],p=(m?.p||quick(w)).filter(i=>w.lines[i]),L=w.outlet?w.lines:p.map(i=>w.lines[i]);return{id:w.id,lang:w.lang,group:w.group,domain:w.domain,hook:w.title,text:L.map(l=>l.t).join(' ')||w.title,added:w.added,picks:p,also:m?.a,live:w,at,place:w.publisher,
- sources:[{publisher:w.publisher,title:w.title,url:w.url,outlet:w.outlet,date:new Date(w.published*1e3).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}],proof:(L.length?L:[{t:w.title}]).map(l=>({source:0,quote:l.t}))}}
+ sources:[{publisher:w.publisher,title:w.title,url:w.url,outlet:w.outlet,date:w.published?new Date(w.published*1e3).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}],proof:(L.length?L:[{t:w.title}]).map(l=>({source:0,quote:l.t}))}}
 const c=navigator.connection,thrifty=()=>c&&(c.saveData||/2g/.test(c.effectiveType)||c.type=='cellular');
 const smart=()=>mem.get('agent')!='off'&&(mem.get('agent')=='on'||!thrifty());
 // All new posts go to the agent together. The shorts play at once with a simple pick, and get the better one as soon as it is ready.
 function think(){if(!smart()||typeof Worker=='undefined')return;const todo=all.filter(s=>s.live&&!s.archive&&s.lang=='en'&&!made[s.id]&&!asked.has(s.id));if(!todo.length)return;todo.forEach(s=>asked.add(s.id));
  if(!agent){try{agent=new Worker('agent.js',{type:'module'})}catch{return}agent.onmessage=({data:d})=>{if(d.error){state='error';console.warn('agent:',d.error);asked.clear();agent.terminate();agent=null;return}if(d.ready){state='ready';mem.set('agent-kept',1)}
    if(d.id){made[d.id]={p:d.picks,a:[...new Set(d.also.map(i=>all.find(x=>x.id==i)?.live.publisher).filter(Boolean))]};const s=all.find(x=>x.id==d.id);if(s){const n=short(s.live,s.at);const same=String(n.picks)==String(s.picks);Object.assign(s,n);const e=document.getElementById(s.id);if(e&&e!=cur){const f=e.querySelector('nis-film');f&&f.connectedCallback();if(!same)e.querySelector('.cap').firstChild.textContent=cut(s.text)}}}
-   if(d.done){const live=new Set(all.map(s=>s.id));for(const k in made)if(!live.has(k))delete made[k];mem.set('made',JSON.stringify(made))}};agent.onerror=()=>{state='error';agent=null}}
+   if(d.done){const live=new Set(all.map(s=>s.id));for(const k in made)if(!live.has(k))delete made[k];mem.set('made-v2',JSON.stringify(made))}};agent.onerror=()=>{state='error';agent=null}}
  state='working';agent.postMessage(todo.map(s=>({id:s.id,title:s.hook,publisher:s.live.publisher,lines:s.live.outlet?[]:s.live.lines.map(l=>l.t)})))}
 let state='';const cut=t=>t.length>66?t.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':t+' ';
 async function wire(){try{const r=await fetch(LIVE+'wire.json?'+Math.floor(Date.now()/6e4),{cache:'no-store'});return r.ok?(await r.json()).items.map(w=>short(w,LIVE)):[]}catch{return[]}}

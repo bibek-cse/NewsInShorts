@@ -12,7 +12,7 @@ Return JSON only:
 Write for a curious person with no technical background: explain what a thing is rather than giving its model name.
 hook: one eye-catching line, at most 9 words, concrete and true. Name the subject and lead with a surprising verified change. Preserve uncertainty. No clickbait, no question, no exclamation mark.
 hook_lines: the same words split into 2 or 3 short lines for the screen.
-beats: 4 or 5 items, each one spoken sentence of 10 to 18 words, plain conversational %(language)s. Answer the question raised by the headline immediately. First say what happened and when, then the detail that matters, then why it matters or what is next.
+beats: aim for 5 or 6 distinct facts when supported, use fewer if necessary, each one spoken sentence of 10 to 18 words, plain conversational %(language)s. Answer the question raised by the headline immediately. First say what happened and when, then the detail that matters, then why it matters or what is next.
 cite: the number in square brackets of the ONE source line that on its own proves everything the sentence says, including any number, date and whether it has happened or is planned. Pick the line first, then write the sentence from that line only. Every sentence must add a new fact, never repeat one. Use each line once.
 The first sentence must name who or what the story is about: never start it with It, They, This or These.
 text: say it in your own words, do not repeat the line. Keep every number, name and date exactly as the source gives it, and keep qualifiers such as "about", "up to", "plans to". Attribute claims that are opinions.
@@ -36,7 +36,7 @@ Return JSON only:
 
 hook: one line of at most 9 words that creates wonder about the subject, using a concrete true fact. No question, no exclamation mark, no "imagine".
 hook_lines: the same words split into 2 or 3 short lines for the screen.
-beats: 4 or 5 items, each one spoken sentence of 10 to 18 words. Name the subject and where it is, then build from fact to fact, and put the most surprising one third. End on something that stays with the viewer.
+beats: aim for 5 or 6 distinct facts when supported, use fewer if necessary, each one spoken sentence of 10 to 18 words. Name the subject and where it is, then build from fact to fact, and put the most surprising one third. End on something that stays with the viewer.
 cite: the number in square brackets of the ONE source line that on its own proves everything the sentence says. Pick the line first, then write the sentence from that line only. Every sentence must add a new fact, never repeat one. Use each line once.
 text: your own words in plain %(language)s. Keep numbers and names exactly. No adjectives the source does not support. Write numbers as digits.
 
@@ -50,7 +50,7 @@ Return JSON only:
 
 hook: one neutral, concrete line of at most 9 words saying what happened. No question, no exclamation mark.
 hook_lines: the same words split into 2 or 3 short lines for the screen.
-beats: 4 or 5 items, each one spoken sentence of 10 to 20 words. Start with one sentence on what a news channel reports, naming it. Then at least 2 sentences on what the OFFICIAL source says, naming it. End with what is confirmed or what comes next.
+beats: aim for 5 or 6 distinct facts when supported, use fewer if necessary, each one spoken sentence of 10 to 20 words. Start with one sentence on what a news channel reports, naming it. Then at least 2 sentences on what the OFFICIAL source says, naming it. End with what is confirmed or what comes next.
 cite: the number in square brackets of the ONE source line that on its own proves everything the sentence says. Pick the line first, then write the sentence from that line only. Every sentence must add a new fact, never repeat one.
 text: your own words in plain %(language)s, with numbers as digits.
 differences: only where a NEWS text and an OFFICIAL text give a different number or date for exactly the same thing: {"about": "...", "news": "1.4", "official": "0.7"}, using line numbers. Leave the list empty if there is none or you are unsure.
@@ -66,7 +66,7 @@ Return JSON only:
 
 hook: one neutral, concrete line of at most 9 words saying what happened. No question, no exclamation mark.
 hook_lines: the same words split into 2 or 3 short lines for the screen.
-beats: 4 or 5 items, each one spoken sentence of 10 to 18 words, in plain %(language)s. Use ONLY facts that at least two different channels state. Leave out anything just one channel says. Name the place and day in the first sentence.
+beats: aim for 5 or 6 distinct facts when supported, use fewer if necessary, each one spoken sentence of 10 to 18 words, in plain %(language)s. Use ONLY facts that at least two different channels state. Leave out anything just one channel says. Name the place and day in the first sentence.
 cite and also: the numbers in square brackets of two lines from two DIFFERENT sources. Each line must prove the sentence on its own.
 Write numbers as digits.
 
@@ -309,6 +309,14 @@ def write(sources, lang="en", ask=llm, kind="tech", name=None):
     lines = [lines_of(s["text"][:room]) for s in sources]
     blocks = "\n\n".join(f"SOURCE {i}{(' NEWS' if s.get('outlet') else ' OFFICIAL') if kind == 'news' else ''}: {s['publisher']}, {s['date']}. Page title: {s['title']}\n" + "\n".join(f"[{i}.{k}] {x}" for k, x in enumerate(lines[i])) for i, s in enumerate(sources))
     prompt = {"news": NEWS, "explore": EXPLORE, "cross": CROSS}.get(kind, PROMPT) % dict(language={"en": "English", "hi": "Hindi in Devanagari script; keep each quote in the source's own language"}.get(lang, lang), sources=blocks)
+    prompt += """
+Write a concise documentary sequence. Keep the spoken body under 85 words.
+Every sentence must add new information supported by its own cited line.
+Look for a specific place or time, a mechanism explained in everyday language,
+a measurement with its unit and baseline, and who experiences the consequence.
+Include a meaningful limitation or next step only if explicitly stated.
+Distinguish a forecast from an observation. Never invent causes, comparisons,
+implications or reactions. Skip missing context instead of padding the story."""
     note, why = "", ""
     for attempt in range(3):
         try:

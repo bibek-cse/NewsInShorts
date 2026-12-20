@@ -4,7 +4,7 @@ const CDN = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1', MODE
 let model;
 const ready = () => model ||= import(CDN).then(t => { t.env.allowLocalModels = false; return t.pipeline('feature-extraction', MODEL, {dtype: 'q8', device: 'wasm'}); });
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0), words = t => t.split(/\s+/).length;
-export function choose(title, lines, texts, n = 3) {      // close to the headline, but different from each other
+export function choose(title, lines, texts, n = 5) {      // close to the headline, but different from each other
   const left = lines.map((v, i) => i), out = [];
   while (left.length && out.length < n) {
     const score = i => .7 * dot(title, lines[i]) - .45 * Math.max(0, ...out.map(j => dot(lines[i], lines[j]))) + (i < 2 ? .08 : 0) - Math.max(0, words(texts[i]) - 22) * .012 + (/\d/.test(texts[i]) ? .04 : 0);

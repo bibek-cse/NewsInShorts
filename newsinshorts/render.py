@@ -1,5 +1,5 @@
 """Vertical documentary renderer: real page captures, a highlighter, slow camera, captions."""
-import json, re, subprocess, textwrap
+import json, re, subprocess
 from functools import lru_cache
 from pathlib import Path
 import cv2
@@ -12,7 +12,7 @@ W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
 TINT = {"Space": (38, 62, 128), "AI": (104, 52, 122), "Science": (20, 104, 104), "Economy": (30, 104, 62), "India": (132, 72, 24),
         "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122), "Shop": (128, 44, 84), "World": (96, 34, 40), "Technology": (24, 84, 140), "Defence": (62, 78, 44)}
-GAP, XF, END = 0.38, 9, 2.6       # pause between beats, crossfade frames, source card seconds
+GAP, XF, END = 0.38, 9, 4.0       # pause between beats, crossfade frames, source card seconds
 CAP_Y = 1330                       # caption centre: clear of the Shorts buttons and title
 
 
@@ -176,15 +176,6 @@ class PageShot:
         return f
 
 
-@lru_cache(8)
-def hook_shade(top, k):
-    """Darken behind the headline so it reads on bright pictures too."""
-    y = np.arange(H, dtype=np.float32)
-    v = 1 - k * np.clip((y - top + 220) / 320, 0, 1)
-    col = np.repeat((v * 255).astype(np.uint8)[:, None], W, 1)
-    return cv2.merge([col] * 3)
-
-
 class Montage:
     """Several pictures inside one sentence, cut on an even beat. Keeps Explore shorts moving."""
     def __init__(s, root, d):
@@ -319,10 +310,6 @@ def number_layer(txt, size):
     return text_layer(lambda dr: dr.text((W / 2, 40), txt, font=font("head", size), fill=PAPER + (255,), anchor="ma"), W, int(size * 1.35) + 80)
 
 
-HI = {"Reported": "रिपोर्ट", "Official": "आधिकारिक", "Read the originals": "मूल स्रोत पढ़ें", "Space": "अंतरिक्ष", "Science": "विज्ञान", "Technology": "टेक्नोलॉजी", "Defence": "रक्षा", "Cybersecurity": "साइबर सुरक्षा",
-      "World": "दुनिया", "India": "भारत", "Economy": "अर्थव्यवस्था", "Health": "स्वास्थ्य", "AD": "विज्ञापन", "Shop": "शॉप"}
-
-
 def text_layer(draw_fn, w, h, shadow=True):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw_fn(ImageDraw.Draw(im))
@@ -353,46 +340,52 @@ def chunk(words, max_words=5, max_chars=27):
     return out
 
 
-@lru_cache(512)
-def caption_layer(texts, active, lang):
-    f = font("cap", 72, lang)
-    lines, cur = [], []
-    sp = f.getlength(" ")
-    for i, w in enumerate(texts):
-        if cur and sum(f.getlength(texts[j]) + sp for j in cur) + f.getlength(w) > 860:
-            lines.append(cur); cur = []
-        cur.append(i)
-    lines.append(cur)
-    if len(lines) == 2:                      # balance, so no word is left alone
-        n = len(texts)
-        wd = lambda a, b: sum(f.getlength(t) + sp for t in texts[a:b])
-        k = min(range(1, n), key=lambda k: max(wd(0, k), wd(k, n)))
-        lines = [list(range(k)), list(range(k, n))]
-    lh = 88
-
-    def d(dr):
-        for li, idx in enumerate(lines):
-            x = (W - sum(f.getlength(texts[j]) for j in idx) - sp * (len(idx) - 1)) / 2
-            for j in idx:
-                dr.text((x, 30 + li * lh), texts[j], font=f, fill=(MARK if j == active else PAPER) + (255,))
-                x += f.getlength(texts[j]) + sp
-    return text_layer(d, W, 60 + lh * len(lines) + 20)
+RED = (245, 52, 52)
 
 
-@lru_cache(64)
-def stamp_layer(domain, publisher, date, fill=MARK, lang="en"):
-    def d(dr):
-        word = HI.get(domain, domain) if lang == "hi" else domain
-        f1, f2 = font("label", 33, lang if word != domain else "en"), font("text", 33)
-        x = 64
-        w = dr.textlength(word.upper(), f1)
-        dr.rectangle((x, 12, x + w + 32, 64), fill=fill + (255,))
-        dr.text((x + 16, 19), word.upper(), font=f1, fill=INK + (255,))
-        x += w + 54
-        dr.text((x, 19), publisher, font=font("label", 33), fill=PAPER + (255,))
-        x += dr.textlength(publisher, font("label", 33)) + 18
-        dr.text((x, 19), date, font=f2, fill=PAPER + (205,))
-    return text_layer(d, W, 84)
+def fit_copy(text, kind, lang, width, max_lines, size):
+    """Wrap complete words using shaped glyph widths, including Indic scripts."""
+    for pt in range(size, 14, -2):
+        face = font(kind, pt, lang)
+        lines = []
+        for word in text.split():
+            if lines and face.getlength(lines[-1] + " " + word) <= width:
+                lines[-1] += " " + word
+            else:
+                lines.append(word)
+        if len(lines) <= max_lines and all(face.getlength(line) <= width for line in lines):
+            return face, lines
+    return face, lines
+
+
+@lru_cache(40)
+def caption_layer(text, lang):
+    face, lines = fit_copy(text, "cap", lang, 766, 2, 64)
+    step = int(face.size * 1.42)
+    h = step * len(lines) + 48
+
+    def draw(dr):
+        dr.rectangle((48, 0, 898, h), fill=INK + (234,))
+        dr.rectangle((48, 0, 57, h), fill=RED)
+        for j, line in enumerate(lines):
+            dr.text((88, 24 + step * j), line, font=face, fill=PAPER, anchor="lt")
+    return text_layer(draw, W, h, shadow=False)
+
+
+def source_strip(story, beat, index):
+    src = story["sources"][beat["evidence"]["source"]]
+    role = "AD" if story.get("paid") else "Reported" if src.get("outlet") else story["domain"]
+    source = "   /   ".join(filter(None, [src["publisher"], src.get("date")]))
+    face, lines = fit_copy(source, "label", "en", 808, 1, 34)
+
+    def draw(dr):
+        dr.rectangle((48, 0, 898, 128), fill=INK + (228,))
+        dr.rectangle((48, 0, 57, 128), fill=RED)
+        dr.text((80, 16), "NEWS IN SHORTS", font=font("cap", 31), fill=PAPER)
+        dr.text((870, 16), f"{role.upper()}    {index+1:02}/{len(story['beats']):02}",
+                font=font("label", 30), fill=PAPER, anchor="ra")
+        dr.text((80, 70), " ".join(lines), font=face, fill=(212, 218, 226))
+    return text_layer(draw, W, 128, shadow=False)
 
 
 @lru_cache(64)
@@ -401,33 +394,30 @@ def credit_layer(text):
     return text_layer(lambda dr: dr.text((W / 2, 10), text, font=f, fill=PAPER + (200,), anchor="ma"), W, 60)
 
 
-@lru_cache(32)
-def head_layer(line, size, mark, lang, face="head"):
-    f = font(face, size, lang)
-    return text_layer(lambda dr: dr.text((64, 30), line, font=f, fill=(MARK if mark else PAPER) + (255,)), W, int(size * 1.5) + 50)
-
-
-def head_size(lines, lang, face="head"):
-    for size in range(210, 90, -4):
-        if max(font(face, size, lang).getlength(l) for l in lines) <= W - 150:
-            return size
-    return 90
-
-
 def end_layer(story):
-    def d(dr):
-        y = 560
-        hi = story.get("lang") == "hi"
-        dr.text((64, y), {"hi": HI["Read the originals"], "bn": "মূল সূত্র দেখুন"}.get(story.get("lang"), "Read the originals"), font=font("head", 84 if hi else 96, story.get("lang", "en")), fill=PAPER + (255,))
-        y += 170
-        for s in story["sources"]:
-            dr.text((64, y), s["publisher"], font=font("label", 46), fill=MARK + (255,))
-            y += 62
-            for l in textwrap.wrap(s["title"], 42)[:2]:
-                dr.text((64, y), l, font=font("text", 40), fill=PAPER + (255,)); y += 52
-            dr.text((64, y + 2), "  ·  ".join(x for x in (s["url"].split("/")[2].removeprefix("www."), s["date"]) if x), font=font("text", 33), fill=PAPER + (190,))
-            y += 92
-    return text_layer(d, W, H, shadow=False)
+    def draw(dr):
+        lang = story.get("lang", "en")
+        title = {"hi": "मूल स्रोत", "bn": "মূল সূত্র"}.get(lang, "Sources")
+        dr.rectangle((0, 0, W, H), fill=INK + (175,))
+        dr.rectangle((64, 260, 76, 320), fill=RED)
+        dr.text((96, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
+        dr.text((64, 380), title, font=font("cap", 98, lang), fill=PAPER)
+        cited = list(dict.fromkeys(b["evidence"]["source"] for b in story["beats"]))
+        order = cited + [i for i in range(len(story["sources"])) if i not in cited]
+        for j, idx in enumerate(order[:4]):
+            src = story["sources"][idx]
+            y = 560 + j * 236
+            dr.line((64, y, 895, y), fill=(129, 134, 145), width=2)
+            label = "   /   ".join(filter(None, [src["publisher"], src.get("date")]))
+            f, _ = fit_copy(label, "label", "en", 830, 1, 36)
+            dr.text((64, y + 18), label, font=f, fill=(255, 141, 130))
+            title = src["title"]
+            f, lines = fit_copy(title, "text", "en", 822, 2, 41)
+            for k, line in enumerate(lines):
+                dr.text((64, y + 71 + k * 49), line, font=f, fill=PAPER)
+            host = src["url"].split("/")[2].removeprefix("www.")
+            dr.text((64, y + 175), host, font=font("text", 30), fill=(195, 201, 214))
+    return text_layer(draw, W, H, shadow=False)
 
 
 def plan(story):
@@ -449,24 +439,28 @@ def plan(story):
     return np.concatenate(audio), cuts, t + END
 
 
-def headline_cover(story, scene):
-    """Keep the original image visible and the headline inside mobile controls."""
-    canvas = Image.new("RGB", (W, H), "#f7f9fc")
-    dr = ImageDraw.Draw(canvas)
+def title_layers(story):
+    """The poster and first shot share a full-bleed editorial title."""
     lang = story.get("lang", "en")
-    canvas.paste(Image.open(FONTS.parent.parent / "icon.png").convert("RGB").resize((100, 100)), (68, 200))
-    dr.text((194, 210), "NEWS IN SHORTS", font=font("head", 58), fill="#11203b")
-    dr.text((890, 224), lang.upper(), font=font("label", 42), fill="#cc2118")
-    canvas.paste(Image.fromarray(scene[490:1110, :, ::-1]), (0, 354))
-    dr.rectangle((0, 974, W, 990), fill="#d50e03")
-    lines = story["hook_lines"]
-    size = min(120, int(490 / len(lines) / 1.45))
-    while size > 12 and max(font("head", size, lang).getlength(l) for l in lines) > 858:
-        size -= 2
-    for i, line in enumerate(lines):
-        dr.text((68, 1045 + i * int(size * 1.45)), line, font=font("head", size, lang), fill="#11203b")
-    dr.text((68, 1560), "@ainewsinshorts", font=font("label", 42), fill="#bb2118")
-    return cv2.cvtColor(np.asarray(canvas), cv2.COLOR_RGB2BGR)
+    face, lines = fit_copy(story["hook"], "cap", lang, 820, 4, 124)
+    canvas = Image.new("RGBA", (W,H))
+    ramp = np.interp(np.arange(H), [0, 570, 1010, 1410, H], [70, 0, 170, 245, 255])
+    mask = np.repeat((255 - ramp).astype("uint8")[:, None], W, axis=1)
+    dr = ImageDraw.Draw(canvas)
+    step = int(face.size * (1.16 if lang == "en" else 1.45))
+    y = 1400 - step * len(lines)
+    dr.rectangle((66, y - 52, 210, y - 41), fill=RED)
+    for j, line in enumerate(lines):
+        dr.text((64, y + j * step), line, font=face, fill=PAPER, anchor="lt")
+    return cv2.merge([mask] * 3), np.asarray(canvas)[y-60:1440], y-60
+
+
+def headline_cover(story, scene, layers=None):
+    mask, ink, y = layers or title_layers(story)
+    f = cv2.multiply(scene, mask, scale=1 / 255)
+    blend(f, ink, 0, y)
+    blend(f, source_strip(story, story["beats"][0], 0), 0, 144)
+    return f
 
 
 class Film:
@@ -484,8 +478,10 @@ class Film:
             s.audio, s.cuts, s.total = plan(story)
         s.kind = story.get("template", "tech")
         s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang)) for b in story["beats"]]
-        s.cover = headline_cover(story, s.shots[0].frame(.1, story["beats"][0]["_dur"]))
-        s.chunks = [chunk(b["_words"]) for b in story["beats"]]
+        s.title = title_layers(story)
+        s.cover = headline_cover(story, s.shots[0].frame(.1, story["beats"][0]["_dur"]), s.title)
+        s.strips = [source_strip(story, b, i) for i, b in enumerate(story["beats"])]
+        s.chunks = [chunk(b["_words"], max_words=8, max_chars=42) for b in story["beats"]]
         last = s.shots[-1]
         s.endbg = cv2.convertScaleAbs(cv2.GaussianBlur(cv2.resize(last.frame(.1, 1), (W // 4, H // 4)), (0, 0), 12), alpha=.35)
         s.endbg = cv2.resize(s.endbg, (W, H), interpolation=cv2.INTER_CUBIC)
@@ -496,13 +492,14 @@ class Film:
             f = s.endbg.copy()
             blend(f, s.end, 0, int(30 * (1 - out_expo(min(1, (t - s.cuts[-1]) / .7)))), ease((t - s.cuts[-1]) / .35))
             return f
+        if i == 0:
+            shot = s.shots[0].frame(t, s.story["beats"][0]["_dur"] + XF / FPS)
+            return headline_cover(s.story, shot, s.title)
         b = s.story["beats"][i]
         return s.shots[i].frame(max(0, t - b["_start"]), b["_dur"] + XF / FPS)
 
     def frame(s, n):
         t = n / FPS
-        if t < min(.85, s.cuts[0] * .4):
-            return s.cover
         i = sum(t >= c for c in s.cuts)
         f = s.scene(i, t)
         if i and t - s.cuts[i - 1] < XF / FPS:
@@ -513,41 +510,23 @@ class Film:
         return cv2.addWeighted(f, 1, shades()[1][n // 2 % 6], .05, -6.4)
 
     def overlay(s, f, i, t):
-        b, st = s.story["beats"][i], s.story
-        src = st["sources"][b["evidence"]["source"]]
-        if s.kind == "explore":
-            tag = stamp_layer(st.get("place", st["domain"]), src["publisher"], "", PAPER)
-        elif s.kind == "shop":
-            tag = stamp_layer("AD" if st.get("paid") else "Shop", st["place"], "", MARK, s.lang)
-        elif s.kind == "news":
-            tag = stamp_layer("Reported", src["publisher"], src["date"], PAPER, s.lang) if src.get("outlet") else stamp_layer("Official", src["publisher"], src["date"], MARK, s.lang)
-        else:
-            tag = stamp_layer(st["domain"], src["publisher"], src["date"], MARK, s.lang)
-        blend(f, tag, 0, 150)
-        if i == 0:
-            face = "serif" if s.kind == "explore" and s.lang == "en" else "head"
-            lines = [l.upper() if s.lang == "en" and face == "head" else l for l in st["hook_lines"]]
-            size = min(head_size(lines, s.lang, face), 190 if face == "serif" else 210)
-            lh = int(size * (1.22 if s.lang == "en" else 1.5))
-            y = 1400 - lh * len(lines)
-            k = 0
-            if not hasattr(s, "_hk"):
-                lum = float(f[max(0, y):1400, 64:W - 64].mean())
-                s._hk = round(.15 + .5 * min(1, max(0, (lum - 45) / 70)), 2)     # brighter picture, deeper shade
-            f[:] = cv2.multiply(f, hook_shade(y - 40, s._hk), scale=1 / 255)
-            for j, l in enumerate(lines):
-                at = b["_words"][min(k, len(b["_words"]) - 1)][1]
-                k += len(l.split())
-                p = out_expo(min(1, max(0, (t - at + .08) / .55)))
-                if p > 0:
-                    blend(f, head_layer(l, size, j == len(lines) - 1 and face == "head", s.lang, face), 0, int(y + j * lh + 70 * (1 - p)), p)
-        else:
-            for c in s.chunks[i]:
-                nxt = min([d[0][1] for d in s.chunks[i] if d[0][1] > c[0][1]], default=b["_start"] + b["_dur"] - .05)
-                if c[0][1] <= t < nxt:
-                    act = max([j for j, w in enumerate(c) if w[1] <= t], default=0) if s.kind != "explore" else -1     # calmer captions
-                    L = caption_layer(tuple(w[0] for w in c), act, s.lang)
-                    blend(f, L, 0, CAP_Y - L.shape[0] // 2, min(1, (t - c[0][1]) / .08 + .35))
+        b = s.story["beats"][i]
+        if i:
+            blend(f, s.strips[i], 0, 144)
+        count = len(s.shots)
+        progress = min(1, max(0, (t - b["_start"]) / b["_dur"]))
+        for j in range(count):
+            x = 48 + 850 * j // count
+            right = 48 + 850 * (j + 1) // count - 5
+            cv2.rectangle(f, (x, 272), (right, 278), (82, 81, 80), -1)
+            if j <= i:
+                edge = right if j < i else x + round((right - x) * progress)
+                cv2.rectangle(f, (x, 272), (edge, 278), RED[::-1], -1)
+        if i:
+            for c in reversed(s.chunks[i]):
+                if t >= c[0][1]:
+                    layer = caption_layer(" ".join(w[0] for w in c), s.lang)
+                    blend(f, layer, 0, CAP_Y - layer.shape[0] // 2)
                     break
         credit = s.shots[i].credit(t - b["_start"], b["_dur"] + XF / FPS) if b["shot"]["type"] == "montage" else b["shot"].get("credit")
         if credit:
