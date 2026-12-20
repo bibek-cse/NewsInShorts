@@ -1,28 +1,28 @@
 # Subjects for the Explore group. One is used per edition and none repeats until it leaves the site's memory.
-# page: where the facts come from (UNESCO or Wikipedia)   photos: what to search for on Wikimedia Commons
-- {domain: Places, name: "Hampi", page: "https://whc.unesco.org/en/list/241", photos: "Hampi Karnataka"}
-- {domain: Places, name: "Ellora Caves", page: "https://whc.unesco.org/en/list/243", photos: "Ellora Caves Kailasa temple"}
-- {domain: Places, name: "Petra", page: "https://whc.unesco.org/en/list/326", photos: "Petra Jordan Treasury"}
-- {domain: Places, name: "Machu Picchu", page: "https://whc.unesco.org/en/list/274", photos: "Machu Picchu Peru"}
-- {domain: Places, name: "Angkor", page: "https://whc.unesco.org/en/list/668", photos: "Angkor Wat temple"}
-- {domain: Places, name: "Konark Sun Temple", page: "https://whc.unesco.org/en/list/246", photos: "Konark Sun Temple"}
-- {domain: Places, name: "Taj Mahal", page: "https://whc.unesco.org/en/list/252", photos: "Taj Mahal Agra"}
-- {domain: Places, name: "Cappadocia", page: "https://whc.unesco.org/en/list/357", photos: "Cappadocia Goreme"}
-- {domain: Places, name: "Ajanta Caves", page: "https://whc.unesco.org/en/list/242", photos: "Ajanta Caves"}
+# page: where the facts come from (UNESCO or Wikipedia)   more: a second page for detail   photos: what to search for on Wikimedia Commons
+- {domain: Places, name: "Hampi", page: "https://whc.unesco.org/en/list/241", more: "https://en.wikipedia.org/wiki/Hampi", photos: "Hampi Karnataka"}
+- {domain: Places, name: "Ellora Caves", page: "https://whc.unesco.org/en/list/243", more: "https://en.wikipedia.org/wiki/Ellora_Caves", photos: "Ellora Caves Kailasa temple"}
+- {domain: Places, name: "Petra", page: "https://whc.unesco.org/en/list/326", more: "https://en.wikipedia.org/wiki/Petra", photos: "Petra Jordan Treasury"}
+- {domain: Places, name: "Machu Picchu", page: "https://whc.unesco.org/en/list/274", more: "https://en.wikipedia.org/wiki/Machu_Picchu", photos: "Machu Picchu Peru"}
+- {domain: Places, name: "Angkor", page: "https://whc.unesco.org/en/list/668", more: "https://en.wikipedia.org/wiki/Angkor_Wat", photos: "Angkor Wat temple"}
+- {domain: Places, name: "Konark Sun Temple", page: "https://whc.unesco.org/en/list/246", more: "https://en.wikipedia.org/wiki/Konark_Sun_Temple", photos: "Konark Sun Temple"}
+- {domain: Places, name: "Taj Mahal", page: "https://whc.unesco.org/en/list/252", more: "https://en.wikipedia.org/wiki/Taj_Mahal", photos: "Taj Mahal Agra"}
+- {domain: Places, name: "Cappadocia", page: "https://whc.unesco.org/en/list/357", more: "https://en.wikipedia.org/wiki/Cappadocia", photos: "Cappadocia Goreme"}
+- {domain: Places, name: "Ajanta Caves", page: "https://whc.unesco.org/en/list/242", more: "https://en.wikipedia.org/wiki/Ajanta_Caves", photos: "Ajanta Caves"}
 - {domain: Places, name: "Majuli", page: "https://en.wikipedia.org/wiki/Majuli", photos: "Majuli Assam"}
 - {domain: Places, name: "Varanasi", page: "https://en.wikipedia.org/wiki/Varanasi", photos: "Varanasi ghats"}
-- {domain: Places, name: "Rani ki Vav", page: "https://whc.unesco.org/en/list/922", photos: "Rani ki vav Patan"}
-- {domain: Places, name: "Borobudur", page: "https://whc.unesco.org/en/list/592", photos: "Borobudur temple"}
-- {domain: Places, name: "Venice", page: "https://whc.unesco.org/en/list/394", photos: "Venice Grand Canal"}
-- {domain: Nature, name: "Sundarbans", page: "https://whc.unesco.org/en/list/452", photos: "Sundarbans mangrove"}
-- {domain: Nature, name: "Kaziranga", page: "https://whc.unesco.org/en/list/337", photos: "Kaziranga rhinoceros"}
-- {domain: Nature, name: "Valley of Flowers", page: "https://whc.unesco.org/en/list/335", photos: "Valley of Flowers National Park"}
-- {domain: Nature, name: "Western Ghats", page: "https://whc.unesco.org/en/list/1342", photos: "Western Ghats landscape"}
-- {domain: Nature, name: "Galápagos", page: "https://whc.unesco.org/en/list/1", photos: "Galapagos islands wildlife"}
-- {domain: Nature, name: "Great Barrier Reef", page: "https://whc.unesco.org/en/list/154", photos: "Great Barrier Reef"}
-- {domain: Nature, name: "Ha Long Bay", page: "https://whc.unesco.org/en/list/672", photos: "Ha Long Bay"}
+- {domain: Places, name: "Rani ki Vav", page: "https://whc.unesco.org/en/list/922", more: "https://en.wikipedia.org/wiki/Rani_ki_Vav", photos: "Rani ki vav Patan"}
+- {domain: Places, name: "Borobudur", page: "https://whc.unesco.org/en/list/592", more: "https://en.wikipedia.org/wiki/Borobudur", photos: "Borobudur temple"}
+- {domain: Places, name: "Venice", page: "https://whc.unesco.org/en/list/394", more: "https://en.wikipedia.org/wiki/Venice", photos: "Venice Grand Canal"}
+- {domain: Nature, name: "Sundarbans", page: "https://whc.unesco.org/en/list/452", more: "https://en.wikipedia.org/wiki/Sundarbans", photos: "Sundarbans mangrove"}
+- {domain: Nature, name: "Kaziranga", page: "https://whc.unesco.org/en/list/337", more: "https://en.wikipedia.org/wiki/Kaziranga_National_Park", photos: "Kaziranga rhinoceros"}
+- {domain: Nature, name: "Valley of Flowers", page: "https://whc.unesco.org/en/list/335", more: "https://en.wikipedia.org/wiki/Valley_of_Flowers_National_Park", photos: "Valley of Flowers National Park"}
+- {domain: Nature, name: "Western Ghats", page: "https://whc.unesco.org/en/list/1342", more: "https://en.wikipedia.org/wiki/Western_Ghats", photos: "Western Ghats landscape"}
+- {domain: Nature, name: "Galápagos", page: "https://whc.unesco.org/en/list/1", more: "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands", photos: "Galapagos islands wildlife"}
+- {domain: Nature, name: "Great Barrier Reef", page: "https://whc.unesco.org/en/list/154", more: "https://en.wikipedia.org/wiki/Great_Barrier_Reef", photos: "Great Barrier Reef"}
+- {domain: Nature, name: "Ha Long Bay", page: "https://whc.unesco.org/en/list/672", more: "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay", photos: "Ha Long Bay"}
 - {domain: Nature, name: "Living root bridge", page: "https://en.wikipedia.org/wiki/Living_root_bridge", photos: "Living root bridge Meghalaya"}
-- {domain: Nature, name: "Serengeti", page: "https://whc.unesco.org/en/list/156", photos: "Serengeti wildebeest"}
+- {domain: Nature, name: "Serengeti", page: "https://whc.unesco.org/en/list/156", more: "https://en.wikipedia.org/wiki/Serengeti_National_Park", photos: "Serengeti wildebeest"}
 - {domain: Nature, name: "Bioluminescence", page: "https://en.wikipedia.org/wiki/Bioluminescence", photos: "Bioluminescence sea"}
 - {domain: Nature, name: "Aurora", page: "https://en.wikipedia.org/wiki/Aurora", photos: "Aurora borealis"}
 - {domain: Culture, name: "Durga Puja", page: "https://en.wikipedia.org/wiki/Durga_Puja_in_Kolkata", photos: "Durga Puja Kolkata"}

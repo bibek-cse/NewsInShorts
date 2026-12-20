@@ -63,7 +63,12 @@ def test_explore_template(monkeypatch):
             out.append(dict(file=f"photo_{i}.jpg", w=900, h=900 if i % 2 else 1400, credit=f"Photo: Test {i}, CC0", page="https://commons.wikimedia.org/x", title="t"))
         return out
     sid = pipeline.create([u], "Hampi", "Places", voice_id="bm_george", kind="explore", place="Hampi", photos="x")
-    pipeline.run(sid, ask=ask, setup=_net({u: page}), finder=finder)
+    def guide(p):
+        r = ask(p)
+        if "beats" in r:
+            r["beats"].insert(0, dict(text="Hampi has a 10-gigapixel picture of its own.", source=0, quote="captured a 10-gigapixel image in under a day"))
+        return r
+    pipeline.run(sid, ask=guide, setup=_net({u: page}), finder=finder)
     r = db.shorts(sid)[0]
     assert r["status"] == "review", r["error"]
     assert {b["shot"]["type"] for b in pipeline.load(sid)["beats"]} == {"montage", "page"}

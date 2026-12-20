@@ -24,35 +24,35 @@ domains:
     - {name: Anthropic, listing: "https://www.anthropic.com/news", pattern: "anthropic\\.com/news/[a-z0-9\\-]+$", hosts: [anthropic.com], checked: true}
   Science:
     - {name: NIST, feed: "https://www.nist.gov/news-events/news/rss.xml", hosts: [nist.gov], checked: true}
-    - {name: MIT News, feed: "https://news.mit.edu/rss/feed", hosts: [news.mit.edu]}
+    - {name: MIT News, feed: "https://news.mit.edu/rss/feed", hosts: [news.mit.edu], checked: true}
   Technology:
-    - {name: NVIDIA, feed: "https://nvidianews.nvidia.com/releases.xml", hosts: [nvidianews.nvidia.com]}
-    - {name: Google, feed: "https://blog.google/rss/", hosts: [blog.google]}
+    - {name: Google, feed: "https://blog.google/rss/", hosts: [blog.google], checked: true}
   Defence:
-    - {name: UK Ministry of Defence, feed: "https://www.gov.uk/government/organisations/ministry-of-defence.atom", hosts: [www.gov.uk]}
-    - {name: US Navy, feed: "https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1067&max=20", hosts: [navy.mil]}
-    - {name: DRDO, listing: "https://www.drdo.gov.in/drdo/en/press-release", pattern: "drdo\\.gov\\.in/.*press", hosts: [drdo.gov.in]}
+    - {name: UK Ministry of Defence, feed: "https://www.gov.uk/government/organisations/ministry-of-defence.atom", hosts: [www.gov.uk], checked: true}
+    - {name: US Navy, feed: "https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1067&max=20", hosts: [navy.mil], checked: true}
   Cybersecurity:
     - {name: CISA, feed: "https://www.cisa.gov/cybersecurity-advisories/all.xml", hosts: [cisa.gov], checked: true}
   World:
-    - {name: UN News, feed: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", hosts: [news.un.org]}
-    - {name: BBC News, outlet: true, feed: "https://feeds.bbci.co.uk/news/world/rss.xml", hosts: [feeds.bbci.co.uk, bbc.co.uk, bbc.com]}
-    - {name: Al Jazeera, outlet: true, feed: "https://www.aljazeera.com/xml/rss/all.xml", hosts: [aljazeera.com]}
-    - {name: DW, outlet: true, feed: "https://rss.dw.com/rdf/rss-en-all", hosts: [dw.com]}
-    - {name: France 24, outlet: true, feed: "https://www.france24.com/en/rss", hosts: [france24.com]}
-    - {name: The Guardian, outlet: true, feed: "https://www.theguardian.com/world/rss", hosts: [theguardian.com]}
-    - {name: NPR, outlet: true, feed: "https://feeds.npr.org/1004/rss.xml", hosts: [npr.org]}
+    - {name: UK Government, feed: "https://www.gov.uk/search/news-and-communications.atom", hosts: [www.gov.uk]}
+    - {name: ReliefWeb (UN), feed: "https://reliefweb.int/updates/rss.xml", hosts: [reliefweb.int]}
+    - {name: White House, feed: "https://www.whitehouse.gov/news/feed/", hosts: [whitehouse.gov]}
+    - {name: IAEA, feed: "https://www.iaea.org/feeds/topnews", hosts: [iaea.org]}
+    - {name: BBC News, outlet: true, feed: "https://feeds.bbci.co.uk/news/world/rss.xml", hosts: [feeds.bbci.co.uk, bbc.co.uk, bbc.com], checked: true}
+    - {name: Al Jazeera, outlet: true, feed: "https://www.aljazeera.com/xml/rss/all.xml", hosts: [aljazeera.com], checked: true}
+    - {name: DW, outlet: true, feed: "https://rss.dw.com/rdf/rss-en-all", hosts: [dw.com], checked: true}
+    - {name: France 24, outlet: true, feed: "https://www.france24.com/en/rss", hosts: [france24.com], checked: true}
+    - {name: The Guardian, outlet: true, feed: "https://www.theguardian.com/world/rss", hosts: [theguardian.com], checked: true}
+    - {name: NPR, outlet: true, feed: "https://feeds.npr.org/1004/rss.xml", hosts: [npr.org], checked: true}
   India:      # PIB refuses GitHub's servers, so it works only when you run the studio yourself
     - {name: PIB, listing: "https://www.pib.gov.in/allRel.aspx", pattern: "PRID=\\d+", hosts: [pib.gov.in]}
-    - {name: The Hindu, outlet: true, feed: "https://www.thehindu.com/news/national/feeder/default.rss", hosts: [thehindu.com]}
-    - {name: The Indian Express, outlet: true, feed: "https://indianexpress.com/section/india/feed/", hosts: [indianexpress.com]}
-    - {name: Hindustan Times, outlet: true, feed: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", hosts: [hindustantimes.com]}
+    - {name: The Hindu, outlet: true, feed: "https://www.thehindu.com/news/national/feeder/default.rss", hosts: [thehindu.com], checked: true}
+    - {name: Hindustan Times, outlet: true, feed: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", hosts: [hindustantimes.com], checked: true}
   Economy:
     - {name: RBI, feed: "https://rbi.org.in/pressreleases_rss.xml", hosts: [rbi.org.in], checked: true}
     - {name: US Federal Reserve, feed: "https://www.federalreserve.gov/feeds/press_all.xml", hosts: [federalreserve.gov], checked: true}
-    - {name: ECB, feed: "https://www.ecb.europa.eu/rss/press.html", hosts: [ecb.europa.eu]}
+    - {name: ECB, feed: "https://www.ecb.europa.eu/rss/press.html", hosts: [ecb.europa.eu], checked: true}
   Health:
-    - {name: NIH, feed: "https://www.nih.gov/news-releases/feed.xml", hosts: [nih.gov]}
+    - {name: NIH, feed: "https://www.nih.gov/news-releases/feed.xml", hosts: [nih.gov], checked: true}
 # Used by the Explore group only (no feeds)
 reference:
   - {name: UNESCO, hosts: [whc.unesco.org, ich.unesco.org]}

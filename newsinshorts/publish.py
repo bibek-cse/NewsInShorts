@@ -89,7 +89,8 @@ def run(site, limit=3, log=print, groups=None):
     notes += [f"Source not readable: {r['source']} ({r['error'].splitlines()[0]})" for r in report if not r["ok"]] + \
              [f"No stories found on: {r['source']}" for r in report if r["ok"] and not r["items"]]
     groups = [g for g in ORDER if not groups or g in groups]
-    queues, tries = {}, dict.fromkeys(groups, 0)
+    queues, tries, spare, looked = {}, dict.fromkeys(groups, 0), None, 0
+    trust = os.environ.get("NIS_NEWS_AUTO") == "1"
     plan = [groups[i % len(groups)] for i in range(limit)]
     while plan and time.time() < stop:
         g = plan.pop(0)
@@ -106,17 +107,23 @@ def run(site, limit=3, log=print, groups=None):
         name = c.get("title") or c.get("name")
         try:
             if g == "Explore":
-                used = [c["page"]]
+                used = [c["page"]] + ([c["more"]] if c.get("more") else [])
                 sid = pipeline.create(used, c["name"], c["domain"], voice_id=voice, kind="explore", place=c["name"], photos=c["photos"])
                 pipeline.run(sid)
             elif g == "News":
                 used = [i["url"] for i in c["items"]]
                 arts = news.gather(c, pipeline.read_article, log)
-                if not arts:
-                    feed["seen"] += used
-                    notes.append(f"News: no official page found for: {name} ({', '.join(c['outlets'])})")
+                cross = bool(arts) and all(a["outlet"] for a in arts)
+                if cross and spare is None:
+                    spare = (c, arts)                             # keep the best one in case nothing has an official page
+                if not arts or cross:
+                    looked += 1
+                    if not queues[g] and spare:
+                        c, arts = spare
+                        name, used = c["title"], [i["url"] for i in c["items"]]
+                if not arts or (cross and queues[g]):
                     tries[g] -= 1; plan.insert(0, g); continue      # cheap to look, so it does not use up a try
-                sid = pipeline.create([a["url"] for a in arts], c["title"], c["domain"], voice_id=voice, kind="news")
+                sid = pipeline.create([a["url"] for a in arts], c["title"], c["domain"], voice_id=voice, kind="cross" if arts[0]["outlet"] else "news")
                 pipeline.run(sid, arts=arts)
             else:
                 pubs, urls, used = set(), [], [i["url"] for i in c["items"]]
@@ -134,16 +141,19 @@ def run(site, limit=3, log=print, groups=None):
             notes.append(f"Skipped: {name} ({row['error'] or '; '.join(p['message'] for p in bad)})")
             log(notes[-1]); plan.insert(0, g); continue
         st, d = pipeline.load(sid), pipeline.folder(sid)
-        if any(b.get("compare") for b in st["beats"]):       # saying a channel and the record disagree needs a person
+        x = next((b["compare"] for b in st["beats"] if b.get("compare")), None)
+        if x or (st.get("cross") and not trust):             # no official page, or a disagreement: a person decides
             hold(sid, held)
-            x = next(b["compare"] for b in st["beats"] if b.get("compare"))
-            notes.append(f"**Held for you to check:** {row['title']}. Report: \"{x['news']['quote']}\" Official: \"{x['official']['quote']}\"")
-            log(notes[-1]); plan.insert(0, g); continue
+            notes.append(f"**Held for you to check:** {row['title']}. " + (f"Report: \"{x['news']['quote']}\" Official: \"{x['official']['quote']}\"" if x else
+                         "No official page yet. Every line is backed by two channels: " + ", ".join(s["publisher"] for s in st["sources"])))
+            log(notes[-1]); continue
         add(site, st, d / "video.mp4", d / "video.jpg", feed)
         save(site, feed)
         made += 1
         notes.append(f"Added to {g}: {row['title']}")
         log(notes[-1])
+    if looked:
+        notes.append(f"News: {looked} widely reported stories had no official page")
     save(site, feed)
     out = f"## {made} new shorts\n\n" + "\n".join("- " + x.replace("\n", " ") for x in notes) + "\n"
     log(out)

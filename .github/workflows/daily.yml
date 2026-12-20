@@ -26,6 +26,7 @@ jobs:
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'qwen2.5:7b' }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
+      NIS_NEWS_AUTO: ${{ vars.NEWS_AUTO }}
       OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
     steps:
       - uses: actions/checkout@v4

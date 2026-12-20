@@ -16,7 +16,8 @@ def similar(a, b):
 
 
 def gather(cluster, read, log=print):
-    """Official page first, then up to two channels. `read` turns a URL into an article. None if no official page matches."""
+    """Official page first, then up to two channels. `read` turns a URL into an article. 
+    If no official page matches, returns the channels alone, to be cross-checked against each other."""
     outlets, official, links, names = [], None, [], set()
     for i in cluster["items"]:
         s = source_for(i["url"]) or {}
@@ -48,4 +49,4 @@ def gather(cluster, read, log=print):
         if similar(a["text"], story) >= .22:
             official = dict(a, outlet=False)
             break
-    return [official] + outlets[:2] if official else None
+    return [official] + outlets[:2] if official else outlets

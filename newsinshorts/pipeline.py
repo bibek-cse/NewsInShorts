@@ -21,7 +21,7 @@ def store(sid, story):
 
 
 def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="tech", **extra):
-    urls = list(dict.fromkeys(urls))[:3]
+    urls = list(dict.fromkeys(urls))[:4]
     owners = [sources.source_for(u) for u in urls]
     if not urls or not all(owners):
         raise ValueError("Every link must belong to an official source listed in config/sources.yaml")
@@ -95,7 +95,7 @@ def shoot(sid, story, setup=None):
                 b["shot"] = dict(type="wall", cards=cards[:2], y=270)
             elif story["sources"][b["evidence"]["source"]].get("outlet"):
                 b["shot"] = dict(type="wall", cards=cards, y=330) if i == 1 and len(cards) > 1 else \
-                    dict(type="page", file=f"shots/{heads[b['evidence']['source']]}", highlights=[], tilt=1)     # a channel's headline only, never its article
+                    dict(type="wall", cards=[c for c in cards if c["name"] in {story["sources"][x["source"]]["publisher"] for x in (b["evidence"], b["evidence"].get("also")) if x}], y=330 + 30 * (i % 2))     # a channel's headline only, never its article
         return story
     n = len(story["beats"])
     moves = [([.5, .5, 1.22], [.5, .5, 1.02]), ([.45, .5, 1.0], [.55, .5, 1.16]), ([.5, .42, 1.05], [.5, .55, 1.2])]
@@ -124,8 +124,12 @@ def explore_shots(sid, story, setup=None, finder=None):
     try:
         from .capture import Camera
         with Camera(root, setup) as cam:
-            cam.open(story["sources"][0]["url"])
+            at = None
             for i in [k for k in (3, 2, 4, 1) if k < len(beats) - 1]:
+                u = story["sources"][beats[i]["evidence"]["source"]]["url"]
+                if u != at:
+                    cam.open(u)
+                    at = u
                 q = cam.quote(f"quote_{i}", beats[i]["evidence"]["quote"])
                 if q:
                     proof = (i, q); break
@@ -182,12 +186,14 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
             if ask or os.environ.get("LLM_BASE_URL"):
-                st = script.write(arts, rq["lang"], ask or script.llm, kind)
+                st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
             else:
                 st = script.outline(arts)
             hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
             story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.05, hook=st["hook"],
-                         hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template=kind)
+                         hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template="news" if kind == "cross" else kind)
+            if kind == "cross":
+                story["cross"] = True
             if rq.get("place"):
                 story["place"] = rq["place"]
             for x in st.get("differences") or []:

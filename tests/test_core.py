@@ -135,3 +135,20 @@ def test_every_subject_has_an_approved_page():
     from newsinshorts import explore
     subs = explore.subjects()
     assert len({s["page"] for s in subs}) == len(subs) and all(sources.source_for(s["page"]) and sources.group_of(s["domain"]) == "Explore" for s in subs)
+
+
+def test_cross_checked_line_needs_two_channels():
+    T = ["The mine was suspended on Friday after a spill of 300 litres.", "Officials suspended the mine on Friday after 300 litres spilled."]
+    s = story("The mine was suspended after a 300 litre spill.", "suspended on Friday after a spill of 300 litres", "A mine is suspended.")
+    assert "second" in script.check(s, T, pairs=True)[0][1]
+    s["beats"][0]["evidence"]["also"] = dict(source=1, quote="suspended the mine on Friday after 300 litres spilled")
+    assert script.check(s, T, pairs=True) == []
+    s["beats"][0]["evidence"]["also"]["source"] = 0
+    assert script.check(s, T, pairs=True)
+
+def test_explore_must_name_its_subject_first():
+    """Regression: a live Sundarbans short opened with 'Most of it is in India'."""
+    T = ["The Sundarbans covers 10,000 km of land and water, more than half of it in India."]
+    q = "more than half of it in India"
+    assert script.check(story("Most of it is in India.", q), T, "Sundarbans")[0][0] == -1
+    assert not script.check(story("The Sundarbans lies mostly in India.", q), T, "Sundarbans")

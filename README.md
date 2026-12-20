@@ -26,9 +26,9 @@ Each short opens with one line worth stopping for. Then it takes you to the orig
 | --- | --- | --- |
 | **Tech** | AI, science, space, defence, technology and cybersecurity | One sharp hook, then a highlighter on the original announcement |
 | **Explore** | Places, nature, culture and food, from Hampi and the Sundarbans to biryani and Baul music | Full-screen photography, calm serif titles and a warm score |
-| **News** | World, India, economy and health | Headlines from different channels side by side, then what the official record says |
+| **News** | World, India, economy and health | Headlines from different channels side by side, then what the official record says. No official page yet? Every line must be backed by two channels |
 
-**When a channel and the record disagree,** the short puts both figures on screen with the exact quotes. It doesn't go out until a person has watched it and agreed.
+**When a channel and the record disagree,** the short puts both figures on screen with the exact quotes. Those shorts, and stories with no official page yet, don't go out until a person has watched them and agreed.
 
 ## If it can't be proved, it doesn't run
 
@@ -51,7 +51,7 @@ flowchart LR
   U[UNESCO, Wikipedia and open photographs] --> C
   N[News channels] --> B[Match reports of one story] --> O{Official page found?}
   O -- yes --> C
-  O -- no --> X
+  O -- no --> H[Cross-check two channels, hold for a person]
   C --> D{Every line proved?}
   D -- no --> X[Dropped]
   D -- yes --> E[Photograph the real pages]
@@ -81,7 +81,7 @@ For sharper writing, use a larger hosted model: add the secrets `LLM_BASE_URL`, 
 | Publishing times and number of shorts | `.github/workflows/daily.yml` |
 | Take a short offline | add its id to `config/removed.txt`, then run the workflow |
 
-**Held shorts.** When a news short finds a difference, the run's summary shows both quotes. Download `held-for-review` from that run and watch it. To publish, run the workflow again with that run's number (from its web address) in *approve_run*.
+**Held shorts.** A news short is held when a channel and the official page disagree, or when there is no official page yet. The run's summary says why. Download `held-for-review` from that run and watch it. To publish, run the workflow again with that run's number (from its web address) in *approve_run*. To publish cross-checked news without asking you, add a repository variable `NEWS_AUTO` with the value `1` (Settings > Secrets and variables > Actions > Variables). Disagreements are still held.
 
 ### Your own studio
 
