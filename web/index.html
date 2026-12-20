@@ -60,7 +60,7 @@ async function showTopics(){
  const keep=$('#url')?.value||'';
  const failed=t.report.filter(r=>!r.ok);
  $('#view').innerHTML=`<form class="row" id="link"><input id="url" type="url" required placeholder="Paste a link from an official site" aria-label="Official link" style="flex:1;min-width:220px" value="${esc(keep)}"><button class="go">Make short</button></form>
- ${cfg.model?'':'<p class="note err">No language model is set, so drafts copy the official sentences and must be rewritten by you. See "Your own studio" in the README.</p>'}
+ ${cfg.model?'':'<p class="note err">No language model is set, so drafts copy the official sentences and must be rewritten by you. See "Your own studio" in docs/GUIDE.md.</p>'}
  ${failed.length?`<p class="note">Could not read: ${failed.map(r=>esc(r.source)).join(', ')}. Stories from the others are shown.</p>`:''}
  ${t.order.map(d=>(t.domains[d]||[]).length?`<h2>${esc(d)}</h2>`+t.domains[d].map((c,i)=>`<div class="topic"><div><h3><a href="${safe(c.items[0].url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3>
   <p>${c.publishers.length>1?`<span class="two">Confirmed by ${c.publishers.map(esc).join(' and ')}</span>`:esc(c.publishers[0])}, ${new Date(c.items[0].published*1e3).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</p></div><button data-make="${esc(d)}|${i}">Make short</button></div>`).join(''):'').join('')

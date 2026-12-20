@@ -183,7 +183,7 @@ def action(sid: str, act: str):
         try:
             return {"url": youtube.upload(sid)}
         except ImportError:
-            raise HTTPException(400, "YouTube libraries are not installed. See "Upload to YouTube" in the README.")
+            raise HTTPException(400, "YouTube libraries are not installed. See "Upload to YouTube" in docs/GUIDE.md.")
         except (FileNotFoundError, ValueError) as e:
             raise HTTPException(400, str(e))
     else:
