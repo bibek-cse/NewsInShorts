@@ -152,3 +152,42 @@ def test_explore_must_name_its_subject_first():
     q = "more than half of it in India"
     assert script.check(story("Most of it is in India.", q), T, "Sundarbans")[0][0] == -1
     assert not script.check(story("The Sundarbans lies mostly in India.", q), T, "Sundarbans")
+
+
+def test_hindi_numbers_compare_by_value():
+    from newsinshorts import hindi as H
+    assert H.values("over 300 million stars") == H.values("30 करोड़ से ज़्यादा तारे") == {3e8}
+    assert H.values("1,500 km") == H.values("१५०० किलोमीटर")
+    assert H.sound("It has 300 million stars in it.", "इसमें 3 करोड़ तारे दिखाई देते हैं।") == "the numbers changed"
+    assert H.sound("It has 12 stars in view.", "It has 12 stars here.") == "not in Hindi"
+
+def test_hindi_edition_is_refused_when_the_second_reading_disagrees():
+    from newsinshorts import hindi as H
+    st = dict(id="a", hook="It is back.", beats=[dict(text="It is back."), dict(text="4 satellites run it now.")])
+    say = lambda ok: lambda p: dict(verdicts=[dict(id=0, supported=True), dict(id=1, supported=ok)]) if "check Hindi" in p else dict(hook="यह वापस आ गया।", beats=["अब इसे 4 उपग्रह चलाते हैं।"])
+    assert H.edition(st, say(True))["id"] == "a-hi"
+    with pytest.raises(ValueError):
+        H.edition(st, say(False))
+
+def test_price_needs_a_recent_date():
+    import datetime as dt
+    from newsinshorts import shop
+    p = dict(stores=[dict(name="A", url="u", price=4990, checked="2026-12-19"), dict(name="B", url="u", price=4790, checked="2026-12-10"), dict(name="C", url="u", price=4790)])
+    assert ["price" in s for s in shop.prices(p, dt.date(2026, 12, 20))] == [True, False, False]
+    assert shop.rupees(124999) == "₹1,24,999" and shop.rupees(499) == "₹499" and shop.rupees(12345678) == "₹1,23,45,678"
+
+def test_seasons_wrap_the_new_year():
+    import datetime as dt
+    from newsinshorts import shop
+    assert shop.season(dt.date(2026, 12, 20))["id"] == shop.season(dt.date(2027, 1, 3))["id"] == "newyear"
+    assert shop.season(dt.date(2027, 10, 20))["id"] == "diwali"
+
+def test_product_facts_are_checked_against_the_maker():
+    import datetime as dt
+    from newsinshorts import shop
+    p = shop.products()[0]
+    page = " . ".join(x["quote"] for x in p["points"])
+    st = shop.story(p, dict(url=p["page"]), "x", "af_sweet", dt.date(2026, 12, 20))
+    assert script.check(st, [page], shop=True) == []
+    assert script.check(st, [page.replace("50 hours", "30 hours")], shop=True)
+    assert sources.source_for(p["page"])["name"] == p["maker"] and not sources.source_for("https://www.amazon.in/x")

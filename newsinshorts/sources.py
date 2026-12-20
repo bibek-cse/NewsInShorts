@@ -33,6 +33,9 @@ def source_for(url):
     for s in all_sources() + [dict(r, domain="Places") for r in registry().get("reference", [])]:
         if any(host == h or host.endswith("." + h) for h in s["hosts"]):
             return s
+    from .shop import maker_of
+    if m := maker_of(host):
+        return m
     if any(host == x or host.endswith("." + x) for x in registry().get("official_suffixes", [])):
         return dict(name=host.removeprefix("www."), domain="World", hosts=[host])
     return None

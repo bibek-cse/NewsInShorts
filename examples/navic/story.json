@@ -1,10 +1,10 @@
 {
- "id": "navic",
+ "id": "navic-is-back",
  "domain": "Space",
  "title": "NavIC positioning service restored",
  "lang": "en",
- "voice": "bm_george",
- "speed": 1.1,
+ "voice": "af_sweet",
+ "speed": 1.04,
  "hook": "India's answer to GPS is back.",
  "hook_lines": [
   "India's answer",
@@ -46,7 +46,8 @@
      1.02
     ],
     "credit": "Photo: ISRO"
-   }
+   },
+   "text_hi": "GPS का भारतीय जवाब फिर चालू।"
   },
   {
    "text": "On December 3, a new satellite, NVS-03, officially went into service.",
@@ -78,7 +79,8 @@
       33
      ]
     ]
-   }
+   },
+   "text_hi": "3 दिसंबर को नया उपग्रह NVS-03 आधिकारिक रूप से सेवा में आ गया।"
   },
   {
    "text": "And ISRO says positioning, navigation and timing are restored, running on four satellites.",
@@ -111,7 +113,8 @@
       30
      ]
     ]
-   }
+   },
+   "text_hi": "ISRO के मुताबिक, पोज़िशनिंग, नेविगेशन और टाइमिंग सेवा चार उपग्रहों के साथ बहाल हो गई है।"
   },
   {
    "text": "It lifted off from Sriharikota on the night of October 30.",
@@ -126,7 +129,8 @@
     "y": 740,
     "bg": "shots/img_wide.jpg",
     "credit": "Photo: ISRO"
-   }
+   },
+   "text_hi": "इसे 30 अक्टूबर की रात श्रीहरिकोटा से छोड़ा गया था।"
   },
   {
    "text": "On board is an atomic clock developed in India, because navigation runs on exact time.",
@@ -159,7 +163,8 @@
       44
      ]
     ]
-   }
+   },
+   "text_hi": "इसमें भारत में बनी परमाणु घड़ी लगी है, क्योंकि नेविगेशन सटीक समय पर ही चलता है।"
   },
   {
    "text": "The system is called NavIC. It covers all of India, and about 1,500 kilometres beyond.",
@@ -181,7 +186,13 @@
      1.14
     ],
     "credit": "NVS-03 before launch. Photo: ISRO"
-   }
+   },
+   "text_hi": "इस सिस्टम का नाम है NavIC। यह पूरे भारत और उसके करीब 1,500 किलोमीटर आगे तक काम करता है।"
   }
+ ],
+ "hook_lines_hi": [
+  "GPS का",
+  "भारतीय जवाब",
+  "फिर चालू।"
  ]
 }

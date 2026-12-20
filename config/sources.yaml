@@ -10,6 +10,7 @@ max_age_days: 5
 groups:
   Tech: [Space, AI, Science, Technology, Defence, Cybersecurity]
   Explore: [Places, Nature, Culture, Food]        # subjects come from config/explore.yaml
+  Shop: [Shop]                                     # products come from config/products.yaml
   News: [World, India, Economy, Health]
 # Official sites that a news report may link to, beyond the ones listed below.
 official_suffixes: [gov, mil, gov.in, nic.in, gov.uk, gov.au, gov.sg, go.jp, gc.ca, europa.eu, un.org, who.int, imf.org, worldbank.org, icj-cij.org, iaea.org, wto.org]

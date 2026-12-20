@@ -1,5 +1,5 @@
 """Vertical documentary renderer: real page captures, a highlighter, slow camera, captions."""
-import json, subprocess, textwrap
+import json, re, subprocess, textwrap
 from functools import lru_cache
 from pathlib import Path
 import cv2
@@ -11,7 +11,7 @@ from . import FONTS, voice as V, sound
 W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
 TINT = {"Space": (38, 62, 128), "AI": (104, 52, 122), "Science": (20, 104, 104), "Economy": (30, 104, 62), "India": (132, 72, 24),
-        "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122), "World": (96, 34, 40), "Technology": (24, 84, 140), "Defence": (62, 78, 44)}
+        "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122), "Shop": (128, 44, 84), "World": (96, 34, 40), "Technology": (24, 84, 140), "Defence": (62, 78, 44)}
 GAP, XF, END = 0.38, 9, 2.6       # pause between beats, crossfade frames, source card seconds
 CAP_Y = 1330                       # caption centre: clear of the Shorts buttons and title
 
@@ -241,6 +241,88 @@ class Wall:
         return f
 
 
+class Spec:
+    """One number from the maker's page, counted up on a lit stage."""
+    def __init__(s, root, d):
+        s.bg, s.d = backdrop(root, d, None), d
+        s.lang = d.get("lang", "en")
+        m = re.match(r"^(\D*)([\d.,]+)(.*)$", d["big"])
+        s.parts = (m.group(1), float(m.group(2).replace(",", "")), m.group(3), len(m.group(2).partition(".")[2])) if m else None
+        s.size = next((z for z in range(430, 110, -10) if font("head", z).getlength(d["big"]) <= 900), 110)
+        s.unit = text_layer(s._unit, W, 260)
+
+    def _unit(s, dr):
+        f, lines = font("label", 58, s.lang), []
+        for w in s.d["unit"].split():
+            if lines and f.getlength(lines[-1] + " " + w) <= 860:
+                lines[-1] += " " + w
+            else:
+                lines.append(w)
+        for i, l in enumerate(lines[:3]):
+            dr.text((W / 2, 20 + i * 76), l, font=f, fill=PAPER + (255,), anchor="ma")
+
+    def frame(s, t, dur):
+        f = s.bg.copy()
+        p = out_expo(min(1, max(0, (t - .15) / 1.1)))
+        txt = s.d["big"]
+        if s.parts and p < 1:
+            a, v, b, dec = s.parts
+            txt = f"{a}{v * p:,.{dec}f}{b}"
+        a = p * 360
+        cv2.ellipse(f, (W // 2, 660), (452, 452), -90, 0, 360, (52, 52, 56), 5, cv2.LINE_AA)
+        cv2.ellipse(f, (W // 2, 660), (452, 452), -90, 0, a, (MARK[2], MARK[1], MARK[0]), 9, cv2.LINE_AA)
+        L = number_layer(txt, s.size)
+        blend(f, L, 0, 600 - L.shape[0] // 2, min(1, t / .3))
+        blend(f, s.unit, 0, 822, ease((t - .5) / .4))
+        return f
+
+
+class Price:
+    """Store tags that swing in. A number appears only with the day it was seen."""
+    def __init__(s, root, d):
+        s.bg, s.tags = backdrop(root, d, None), []
+        lang = d.get("lang", "en")
+        for k, c in enumerate(d["stores"][:2]):
+            w, h = 800, 320
+            im = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0))
+            dr = ImageDraw.Draw(im)
+            dr.polygon([(110, 40), (w + 40, 40), (w + 40, h + 40), (110, h + 40), (40, h // 2 + 40)], fill=PAPER + (255,))
+            dr.ellipse((92, h // 2 + 22, 128, h // 2 + 58), fill=INK + (255,))
+            dr.text((180, 76), c["name"], font=font("label", 50), fill=INK + (255,))
+            if c.get("price"):
+                dr.text((180, 132), rupee_text(c["price"]), font=font("cap", 112), fill=INK + (255,))
+                y, m, day = c["checked"].split("-")
+                dr.text((180, 280), {"hi": f"{int(day)}/{int(m)}/{y} को देखी गई कीमत"}.get(lang, f"Price seen on {int(day)}/{int(m)}/{y}"), font=font("text", 36, lang), fill=(90, 90, 96, 255))
+            else:
+                dr.text((180, 170), {"hi": "आज की कीमत देखें"}.get(lang, "See today's price"), font=font("cap", 62, lang), fill=INK + (255,))
+            s.tags.append(np.array(im))
+
+    def frame(s, t, dur):
+        f = s.bg.copy()
+        y = 660 - 190 * (len(s.tags) - 1)
+        for k, L in enumerate(s.tags):
+            q = t - .1 - .35 * k
+            if q > 0:
+                ang = 9 * np.exp(-2.6 * q) * np.cos(7.5 * q) * (1 if k % 2 else -1)
+                M = cv2.getRotationMatrix2D((110, L.shape[0] / 2), ang, .9 + .1 * out_expo(min(1, q / .5)))
+                blend(f, cv2.warpAffine(L, M, (L.shape[1], L.shape[0]), flags=cv2.INTER_LINEAR), (W - L.shape[1]) // 2, int(y + k * 380 - L.shape[0] / 2), min(1, q / .2))
+        return f
+
+
+def rupee_text(n):
+    from .shop import rupees
+    return rupees(n)
+
+
+@lru_cache(128)
+def number_layer(txt, size):
+    return text_layer(lambda dr: dr.text((W / 2, 40), txt, font=font("head", size), fill=PAPER + (255,), anchor="ma"), W, int(size * 1.35) + 80)
+
+
+HI = {"Reported": "रिपोर्ट", "Official": "आधिकारिक", "Read the originals": "मूल स्रोत पढ़ें", "Space": "अंतरिक्ष", "Science": "विज्ञान", "Technology": "टेक्नोलॉजी", "Defence": "रक्षा", "Cybersecurity": "साइबर सुरक्षा",
+      "World": "दुनिया", "India": "भारत", "Economy": "अर्थव्यवस्था", "Health": "स्वास्थ्य", "AD": "विज्ञापन", "Shop": "शॉप"}
+
+
 def text_layer(draw_fn, w, h, shadow=True):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw_fn(ImageDraw.Draw(im))
@@ -298,16 +380,17 @@ def caption_layer(texts, active, lang):
 
 
 @lru_cache(64)
-def stamp_layer(domain, publisher, date, fill=MARK):
+def stamp_layer(domain, publisher, date, fill=MARK, lang="en"):
     def d(dr):
-        f1, f2 = font("label", 33), font("text", 33)
+        word = HI.get(domain, domain) if lang == "hi" else domain
+        f1, f2 = font("label", 33, lang if word != domain else "en"), font("text", 33)
         x = 64
-        w = dr.textlength(domain.upper(), f1)
+        w = dr.textlength(word.upper(), f1)
         dr.rectangle((x, 12, x + w + 32, 64), fill=fill + (255,))
-        dr.text((x + 16, 19), domain.upper(), font=f1, fill=INK + (255,))
+        dr.text((x + 16, 19), word.upper(), font=f1, fill=INK + (255,))
         x += w + 54
-        dr.text((x, 19), publisher, font=f1, fill=PAPER + (255,))
-        x += dr.textlength(publisher, f1) + 18
+        dr.text((x, 19), publisher, font=font("label", 33), fill=PAPER + (255,))
+        x += dr.textlength(publisher, font("label", 33)) + 18
         dr.text((x, 19), date, font=f2, fill=PAPER + (205,))
     return text_layer(d, W, 84)
 
@@ -334,7 +417,8 @@ def head_size(lines, lang, face="head"):
 def end_layer(story):
     def d(dr):
         y = 560
-        dr.text((64, y), "Read the originals", font=font("head", 96), fill=PAPER + (255,))
+        hi = story.get("lang") == "hi"
+        dr.text((64, y), HI["Read the originals"] if hi else "Read the originals", font=font("head", 84 if hi else 96, "hi" if hi else "en"), fill=PAPER + (255,))
         y += 170
         for s in story["sources"]:
             dr.text((64, y), s["publisher"], font=font("label", 46), fill=MARK + (255,))
@@ -350,7 +434,9 @@ def plan(story):
     """Voice every beat and lay the timeline out."""
     t, audio, cuts = 0.12, [np.zeros(int(.12 * V.SR), np.float32)], []
     for i, b in enumerate(story["beats"]):
-        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0))
+        last = i == len(story["beats"]) - 1
+        pace = .95 if i == 0 else .97 if last else 1.02 if i % 2 else 1.0          # a presenter's rhythm: land the hook, move, then settle
+        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.34 if i == 0 else .26)
         g = GAP + (.25 if i == 0 else 0)
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
@@ -368,7 +454,7 @@ class Film:
         s.story, s.root, s.lang = story, Path(root), story.get("lang", "en")
         s.audio, s.cuts, s.total = plan(story)
         s.kind = story.get("template", "tech")
-        s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"])) for b in story["beats"]]
+        s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang)) for b in story["beats"]]
         s.chunks = [chunk(b["_words"]) for b in story["beats"]]
         last = s.shots[-1]
         s.endbg = cv2.convertScaleAbs(cv2.GaussianBlur(cv2.resize(last.frame(.1, 1), (W // 4, H // 4)), (0, 0), 12), alpha=.35)
@@ -399,10 +485,12 @@ class Film:
         src = st["sources"][b["evidence"]["source"]]
         if s.kind == "explore":
             tag = stamp_layer(st.get("place", st["domain"]), src["publisher"], "", PAPER)
+        elif s.kind == "shop":
+            tag = stamp_layer("AD" if st.get("paid") else "Shop", st["place"], "", MARK, s.lang)
         elif s.kind == "news":
-            tag = stamp_layer("Reported", src["publisher"], src["date"], PAPER) if src.get("outlet") else stamp_layer("Official", src["publisher"], src["date"])
+            tag = stamp_layer("Reported", src["publisher"], src["date"], PAPER, s.lang) if src.get("outlet") else stamp_layer("Official", src["publisher"], src["date"], MARK, s.lang)
         else:
-            tag = stamp_layer(st["domain"], src["publisher"], src["date"])
+            tag = stamp_layer(st["domain"], src["publisher"], src["date"], MARK, s.lang)
         blend(f, tag, 0, 150)
         if i == 0:
             face = "serif" if s.kind == "explore" and s.lang == "en" else "head"

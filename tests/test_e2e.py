@@ -93,3 +93,19 @@ def test_news_template():
     assert r["status"] == "review", r["error"]
     b = pipeline.load(sid)["beats"]
     assert b[0]["shot"]["type"] == "wall" and any("350" in x["text"] and "300" in x["text"] for x in b if x.get("compare")) and pipeline.problems(sid) == []
+
+
+def test_shop_template_in_both_languages(monkeypatch):
+    import datetime as dt
+    from newsinshorts import shop
+    p = dict(shop.products()[0], stores=[dict(name="Amazon", url="https://www.amazon.in/", price=12345, checked=dt.date.today().isoformat()), dict(name="Flipkart", url="https://www.flipkart.com/")], photos=None)
+    monkeypatch.setattr(shop, "products", lambda: [p])
+    page = "<html><head><title>TEST</title></head><body><main><h1>TEST PAGE for a product</h1>" + "".join(f"<p>{x['quote']}, says this stand-in page, which exists only for testing the software and repeats a few words to be long enough.</p>" for x in p["points"]) + "</main></body></html>"
+    monkeypatch.setattr(sources, "fetch", lambda u, **k: (u, page.encode()))
+    sid = pipeline.create([p["page"]], p["name"], "Shop", kind="shop", place=p["name"])
+    pipeline.run(sid, setup=_net({p["page"]: page}))
+    r = db.shorts(sid)[0]
+    assert r["status"] == "review", r["error"]
+    st, why = pipeline.hindi(sid)
+    assert st and not why and (pipeline.folder(sid) / "video-hi.mp4").exists()
+    assert "₹12,345" in st["beats"][-1]["text"]

@@ -25,7 +25,7 @@ def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="tech",
     owners = [sources.source_for(u) for u in urls]
     if not urls or not all(owners):
         raise ValueError("Every link must belong to an official source listed in config/sources.yaml")
-    voice_id = voice_id or ("hf_alpha" if lang == "hi" else os.environ.get("NIS_VOICE", "af_heart"))
+    voice_id = voice_id or ("hf_sweet" if lang == "hi" else os.environ.get("NIS_VOICE", "af_sweet"))
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"
@@ -54,7 +54,7 @@ def read_article(url):
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"
     owner = sources.source_for(final)
     reference = any(owner["name"] == r["name"] for r in sources.registry().get("reference", []))
-    if reference:                            # encyclopaedia and heritage pages are not dated news
+    if reference or owner.get("maker"):                            # encyclopaedia and heritage pages are not dated news
         d, text = "", re.sub(r"\[(\d+|[a-z]|note \d+|citation needed)\]", "", text)
     elif not d:
         raise ValueError(f"No publication date found for {url}")
@@ -156,6 +156,64 @@ def explore_shots(sid, story, setup=None, finder=None):
     return story
 
 
+def shop_shots(sid, story, product, setup=None, finder=None):
+    """Counted specs, the maker's own words, then the price tags."""
+    from . import explore
+    from .capture import Camera
+    root = folder(sid) / "shots"
+    root.mkdir(exist_ok=True)
+    pics = []
+    if product.get("photo_file"):
+        import shutil
+        from . import ROOT
+        shutil.copy(ROOT / product["photo_file"], root / "photo_own.jpg")
+        pics = [dict(file="photo_own.jpg", credit=product.get("photo_credit", ""), page="", title=product["name"])]
+    elif product.get("photos"):
+        try:
+            pics = (finder or explore.photos)(product["photos"], root, 2, 1)
+        except Exception as e:
+            print("photos skipped:", e)
+    beats = story["beats"]
+    with Camera(root, setup) as cam:
+        cam.open(story["sources"][0]["url"])
+        head = cam.headline("head_0")
+        quotes = {i: cam.quote(f"quote_{i}", b["evidence"]["quote"]) for i, b in enumerate(beats) if b.get("big")}
+        cam.save_log()
+    bg = {"bg": f"shots/{pics[0]['file']}"} if pics else {}
+    for i, b in enumerate(beats):
+        if i == 0 and pics:
+            b["shot"] = {"type": "image", "file": f"shots/{pics[0]['file']}", "from": [.5, .5, 1.02], "to": [.5, .5, 1.16], "credit": pics[0]["credit"]}
+        elif i == 0:
+            b["shot"] = dict(type="page", file=f"shots/{head}", y=480, max_h=470, highlights=[])
+        elif b.get("price"):
+            b["shot"] = dict(type="price", stores=story["stores"])
+        elif i == 2 and quotes.get(i):
+            b["shot"] = dict(type="page", max_h=860, file=f"shots/{quotes[i][0]}", highlights=quotes[i][1], **bg)
+        else:
+            b["shot"] = dict(type="spec", big=b["big"], unit=b["unit"], unit_hi=b["unit_hi"], tilt=1 if i % 2 else -1)
+    story["photos"] = [dict(credit=p["credit"], url=p["page"], title=p["title"]) for p in pics if p.get("page")]
+    return story
+
+
+def hindi(sid, ask=None):
+    """Make the Hindi version of a finished short. Returns its story, or None with a note."""
+    from . import hindi as H
+    from .render import render
+    d = folder(sid)
+    try:
+        if not (ask or os.environ.get("LLM_BASE_URL")) and not all(b.get("text_hi") for b in load(sid)["beats"]):
+            raise ValueError("No language model is set")
+        st = H.edition(load(sid), ask or script.llm)
+    except (ValueError, KeyError, TypeError) as e:
+        return None, f"Hindi skipped: {e}"
+    for b in st["beats"]:
+        if b["shot"]["type"] == "spec" and b["shot"].get("unit_hi"):
+            b["shot"]["unit"] = b["shot"]["unit_hi"]
+    (d / "story-hi.json").write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
+    render(d / "story-hi.json", d / "video-hi.mp4")
+    return st, None
+
+
 def meta(story):
     """Title, description and tags for the upload, with every source linked."""
     src = "\n".join(f"{s['publisher']}{' (' + s['date'] + ')' if s['date'] else ''}: {s['title']}\n{s['url']}" for s in story["sources"])
@@ -185,26 +243,37 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
             arts = arts or [read_article(u) for u in rq["urls"]]
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
-            if ask or os.environ.get("LLM_BASE_URL"):
+            if kind == "shop":
+                from . import shop
+                product = next(p for p in shop.products() if p["name"] == rq["place"])
+                story = shop.story(product, arts[0], sid, rq["voice"])
+                if bad := script.check(story, [a["text"] for a in arts], shop=True):
+                    raise ValueError("A product fact is not on the maker's page: " + "; ".join(m for _, m in bad))
+                store(sid, story)
+                step("Photographing sources", .3)
+                store(sid, shop_shots(sid, story, product, setup, finder))
+                st = None
+            elif ask or os.environ.get("LLM_BASE_URL"):
                 st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
             else:
                 st = script.outline(arts)
-            hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
-            story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.05, hook=st["hook"],
-                         hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template="news" if kind == "cross" else kind)
-            if kind == "cross":
-                story["cross"] = True
-            if rq.get("place"):
-                story["place"] = rq["place"]
-            for x in st.get("differences") or []:
-                a, b = arts[x["news"]["source"]]["publisher"], arts[x["official"]["source"]]["publisher"]
-                na, nb = (" and ".join(sorted(script.numbers(x[k]["quote"]))) for k in ("news", "official"))
-                story["beats"].insert(-1, dict(text=f"One detail differs. {a} gives {na}, while {b} gives {nb}.", evidence=x["official"], compare=x))
-            if st.get("needs_rewrite"):
-                story["needs_rewrite"] = True
-            store(sid, story)
-            step("Photographing sources", .3)
-            store(sid, explore_shots(sid, story, setup, finder) if kind == "explore" else shoot(sid, story, setup))
+            if st:
+                hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
+                story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.05, hook=st["hook"],
+                             hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template="news" if kind == "cross" else kind)
+                if kind == "cross":
+                    story["cross"] = True
+                if rq.get("place"):
+                    story["place"] = rq["place"]
+                for x in st.get("differences") or []:
+                    a, b = arts[x["news"]["source"]]["publisher"], arts[x["official"]["source"]]["publisher"]
+                    na, nb = (" and ".join(sorted(script.numbers(x[k]["quote"]))) for k in ("news", "official"))
+                    story["beats"].insert(-1, dict(text=f"One detail differs. {a} gives {na}, while {b} gives {nb}.", evidence=x["official"], compare=x))
+                if st.get("needs_rewrite"):
+                    story["needs_rewrite"] = True
+                store(sid, story)
+                step("Photographing sources", .3)
+                store(sid, explore_shots(sid, story, setup, finder) if kind == "explore" else shoot(sid, story, setup))
         from .render import render
         step("Rendering", .45)
         last = [0]

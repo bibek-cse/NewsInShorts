@@ -7,8 +7,8 @@ on:
     - cron: "47 12 * * *"
   workflow_dispatch:
     inputs:
-      limit: {description: How many shorts, default: "3"}
-      groups: {description: "Only these groups, for example Explore,News (empty = all)", default: ""}
+      limit: {description: "How many stories (each comes in English and Hindi)", default: "4"}
+      groups: {description: "Only these groups, for example Explore,Shop (empty = all)", default: ""}
       approve_run: {description: "To publish held shorts you have watched: the number in that run's web address", default: ""}
 
 permissions:
@@ -19,13 +19,16 @@ concurrency: {group: edition}
 
 jobs:
   edition:
+    # A private copy would burn its monthly free minutes, so the timer waits until the repository is public.
+    if: github.event_name != 'schedule' || !github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 150
     env:
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'qwen2.5:7b' }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
+      PYTHONUNBUFFERED: "1"
       NIS_NEWS_AUTO: ${{ vars.NEWS_AUTO }}
       OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
     steps:
@@ -52,7 +55,7 @@ jobs:
         run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git || mkdir -p public
       - name: Make the shorts
         if: ${{ !inputs.approve_run }}
-        run: python -m newsinshorts publish --site public --limit "${LIMIT:-3}" --groups "$GROUPS_ONLY"
+        run: python -m newsinshorts publish --site public --limit "${LIMIT:-4}" --groups "$GROUPS_ONLY"
         env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}"}
       - name: Publish approved shorts
         if: ${{ inputs.approve_run }}

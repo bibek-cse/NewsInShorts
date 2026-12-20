@@ -1,0 +1,199 @@
+{
+ "id": "navic-is-back-hi",
+ "domain": "Space",
+ "title": "NavIC positioning service restored",
+ "lang": "hi",
+ "voice": "hf_sweet",
+ "speed": 1.04,
+ "hook": "GPS का भारतीय जवाब फिर चालू।",
+ "hook_lines": [
+  "GPS का",
+  "भारतीय जवाब",
+  "फिर चालू।"
+ ],
+ "sources": [
+  {
+   "publisher": "ISRO",
+   "title": "Update on GSLV-F18/NVS-03 Mission",
+   "url": "https://www.isro.gov.in/Update_on_GSLV_F18_NVS_03.html",
+   "date": "4 Dec 2026"
+  },
+  {
+   "publisher": "PIB",
+   "title": "GSLV-F18/NVS-03 Mission: Strengthening India's Indigenous Navigation Capabilities",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2331077",
+   "date": "1 Nov 2026"
+  }
+ ],
+ "beats": [
+  {
+   "text": "GPS का भारतीय जवाब फिर चालू।",
+   "evidence": {
+    "source": 0,
+    "quote": "The PNT service is restored with the four satellites."
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_liftoff.jpg",
+    "from": [
+     0.5,
+     0.62,
+     1.22
+    ],
+    "to": [
+     0.5,
+     0.45,
+     1.02
+    ],
+    "credit": "Photo: ISRO"
+   },
+   "text_hi": "GPS का भारतीय जवाब फिर चालू।"
+  },
+  {
+   "text": "3 दिसंबर को नया उपग्रह NVS-03 आधिकारिक रूप से सेवा में आ गया।",
+   "evidence": {
+    "source": 0,
+    "quote": "NVS-03 is operationalised from December 03, 2026."
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/isro_page.jpg",
+    "crop": [
+     0,
+     0,
+     1144,
+     930
+    ],
+    "bg": "shots/img_liftoff.jpg",
+    "highlights": [
+     [
+      591,
+      693,
+      497,
+      33
+     ],
+     [
+      54,
+      744,
+      322,
+      33
+     ]
+    ]
+   },
+   "text_hi": "3 दिसंबर को नया उपग्रह NVS-03 आधिकारिक रूप से सेवा में आ गया।"
+  },
+  {
+   "text": "ISRO के मुताबिक, पोज़िशनिंग, नेविगेशन और टाइमिंग सेवा चार उपग्रहों के साथ बहाल हो गई है।",
+   "evidence": {
+    "source": 0,
+    "quote": "The PNT service is restored with the four satellites."
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/isro_page.jpg",
+    "crop": [
+     0,
+     0,
+     1144,
+     930
+    ],
+    "bg": "shots/img_liftoff.jpg",
+    "tilt": -1,
+    "highlights": [
+     [
+      401,
+      744,
+      689,
+      32
+     ],
+     [
+      53,
+      795,
+      136,
+      30
+     ]
+    ]
+   },
+   "text_hi": "ISRO के मुताबिक, पोज़िशनिंग, नेविगेशन और टाइमिंग सेवा चार उपग्रहों के साथ बहाल हो गई है।"
+  },
+  {
+   "text": "इसे 30 अक्टूबर की रात श्रीहरिकोटा से छोड़ा गया था।",
+   "evidence": {
+    "source": 1,
+    "quote": "GSLV-F18/NVS-03 mission on 30 October 2026 at 23:51 hours from the Satish Dhawan Space Centre (SDSC), Sriharikota."
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/img_wide.jpg",
+    "width": 1080,
+    "y": 740,
+    "bg": "shots/img_wide.jpg",
+    "credit": "Photo: ISRO"
+   },
+   "text_hi": "इसे 30 अक्टूबर की रात श्रीहरिकोटा से छोड़ा गया था।"
+  },
+  {
+   "text": "इसमें भारत में बनी परमाणु घड़ी लगी है, क्योंकि नेविगेशन सटीक समय पर ही चलता है।",
+   "evidence": {
+    "source": 1,
+    "quote": "NVS-03 carries an indigenously developed atomic clock alongside procured atomic clocks. These clocks provide highly precise time references for navigation signal generation."
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/ev_clock.jpg",
+    "margin": 60,
+    "bg": "shots/img_sat.jpg",
+    "highlights": [
+     [
+      721,
+      14,
+      525,
+      40
+     ],
+     [
+      4,
+      86,
+      1242,
+      44
+     ],
+     [
+      4,
+      158,
+      540,
+      44
+     ]
+    ]
+   },
+   "text_hi": "इसमें भारत में बनी परमाणु घड़ी लगी है, क्योंकि नेविगेशन सटीक समय पर ही चलता है।"
+  },
+  {
+   "text": "इस सिस्टम का नाम है NavIC। यह पूरे भारत और उसके करीब 1,500 किलोमीटर आगे तक काम करता है।",
+   "evidence": {
+    "source": 1,
+    "quote": "NavIC covers the Indian landmass and a region extending approximately 1,500 km beyond India's geopolitical boundary."
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_sat.jpg",
+    "from": [
+     0.5,
+     0.45,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.55,
+     1.14
+    ],
+    "credit": "NVS-03 before launch. Photo: ISRO"
+   },
+   "text_hi": "इस सिस्टम का नाम है NavIC। यह पूरे भारत और उसके करीब 1,500 किलोमीटर आगे तक काम करता है।"
+  }
+ ],
+ "hook_lines_hi": [
+  "GPS का",
+  "भारतीय जवाब",
+  "फिर चालू।"
+ ],
+ "pair": "navic-is-back"
+}

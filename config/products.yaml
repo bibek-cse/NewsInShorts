@@ -1,0 +1,24 @@
+# Products for the Shop group. Facts come from the maker's own page and each needs an exact quote from it.
+#
+#   season: ids from seasons.yaml, or [any]
+#   points: text is spoken, big and unit are shown large, quote must be on the maker's page word for word.
+#           text_hi and unit_hi are optional. Without them the Hindi version is translated and checked.
+#   stores: add price (a number, in rupees) and checked (the day you saw it). A price is shown only for
+#           2 days after that. After that the short is not remade and the app says "See today's price".
+#   paid: true if the brand pays you or the links earn commission. The short is then marked AD, as Indian rules require.
+#   photos: what to search for on Wikimedia Commons (optional), or photo_file: a picture you have the rights to use.
+- name: Sony WH-CH520
+  maker: Sony
+  page: "https://www.sony.co.in/headphones/products/wh-ch520"
+  season: [newyear, valentine, rakhi, diwali, any]
+  category: Headphones
+  hook: 50 hours on one charge.
+  hook_hi: एक चार्ज में 50 घंटे।
+  points:
+    - {text: "Sony says these wireless headphones last up to 50 hours.", text_hi: "Sony के मुताबिक, ये वायरलेस हेडफ़ोन 50 घंटे तक चलते हैं।", big: "50", unit: "hours of battery at most", unit_hi: "घंटे तक की बैटरी", quote: "up to 50 hours of battery life"}
+    - {text: "In a hurry? A 3-minute charge can give you 1.5 hours of music.", text_hi: "जल्दी में हैं? 3 मिनट की चार्जिंग से 1.5 घंटे का संगीत मिल सकता है।", big: "3 min", unit: "charge for 1.5 hours of listening", unit_hi: "चार्ज, 1.5 घंटे का संगीत", quote: "a 3-minute quick-charge can give you 1.5 hours of listening time"}
+    - {text: "They stay paired with two devices at once, so you can move from laptop to phone.", text_hi: "ये एक साथ दो डिवाइस से जुड़े रहते हैं, यानी लैपटॉप से फ़ोन पर जाना आसान है।", big: "2", unit: "devices connected together", unit_hi: "डिवाइस एक साथ", quote: "can be paired with two Bluetooth devices at the same time"}
+  photos: "Sony WH-CH520"
+  stores:
+    - {name: Amazon, url: "https://www.amazon.in/s?k=Sony+WH-CH520"}
+    - {name: Flipkart, url: "https://www.flipkart.com/search?q=Sony+WH-CH520"}

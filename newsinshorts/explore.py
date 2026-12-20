@@ -44,8 +44,8 @@ def choose_photos(pages, n):
     return out
 
 
-def photos(query, folder, n=9):
-    """Download licensed photographs. Returns [] if fewer than 5 suitable ones exist."""
+def photos(query, folder, n=9, least=5):
+    """Download licensed photographs. Returns [] if fewer than `least` suitable ones exist."""
     import cv2, httpx, numpy as np
     folder.mkdir(parents=True, exist_ok=True)
     with httpx.Client(headers=UA, timeout=60, follow_redirects=True) as c:
@@ -64,4 +64,4 @@ def photos(query, folder, n=9):
             out.append(dict(p, file=f.name, w=a.shape[1], h=a.shape[0]))
             if len(out) == n:
                 break
-    return out if len(out) >= 5 else []
+    return out if len(out) >= least else []

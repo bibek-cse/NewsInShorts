@@ -4,9 +4,9 @@ Only shorts that pass every fact check are added. `feed.json` in the site folder
 so this runs the same on a laptop or on a fresh GitHub Actions machine."""
 import json, os, shutil, subprocess, time
 from pathlib import Path
-from . import ROOT, db, explore, news, pipeline, script, sources
+from . import ROOT, db, explore, news, pipeline, script, shop, sources
 
-KEEP = 60                     # newest shorts kept online (about 400 MB; GitHub Pages allows 1 GB)
+KEEP = 100                    # newest shorts kept online (about 350 MB; GitHub Pages allows 1 GB)
 TEMPLATE = ROOT / "web" / "site"
 
 
@@ -24,7 +24,9 @@ def add(site, story, video, poster, feed, when=None):
     (site / "media").mkdir(parents=True, exist_ok=True)
     web_copy(video, site / "media" / f"{sid}.mp4")
     cv2.imwrite(str(site / "media" / f"{sid}.jpg"), cv2.resize(cv2.imread(str(poster)), (540, 960), interpolation=cv2.INTER_AREA), [1, 80])
-    feed["shorts"].insert(0, dict(id=sid, group=sources.group_of(story["domain"]) if story.get("template") != "explore" else "Explore", domain=story["domain"], photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"],
+    if story.get("template") == "shop":                  # a newer short replaces the old one for the same product
+        feed["shorts"] = [s for s in feed["shorts"] if not (s.get("place") == story["place"] and s["lang"] == story["lang"] and s["group"] == "Shop")]
+    feed["shorts"].insert(0, dict(id=sid, place=story.get("place"), group=sources.group_of(story["domain"]) if story.get("template") not in ("explore",) else "Explore", domain=story["domain"], photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
 
@@ -60,11 +62,26 @@ def tech_queue(skip):
     return script.choose(flat[:24], 6, script.llm) if flat else []
 
 
-def hold(sid, held):
-    d = held / sid
-    d.mkdir(parents=True, exist_ok=True)
-    for n in ("story.json", "video.mp4", "video.jpg"):
-        shutil.copy(pipeline.folder(sid) / n, d / n)
+def versions(sid, notes):
+    """The English short, and the Hindi one when its translation passes."""
+    d = pipeline.folder(sid)
+    out = [(pipeline.load(sid), d / "video.mp4", d / "video.jpg")]
+    if os.environ.get("NIS_HINDI", "1") == "1":
+        st, why = pipeline.hindi(sid)
+        if st:
+            out.append((st, d / "video-hi.mp4", d / "video-hi.jpg"))
+        else:
+            notes.append(f"{out[0][0]['hook']} {why}")
+    return out
+
+
+def hold(vs, held):
+    for st, video, poster in vs:
+        d = held / st["id"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "story.json").write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        shutil.copy(video, d / "video.mp4")
+        shutil.copy(poster, d / "video.jpg")
 
 
 def approve(site, held):
@@ -78,8 +95,7 @@ def approve(site, held):
     save(site, feed)
 
 
-ORDER = ["Tech", "Explore", "News"]
-VOICE = dict(Tech=["af_heart", "am_michael"], Explore=["bm_george"], News=["am_michael", "af_heart"])
+ORDER = ["News", "Tech", "Explore", "Shop"]
 
 
 def run(site, limit=3, log=print, groups=None):
@@ -95,7 +111,7 @@ def run(site, limit=3, log=print, groups=None):
     while plan and time.time() < stop:
         g = plan.pop(0)
         if g not in queues:
-            queues[g] = dict(Tech=lambda: tech_queue(feed["seen"]), Explore=lambda: explore.queue(feed["seen"]), News=lambda: sources.news_stories(feed["seen"])[:14])[g]()
+            queues[g] = dict(Tech=lambda: tech_queue(feed["seen"]), Explore=lambda: explore.queue(feed["seen"]), Shop=lambda: shop.queue(feed["seen"]), News=lambda: sources.news_stories(feed["seen"])[:14])[g]()
         if not queues[g] or tries[g] >= 5:
             notes.append(f"{g}: nothing more passed this time")
             rest = [x for x in groups if x != g and queues.get(x, 1) and tries[x] < 5]
@@ -103,12 +119,16 @@ def run(site, limit=3, log=print, groups=None):
                 plan.append("Tech")
             continue
         c, tries[g] = queues[g].pop(0), tries[g] + 1
-        voice = os.environ.get("NIS_VOICE") or VOICE[g][len(feed["shorts"]) % len(VOICE[g])]
+        voice = os.environ.get("NIS_VOICE") or "af_sweet"
         name = c.get("title") or c.get("name")
         try:
             if g == "Explore":
                 used = [c["page"]] + ([c["more"]] if c.get("more") else [])
                 sid = pipeline.create(used, c["name"], c["domain"], voice_id=voice, kind="explore", place=c["name"], photos=c["photos"])
+                pipeline.run(sid)
+            elif g == "Shop":
+                used = [shop.key(c)]
+                sid = pipeline.create([c["page"]], c["name"], "Shop", voice_id=voice, kind="shop", place=c["name"])
                 pipeline.run(sid)
             elif g == "News":
                 used = [i["url"] for i in c["items"]]
@@ -135,19 +155,21 @@ def run(site, limit=3, log=print, groups=None):
         except Exception as e:
             notes.append(f"Skipped: {name} ({type(e).__name__}: {e})"[:300]); plan.insert(0, g); continue
         row = db.shorts(sid)[0]
-        bad = pipeline.problems(sid) if row["status"] == "review" else None
+        bad = pipeline.problems(sid) if row["status"] == "review" and g != "Shop" else None      # shop facts were checked before rendering
         feed["seen"] += used
         if row["status"] != "review" or bad:
             notes.append(f"Skipped: {name} ({row['error'] or '; '.join(p['message'] for p in bad)})")
             log(notes[-1]); plan.insert(0, g); continue
-        st, d = pipeline.load(sid), pipeline.folder(sid)
+        st = pipeline.load(sid)
+        vs = versions(sid, notes)
         x = next((b["compare"] for b in st["beats"] if b.get("compare")), None)
         if x or (st.get("cross") and not trust):             # no official page, or a disagreement: a person decides
-            hold(sid, held)
+            hold(vs, held)
             notes.append(f"**Held for you to check:** {row['title']}. " + (f"Report: \"{x['news']['quote']}\" Official: \"{x['official']['quote']}\"" if x else
                          "No official page yet. Every line is backed by two channels: " + ", ".join(s["publisher"] for s in st["sources"])))
             log(notes[-1]); continue
-        add(site, st, d / "video.mp4", d / "video.jpg", feed)
+        for v in vs[::-1]:
+            add(site, *v, feed)
         save(site, feed)
         made += 1
         notes.append(f"Added to {g}: {row['title']}")

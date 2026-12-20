@@ -1,5 +1,5 @@
 """Turn official pages into one hook plus short narrated beats, then refuse anything unsupported."""
-import json, os, re
+import json, os, re, time
 import httpx
 
 LIMIT = int(os.environ.get("LLM_SOURCE_CHARS", 9000))      # per source; lower it for small local models
@@ -83,7 +83,7 @@ def numbers(s):
     return out | {str(NUM[w]) for w in re.findall(r"[a-z]+", s) if w in NUM and w not in SOFT}
 
 
-def check(story, texts, name=None, pairs=False):
+def check(story, texts, name=None, pairs=False, shop=False):
     """Return a list of problems. Empty means every beat is backed by an exact quote from an official page."""
     bad = []
     T = [norm(t) for t in texts]
@@ -97,7 +97,7 @@ def check(story, texts, name=None, pairs=False):
             bad.append((i, "quote is not on the official page word for word"))
         if len(q.split()) > 34:
             bad.append((i, "quote is too long: pick the one part that proves the sentence"))
-        if b.get("compare"):                     # built by code from two exact quotes, see real_differences
+        if b.get("compare") or b.get("price"):                     # built by code from two exact quotes, see real_differences
             continue
         extra = numbers(b["text"]) - (numbers(q) if i else everything)
         if extra:
@@ -124,10 +124,12 @@ def check(story, texts, name=None, pairs=False):
 def llm(prompt):
     """Any OpenAI-compatible endpoint: Ollama (local, free), Gemini, OpenAI, Groq, and others."""
     base = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1").rstrip("/")
+    t0 = time.time()
     r = httpx.post(base + "/chat/completions", timeout=1500, headers={"Authorization": f"Bearer {os.environ.get('LLM_API_KEY', 'local')}"},
-                   json={"model": os.environ.get("LLM_MODEL", "qwen2.5:7b"), "temperature": 0.4,
+                   json={"model": os.environ.get("LLM_MODEL", "qwen2.5:7b"), "temperature": 0.4, "max_tokens": 1400,
                          "messages": [{"role": "user", "content": prompt}], "response_format": {"type": "json_object"}})
     r.raise_for_status()
+    print(f"model: {time.time() - t0:.0f}s for {len(prompt)} characters", flush=True)
     s = r.json()["choices"][0]["message"]["content"]
     s = re.sub(r"<think>.*?</think>", "", s, flags=re.S)
     return json.loads(s[s.index("{"): s.rindex("}") + 1])
@@ -197,12 +199,17 @@ def split_lines(hook):
 def write(sources, lang="en", ask=llm, kind="tech", name=None):
     """sources: [{publisher,title,url,date,text}]. Retries once with the checker's complaints, then drops failing beats."""
     texts = [s["text"] for s in sources]
-    blocks = "\n\n".join(f"[SOURCE {i}]{(' NEWS' if s.get('outlet') else ' OFFICIAL') if kind == 'news' else ''} {s['publisher']}, {s['date']}\nTITLE: {s['title']}\n{s['text'][:LIMIT]}" for i, s in enumerate(sources))
+    blocks = "\n\n".join(f"[SOURCE {i}]{(' NEWS' if s.get('outlet') else ' OFFICIAL') if kind == 'news' else ''} {s['publisher']}, {s['date']}\nTITLE: {s['title']}\n{s['text'][:int(LIMIT / (1 + .6 * (len(sources) - 1)))]}" for i, s in enumerate(sources))
     prompt = {"news": NEWS, "explore": EXPLORE, "cross": CROSS}.get(kind, PROMPT) % dict(language={"en": "English", "hi": "Hindi in Devanagari script; keep each quote in the source's own language"}.get(lang, lang), sources=blocks)
     note, why = "", ""
     for attempt in range(3):
-        raw = ask(prompt + note)
-        hook = raw["hook"].strip()
+        try:
+            raw = ask(prompt + note)
+            raw["beats"] = [b for b in raw["beats"] if isinstance(b, dict) and isinstance(b.get("text"), str) and isinstance(b.get("quote"), str) and str(b.get("source", 0)).isdigit()]
+            hook = raw["hook"].strip()
+        except (ValueError, KeyError, TypeError, AttributeError) as e:       # broken JSON or missing parts: ask again
+            why, note = f"the model's answer was not usable ({type(e).__name__})", "\n\nYour last answer was not valid. Return exactly the JSON described above, with text, source and quote in every beat."
+            continue
         lines = raw.get("hook_lines") or []
         if norm(" ".join(lines)) != norm(hook):
             lines = split_lines(hook)

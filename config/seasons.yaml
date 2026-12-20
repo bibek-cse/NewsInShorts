@@ -1,0 +1,13 @@
+# Which products the Shop group prefers, by date (month-day, inclusive). Festival windows open before the
+# festival, when people shop. Moving festivals use 2027 dates: check them each year.
+- {id: newyear, label: Christmas and New Year, hi: क्रिसमस और नया साल, from: 12-05, to: 01-05}
+- {id: sankranti, label: Sankranti and Pongal, hi: संक्रांति और पोंगल, from: 01-06, to: 01-16}
+- {id: republic, label: Republic Day sales, hi: गणतंत्र दिवस सेल, from: 01-17, to: 01-28}
+- {id: valentine, label: Valentine's week, hi: वैलेंटाइन वीक, from: 02-01, to: 02-14}
+- {id: holi, label: Holi, hi: होली, from: 03-08, to: 03-23}
+- {id: summer, label: Summer essentials, hi: गर्मी की ज़रूरतें, from: 03-24, to: 06-15}
+- {id: monsoon, label: Monsoon ready, hi: मानसून की तैयारी, from: 06-16, to: 07-31}
+- {id: rakhi, label: Raksha Bandhan, hi: रक्षा बंधन, from: 08-01, to: 08-18}
+- {id: puja, label: Durga Puja and Navratri, hi: दुर्गा पूजा और नवरात्रि, from: 09-15, to: 10-12}
+- {id: diwali, label: Diwali, hi: दिवाली, from: 10-13, to: 10-31}
+- {id: winter, label: Winter warmers, hi: सर्दी की ज़रूरतें, from: 11-01, to: 12-04}

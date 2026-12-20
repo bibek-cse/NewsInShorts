@@ -1,0 +1,186 @@
+{
+ "id": "300-million-stars-hi",
+ "domain": "Space",
+ "title": "Roman telescope images the Milky Way core",
+ "lang": "hi",
+ "voice": "hf_sweet",
+ "speed": 1.0,
+ "hook": "30 करोड़ तारे। एक तस्वीर।",
+ "hook_lines": [
+  "30 करोड़ तारे।",
+  "एक तस्वीर।"
+ ],
+ "sources": [
+  {
+   "publisher": "NASA",
+   "title": "NASA's Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
+   "date": "7 Dec 2026"
+  }
+ ],
+ "beats": [
+  {
+   "text": "30 करोड़ तारे। एक तस्वीर।",
+   "evidence": {
+    "source": 0,
+    "quote": "contains a staggering 300 million stars"
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_mosaic.jpg",
+    "from": [
+     0.42,
+     0.62,
+     2.0
+    ],
+    "to": [
+     0.45,
+     0.55,
+     1.15
+    ],
+    "credit": "Image: NASA, STScI, Caltech/IPAC"
+   },
+   "text_hi": "30 करोड़ तारे। एक तस्वीर।"
+  },
+  {
+   "text": "यह हमारी आकाशगंगा का दिल है, जिसे NASA के नए रोमन स्पेस टेलीस्कोप ने देखा।",
+   "evidence": {
+    "source": 0,
+    "quote": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole"
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/hero_page.jpg",
+    "bg": "shots/img_mosaic.jpg",
+    "y": 735,
+    "highlights": [],
+    "crop": [
+     0,
+     250,
+     1011,
+     1188
+    ],
+    "width": 930
+   },
+   "text_hi": "यह हमारी आकाशगंगा का दिल है, जिसे NASA के नए रोमन स्पेस टेलीस्कोप ने देखा।"
+  },
+  {
+   "text": "इसे लेने में एक दिन से भी कम लगा, और यह 10 गीगापिक्सल की तस्वीर है।",
+   "evidence": {
+    "source": 0,
+    "quote": "In under a day, we captured a 10-gigapixel image containing over 300 million stars"
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/ev_gigapixel.jpg",
+    "crop": [
+     0,
+     0,
+     1510,
+     413
+    ],
+    "margin": 40,
+    "width": 1060,
+    "bg": "shots/img_mosaic.jpg",
+    "tilt": -1,
+    "highlights": [
+     [
+      88,
+      20,
+      1315,
+      36
+     ],
+     [
+      72,
+      90,
+      253,
+      36
+     ]
+    ],
+    "push": 0.06
+   },
+   "text_hi": "इसे लेने में एक दिन से भी कम लगा, और यह 10 गीगापिक्सल की तस्वीर है।"
+  },
+  {
+   "text": "उस नारंगी बिंदु को पास से देखें, तो तारों का समंदर दिखता है, जिसके बीच छिपा है एक विशाल ब्लैक होल।",
+   "evidence": {
+    "source": 0,
+    "quote": "Lurking unseen in the very center is a monster black hole."
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_core.jpg",
+    "from": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.35
+    ],
+    "credit": "Image: NASA, STScI, Caltech/IPAC"
+   },
+   "text_hi": "उस नारंगी बिंदु को पास से देखें, तो तारों का समंदर दिखता है, जिसके बीच छिपा है एक विशाल ब्लैक होल।"
+  },
+  {
+   "text": "और असली बात यह है: तब तक टेलीस्कोप का फ़ोकस पूरी तरह सेट भी नहीं हुआ था।",
+   "evidence": {
+    "source": 0,
+    "quote": "collected before its focus was precisely tuned"
+   },
+   "shot": {
+    "type": "page",
+    "file": "shots/ev_focus.jpg",
+    "crop": [
+     0,
+     0,
+     1510,
+     276
+    ],
+    "margin": 40,
+    "width": 1040,
+    "bg": "shots/img_mosaic.jpg",
+    "highlights": [
+     [
+      71,
+      87,
+      880,
+      38
+     ]
+    ],
+    "push": 0.5
+   },
+   "text_hi": "और असली बात यह है: तब तक टेलीस्कोप का फ़ोकस पूरी तरह सेट भी नहीं हुआ था।"
+  },
+  {
+   "text": "अब रोमन आकाशगंगा के केंद्र को हर 12 मिनट में देखेगा, नए ग्रहों की तलाश में।",
+   "evidence": {
+    "source": 0,
+    "quote": "Roman will view slices of the center of our galaxy every 12 minutes"
+   },
+   "shot": {
+    "type": "image",
+    "file": "shots/img_mosaic.jpg",
+    "from": [
+     0.6,
+     0.35,
+     1.5
+    ],
+    "to": [
+     0.42,
+     0.6,
+     1.1
+    ],
+    "credit": "Image: NASA, STScI, Caltech/IPAC"
+   },
+   "text_hi": "अब रोमन आकाशगंगा के केंद्र को हर 12 मिनट में देखेगा, नए ग्रहों की तलाश में।"
+  }
+ ],
+ "hook_lines_hi": [
+  "30 करोड़ तारे।",
+  "एक तस्वीर।"
+ ],
+ "pair": "300-million-stars"
+}

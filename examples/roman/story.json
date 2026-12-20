@@ -1,9 +1,9 @@
 {
- "id": "roman",
+ "id": "300-million-stars",
  "domain": "Space",
  "title": "Roman telescope images the Milky Way core",
  "lang": "en",
- "voice": "af_heart",
+ "voice": "af_sweet",
  "speed": 1.0,
  "hook": "300 million stars. One picture.",
  "hook_lines": [
@@ -40,7 +40,8 @@
      1.15
     ],
     "credit": "Image: NASA, STScI, Caltech/IPAC"
-   }
+   },
+   "text_hi": "30 करोड़ तारे। एक तस्वीर।"
   },
   {
    "text": "This is the heart of our Milky Way, seen by NASA's new Roman Space Telescope.",
@@ -61,7 +62,8 @@
      1188
     ],
     "width": 930
-   }
+   },
+   "text_hi": "यह हमारी आकाशगंगा का दिल है, जिसे NASA के नए रोमन स्पेस टेलीस्कोप ने देखा।"
   },
   {
    "text": "It took under a day to capture, and it's a 10-gigapixel image.",
@@ -97,7 +99,8 @@
      ]
     ],
     "push": 0.06
-   }
+   },
+   "text_hi": "इसे लेने में एक दिन से भी कम लगा, और यह 10 गीगापिक्सल की तस्वीर है।"
   },
   {
    "text": "Zoom into that orange speck, and you find a sea of stars, with a monster black hole hidden in the middle.",
@@ -119,7 +122,8 @@
      1.35
     ],
     "credit": "Image: NASA, STScI, Caltech/IPAC"
-   }
+   },
+   "text_hi": "उस नारंगी बिंदु को पास से देखें, तो तारों का समंदर दिखता है, जिसके बीच छिपा है एक विशाल ब्लैक होल।"
   },
   {
    "text": "And here's the twist. The telescope's focus hadn't even been precisely tuned yet.",
@@ -148,7 +152,8 @@
      ]
     ],
     "push": 0.5
-   }
+   },
+   "text_hi": "और असली बात यह है: तब तक टेलीस्कोप का फ़ोकस पूरी तरह सेट भी नहीं हुआ था।"
   },
   {
    "text": "Next, Roman will come back to the galaxy's centre, looking every 12 minutes, hunting for new planets.",
@@ -170,7 +175,12 @@
      1.1
     ],
     "credit": "Image: NASA, STScI, Caltech/IPAC"
-   }
+   },
+   "text_hi": "अब रोमन आकाशगंगा के केंद्र को हर 12 मिनट में देखेगा, नए ग्रहों की तलाश में।"
   }
+ ],
+ "hook_lines_hi": [
+  "30 करोड़ तारे।",
+  "एक तस्वीर।"
  ]
 }
