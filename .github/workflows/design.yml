@@ -1,0 +1,17 @@
+name: Update the app design
+on:
+  push: {branches: [main], paths: ["web/site/**"]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: edition}       # waits for an edition in progress, so neither overwrites the other
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public
+          cp web/site/* public/ && cd public && git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q --amend -m "App design updated"
+          git push -qf origin gh-pages

@@ -83,4 +83,4 @@ flowchart LR
 ```
 
 Everything runs on free, open tools inside GitHub Actions: a local language model, Kokoro for the voice, Chromium for the pages, and OpenCV with FFmpeg for the film.
-
+- The look of the app lives in `web/site`. After a change, run `cp web/site/* .` and push: the live site updates by itself. The copy in the main folder lets the app open even if Pages is set to `main`, using the shorts from `gh-pages`.

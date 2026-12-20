@@ -191,3 +191,10 @@ def test_product_facts_are_checked_against_the_maker():
     assert script.check(st, [page], shop=True) == []
     assert script.check(st, [page.replace("50 hours", "30 hours")], shop=True)
     assert sources.source_for(p["page"])["name"] == p["maker"] and not sources.source_for("https://www.amazon.in/x")
+
+
+def test_root_copy_of_the_app_is_current():
+    """The app also opens if GitHub Pages serves the main branch. After editing web/site run: cp web/site/* ."""
+    from newsinshorts import ROOT
+    for f in (ROOT / "web" / "site").iterdir():
+        assert (ROOT / f.name).read_bytes() == f.read_bytes(), f.name

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NewsInShorts: official news in under a minute</title>
+<meta name="description" content="Short news videos made from official sources, with the original page on screen. New shorts every day.">
+<meta property="og:title" content="NewsInShorts"><meta property="og:description" content="Official news in under a minute, with the proof on screen.">
+<meta name="theme-color" content="#0c0d10"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf),url(assets/fonts/Anton.ttf);font-display:swap}
+@font-face{font-family:UI;src:url(fonts/InterDisplay-Medium.otf),url(assets/fonts/InterDisplay-Medium.otf);font-weight:500;font-display:swap}
+@font-face{font-family:UI;src:url(fonts/InterDisplay-SemiBold.otf),url(assets/fonts/InterDisplay-SemiBold.otf);font-weight:650;font-display:swap}
+:root{--ink:#0c0d10;--paper:#f4f2ec;--mark:#ffd60a;--dim:#b3b5bb;--line:#ffffff26;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--ink);color:var(--paper);font:500 16px/1.45 UI,system-ui,sans-serif;overflow:hidden}
+button,a{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+#app{position:relative;height:100dvh;max-width:calc(100dvh*9/16);margin:auto;background:#000;--nav:calc(54px + env(safe-area-inset-bottom))}
+#feed{height:calc(100% - var(--nav));overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}#feed::-webkit-scrollbar{display:none}
+.s{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.s video{width:100%;height:100%;object-fit:contain;object-position:50% 0;display:block;user-select:none;-webkit-user-select:none}
+.hit{position:absolute;inset:0;width:100%;touch-action:manipulation}
+.hit svg{position:absolute;inset:0;margin:auto;width:74px;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 10px #0009)}.paused .hit svg{opacity:.85}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;padding:calc(4px + env(safe-area-inset-top)) 4px 16px;background:linear-gradient(#000b,#0000);pointer-events:none}.top>*{pointer-events:auto}
+.tabs{flex:1;display:flex;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;height:44px;padding:0 8px;font-weight:650;font-size:15.500px;white-space:nowrap;color:#ffffffa8;text-shadow:0 1px 5px #000a}.tabs [aria-current=page]{color:#fff}.tabs [aria-current=page]:after{content:"";position:absolute;left:50%;bottom:5px;width:24px;height:3px;margin-left:-12px;border-radius:2px;background:var(--mark)}
+.ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:25px}
+.info{position:absolute;left:0;right:72px;bottom:0;z-index:2;padding:0 0 15px 14px;pointer-events:none;text-shadow:0 1px 4px #000c}.info>*{pointer-events:auto;margin:0}
+.s:after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#0000,#000c);pointer-events:none}
+.info .who{font-weight:650;font-size:16.500px;display:flex;align-items:center;gap:8px}.who i{font-style:normal;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px;background:#ffffff2e}
+.info .cap{display:block;text-align:left;width:100%;font-size:15px;line-height:1.38;margin-top:5px;text-shadow:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cap b{font-weight:650}
+.info .snd{display:flex;align-items:center;gap:7px;font-size:13.500px;margin-top:6px;color:#ffffffd0}.snd svg{width:14px;flex:none}
+.rail{position:absolute;right:6px;bottom:14px;z-index:2;display:grid;gap:9px;justify-items:center}
+.rail button{width:56px;display:grid;justify-items:center;gap:2px;font-size:12.500px;font-weight:650;text-shadow:0 1px 4px #000c}.rail svg{width:33px;height:33px;filter:drop-shadow(0 1px 4px #0009);transition:transform .18s}.rail button:active svg{transform:scale(.86)}
+.like[aria-pressed=true] svg{fill:#ff3b5c;animation:pop .3s}.save[aria-pressed=true] svg{fill:var(--mark)}.rail .proof span{width:44px;height:44px;border-radius:50%;background:var(--mark);color:var(--ink);display:grid;place-items:center}.rail .proof svg{width:25px;height:25px;filter:none}
+@keyframes pop{40%{transform:scale(1.28)}}
+.burst{position:absolute;z-index:3;width:104px;margin:-52px;pointer-events:none;fill:#ff3b5c;animation:burst .8s forwards}@keyframes burst{0%{transform:scale(.3) rotate(-14deg);opacity:0}25%{transform:scale(1.15) rotate(-14deg);opacity:1}65%{transform:scale(1) rotate(-14deg);opacity:1}to{transform:translateY(-60px) scale(1.2) rotate(-14deg);opacity:0}}
+.line{position:absolute;z-index:4;inset:auto 0 0;height:3px;background:#ffffff38}.line i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0}
+.nav{position:absolute;inset:auto 0 0;z-index:6;height:var(--nav);padding:0 4px env(safe-area-inset-bottom);display:flex;background:#000;border-top:1px solid #ffffff1c}
+.nav button{flex:1;display:grid;place-content:center;justify-items:center;gap:1px;font-size:11.500px;font-weight:650;color:#ffffffa0}.nav svg{width:25px;height:25px}.nav [aria-current=page]{color:#fff}.nav [aria-current=page] svg{fill:#fff}
+.nav .mid span{display:grid;place-items:center;width:46px;height:31px;border-radius:9px;background:var(--mark);color:var(--ink);font:400 18px/1 Anton}
+#grid{position:absolute;inset:0 0 var(--nav);z-index:5;background:var(--ink);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 0 20px}#grid h1{font:400 25px/1.2 Anton;margin:0 14px 12px}#grid .pick{padding:0 14px 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#grid .pick button{height:40px;white-space:nowrap;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.tiles button{aspect-ratio:9/16;background:#222 center/cover}
+.none{color:var(--dim);margin:6px 14px}
+.arrows{display:none}
+@media(max-height:700px){.rail{gap:5px}.rail svg{width:28px;height:28px}.rail .proof span{width:38px;height:38px}.rail button{font-size:11.500px}}
+@media(min-width:900px){.arrows{display:grid;gap:12px;position:absolute;left:calc(100% + 96px);top:50%;transform:translateY(-50%)}.arrows button{width:50px;height:50px;border-radius:50%;background:#26282f;display:grid;place-items:center}.arrows svg{width:24px}#app{overflow:visible}.rail{right:-72px}.s{overflow:visible}#feed{overflow-x:visible;width:calc(100% + 80px)}.s{width:calc(100% - 80px)}.info{right:14px}}
+.sound{position:absolute;z-index:4;right:10px;top:calc(54px + env(safe-area-inset-top));background:var(--paper);color:var(--ink);font-weight:650;border-radius:99px;padding:9px 15px;font-size:15px;white-space:nowrap}
+dialog{width:100%;max-width:560px;max-height:82dvh;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;background:#17181d;color:var(--paper);padding:20px 20px calc(24px + env(safe-area-inset-bottom));overflow:auto}
+dialog::backdrop{background:#000a}dialog h2{font:400 25px/1.2 Anton;margin:0 48px 12px 0;text-wrap:balance}dialog .x{position:absolute;right:10px;top:10px}
+dialog p{margin:0 0 16px}dialog h3{font-size:15px;margin:22px 0 8px;color:var(--mark)}
+blockquote{margin:0 0 12px;padding:0}mark{background:var(--mark);color:var(--ink);padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.src{display:block;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}.src b{font-weight:650}.src span{display:block;color:var(--dim);font-size:14px;overflow-wrap:anywhere}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button{height:46px;padding:0 16px;border:1px solid var(--line);border-radius:9px}.pick [aria-pressed=true]{background:var(--mark);color:var(--ink);border-color:var(--mark)}
+.big{display:block;width:100%;height:50px;border-radius:10px;background:var(--mark);color:var(--ink);font-weight:650;margin-top:10px}.big.alt{background:none;border:1px solid var(--line);color:var(--paper)}.store{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin-top:10px;border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:650}.store span{text-align:right}.store small{display:block;font-weight:500}
+.msg{height:100%;display:grid;place-content:center;text-align:center;padding:30px}.msg h1{font:400 30px/1.2 Anton;margin:0 0 8px}.msg p{color:var(--dim);margin:0}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><button class="ic" id="mute" aria-label="Turn sound on"></button><nav class="tabs" aria-label="Groups"><button data-group="All">For you</button><button data-group="Tech">Tech</button><button data-group="Explore">Explore</button><button data-group="News">News</button><button data-group="Shop">Shop</button></nav></div>
+ <button class="sound" id="hint" hidden>Tap for sound</button><button class="sound" id="fresh" hidden></button>
+ <main id="feed" tabindex="0" aria-label="News shorts"><div class="msg"><p>Loading</p></div></main>
+ <div id="grid" hidden></div>
+ <div class="arrows"><button data-go="-1" aria-label="Previous short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button><button data-go="1" aria-label="Next short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button></div>
+ <nav class="nav" aria-label="Main"></nav>
+</div>
+<dialog id="sheet"></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),url=u=>/^https:\/\//.test(u)?esc(u):'#';
+const mem={get(k){try{return localStorage[k]}catch{}},set(k,v){try{localStorage[k]=v}catch{}}};
+const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>',OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9.500 5 5m0-5-5 5"/></svg>';
+const T={hi:{'For you':'आपके लिए','Tech':'टेक','Explore':'सैर','News':'समाचार','Shop':'शॉप','See the proof':'सबूत देखें','See the price':'कीमत देखें','Share':'शेयर','Like':'पसंद','Save':'सेव','Proof':'सबूत','Price':'कीमत','Home':'होम','Discover':'खोजें','Saved':'सेव किए','More':'और','more':'और पढ़ें','AI voice, original score':'एआई आवाज़, मूल संगीत','Nothing saved yet':'अभी कुछ सेव नहीं किया','Tap the bookmark on a short to keep it here.':'किसी शॉर्ट को यहाँ रखने के लिए बुकमार्क दबाएँ।','Space':'अंतरिक्ष','AI':'एआई','Science':'विज्ञान','Technology':'टेक्नोलॉजी','Defence':'रक्षा','Cybersecurity':'साइबर सुरक्षा','World':'दुनिया','India':'भारत','Economy':'अर्थव्यवस्था','Health':'स्वास्थ्य','Places':'जगहें','Nature':'प्रकृति','Culture':'संस्कृति','Food':'खानपान','Tap for sound':'आवाज़ चालू करें','What the page says':'पेज पर क्या लिखा है','What the channels report':'चैनलों ने क्या बताया','Read the originals':'मूल स्रोत पढ़ें','Photographs':'तस्वीरें','Choose a topic':'विषय चुनें','How these are made':'ये कैसे बनते हैं','Language':'भाषा','All':'सभी','Today':'आज','Yesterday':'कल','morning':'सुबह','afternoon':'दोपहर','evening':'शाम','edition':'संस्करण','Where to buy':'कहाँ से खरीदें',"See today's price":'आज की कीमत देखें','Price seen':'कीमत देखी गई','What the maker says':'कंपनी क्या कहती है','Install the app':'ऐप इंस्टॉल करें','Not now':'अभी नहीं','Link copied':'लिंक कॉपी हुआ','Nothing here yet':'अभी यहाँ कुछ नहीं है','New shorts appear here as soon as they pass the fact check.':'जाँच पूरी होते ही नए शॉर्ट यहाँ आएँगे।',
+'Paid link. We may earn a commission.':'विज्ञापन: इस लिंक से हमें कमीशन मिल सकता है।','This is a summary of the maker\u2019s own claims. We have not tested the product.':'यह कंपनी के अपने दावों का सार है। हमने इस प्रोडक्ट को खुद टेस्ट नहीं किया है।'}};
+let lang=mem.get('lang')||'en',prompt0=null;const tr=s=>lang=='hi'&&T.hi[s]||s;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;const b=$('#inst');if(b)b.hidden=false});
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+function setLang(l){lang=l;mem.set('lang',l);document.documentElement.lang=l;document.querySelectorAll('.tabs button').forEach(b=>b.textContent=tr({All:'For you'}[b.dataset.group]||b.dataset.group));$('#hint').textContent=tr('Tap for sound');bar()}
+const I=(d,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" ${x}>${d}</svg>`;
+const HEART='<path d="M12 20.500S3.500 15.600 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.300-8.500 11.200-8.500 11.200z"/>',BOOK='<path d="M6 3.500h12v17l-6-4.700-6 4.700z"/>',SHARE='<path d="M13.500 5 21 11.500 13.500 18v-4C8 14 5 15.500 3 19c.4-6 4-9.500 10.500-10z"/>',CHECK='<path d="M6 3.500h9L19 8v12.500H6z"/><path d="m9 13.500 2.200 2.200 4-4.500"/>',TAG='<path d="M3.500 12.500v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.300"/>';
+const RAW='https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/';let base='',view='home';
+const keep=k=>{try{return JSON.parse(mem.get(k)||'[]')}catch{return[]}},has=(k,s)=>keep(k).includes(s.pair||s.id),flip=(k,s,on)=>{const i=s.pair||s.id,a=keep(k).filter(x=>x!=i);if(on)a.unshift(i);mem.set(k,JSON.stringify(a))};
+function bar(){$('.nav').innerHTML=[['home','Home','<path d="M4 11 12 4l8 7v9h-5.500v-5h-5v5H4z"/>'],['discover','Discover','<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>'],['mid'],['saved','Saved',BOOK],['more','More','<circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>']].map(([k,l,d])=>k=='mid'?`<button class="mid" data-nav="lang" aria-label="${lang=='hi'?'Switch to English':'हिन्दी में देखें'}"><span ${lang=='hi'?'':'style="font-family:UI,sans-serif;font-weight:650"'}>${lang=='hi'?'EN':'हिं'}</span></button>`:`<button data-nav="${k}" ${k==view?'aria-current="page"':''}>${I(d)}${tr(l)}</button>`).join('')}
+let all=[],shown=[],cur=null,muted=true,topic='All',group=mem.get('group')||'All',waiting=null;
+const feed=$('#feed'),sheet=$('#sheet');
+function when(t){const d=new Date(t*1e3),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),k=Math.round((day(n)-day(d))/864e5),h=d.getHours();
+ return `${k<=0?tr('Today'):k==1?tr('Yesterday'):d.toLocaleDateString(lang=='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'short'})}, ${tr(h<12?'morning':h<17?'afternoon':'evening')} ${tr('edition')}`}
+function setMute(m){muted=m;document.querySelectorAll('video').forEach(v=>v.muted=m);$('#mute').innerHTML=m?OFF:ON;$('#mute').setAttribute('aria-label',m?'Turn sound on':'Turn sound off');if(!m)$('#hint').hidden=true}
+const inLang=()=>all.filter(s=>(s.lang||'en')==lang||(lang=='hi'&&!all.some(o=>o.lang=='hi'&&o.pair==s.id)));
+function draw(id){
+ const g=s=>s.group||'Tech';const link=id&&all.find(s=>s.id==id);if(link){if((link.lang||'en')!=lang)setLang(link.lang||'en');if(group!='All'&&g(link)!=group)group='All'}
+ const mine=inLang();
+ shown=mine.filter(s=>(group=='All'||g(s)==group)&&(topic=='All'||s.domain==topic));cur=null;
+ document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
+ feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}"><video playsinline loop muted preload="none" poster="${base}media/${esc(s.id)}.jpg" data-src="${base}media/${esc(s.id)}.mp4"></video>
+ <button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
+ <div class="info"><p class="who">${esc(s.place||s.sources[0].publisher)}${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr('AI voice, original score')}</p></div>
+ <div class="rail"><button class="like" aria-pressed="${has('likes',s)}">${I(HEART)}${tr('Like')}</button><button class="proof"><span>${I(s.group=='Shop'?TAG:CHECK)}</span>${tr(s.group=='Shop'?'Price':'Proof')}</button><button class="save" aria-pressed="${has('saves',s)}">${I(BOOK)}${tr('Save')}</button><button class="share">${I(SHARE)}<em style="font-style:normal">${tr('Share')}</em></button></div>
+ <div class="line"><i></i></div></section>`).join('')
+ :'<div class="msg"><div><h1>'+tr('Nothing here yet')+'</h1><p>'+tr('New shorts appear here as soon as they pass the fact check.')+'</p></div></div>';
+ document.querySelectorAll('.s').forEach(e=>io.observe(e));setMute(muted);
+ if(id){const e=document.getElementById(id);e&&e.scrollIntoView()}}
+const load=async v=>{if(!v||v.src||v.dataset.busy)return;if(!base)return void(v.src=v.dataset.src);
+ v.dataset.busy=1;try{const b=await(await fetch(v.dataset.src)).arrayBuffer();v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));if(v.closest('.s')==cur)play(v)}catch{delete v.dataset.busy}};
+function like(s,on){flip('likes',s,on);cur?.querySelector('.like').setAttribute('aria-pressed',on)}
+function burst(x,y){const r=cur.getBoundingClientRect(),h=document.createElement('div');h.innerHTML=`<svg class="burst" viewBox="0 0 24 24" style="left:${x-r.left}px;top:${y-r.top}px">${HEART}</svg>`;const e=h.firstChild;cur.append(e);setTimeout(()=>e.remove(),820)}
+function show(v){view=v;const g=$('#grid'),vid=cur?.querySelector('video');bar();g.hidden=v=='home';if(v=='home'){if(vid)play(vid);return}vid?.pause();$('#hint').hidden=true;
+ const list=v=='saved'?keep('saves').map(i=>inLang().find(s=>(s.pair||s.id)==i)).filter(Boolean):inLang().filter(s=>topic=='All'||s.domain==topic),doms=[...new Set(inLang().map(s=>s.domain))].sort();
+ g.innerHTML=`<h1>${tr(v=='saved'?'Saved':'Discover')}</h1>${v=='saved'?'':`<div class="pick">${['All',...doms].map(d=>`<button data-pick="${esc(d)}" aria-pressed="${d==topic}">${esc(tr(d))}</button>`).join('')}</div>`}${list.length?`<div class="tiles">${list.map(s=>`<button data-open="${esc(s.id)}" style="background-image:url(${base}media/${encodeURIComponent(s.id)}.jpg)" aria-label="${esc(s.hook)}"></button>`).join('')}</div>`:`<p class="none">${tr(v=='saved'?'Nothing saved yet':'Nothing here yet')}. ${v=='saved'?tr('Tap the bookmark on a short to keep it here.'):''}</p>`}`}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');
+ if(e.isIntersecting){cur=e.target;load(v);if(view!='home')return;load(cur.nextElementSibling?.querySelector('video'));v.muted=muted;v.currentTime=0;play(v);history.replaceState(null,'','#'+cur.id);if(muted&&!mem.get('heard')&&!sheet.open)$('#hint').hidden=false}
+ else{v.pause()}}),{threshold:.6});
+const play=v=>!v.src?load(v):v.play().then(()=>v.closest('.s').classList.remove('paused')).catch(()=>{if(!v.muted){setMute(true);v.play().catch(()=>v.closest('.s')?.classList.add('paused'))}else v.closest('.s')?.classList.add('paused')});
+(function tick(){const v=cur?.querySelector('video');if(v?.duration)cur.querySelector('.line i').style.transform=`scaleX(${v.currentTime/v.duration})`;requestAnimationFrame(tick)})();
+const X='<button class="ic x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>';
+const money=n=>'\u20b9'+Number(n).toLocaleString('en-IN');
+function shopBox(s){if(!(s.stores||[]).length)return'';const fresh=d=>d&&Date.now()-new Date(d+'T00:00:00+05:30')<3*864e5;
+ return `<h3>${tr('Where to buy')}</h3>${s.stores.map(o=>`<a class="store" href="${url(o.url)}" target="_blank" rel="noopener noreferrer${s.paid?' sponsored':''}">${esc(o.name)}<span>${o.price&&fresh(o.checked)?`${money(o.price)}<small>${tr('Price seen')} ${esc(o.checked.split('-').reverse().join('/'))}</small>`:tr("See today's price")}</span></a>`).join('')}<p class="when" style="margin-top:12px">${s.paid?tr('Paid link. We may earn a commission.')+' ':''}${tr('This is a summary of the maker\u2019s own claims. We have not tested the product.')}</p>`}
+async function install(){if(!prompt0)return;prompt0.prompt();await prompt0.userChoice;prompt0=null;sheet.close()}
+function how(){return installed()?'':`<button class="big" id="inst" ${prompt0?'':'hidden'}>${tr('Install the app')}</button>${/iPhone|iPad/.test(navigator.userAgent)?`<p class="when" style="margin-top:12px">${lang=='hi'?'ऐप की तरह रखने के लिए Safari में शेयर दबाएँ, फिर Add to Home Screen चुनें।':'To keep it like an app, tap Share in Safari, then Add to Home Screen.'}</p>`:''}`}
+function welcome(){const first=!mem.get('met');sheet.innerHTML=`${X}<h2>${lang=='hi'?'समाचार, एक मिनट से भी कम में':'The news in under a minute'}</h2><p>${lang=='hi'?'अपनी भाषा चुनें।':'Choose your language.'}</p><div class="pick"><button data-lang="en" aria-pressed="${lang=='en'}">English</button><button data-lang="hi" aria-pressed="${lang=='hi'}">हिन्दी</button></div><h3>${lang=='hi'?'फ़ोन पर ऐप की तरह रखें':'Keep it on your phone'}</h3><p style="margin:0">${lang=='hi'?'होम स्क्रीन से एक टैप में खुलेगा, पूरी स्क्रीन पर।':'Opens from your home screen in one tap, full screen. No app store needed.'}</p>${how()}<button class="big alt" data-close>${first?(lang=='hi'?'देखना शुरू करें':'Start watching'):tr('Not now')}</button>`;if(!sheet.open)sheet.showModal()}
+function proof(s){sheet.innerHTML=`${X}<h2>${esc(s.hook)}</h2><p class="when">${esc(when(s.added))}</p><p>${esc(s.text)}</p>${shopBox(s)}${[[0,tr(s.group=='Shop'?'What the maker says':'What the page says')],[1,tr('What the channels report')]].map(([o,h])=>{const q=s.proof.filter(p=>!!s.sources[p.source].outlet==!!o);return q.length?`<h3>${h}</h3>`+q.map(p=>`${p.differs?`<p style="margin:0 0 6px">${esc(s.sources[p.differs.source].publisher)} reports: “${esc(p.differs.quote)}”<br>The official page says:</p>`:o?`<p style="margin:0 0 4px">${esc(s.sources[p.source].publisher)}</p>`:''}<blockquote><mark>${esc(p.quote)}</mark></blockquote>`).join(''):''}).join('')}<h3>${tr('Read the originals')}</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>${o.date?', '+esc(o.date):''}<span>${esc(o.title)}</span></a>`).join('')}${(s.photos||[]).length?`<h3>${tr('Photographs')}</h3>${s.photos.map(p=>`<a class="src" href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span>${esc(p.credit)}. Cropped and animated.</span></a>`).join('')}`:''}`;sheet.showModal()}
+function menu(){sheet.innerHTML=`${X}<h2 style="font-family:Anton">NewsInShorts</h2><h3>${tr('Language')}</h3><div class="pick"><button data-lang="en" aria-pressed="${lang=='en'}">English</button><button data-lang="hi" aria-pressed="${lang=='hi'}">हिन्दी</button></div>${how()}<h3>${tr('How these are made')}</h3><p>Software reads official sites, writes a short script and checks every sentence against an exact quote from the page. The voice is synthetic. The pages you see are real captures; only the yellow highlight is added. In News, the headlines belong to the channels named, and the facts are checked against the official page. Hindi versions are translated by software and checked against the English.</p>`;sheet.showModal()}
+let tap=0;
+document.addEventListener('click',async e=>{const t=e.target,b=t.closest('button'),s=cur&&all.find(x=>x.id==cur.id);
+ if(t==sheet||t.closest('.x')||t.closest('[data-close]'))return sheet.close();if(!b)return;
+ if(b.id=='mute'||b.id=='hint'){mem.set('heard',1);return setMute(b.id=='hint'?false:!muted)}
+ if(b.dataset.nav){const n=b.dataset.nav;if(n=='more')return menu();if(n=='lang'){setLang(lang=='hi'?'en':'hi');const p=s&&(s.pair||s.id),o=p&&inLang().find(x=>(x.pair||x.id)==p);draw(o?.id);return view=='home'||show(view)}if(n=='home'&&view=='home')return feed.scrollTo({top:0,behavior:'smooth'});return show(n)}
+ if(b.dataset.pick){topic=b.dataset.pick;return show('discover')}
+ if(b.dataset.open){group='All';topic='All';show('home');draw(b.dataset.open);return}
+ if(b.dataset.go){const n=b.dataset.go>0?cur?.nextElementSibling:cur?.previousElementSibling;return n?.scrollIntoView({behavior:'smooth'})}
+ if(b.classList.contains('like'))return like(s,!has('likes',s));
+ if(b.classList.contains('save')){const on=!has('saves',s);flip('saves',s,on);return b.setAttribute('aria-pressed',on)}
+ if(b.id=='inst')return install();if(b.dataset.lang){const w=!mem.get('met');setLang(b.dataset.lang);draw();feed.scrollTo(0,0);return w?welcome():sheet.close()}
+ if(b.id=='fresh'){all=waiting;waiting=null;b.hidden=true;topic=group='All';draw();return feed.scrollTo(0,0)}
+ if(b.dataset.group){group=b.dataset.group;topic='All';mem.set('group',group);if(view!='home')show('home');draw();return feed.scrollTo(0,0)}
+ if(b.dataset.topic){topic=b.dataset.topic;sheet.close();draw();return feed.scrollTo(0,0)}
+ if(b.classList.contains('hit')){const at=Date.now();if(at-tap<300){tap=0;clearTimeout(b.t);like(s,true);return burst(e.clientX,e.clientY)}tap=at;const v=cur.querySelector('video');
+  return void(b.t=setTimeout(()=>v.paused?play(v):(v.pause(),cur.classList.add('paused')),e.detail?260:0))}
+ if(b.classList.contains('proof'))proof(s);
+ if(b.classList.contains('share')){const l=location.href.split('#')[0]+'#'+s.id;try{if(navigator.share)await navigator.share({title:s.hook,url:l});else{await navigator.clipboard.writeText(l);const m=b.querySelector('em');m.textContent=tr('Link copied');setTimeout(()=>m.textContent=tr('Share'),1800)}}catch{}}});
+addEventListener('keydown',e=>{if(sheet.open)return;const d={ArrowDown:1,ArrowUp:-1,j:1,k:-1}[e.key];if(d&&cur){e.preventDefault();(d>0?cur.nextElementSibling:cur.previousElementSibling)?.scrollIntoView({behavior:'smooth'})}if(e.key=='m')setMute(!muted)});
+async function pull(first){try{const q='feed.json?'+Math.floor(Date.now()/6e4);let r=await fetch(base+q,{cache:'no-store'});if(!r.ok&&!base){base=RAW;r=await fetch(base+q,{cache:'no-store'})}      // works from either branch
+ if(!r.ok)throw 0;const f=(await r.json()).shorts;
+ if(first){all=f;draw(decodeURIComponent(location.hash.slice(1)))}else{const n=f.filter(s=>!all.some(a=>a.id==s.id)).length;if(n){waiting=f;const b=$('#fresh');b.textContent=`${n} new short${n>1?'s':''}`;b.hidden=false;$('#hint').hidden=true}}}
+ catch{if(first)feed.innerHTML='<div class="msg"><div><h1>Could not load the shorts</h1><p>Check your connection and refresh the page.</p></div></div>'}}
+sheet.addEventListener('close',()=>mem.set('met',1));setLang(lang);pull(true).then(()=>{if(!mem.get('met'))welcome()});setInterval(()=>pull(),3e5);document.addEventListener('visibilitychange',()=>{const v=cur?.querySelector('video');if(document.hidden)v?.pause();else{if(v&&view=='home'&&!cur.classList.contains('paused'))play(v);pull()}});
+</script>
+</body></html>
