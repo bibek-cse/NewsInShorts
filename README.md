@@ -2,38 +2,46 @@
 
 <h1 align="center">See the news. See the proof.</h1>
 
-<p align="center">Short news films in English and हिन्दी.<br>Every one shows you the page it came from.</p>
+<p align="center">Swipe through short news films in English and हिन्दी.<br>Every one shows you the page it came from.</p>
 
-<h3 align="center"><a href="https://bibek-cse.github.io/NewsInShorts/">▶ Start watching</a></h3>
+<p align="center"><a href="https://bibek-cse.github.io/NewsInShorts/"><img src="docs/img/watch.png" alt="Watch now" width="250"></a></p>
 
-<p align="center"><img src="docs/img/frames.jpg" alt="Four shorts: a highlighted ISRO page, the Sundarbans, a Hindi headline, and a product fact" width="100%"></p>
+<p align="center"><a href="https://bibek-cse.github.io/NewsInShorts/"><b>bibek-cse.github.io/NewsInShorts</b></a></p>
 
-## Pick your feed
+<br>
 
-**🚀 Tech.** AI, science, space and defence, from the people who made the news.
+<p align="center">
+<a href="https://bibek-cse.github.io/NewsInShorts/"><img src="docs/img/app-en.png" alt="The app in English, highlighting a sentence on ISRO's website" width="31%"></a>&nbsp;
+<a href="https://bibek-cse.github.io/NewsInShorts/"><img src="docs/img/scan.png" alt="QR code that opens bibek-cse.github.io/NewsInShorts" width="31%"></a>&nbsp;
+<a href="https://bibek-cse.github.io/NewsInShorts/"><img src="docs/img/app-hi.png" alt="The app in Hindi, opening on a rocket launch" width="31%"></a>
+</p>
 
-**🌿 Explore.** Hampi. Biryani. The Sundarbans. Little films about big places.
+<br>
 
-**🌍 News.** What the channels say, next to what the official record says.
+<h2 align="center">Pick your feed</h2>
 
-**🛍️ Shop.** Products for the season, with the maker's own facts and dated prices.
+<table align="center">
+<tr>
+<td align="center" width="25%"><h3>🚀<br>Tech</h3>AI, space, science and defence, from the people who made the news</td>
+<td align="center" width="25%"><h3>🌿<br>Explore</h3>Little films about big places, great food and living traditions</td>
+<td align="center" width="25%"><h3>🌍<br>News</h3>What the channels say, next to what the official record says</td>
+<td align="center" width="25%"><h3>🛍️<br>Shop</h3>Products for the season, with the maker's own facts</td>
+</tr>
+</table>
 
-## Why you'll come back
+<h2 align="center">Swipe. Tap. Know.</h2>
 
-⏱️ **Under a minute.** One line to hook you, the facts, done.
+<p align="center">
+⏱️ <b>Under a minute.</b> One line to hook you, the facts, done.<br><br>
+🔎 <b>Proof in one tap.</b> Read the exact quote and open the original page.<br><br>
+🌅 <b>Made fresh through the day.</b> Morning, noon and evening.<br><br>
+📲 <b>On your home screen.</b> Open it in Chrome and install. No app store, no sign-up.
+</p>
 
-🔎 **Proof in one tap.** Read the exact quote and open the original page.
+<br>
 
-🎙️ **A voice you'll like.** Warm, clear, and in your language.
-
-🌅 **New every morning, noon and evening.**
-
-📲 **Keep it on your phone.** Open it in Chrome and tap *Install*. No app store, no sign-up.
-
-<p align="center"><img src="docs/img/preview.gif" alt="A short about India's navigation satellites, with the ISRO page highlighted" width="250"></p>
-
-<h3 align="center"><a href="https://bibek-cse.github.io/NewsInShorts/">Watch today's shorts →</a></h3>
+<p align="center"><a href="https://bibek-cse.github.io/NewsInShorts/"><img src="docs/img/watch.png" alt="Watch now" width="250"></a></p>
 
 ---
 
-<p align="center"><sub><a href="docs/GUIDE.md">Guide: how it works and how to run it</a> · <a href="https://github.com/bibek-cse/NewsInShorts/issues">Report a mistake</a><br>Made by software, with a synthetic voice. Not affiliated with the Inshorts app or any publisher shown.</sub></p>
+<p align="center"><sub><a href="docs/GUIDE.md">How it works and how to run it</a> · <a href="docs/img/qr.png">Download the QR code</a> · <a href="https://github.com/bibek-cse/NewsInShorts/issues">Report a mistake</a><br>Made by software, with a synthetic voice. Not affiliated with the Inshorts app or any publisher shown.</sub></p>
