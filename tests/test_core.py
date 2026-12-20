@@ -269,3 +269,18 @@ def test_true_lines_that_copy_the_page_are_said_again():
         return dict(hook="Grass rules this park.", beats=[dict(text=page.split(". ")[0] + ".", cite="0.0"), dict(text="Service began on December 03, 2026.", cite="0.1"), dict(text="Coverage reaches about 1,500 km.", cite="0.3")])
     st = script.write([dict(publisher="X", title="t", url="u", date="d", text=page)], ask=ask)
     assert st["beats"][0]["text"].startswith("Grasslands cover")
+
+
+def test_other_languages_on_the_page_are_never_cited():
+    """Regression: an English short about the Great Barrier Reef cited the Russian tab of its UNESCO page."""
+    en = "The reef is a place of remarkable variety and beauty on the north-east coast of Australia."
+    other = ["Большой Барьерный Риф – исключительно живописная местность у побережья Австралии, самое крупное скопление рифов.",
+             "Site d'une variété et d'une beauté remarquables sur la côte nord-est de l'Australie, il contient le plus grand ensemble de récifs."]
+    assert script.lines_of("\n".join([other[0], en, other[1]])) == [en]
+
+
+def test_routine_notices_are_not_news():
+    import re
+    from newsinshorts import publish
+    hit = lambda t: bool(re.search(publish.ROUTINE, t, re.I))
+    assert hit("Federal Reserve Board invites comment on a proposal") and hit("CISA Adds 10 Known Exploited Vulnerabilities to Catalog") and not hit("Webb sees the first stars form")

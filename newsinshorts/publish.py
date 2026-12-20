@@ -2,7 +2,7 @@
 
 Only shorts that pass every fact check are added. `feed.json` in the site folder is the only state,
 so this runs the same on a laptop or on a fresh GitHub Actions machine."""
-import json, os, shutil, subprocess, time
+import json, os, re, shutil, subprocess, time
 from pathlib import Path
 from . import ROOT, db, explore, news, pipeline, script, shop, sources
 
@@ -55,10 +55,13 @@ def save(site, feed):
     (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+ROUTINE = r"invit\w+ (?:public )?comment|request\w* for (?:comment|information|proposal)|comment period|consultation|newsletter|vacanc|webinar|alumn|known exploited|enforcement action|annual report|call for (?:papers|proposals|abstracts)"      # true, but nobody stops scrolling for it
+
+
 def tech_queue(skip):
     """Best story of each domain first, so one busy agency cannot fill the edition. Then the model picks for a general audience."""
     t = {d: v for d, v in sources.topics(4, skip).items() if sources.group_of(d) != "News" or d in ("Economy", "Health")}
-    flat = [c for r in range(4) for c in sorted((v[r] for v in t.values() if len(v) > r), key=lambda c: -c["score"]) if c["score"] >= 15]
+    flat = [c for r in range(4) for c in sorted((v[r] for v in t.values() if len(v) > r), key=lambda c: -c["score"]) if c["score"] >= 15 and not re.search(ROUTINE, c["title"], re.I)]
     return script.choose(flat[:24], 6, script.llm) if flat else []
 
 
