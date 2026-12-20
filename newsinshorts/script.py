@@ -221,7 +221,7 @@ def split_lines(hook):
 def english(x):
     """Some official pages carry the same text in several languages. Only the English lines may be cited."""
     letters = [c for c in x if c.isalpha()]
-    return sum(c < "\u0250" for c in letters) >= .8 * len(letters) and (len(x.split()) < 12 or bool(re.search(r"\b(the|and|of|with|are|by|this|for|from|has|have|that|will)\b", x, re.I)))
+    return sum(c < "\u0250" for c in letters) >= .8 * len(letters) and (len(x.split()) < 12 or bool(re.search(r"\b(the|and|of|with|are|by|this|for|from|has|have|that|will|to|as|at|on|is|its|than|before|after|over|says)\b", x, re.I)))
 
 
 def lines_of(text, longest=30):

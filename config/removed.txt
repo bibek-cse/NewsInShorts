@@ -6,13 +6,9 @@ w-28c2487721      # Al Jazeera: left out by the scanner's rules
 w-eea94a2c58      # NASA: left out by the scanner's rules
 w-e32cad4da4      # Amar Ujala: left out by the scanner's rules
 w-74ab0f7bf7      # NASA: left out by the scanner's rules
-w-65b9a6049e      # left out by the scanner rules
 w-0c8fc8597e      # left out by the scanner rules
-w-4158402ffe      # left out by the scanner rules
-w-69d051e15a      # left out by the scanner rules
 w-86cd3d1c7c      # left out by the scanner rules
 w-51dce310ce      # left out by the scanner rules
 w-572029a598      # left out by the scanner rules
 w-2a9a7c6150      # left out by the scanner rules
-w-bf9c0daa65      # left out by the scanner rules
 w-619f5ed999      # left out by the scanner rules
