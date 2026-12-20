@@ -22,11 +22,12 @@ Each short opens with one line worth stopping for. Then it takes you to the orig
 
 ## If it can't be proved, it doesn't run
 
-Every sentence must carry an exact quote from the official page. Software then checks three things:
+Every sentence must carry an exact quote from the official page. Software then checks four things:
 
-1. The quote is on that page, word for word.
-2. Every number in the sentence appears in that source.
-3. The page belongs to a publisher on the [approved list](config/sources.yaml).
+1. The page belongs to a publisher on the [approved list](config/sources.yaml).
+2. The quote is on that page, word for word.
+3. Every number in the sentence is in its quote, and something finished is not told as a plan.
+4. A second reading, separate from the writing, agrees that the quote supports the sentence.
 
 Sentences that fail are cut. If too few are left, the story is dropped. The check can't catch every misleading phrase, which is why the proof is always one tap away.
 

@@ -27,10 +27,12 @@ def test_model_gets_one_retry_then_bad_beats_are_dropped():
     good = dict(text="Four satellites run it.", source=0, quote="restored with the four satellites")
     calls = []
     def ask(p):
+        if "fact checker" in p:
+            return dict(verdicts=[dict(id=i, supported=True) for i in range(9)])
         calls.append(p)
         return dict(hook="It is back.", hook_lines=["nope"], beats=[good, good, good, dict(text="9 more.", source=0, quote="made up words go here")])
     st = script.write([dict(publisher="ISRO", title="t", url="u", date="d", text=PAGE)], ask=ask)
-    assert len(calls) == 2 and "failed these checks" in calls[1] and len(st["beats"]) == 3 and " ".join(st["hook_lines"]) == "It is back."
+    assert len(calls) == 3 and "failed these checks" in calls[1] and len(st["beats"]) == 3 and " ".join(st["hook_lines"]) == "It is back."
 
 @pytest.mark.parametrize("u", ["http://www.nasa.gov/x", "https://nasa.gov.evil.com/", "https://evilnasa.gov/", "https://127.0.0.1/", "file:///etc/passwd",
                                "https://nasa.gov@evil.com/", "https://www.nasa.gov:8443/", "https://user@www.nasa.gov/"])
@@ -69,3 +71,33 @@ def test_folder_rejects_path_tricks():
 def test_unofficial_link_cannot_start_a_short():
     with pytest.raises(ValueError):
         pipeline.create(["https://example.com/story"])
+
+
+TWTR = "The isolated prop work was conducted in the Low-Speed Aeroacoustics Wind Tunnel at NASA Langley Research Center in 2026. The rig was tested in 2025."
+
+def test_past_event_told_as_a_plan_is_caught():
+    """Regression: the first automatic edition said 2026 tests were planned; the page said they had happened."""
+    b = script.check(story("More tests are planned for 2026.", "The isolated prop work was conducted in the Low-Speed Aeroacoustics Wind Tunnel at NASA Langley Research Center in 2026.", "A new rig."), [TWTR])
+    assert any("future" in m for _, m in b)
+
+def test_number_must_be_in_the_quote_itself():
+    s = story("A new rig.", "The rig was tested in 2025", "A new rig.")
+    s["beats"].append(dict(text="It ran in 2026.", evidence=dict(source=0, quote="The rig was tested in 2025")))
+    assert "does not contain this number" in script.check(s, [TWTR])[0][1]
+
+def test_dropped_not_is_caught():
+    assert script.check(story("The rig was flown.", "the rig was not flown by the team"), ["So far the rig was not flown by the team."])
+
+def test_judge_fails_closed():
+    s = story("Four run it.", "restored with the four satellites")
+    assert len(script.judge(s, [PAGE], lambda p: dict(verdicts=[]))) == 2
+    assert script.judge(s, [PAGE], lambda p: dict(verdicts=[dict(id=0, supported=True), dict(id=1, supported=False, reason="no")]))[0][0] == 0
+
+def test_date_without_time_zone():
+    xml = b"<rss version='2.0'><channel><item><title>Policy rate statement</title><link>https://rbi.org.in/a</link><pubDate>Sat, 19 Dec 2026 17:25:00</pubDate></item></channel></rss>"
+    assert len(sources.read_source(dict(name="RBI", domain="Economy", feed="f"), xml, "https://rbi.org.in/x")) == 1
+
+def test_ranking_survives_a_bad_answer():
+    c = [dict(domain="A", title=str(i), items=[dict(summary="")]) for i in range(3)]
+    assert [x["title"] for x in script.choose(c, 2, lambda p: dict(picks=[2, 99, 2]))] == ["2", "0", "1"]
+    assert len(script.choose(c, 2, lambda p: {})) == 3

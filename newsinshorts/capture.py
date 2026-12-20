@@ -132,7 +132,7 @@ class Camera:
         if not r or not r["lines"]:
             return None
         l0, l1 = r["lines"][0][1], r["lines"][-1][1] + r["lines"][-1][3]
-        top, bottom = max(r["top"], l0 - 170) - 14, min(r["bottom"], l1 + 170) + 14
+        top, bottom = max(r["top"], l0 - 64) - 14, min(r["bottom"], l1 + 64) + 14
         if bottom - top < 190:                     # very short paragraph: show what surrounds it
             top, bottom = top - (190 - bottom + top) / 2, bottom + (190 - bottom + top) / 2
         f, top = s._shoot(name, top, bottom, "quote", q)

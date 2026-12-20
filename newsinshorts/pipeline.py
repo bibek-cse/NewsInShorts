@@ -78,7 +78,7 @@ def shoot(sid, story, setup=None):
     bg = f"shots/{pics[0]['file']}" if pics else None
     for i, b in enumerate(story["beats"]):
         q, si = b.pop("_q", None), b["evidence"]["source"]
-        page = dict(type="page", file=f"shots/{q[0] if q else heads[si]}", highlights=q[1] if q else [], tilt=1 if i % 2 else -1)
+        page = dict(type="page", max_h=860, file=f"shots/{q[0] if q else heads[si]}", highlights=q[1] if q else [], tilt=1 if i % 2 else -1)
         if bg:
             page["bg"] = bg
         b["shot"] = page
@@ -92,7 +92,7 @@ def shoot(sid, story, setup=None):
             a, z = moves[k]
             story["beats"][i]["shot"] = {"type": "image", "file": f"shots/{p['file']}", "from": a, "to": z, "credit": p["credit"]}
     if not pics:
-        story["beats"][0]["shot"] = dict(type="page", file=f"shots/{heads[story['beats'][0]['evidence']['source']]}", y=480, highlights=[])
+        story["beats"][0]["shot"] = dict(type="page", file=f"shots/{heads[story['beats'][0]['evidence']['source']]}", y=480, max_h=470, highlights=[])
     return story
 
 

@@ -56,13 +56,20 @@ def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
+def loose_date(s):
+    """Some feeds (RBI) leave out the time zone, which the strict parser rejects."""
+    from email.utils import parsedate_tz
+    t = parsedate_tz(s or "")
+    return t[:9] if t else None
+
+
 def read_source(s, body, base):
     """Parse a feed or a listing page into items. Listing pages carry no dates, so `published` is None."""
     out = []
     if s.get("feed"):
         import feedparser
         for e in feedparser.parse(body).entries[:40]:
-            ts = e.get("published_parsed") or e.get("updated_parsed")
+            ts = e.get("published_parsed") or e.get("updated_parsed") or loose_date(e.get("published") or e.get("updated"))
             if e.get("link") and ts:
                 out.append(dict(url=e.link, title=clean(e.get("title")), summary=clean(e.get("summary"))[:600], published=calendar.timegm(ts)))
     else:
@@ -137,7 +144,7 @@ def cluster(items, threshold=0.3):
         text = " ".join(i["title"] + " " + i["summary"] for i in m)
         score = 40 * max(0, 1 - age / 5) + 25 * min(2, len(pubs) - 1) + 10 * bool(re.search(r"\d", text)) \
             + 15 * bool(re.search(r"\b(first|new|record|largest|launch\w*|discover\w*|reveal\w*|restor\w*|approv\w*|success\w*)\b", text, re.I))
-        score -= 30 * bool(re.search(r"\b(vacanc|tender|recruit|auction|meeting|webinar|newsletter|solicitation|apod|appoint)", text, re.I))
+        score -= 30 * bool(re.search(r"\b(vacanc|tender|recruit|auction|meeting|webinar|newsletter|solicitation|apod|appoint|performance data|volume|data report)", text, re.I))
         out.append(dict(domain=m[0]["domain"], title=m[0]["title"], items=m[:4], publishers=sorted(pubs), score=round(max(0, min(100, score)))))
     return sorted(out, key=lambda c: -c["score"])
 

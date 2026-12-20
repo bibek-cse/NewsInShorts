@@ -4,7 +4,7 @@ Only shorts that pass every fact check are added. `feed.json` in the site folder
 so this runs the same on a laptop or on a fresh GitHub Actions machine."""
 import json, os, shutil, subprocess, time
 from pathlib import Path
-from . import ROOT, db, pipeline, sources
+from . import ROOT, db, pipeline, script, sources
 
 KEEP = 60                     # newest shorts kept online (about 400 MB; GitHub Pages allows 1 GB)
 TEMPLATE = ROOT / "web" / "site"
@@ -63,9 +63,9 @@ def run(site, limit=3, log=print):
     site = Path(site)
     feed, notes, made, stop = load(site), [], 0, time.time() + 60 * float(os.environ.get("NIS_MINUTES", 60))
     n, report = sources.discover(log)
-    notes += [f"Source not readable: {r['source']} ({r['error']})" for r in report if not r["ok"]]
-    for tries, c in enumerate(pick(feed["seen"])):
-        if made >= limit or tries >= limit * 3 or time.time() > stop:
+    notes += [f"Source not readable: {r['source']} ({r['error']})" for r in report if not r["ok"]] + [f"No stories found on: {r['source']}" for r in report if r["ok"] and not r["items"]]
+    for tries, c in enumerate(script.choose(pick(feed["seen"])[:24], limit * 3, script.llm)):
+        if made >= limit or tries >= limit * 4 or time.time() > stop:
             break
         pubs, urls = set(), []
         for i in c["items"]:

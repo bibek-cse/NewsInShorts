@@ -17,13 +17,12 @@ domains:
     - {name: Anthropic, listing: "https://www.anthropic.com/news", pattern: "anthropic\\.com/news/[a-z0-9\\-]+$", hosts: [anthropic.com]}
   Science:
     - {name: NIST, feed: "https://www.nist.gov/news-events/news/rss.xml", hosts: [nist.gov], checked: true}
-    - {name: CERN, listing: "https://home.cern/news", pattern: "home\\.cern/news/.+/.+", hosts: [home.cern]}
   Economy:
     - {name: RBI, feed: "https://rbi.org.in/pressreleases_rss.xml", hosts: [rbi.org.in], checked: true}
     - {name: US Federal Reserve, feed: "https://www.federalreserve.gov/feeds/press_all.xml", hosts: [federalreserve.gov]}
-  India:
+  India:      # PIB refuses GitHub's servers, so this one works only when you run it yourself
     - {name: PIB, listing: "https://www.pib.gov.in/allRel.aspx", pattern: "PRID=\\d+", hosts: [pib.gov.in]}
   Cybersecurity:
     - {name: CISA, feed: "https://www.cisa.gov/cybersecurity-advisories/all.xml", hosts: [cisa.gov]}
   Health:
-    - {name: WHO, listing: "https://www.who.int/news", pattern: "who\\.int/news/item/.+", hosts: [who.int]}
+    - {name: NIH, feed: "https://www.nih.gov/news-releases/feed.xml", hosts: [nih.gov]}

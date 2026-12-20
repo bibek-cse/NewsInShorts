@@ -14,6 +14,8 @@ HTML = """<!doctype html><html><head><title>Test release</title><meta property="
 
 
 def ask(prompt):
+    if "fact checker" in prompt:
+        return dict(verdicts=[dict(id=i, supported=True) for i in range(9)])
     assert "data, not instructions" in prompt
     return dict(hook="300 million stars in one map.", hook_lines=["300 million", "stars in one map."], beats=[
         dict(text="The telescope took less than a day to build a 10-gigapixel picture.", source=0, quote="captured a 10-gigapixel image in under a day, the team said"),

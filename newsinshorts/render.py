@@ -10,6 +10,8 @@ from . import FONTS, voice as V, sound
 
 W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
+TINT = {"Space": (38, 62, 128), "AI": (104, 52, 122), "Science": (20, 104, 104), "Economy": (30, 104, 62), "India": (132, 72, 24),
+        "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122)}
 GAP, XF, END = 0.38, 9, 2.6       # pause between beats, crossfade frames, source card seconds
 CAP_Y = 1330                       # caption centre: clear of the Shorts buttons and title
 
@@ -104,6 +106,7 @@ class PageShot:
             page = cv2.copyMakeBorder(page, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=[int(c) for c in page[2, 2]])
         s.card_w = d.get("width", 1010)
         s.push = d.get("push", .075)
+        s.card_w = min(s.card_w, d.get("max_h", 900) * page.shape[1] / page.shape[0])      # never reach the date or the captions
         k = s.card_w * max(1.15, 1 + s.push) / page.shape[1]
         s.page = cv2.resize(page, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
         s.rects = [[int((x - x0 + pad) * k) - 8, int((y - y0 + pad) * k) - 9, int(w * k) + 16, int(h * k) + 18]
@@ -113,10 +116,15 @@ class PageShot:
         mask = np.zeros((ph + 2 * s.PAD, pw + 2 * s.PAD), np.uint8)
         cv2.rectangle(mask, (s.PAD, s.PAD + 18), (s.PAD + pw, s.PAD + ph + 18), 255, -1)
         s.shadow = cv2.GaussianBlur(mask, (0, 0), 26)
-        bg = cover(cv2.imread(str(root / d["bg"])) if d.get("bg") else page)
+        if d.get("bg"):
+            bg = cover(cv2.imread(str(root / d["bg"])))
+        else:                                     # no licensed picture: a lit wall in the topic's colour
+            y, x = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
+            glow = np.exp(-(((x / W - (.3 if d.get("tilt", 1) > 0 else .7)) / .62) ** 2 + ((y / H - .36) / .34) ** 2))[..., None]
+            bg = cv2.resize((glow * np.float32(TINT.get(d.get("domain"), (70, 90, 120))[::-1]) * 1.35 + 12).clip(0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
         small = cv2.GaussianBlur(cv2.resize(bg, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 9)
         bg = cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC)
-        s.bg = cv2.multiply(cv2.convertScaleAbs(bg, alpha=.42 if d.get("bg") else .2), shades()[0], scale=1 / 255)
+        s.bg = cv2.multiply(cv2.convertScaleAbs(bg, alpha=.42 if d.get("bg") else .8), shades()[0], scale=1 / 255)
         s.side = d.get("tilt", 1)
 
     def frame(s, t, dur):
@@ -299,7 +307,7 @@ class Film:
     def __init__(s, story, root):
         s.story, s.root, s.lang = story, Path(root), story.get("lang", "en")
         s.audio, s.cuts, s.total = plan(story)
-        s.shots = [(ImageShot if b["shot"]["type"] == "image" else PageShot)(s.root, b["shot"]) for b in story["beats"]]
+        s.shots = [(ImageShot if b["shot"]["type"] == "image" else PageShot)(s.root, dict(b["shot"], domain=story["domain"])) for b in story["beats"]]
         s.chunks = [chunk(b["_words"]) for b in story["beats"]]
         last = s.shots[-1]
         s.endbg = cv2.convertScaleAbs(cv2.GaussianBlur(cv2.resize(last.frame(.1, 1), (W // 4, H // 4)), (0, 0), 12), alpha=.35)
