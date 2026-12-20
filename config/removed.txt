@@ -2,3 +2,7 @@
 tilt-wing-test-rig-test-1-twtr1-performa-34443b   # told a finished test as a planned one
 great-barrier-reef-1feccc       # 'biggest structure' left out 'made by living things'
 great-barrier-reef-1feccc-hi
+w-28c2487721      # Al Jazeera: left out by the scanner's rules
+w-eea94a2c58      # NASA: left out by the scanner's rules
+w-e32cad4da4      # Amar Ujala: left out by the scanner's rules
+w-74ab0f7bf7      # NASA: left out by the scanner's rules

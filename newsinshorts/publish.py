@@ -55,7 +55,7 @@ def save(site, feed):
     (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-ROUTINE = r"invit\w+ (?:public )?comment|request\w* for (?:comment|information|proposal)|comment period|consultation|newsletter|vacanc|webinar|alumn|known exploited|enforcement action|annual report|call for (?:papers|proposals|abstracts)"      # true, but nobody stops scrolling for it
+ROUTINE = r"invit\w+ (?:public )?comment|request\w* for (?:comment|information|proposal)|comment period|consultation|newsletter|vacanc|webinar|alumn|known exploited|enforcement action|annual report|\bAPOD\b|meeting for the state|action plan|call for (?:papers|proposals|abstracts)"      # true, but nobody stops scrolling for it
 
 
 def tech_queue(skip):

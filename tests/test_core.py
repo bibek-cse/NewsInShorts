@@ -326,3 +326,9 @@ def test_the_phone_agent_picks_the_right_lines():
     d = pathlib.Path(tempfile.mkdtemp()); shutil.copy(ROOT / "web/site/agent.js", d / "agent.mjs"); (d / "t.mjs").write_text(js)
     out = json.loads(subprocess.run(["node", str(d / "t.mjs")], capture_output=True, text=True, check=True).stdout)
     assert out[0] == 0 and 1 not in out and 2 in out         # close to the headline, and never the same thing twice
+
+
+def test_private_tragedy_in_hindi_is_never_automated():
+    import re
+    hit = lambda t: bool(re.search(sources.SENSITIVE, t, re.I))
+    assert hit("सातवीं मंजिल से गिरी तीन साल की बच्ची, मौके पर हुई मौत") and hit("युवक की हत्या, दो गिरफ्तार") and not hit("भारत ने नया उपग्रह लॉन्च किया")

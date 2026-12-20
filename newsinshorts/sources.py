@@ -179,7 +179,7 @@ def news_stories(skip=()):
 
 
 # Never automated: crimes against private people, and anything where a mistake could hurt someone.
-SENSITIVE = r"\b(rap(e|ed|ist)|sexual\w*|molest\w*|suicide|self-harm|murder\w*|stabb\w*|minor (girl|boy)|teen(ager)?s?|pocso|accused|arrest\w*|alleg\w*|affair|divorce)\b"
+SENSITIVE = r"\b(rap(e|ed|ist)|sexual\w*|molest\w*|suicide|self-harm|murder\w*|stabb\w*|minor (girl|boy)|teen(ager)?s?|pocso|accused|arrest\w*|alleg\w*|affair|divorce|true crime)\b|दुष्कर्म|रेप|बलात्कार|आत्महत्या|खुदकुशी|हत्या|चाकू|गिरफ्तार|आरोपी|नाबालिग|तलाक|(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?).{0,60}(मौत|शव)|(मौत|शव).{0,60}(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?)"
 
 
 def topics(per_domain=8, skip=()):
