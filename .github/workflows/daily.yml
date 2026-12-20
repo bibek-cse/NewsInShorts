@@ -45,9 +45,11 @@ jobs:
       - name: Start the local writer
         if: env.OWN_LLM != 'true' && !inputs.approve_run
         run: |
+          # Spare memory on disk: the writer, the browser and the renderer share 16 GB
+          sudo fallocate -l 10G /mnt/spare && sudo chmod 600 /mnt/spare && sudo mkswap -q /mnt/spare && sudo swapon /mnt/spare || true
           curl -fsSL https://ollama.com/install.sh | sh
           sudo systemctl stop ollama || true
-          OLLAMA_CONTEXT_LENGTH=12000 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          OLLAMA_CONTEXT_LENGTH=8000 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 nohup ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
           ollama pull "$LLM_MODEL" | tail -1; ollama pull "$LLM_TRANSLATOR" | tail -1
           echo "LLM_SOURCE_CHARS=5000" >> "$GITHUB_ENV"

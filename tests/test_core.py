@@ -257,3 +257,15 @@ def test_broken_hindi_does_not_survive_the_way_back():
 def test_lines_copied_from_the_page_are_refused():
     q = "Wet alluvial grasslands occupy nearly two-thirds of the park area and are maintained by annual flooding and burning."
     assert script.copied(q, q) and not script.copied("Grasslands cover nearly two-thirds of the park, kept open by yearly floods and fire.", q)
+
+
+def test_true_lines_that_copy_the_page_are_said_again():
+    page = "Wet alluvial grasslands occupy nearly two-thirds of the park area and are maintained by annual flooding and burning. " + PAGE
+    def ask(p):
+        if "fact checker" in p:
+            return dict(verdicts=[dict(id=i, supported=True) for i in range(9)])
+        if "word for word" in p:
+            return dict(lines=[dict(id=0, text="Grasslands cover nearly two-thirds of the park, kept open by yearly floods and fire.")])
+        return dict(hook="Grass rules this park.", beats=[dict(text=page.split(". ")[0] + ".", cite="0.0"), dict(text="Service began on December 03, 2026.", cite="0.1"), dict(text="Coverage reaches about 1,500 km.", cite="0.3")])
+    st = script.write([dict(publisher="X", title="t", url="u", date="d", text=page)], ask=ask)
+    assert st["beats"][0]["text"].startswith("Grasslands cover")

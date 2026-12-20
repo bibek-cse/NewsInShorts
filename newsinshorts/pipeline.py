@@ -206,6 +206,7 @@ def hindi(sid, ask=None):
         st = H.edition(load(sid), ask or script.llm, script.translate if not ask and os.environ.get("LLM_TRANSLATOR") else None)
     except (ValueError, KeyError, TypeError) as e:
         return None, f"Hindi skipped: {e}"
+    script.rest()
     for b in st["beats"]:
         if b["shot"]["type"] == "spec" and b["shot"].get("unit_hi"):
             b["shot"]["unit"] = b["shot"]["unit_hi"]
@@ -255,6 +256,7 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                 st = None
             elif ask or os.environ.get("LLM_BASE_URL"):
                 st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
+                script.rest()
             else:
                 st = script.outline(arts)
             if st:
