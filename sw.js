@@ -1,5 +1,5 @@
 // Keeps the app shell ready so it opens at once, even on a weak connection. Videos and the feed always come fresh.
-const C = 'shell-5', SHELL = ['./', 'fonts/Anton.ttf', 'fonts/InterDisplay-Medium.otf', 'fonts/InterDisplay-SemiBold.otf', 'icon.png', 'agent.js'];
+const C = 'shell-6', SHELL = ['./', 'fonts/Anton.ttf', 'fonts/InterDisplay-Medium.otf', 'fonts/InterDisplay-SemiBold.otf', 'icon.png', 'agent.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

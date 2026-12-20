@@ -418,7 +418,7 @@ def end_layer(story):
     def d(dr):
         y = 560
         hi = story.get("lang") == "hi"
-        dr.text((64, y), HI["Read the originals"] if hi else "Read the originals", font=font("head", 84 if hi else 96, "hi" if hi else "en"), fill=PAPER + (255,))
+        dr.text((64, y), {"hi": HI["Read the originals"], "bn": "মূল সূত্র দেখুন"}.get(story.get("lang"), "Read the originals"), font=font("head", 84 if hi else 96, story.get("lang", "en")), fill=PAPER + (255,))
         y += 170
         for s in story["sources"]:
             dr.text((64, y), s["publisher"], font=font("label", 46), fill=MARK + (255,))
@@ -437,7 +437,7 @@ def plan(story):
         last = i == len(story["beats"]) - 1
         pace = .95 if i == 0 else .97 if last else 1.02 if i % 2 else 1.0          # a presenter's rhythm: land the hook, move, then settle
         a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.34 if i == 0 else .26)
-        g = GAP + (.25 if i == 0 else 0)
+        g = V.pause(b["text"], GAP + (.18 if i == 0 else 0))
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
         if i:
@@ -449,12 +449,42 @@ def plan(story):
     return np.concatenate(audio), cuts, t + END
 
 
+def headline_cover(story, scene):
+    """Keep the original image visible and the headline inside mobile controls."""
+    canvas = Image.new("RGB", (W, H), "#f7f9fc")
+    dr = ImageDraw.Draw(canvas)
+    lang = story.get("lang", "en")
+    canvas.paste(Image.open(FONTS.parent.parent / "icon.png").convert("RGB").resize((100, 100)), (68, 200))
+    dr.text((194, 210), "NEWS IN SHORTS", font=font("head", 58), fill="#11203b")
+    dr.text((890, 224), lang.upper(), font=font("label", 42), fill="#cc2118")
+    canvas.paste(Image.fromarray(scene[490:1110, :, ::-1]), (0, 354))
+    dr.rectangle((0, 974, W, 990), fill="#d50e03")
+    lines = story["hook_lines"]
+    size = min(120, int(490 / len(lines) / 1.45))
+    while size > 12 and max(font("head", size, lang).getlength(l) for l in lines) > 858:
+        size -= 2
+    for i, line in enumerate(lines):
+        dr.text((68, 1045 + i * int(size * 1.45)), line, font=font("head", size, lang), fill="#11203b")
+    dr.text((68, 1560), "@ainewsinshorts", font=font("label", 42), fill="#bb2118")
+    return cv2.cvtColor(np.asarray(canvas), cv2.COLOR_RGB2BGR)
+
+
 class Film:
     def __init__(s, story, root):
         s.story, s.root, s.lang = story, Path(root), story.get("lang", "en")
-        s.audio, s.cuts, s.total = plan(story)
+        try:
+            s.audio, s.cuts, s.total = plan(story)
+        except Exception:
+            fallback = {"en-IN-PrabhatNeural": "bm_george", "hi-IN-MadhurNeural": "hm_omega",
+                        "bn-IN-BashkarNeural": "bn-BD-PradeepNeural"}
+            if story["voice"] not in fallback:
+                raise
+            print("Primary speech unavailable, retrying the full track with a backup voice")
+            story["voice"] = fallback[story["voice"]]
+            s.audio, s.cuts, s.total = plan(story)
         s.kind = story.get("template", "tech")
         s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang)) for b in story["beats"]]
+        s.cover = headline_cover(story, s.shots[0].frame(.1, story["beats"][0]["_dur"]))
         s.chunks = [chunk(b["_words"]) for b in story["beats"]]
         last = s.shots[-1]
         s.endbg = cv2.convertScaleAbs(cv2.GaussianBlur(cv2.resize(last.frame(.1, 1), (W // 4, H // 4)), (0, 0), 12), alpha=.35)
@@ -471,6 +501,8 @@ class Film:
 
     def frame(s, n):
         t = n / FPS
+        if t < min(.85, s.cuts[0] * .4):
+            return s.cover
         i = sum(t >= c for c in s.cuts)
         f = s.scene(i, t)
         if i and t - s.cuts[i - 1] < XF / FPS:
@@ -553,6 +585,6 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     Path(tmp).replace(out)
     for x in (v, m):
         Path(x).unlink()
-    cv2.imwrite(str(out.with_suffix(".jpg")), film.frame(int(min(film.cuts[0] - .2, 2.4) * FPS)), [1, 92])
+    cv2.imwrite(str(out.with_suffix(".jpg")), film.cover, [1, 92])
     progress(1)
     return film

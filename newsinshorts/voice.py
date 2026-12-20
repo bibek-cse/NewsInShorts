@@ -1,4 +1,4 @@
-"""Local neural narration (Kokoro) with word timings for captions."""
+"""Indian broadcast narration and local Kokoro voices with word timings for captions."""
 import re
 from functools import lru_cache
 import numpy as np
@@ -9,7 +9,11 @@ from . import ROOT, DATA
 BLEND = {"af_sweet": [("af_heart", .62), ("af_bella", .38)], "hf_sweet": [("hf_alpha", .6), ("hf_beta", .25), ("af_heart", .15)]}     # softer than any single voice
 SR = 24000
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-VOICES = {  # voice id -> (label, language)
+VOICES = {
+    "en-IN-PrabhatNeural": ("Prabhat, Indian English", "en-IN"),
+    "hi-IN-MadhurNeural": ("Madhur, Hindi", "hi"),
+    "bn-BD-PradeepNeural": ("Pradeep, Bengali backup", "bn"),
+    "bn-IN-BashkarNeural": ("Bashkar, Bengali", "bn"),  # voice id -> (label, language)
     "af_sweet": ("Asha, sweet and warm female", "en-us"),
     "hf_sweet": ("Asha, sweet and warm female, Hindi", "hi"),
     "af_heart": ("Heart, warm female (US)", "en-us"),
@@ -75,9 +79,49 @@ def _trim(a, thr=0.006, pad=0.03):
     return a[max(0, idx[0] - p): idx[-1] + p]
 
 
+def pause(sentence, base):
+    """Small, repeatable differences between a question, a short line and a long one."""
+    return base + (.09 if sentence.endswith("?") else .04 if len(sentence.split()) > 13 else 0) + (len(sentence) % 7 - 3) * .014
+
+
+def broadcast(text, voice, speed, gap):
+    import edge_tts
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    audio, words = [], []
+    offset = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "speech.mp3"
+        for i, sentence in enumerate(re.split(r"(?<=[.!?।])\s+", text.strip())):
+            if i:
+                silence = np.zeros(round(pause(previous, gap) * SR), np.float32)
+                audio.append(silence)
+                offset += len(silence)
+            previous = sentence
+            rate = round(100 * (speed - 1)) + (len(sentence) % 5 - 3)
+            pitch = -7 if sentence.endswith("?") else -12 + len(sentence) % 4
+            edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz",
+                                 connect_timeout=8, receive_timeout=20).save_sync(str(path))
+            raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", str(path),
+                                           "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"])
+            a = _trim(np.frombuffer(raw, dtype="<f4"))
+            if not len(a):
+                raise ValueError("Empty voice track")
+            tokens = sentence.split()
+            weights = [len(w) + 2 + (4 if w.endswith((",", ":", ";")) else 0) for w in tokens]
+            edges = (offset + np.cumsum([0] + weights) / sum(weights) * len(a)) / SR
+            words.extend(zip(tokens, edges, edges[1:]))
+            audio.append(a)
+            offset += len(a)
+    return np.concatenate(audio), words
+
+
 def narrate(text, voice, speed=1.0, gap=0.28):
     """Return (audio, [(word, start, end)]). Sentences are voiced whole, so intonation
     stays natural; each sentence start is exact and words inside are spaced by phoneme length."""
+    if voice.endswith("Neural"):
+        return broadcast(text, voice, speed, gap)
     lang = VOICES[voice][1]
     k = _kokoro()
     out, words, t = [], [], 0.0
@@ -100,8 +144,8 @@ def narrate(text, voice, speed=1.0, gap=0.28):
         out.append(audio)
         t += dur
         if i < len(sents) - 1:
-            out.append(np.zeros(int(gap * SR), np.float32))
-            t += gap
+            out.append(np.zeros(round(pause(s, gap) * SR), np.float32))
+            t += len(out[-1]) / SR
     return np.concatenate(out), words
 
 

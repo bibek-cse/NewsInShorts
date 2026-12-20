@@ -26,7 +26,8 @@ def add(site, story, video, poster, feed, when=None):
     cv2.imwrite(str(site / "media" / f"{sid}.jpg"), cv2.resize(cv2.imread(str(poster)), (540, 960), interpolation=cv2.INTER_AREA), [1, 80])
     if story.get("template") == "shop":                  # a newer short replaces the old one for the same product
         feed["shorts"] = [s for s in feed["shorts"] if not (s.get("place") == story["place"] and s["lang"] == story["lang"] and s["group"] == "Shop")]
-    feed["shorts"].insert(0, dict(id=sid, place=story.get("place"), group=sources.group_of(story["domain"]) if story.get("template") not in ("explore",) else "Explore", domain=story["domain"], photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
+    mirror = {"youtube": "queued"} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
+    feed["shorts"].insert(0, dict(**mirror, id=sid, place=story.get("place"), group=sources.group_of(story["domain"]) if story.get("template") not in ("explore",) else "Explore", domain=story["domain"], photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
 
@@ -75,6 +76,17 @@ def versions(sid, notes):
             out.append((st, d / "video-hi.mp4", d / "video-hi.jpg"))
         else:
             notes.append(f"{out[0][0]['hook']} {why}")
+    if os.environ.get("NIS_BANGLA", "1") == "1" and os.environ.get("LLM_BASE_URL"):
+        from . import bangla, render
+        try:
+            bn = bangla.edition(out[0][0], script.llm)
+            script.rest()
+            path = d / "story-bn.json"
+            path.write_text(json.dumps(bn, ensure_ascii=False), encoding="utf-8")
+            render.render(path, d / "video-bn.mp4")
+            out.append((bn, d / "video-bn.mp4", d / "video-bn.jpg"))
+        except Exception as exc:
+            notes.append(f"Bangla skipped for {sid}: {type(exc).__name__} {str(exc)[:120]}")
     return out
 
 
@@ -143,7 +155,7 @@ def run(site, limit=3, log=print, groups=None):
                 plan.append("Tech")
             continue
         c, tries[g] = queues[g].pop(0), tries[g] + 1
-        voice = os.environ.get("NIS_VOICE") or "af_sweet"
+        voice = os.environ.get("NIS_VOICE") or "en-IN-PrabhatNeural"
         name = c.get("title") or c.get("name")
         try:
             if g == "Explore":

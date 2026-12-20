@@ -2,7 +2,7 @@
 
 <h1 align="center">See the news. See the proof.</h1>
 
-<p align="center">Swipe through short news films in English and हिन्दी.<br>Every one shows you the page it came from.</p>
+<p align="center">Swipe through short news films in English, हिन्दी and বাংলা.<br>Every one shows you the page it came from.</p>
 
 <p align="center"><a href="https://bibek-cse.github.io/NewsInShorts/"><img src="docs/img/watch.png" alt="Watch now" width="250"></a></p>
 
@@ -17,6 +17,8 @@
 </p>
 
 <br>
+
+<p align="center"><a href="https://www.youtube.com/@ainewsinshorts">YouTube · @ainewsinshorts</a> · <a href="docs/YOUTUBE.md">Connect the channel</a></p>
 
 <h2 align="center">Pick your feed</h2>
 

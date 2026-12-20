@@ -40,7 +40,7 @@ Other commands: `check` tests every source, `make <official link>` makes one sho
 
 ## Upload to YouTube
 
-Optional, and not yet tested against a live channel. Run `pip install google-api-python-client google-auth-oauthlib`, save your Google OAuth client as `data/client_secret.json`, then use **Upload as private** on an approved short. Nothing goes public on YouTube until you publish it there.
+For automatic publication follow the [channel setup](YOUTUBE.md). For the separate manual private uploader, run `pip install google-api-python-client google-auth-oauthlib`, save your Google OAuth client as `data/client_secret.json`, then use **Upload as private** on an approved short. Nothing goes public on YouTube until you publish it there.
 
 ## Good to know
 
@@ -49,7 +49,7 @@ Optional, and not yet tested against a live channel. Run `pip install google-api
 - News channels appear as a headline with their name, for comparison. Their articles, photos and video are not reproduced. Stories about crimes against private people are left out.
 - Explore photographs come from Wikimedia Commons under open licences that allow reuse. The photographer and licence are named on screen and linked under *See the proof*. UNESCO and Wikipedia text is used under CC BY-SA.
 - Shop shorts summarise the maker's own claims. They are not hands-on reviews, and the app says so.
-- Hindi versions are translated by software, checked for changed numbers and read a second time against the English. If that fails, only the English short is published.
+- Hindi versions are translated by software, checked for changed numbers and read a second time against the English. Bangla is checked independently. A failed translation is omitted.
 - The newest 100 shorts stay online.
 - Spotted a mistake? [Open an issue](https://github.com/bibek-cse/NewsInShorts/issues) with the link to the short.
 
@@ -82,7 +82,7 @@ flowchart LR
   F --> G[Live on the site]
 ```
 
-Everything runs on free, open tools inside GitHub Actions: a local language model, Kokoro for the voice, Chromium for the pages, and OpenCV with FFmpeg for the film.
+The scheduled edition uses a local language model by default, network speech with Kokoro backups for English and Hindi, Chromium for the pages, and OpenCV with FFmpeg for the film.
 - The look of the app lives in `web/site`. After a change, run `cp web/site/* .` and push: the live site updates by itself. The copy in the main folder lets the app open even if Pages is set to `main`, using the shorts from `gh-pages`.
 
 ## The scanner and the phone agent

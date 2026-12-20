@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
+      YT_VISIBILITY: ${{ vars.YT_VISIBILITY }}
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
@@ -54,7 +55,7 @@ jobs:
           ollama pull "$LLM_MODEL" | tail -1; ollama pull "$LLM_TRANSLATOR" | tail -1
           echo "LLM_SOURCE_CHARS=5000" >> "$GITHUB_ENV"
       - name: Get the current site
-        run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git || mkdir -p public
+        run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git
       - name: Make the shorts
         if: ${{ !inputs.approve_run }}
         run: python -m newsinshorts publish --site public --limit "${LIMIT:-2}" --groups "$GROUPS_ONLY"
@@ -69,6 +70,14 @@ jobs:
       - name: Put the site online
         run: bash .github/put_online.sh public
         env: {GH_TOKEN: "${{ github.token }}"}
+      - name: Mirror published videos to YouTube
+        if: env.YT_VISIBILITY != ''
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q google-api-python-client google-auth-oauthlib
+          python -m newsinshorts.mirror
       - name: Keep the schedule alive
         if: always()
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"

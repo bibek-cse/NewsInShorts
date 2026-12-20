@@ -25,7 +25,7 @@ def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="tech",
     owners = [sources.source_for(u) for u in urls]
     if not urls or not all(owners):
         raise ValueError("Every link must belong to an official source listed in config/sources.yaml")
-    voice_id = voice_id or ("hf_sweet" if lang == "hi" else os.environ.get("NIS_VOICE", "af_sweet"))
+    voice_id = voice_id or ("hi-IN-MadhurNeural" if lang == "hi" else os.environ.get("NIS_VOICE", "en-IN-PrabhatNeural"))
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"

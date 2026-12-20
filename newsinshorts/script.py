@@ -10,9 +10,9 @@ Return JSON only:
 {"hook": "...", "hook_lines": ["...", "..."], "beats": [{"text": "...", "cite": "0.12"}]}
 
 Write for a curious person with no technical background: explain what a thing is rather than giving its model name.
-hook: one eye-catching line, at most 9 words, concrete and true. Lead with the most surprising fact. No clickbait, no question, no exclamation mark.
+hook: one eye-catching line, at most 9 words, concrete and true. Name the subject and lead with a surprising verified change. Preserve uncertainty. No clickbait, no question, no exclamation mark.
 hook_lines: the same words split into 2 or 3 short lines for the screen.
-beats: 4 or 5 items, each one spoken sentence of 10 to 18 words, plain conversational %(language)s. First say what happened and when, then the detail that matters, then why it matters or what is next.
+beats: 4 or 5 items, each one spoken sentence of 10 to 18 words, plain conversational %(language)s. Answer the question raised by the headline immediately. First say what happened and when, then the detail that matters, then why it matters or what is next.
 cite: the number in square brackets of the ONE source line that on its own proves everything the sentence says, including any number, date and whether it has happened or is planned. Pick the line first, then write the sentence from that line only. Every sentence must add a new fact, never repeat one. Use each line once.
 The first sentence must name who or what the story is about: never start it with It, They, This or These.
 text: say it in your own words, do not repeat the line. Keep every number, name and date exactly as the source gives it, and keep qualifiers such as "about", "up to", "plans to". Attribute claims that are opinions.
