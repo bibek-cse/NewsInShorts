@@ -179,6 +179,14 @@ nis-film .end strong{color:#ff938e}
 #sheet blockquote mark{background:none;color:#f6f6fb;padding:0}
 .info .notes{display:flex;gap:7px;align-items:center;background:#101216e6;border:1px solid #ffffff38;padding:8px 12px;border-radius:8px;margin:0 0 10px;font-size:14px;font-weight:650}
 .notes svg{width:16px;color:#ff6b64}
+nis-film video.archive{position:absolute;inset:0;object-fit:cover;object-position:center;opacity:.46;pointer-events:none}
+nis-film.opening video.archive{opacity:1}
+nis-film.opening.has-footage .photo{opacity:0}
+nis-film.opening h2{background:#faf9f6;color:#101217;padding:3cqw;border:0;box-shadow:-1.5cqw 1.5cqw #e93132;letter-spacing:-.035em;font-size:8.5cqw;text-shadow:none}
+nis-film.opening h2 .y{color:inherit}
+nis-film .archive-source{position:absolute;top:71%;left:5%;font-size:3cqw;color:#fff;text-shadow:0 1px 4px #000;background:#08090cbb;padding:2px 6px}
+nis-film.opening .archive-source{top:72%}
+nis-film .archive-source:empty{display:none}
 </style>
 </head>
 <body>
@@ -207,22 +215,74 @@ if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWo
 function setLang(l){lang=l;mem.set('lang',l);document.documentElement.lang=l;document.querySelectorAll('.tabs button').forEach(b=>b.textContent=tr({All:'For you'}[b.dataset.group]||b.dataset.group));$('#hint').textContent=tr('Tap for sound');bar()}
 const I=(d,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" ${x}>${d}</svg>`;
 const HEART='<path d="M12 20.500S3.500 15.600 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.300-8.500 11.200-8.500 11.200z"/>',BOOK='<path d="M6 3.500h12v17l-6-4.700-6 4.700z"/>',SHARE='<path d="M13.500 5 21 11.500 13.500 18v-4C8 14 5 15.500 3 19c.4-6 4-9.500 10.500-10z"/>',CHECK='<path d="M6 3.500h9L19 8v12.500H6z"/><path d="m9 13.500 2.200 2.200 4-4.500"/>',TAG='<path d="M3.500 12.500v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.300"/>';
-const LIVE='https://raw.githubusercontent.com/bibek-cse/NewsInShorts/wire/',SEL='video,nis-film';
+const LIVE='https://raw.githubusercontent.com/bibek-cse/NewsInShorts/wire/',SEL='video:not(.archive),nis-film';
+// Timings in seconds from the very same renders as the bundled mixes.
+const mixes={
+ 'feature-navic-en':{file:'navic.mp3',cuts:[2.848,8.480,14.544,18.461,24.376,31.461,35.43]},
+ 'feature-roman-en':{file:'roman.mp3',cuts:[3.505,8.589,12.681,19.089,24.190,30.987,34.96]}
+};
+const clips=[
+ {pattern:/\b(NavIC|NVS-03|Earth observation|International Space Station|satellite navigation)\b/i,file:'orbit.mp4',label:'NASA · Earth from the ISS',link:'https://images.nasa.gov/details/NHQ_2019_0626_Earth%20Views%20from%20the%20ISS',terms:'Cropped, accelerated'},
+ {pattern:/\b(Milky Way|Galactic Cent(?:er|re)|La Silla)\b/i,file:'starlight.mp4',label:'ESO/S. Brunier · La Silla',link:'https://www.eso.org/public/videos/brunier_la_silla/',terms:'Cropped · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/'}
+];
+function clipFor(s){
+ if(!s.live||s.paid||s.group=='Shop')return;
+ const topic=[s.hook,...s.sources.map(x=>x.title)].join(' ');
+ return clips.find(c=>c.pattern.test(topic));
+}
 // A short made on the phone. It answers to the same calls as a video: play, pause, currentTime, duration, muted.
 class Film extends HTMLElement{
  constructor(){super();this.t=0;this.paused=true;this._m=true;this.src='film'}
- set muted(m){if(m==this._m)return;this._m=m;if(m)speechSynthesis?.cancel();else{this.said=-1;if(!this.paused)this.talk()}}get muted(){return this._m}
+ set muted(m){if(m==this._m)return;this._m=m;if(m){if(this.u)window.speechSynthesis?.cancel();this.busy=0;this.bed?.pause()}else if(!this.paused){this.said=-1;this.music();this.talk()}}get muted(){return this._m}
  set currentTime(t){this.t=t;this.said=-1;if(this.at!=null)this.draw()}get currentTime(){return this.t}
  get duration(){return this.scenes?.at(-1).z||0}
+ disconnectedCallback(){this.pause()}
+ music(){
+  if(this._m||this.paused)return;
+  if(this.mix){
+   if(!this.bed){
+    this.bed=new Audio(this.mix.file);this.bed.loop=true;
+    // First tap for sound should include the opening words.
+    if(this.at===0){this.t=0;this.at=null}
+    const track=this.bed, start=this.t;track.addEventListener('loadedmetadata',()=>{track.currentTime=start},{once:true});
+   }
+   this.bed.currentTime=this.t;
+   this.bed.play().catch(()=>{
+    if(this.paused||this._m)return;
+    this.bed.pause();this.bed=null;this.mix=null;this.music();this.talk();
+   });
+   return;
+  }
+  if(!this.bed){this.bed=new Audio('score.mp3');this.bed.loop=true;this.bed.volume=.14}
+  this.bed.play().catch(()=>{});
+ }
+ archive(){
+  if(!this.clip||!this.seen)return;
+  const el=this.querySelector('video.archive'),label=this.querySelector('.archive-source');
+  if(!el.src){
+   el.onplaying=()=>{this.classList.add('has-footage');label.textContent='Archive · '+this.clip.label};
+   el.onended=el.onerror=()=>{this.classList.remove('has-footage');el.hidden=true;label.textContent=''};
+   el.src=this.clip.file;
+  }
+  const active=['page','hook'].includes(this.scenes[this.at]?.k);
+  if(!active||this.paused){el.pause();el.hidden=true;label.textContent='';return}
+  if(this.at===0)el.currentTime=this.t;
+  if(el.ended)return;
+  el.hidden=false;
+  el.play().catch(()=>{el.hidden=true;label.textContent=''});
+ }
  connectedCallback(){const s=all.find(x=>x.id==this.dataset.id);if(!s)return;const w=s.live,L=w.lang,say=t=>Math.max(1.8,t.split(/\s+/).length*(L=='hi'?.4:.37)+.7);this.s=s;
   const sc=[{k:'hook',say:w.title,d:Math.max(2.8,say(w.title))}];
   if(w.outlet){sc.push({k:'page',y:0,b:[],cap:`${tr('Reported by')} ${w.publisher}`,say:L=='hi'?`यह खबर ${w.publisher} ने दी है।`:`Reported by ${w.publisher}.`,d:3});for(const l of w.lines)sc.push({k:'line',cap:l.t,say:l.t,d:say(l.t)})}
   else for(const i of s.picks){const l=w.lines[i];sc.push({k:l.photo?'photo':'page',b:l.b||[],cap:l.t,say:l.t,d:say(l.t),photo:l.photo,credit:l.credit,source:l.source||0})}
-  sc.push({k:'end',d:Math.max(4,3*s.sources.length),say:''});let a=0;for(const x of sc){x.a=a;a=x.z=a+x.d}this.scenes=sc;
+  sc.push({k:'end',d:Math.max(4,3*s.sources.length),say:''});let a=0;for(const x of sc){x.a=a;a=x.z=a+x.d}this.mix=mixes[s.id];
+  if(this.mix)sc.forEach((x,j)=>{x.a=this.mix.cuts[j-1]||0;x.z=this.mix.cuts[j];x.d=x.z-x.a});
+  this.scenes=sc;
   const img=w.img?`${s.at}${encodeURIComponent(w.img)}`:'';this.style.background='linear-gradient(155deg,#242932,#0b0c10 70%)';
-  this.innerHTML='<div class="back"></div><div class="tag"></div><div class="stage"></div>';this.img=img;this.at=null;this.draw()}
+  this.clip=clipFor(s);
+  this.innerHTML='<div class="back"></div>'+(this.clip?'<video class="archive" hidden muted playsinline preload="none"></video>':'')+'<div class="tag"></div><div class="stage"></div><small class="archive-source"></small>';this.img=img;this.at=null;this.draw()}
  draw(){if(!this.scenes)return;const n=this.scenes.findIndex(x=>this.t<x.z),i=n<0?this.scenes.length-1:n,x=this.scenes[i],w=this.s.live,st=this.querySelector('.stage'),p=Math.min(1,(this.t-x.a)/x.d);
-  if(i!=this.at){this.at=i;const W=x.k=='hook'?w.title.split(/\s+/):[],back=this.querySelector('.back');if(this.seen&&!back.style.backgroundImage&&this.img)back.style.backgroundImage=`url(${this.img})`;
+  if(i!=this.at){this.at=i;this.classList.toggle('opening',x.k=='hook');this.archive();const W=x.k=='hook'?w.title.split(/\s+/):[],back=this.querySelector('.back');if(this.seen&&!back.style.backgroundImage&&this.img)back.style.backgroundImage=`url(${this.img})`;
    const src=this.s.sources[x.source||0],num=v=>String(v).padStart(2,'0');
    const info=this.closest('.s')?.querySelector('.who');
    if(info&&this.s.archive)info.textContent=src.publisher;
@@ -254,13 +314,19 @@ class Film extends HTMLElement{
      let size=parseFloat(getComputedStyle(e).fontSize);
      while((e.offsetHeight>this.clientHeight*.21||e.scrollWidth>e.clientWidth)&&size>12)e.style.fontSize=--size+'px';
    }}}
- talk(){const x=this.scenes?.[this.at];if(this._m||!x?.say||this.said==this.at||!window.speechSynthesis)return;this.said=this.at;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say),L=this.s.live.lang;u.lang=L+'-IN';u.rate=[.94,1,.97,.96][this.at%4];u.pitch=.88;
-  const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(L));u.voice=vs.find(v=>/prabhat|madhur|bashkar|ravi|hemant|\bmale\b/i.test(v.name)&&v.lang.slice(3)=='IN')||vs.find(v=>v.lang.slice(3)=='IN')||vs[0]||null;
-  this.busy=performance.now()+x.d*1900+1500;u.onend=u.onerror=()=>{if(this.u==u)this.busy=0};this.u=u;speechSynthesis.speak(u)}
- async play(){if(!this.paused||!this.scenes)return;this.paused=false;this.seen=true;this.at=null;this.last=performance.now();const go=n=>{if(this.paused||!this.isConnected)return;let d=Math.min(.1,(n-this.last)/1e3);this.last=n;const x=this.scenes[this.at??0];
+ talk(){if(this.mix)return;const x=this.scenes?.[this.at];if(this._m||!x?.say||this.said==this.at||!window.speechSynthesis)return;this.said=this.at;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.say),L=this.s.live.lang;u.lang=L+'-IN';const seed=Array.from(x.say).reduce((a,c)=>(a*31+c.codePointAt(0))%997,0);
+  u.rate=.96+(seed%8)*.009-(/\d/.test(x.say)?.045:0);u.pitch=1.01+(seed%11-5)*.009;
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(L));
+  const female=v=>/neerja|swara|tanishaa|nabanita|samantha|karen|zira|heera|aarti|veena|\bfemale\b/i.test(v.name);
+  u.voice=vs.find(v=>female(v)&&v.lang.endsWith('IN'))||vs.find(female)||vs.find(v=>v.lang.endsWith('IN'))||vs[0]||null;
+  this.busy=performance.now()+x.d*1900+1500;
+  if(this.bed)this.bed.volume=.095;
+  u.onend=u.onerror=()=>{if(this.u==u){this.busy=performance.now()+230+seed%190;this.u=null;if(this.bed)this.bed.volume=.16}};
+  this.u=u;speechSynthesis.speak(u)}
+ async play(){if(!this.paused||!this.scenes)return;this.paused=false;this.music();this.seen=true;this.at=null;this.last=performance.now();const go=n=>{if(this.paused||!this.isConnected||this.tick!==go)return;let d=Math.min(.1,(n-this.last)/1e3);this.last=n;const x=this.scenes[this.at??0];
    if(!this._m&&this.busy>n&&this.t+d>=x.z)d=Math.max(0,x.z-.001-this.t);      // the picture waits for the voice
-   this.t+=d;if(this.t>=this.duration){this.t=0;this.said=-1}this.draw();this.talk();requestAnimationFrame(go)};requestAnimationFrame(go)}
- pause(){this.paused=true;this.said=-1;this.busy=0;if(!this._m)speechSynthesis?.cancel()}
+   if(this.mix&&!this._m&&this.bed&&!this.bed.paused)this.t=this.bed.currentTime;else this.t+=d;if(this.t>=this.duration){this.t=0;this.said=-1}this.draw();this.talk();requestAnimationFrame(go)};this.tick=go;requestAnimationFrame(go)}
+ pause(){this.paused=true;this.said=-1;this.busy=0;this.bed?.pause();this.querySelector('video.archive')?.pause();if(this.u){this.u=null;window.speechSynthesis?.cancel()}}
  removeAttribute(a){super.removeAttribute(a)}load(){}}
 customElements.define('nis-film',Film);
 const RAW='https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/';let base='',view='home';
@@ -284,7 +350,7 @@ function draw(id){
  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}">${s.live?`<nis-film data-id="${esc(s.id)}"></nis-film>`:`<video playsinline loop muted preload="none" poster="${base}media/${esc(s.id)}.jpg" data-src="${base}media/${esc(s.id)}.mp4"></video>`}
  <button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
- <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr(s.live?'Made on this phone, device voice':'AI voice, original score')}</p></div>
+ <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}${tr(s.live&&!mixes[s.id]?'Made on this phone, device voice':'AI voice, original score')}</p></div>
  <div class="rail"><button class="like" aria-pressed="${has('likes',s)}">${I(HEART)}${tr('Like')}</button><button class="proof"><span>${I(s.group=='Shop'?TAG:CHECK)}</span>${tr(s.group=='Shop'?'Price':'Proof')}</button><button class="save" aria-pressed="${has('saves',s)}">${I(BOOK)}${tr('Save')}</button><button class="share">${I(SHARE)}<em style="font-style:normal">${tr('Share')}</em></button></div>
  <div class="line"><i></i></div></section>`).join('')
  :'<div class="msg"><div><h1>'+tr('Nothing here yet')+'</h1><p>'+tr('New shorts appear here as soon as they pass the fact check.')+'</p></div></div>';
@@ -313,7 +379,7 @@ function storyNotes(s){
  const lines=s.archive?s.live.lines.map(l=>l.t):s.live?(s.live.outlet?s.live.lines:s.picks.map(i=>s.live.lines[i])).map(l=>l.t):[s.text];
  return `<div class="brief">${lines.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
 }
-function proof(s){sheet.innerHTML=`${X}<div class="sheet-kicker">${esc(tr(s.domain||s.group||'News'))} &nbsp; / &nbsp; ${local('Story notes','विस्तार से','বিস্তারিত')}</div><h2>${esc(s.hook)}</h2><p class="when">${esc(when(s.added))}</p>${storyNotes(s)}${/^[a-zA-Z0-9_-]{11}$/.test(s.youtube||'')?`<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/${s.youtube}">▶ YouTube</a>`:''}${shopBox(s)}${[[0,tr(s.group=='Shop'?'What the maker says':'What the page says')],[1,tr('What the channels report')]].map(([o,h])=>{const q=s.proof.filter(p=>!!s.sources[p.source].outlet==!!o);return q.length?`<h3>${h}</h3>`+q.map(p=>`${p.differs?`<p style="margin:0 0 6px">${esc(s.sources[p.differs.source].publisher)} reports: “${esc(p.differs.quote)}”<br>The official page says:</p>` :''}<blockquote><small>${esc([s.sources[p.source].publisher,s.sources[p.source].date].filter(Boolean).join(' · '))}</small><mark>${esc(p.quote)}</mark></blockquote>`).join(''):''}).join('')}<h3>${tr('Read the originals')}</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>${o.date?', '+esc(o.date):''}<span>${esc(o.title)}</span></a>`).join('')}${(s.photos||[]).length?`<h3>${tr('Photographs')}</h3>${s.photos.map(p=>`<a class="src" href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span>${esc(p.credit)}. Cropped and animated.</span></a>`).join('')}`:''}`;sheet.showModal();sheet.scrollTop=0}
+function proof(s){const clip=clipFor(s);sheet.innerHTML=`${X}<div class="sheet-kicker">${esc(tr(s.domain||s.group||'News'))} &nbsp; / &nbsp; ${local('Story notes','विस्तार से','বিস্তারিত')}</div><h2>${esc(s.hook)}</h2><p class="when">${esc(when(s.added))}</p>${storyNotes(s)}${/^[a-zA-Z0-9_-]{11}$/.test(s.youtube||'')?`<a class="src" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/${s.youtube}">▶ YouTube</a>`:''}${shopBox(s)}${[[0,tr(s.group=='Shop'?'What the maker says':'What the page says')],[1,tr('What the channels report')]].map(([o,h])=>{const q=s.proof.filter(p=>!!s.sources[p.source].outlet==!!o);return q.length?`<h3>${h}</h3>`+q.map(p=>`${p.differs?`<p style="margin:0 0 6px">${esc(s.sources[p.differs.source].publisher)} reports: “${esc(p.differs.quote)}”<br>The official page says:</p>` :''}<blockquote><small>${esc([s.sources[p.source].publisher,s.sources[p.source].date].filter(Boolean).join(' · '))}</small><mark>${esc(p.quote)}</mark></blockquote>`).join(''):''}).join('')}<h3>${tr('Read the originals')}</h3>${s.sources.map(o=>`<a class="src" href="${url(o.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(o.publisher)}</b>${o.date?', '+esc(o.date):''}<span>${esc(o.title)}</span></a>`).join('')}${clip?`<a class="src" target="_blank" rel="noopener" href="${clip.link}">Archive · ${clip.label}<span>${clip.terms}</span></a>`:''}${(s.photos||[]).length?`<h3>${local('Visual credits','दृश्य स्रोत','দৃশ্যের সূত্র')}</h3>${s.photos.map(p=>`<a class="src" href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}<span>${esc(p.credit)}. Cropped and animated.</span></a>`).join('')}`:''}`;sheet.showModal();sheet.scrollTop=0}
 function menu(){sheet.innerHTML=`${X}<h2 style="font-family:Anton">News In Shorts</h2><h3>${tr('Language')}</h3><div class="pick"><button data-lang="en" aria-pressed="${lang=='en'}">English</button><button data-lang="hi" aria-pressed="${lang=='hi'}">हिन्दी</button><button data-lang="bn" aria-pressed="${lang=='bn'}">বাংলা</button></div>${how()}<h3>${tr('Smart picking on this phone')}</h3><button class="sw" id="ag" role="switch" aria-checked="${smart()}"><span>${lang=='hi'?'एक छोटा ओपन मॉडल आपके फ़ोन पर हर नई खबर से सबसे ज़रूरी पंक्तियाँ चुनता है।':'A small open model on your phone picks the lines that matter from each new post.'}<small>${lang=='hi'?'एक बार में करीब 23 MB डाउनलोड।':'About 23 MB, downloaded once.'}${state=='working'?' Working now.':state=='error'?' It could not load, so a simpler pick is used.':''}</small></span><em></em></button><h3>${tr('How these are made')}</h3><p>Quick shorts are put together on your phone: the headline, the page picture and the highlighted lines come straight from the source, word for word. The longer films are made on a server. For those, software reads official sites, writes a short script and checks every sentence against an exact quote from the page. The voice is synthetic. The pages you see are real captures; only the yellow highlight is added. In News, the headlines belong to the channels named, and the facts are checked against the official page. Hindi and Bangla versions are translated by software and checked against the English.</p>`;sheet.showModal()}
 const features=[
  {
@@ -1067,7 +1133,7 @@ async function pull(now){if(busy)return;busy=true;clearTimeout(again);const firs
   again=setTimeout(()=>pull(now),2e4)}
  finally{busy=false}}
 let left=0;
-addEventListener('online',()=>{note('');if(waiting)waiting=null;document.querySelectorAll('video').forEach(v=>{if(v.error){v.removeAttribute('src');v.load()}});pull(true);const v=cur?.querySelector(SEL);if(v&&view=='home'&&!cur.classList.contains('paused'))play(v)});
+addEventListener('online',()=>{note('');if(waiting)waiting=null;document.querySelectorAll('video:not(.archive)').forEach(v=>{if(v.error){v.removeAttribute('src');v.load()}});pull(true);const v=cur?.querySelector(SEL);if(v&&view=='home'&&!cur.classList.contains('paused'))play(v)});
 addEventListener('offline',()=>{if(all.length)note(tr('You are offline'))});
 sheet.addEventListener('close',()=>mem.set('met',1));setLang(lang);all=editions([]);
 const linked=decodeURIComponent(location.hash.slice(1));

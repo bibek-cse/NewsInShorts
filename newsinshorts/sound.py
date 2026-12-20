@@ -33,7 +33,7 @@ def score(dur, cuts, seed=7, root=55.0, mood="tech"):
     out += np.sin(2 * np.pi * root * t) * 0.07                       # drone
     beat = (t % step)                                                 # soft heartbeat pulse
     pulse = np.sin(2 * np.pi * (48 + 40 * np.exp(-beat * 30)) * beat) * np.exp(-beat * 9) * hit
-    out += pulse * np.clip((t - 2.0) / 3, 0, 1)
+    out += .28 * pulse * np.clip((t - 2.0) / 3, 0, 1)
 
     def add(sig, at, gain):
         a = int(at * SR)
@@ -44,12 +44,19 @@ def score(dur, cuts, seed=7, root=55.0, mood="tech"):
             out[:, a:a + m] += sig[:, :m] * gain
 
     ti = np.arange(int(2.6 * SR)) / SR
+    # Soft, sparse high notes anchor the melody above the low pad.
+    for j, at in enumerate(np.arange(.25, dur, bar / 2)):
+        chord = chords[(j // 2) % len(chords)]
+        hz = root * 4 * chord[(0, 2, 1, 3, 2, 1)[j % 6]]
+        env = (1 - np.exp(-ti * 18)) * np.exp(-ti * 1.65) * np.minimum(1, (2.6 - ti) * 8)
+        note = env * (np.sin(2*np.pi*hz*ti) + .12*np.sin(4*np.pi*hz*ti))
+        add(np.stack([note, note]), at, .055)
     boom = np.sin(2 * np.pi * (36 * ti + 6 * (1 - np.exp(-ti * 12)))) * np.exp(-ti * 2.0)
     air = _lowpass(rng.normal(size=(2, len(ti))), 900) * np.exp(-ti * 5)
-    add(np.stack([boom, boom]) + air * 0.8, 0.0, 0.55)
+    add(np.stack([boom, boom]) + air * 0.8, 0.0, 0.10)
     tw = np.arange(int(0.7 * SR)) / SR
     for c in cuts:
         wh = _lowpass(rng.normal(size=(2, len(tw))), 1400) * np.sin(np.pi * tw / 0.7) ** 3
-        add(wh, c - 0.35, 0.22)
-    fade = np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 1.6, 0, 1)
+        add(wh, c - 0.35, 0.045)
+    fade = np.clip(t / 0.45, 0, 1) * np.clip((dur - t) / 1.6, 0, 1)
     return (np.tanh(out * 1.1) * fade).T.astype(np.float32)

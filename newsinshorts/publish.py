@@ -155,7 +155,7 @@ def run(site, limit=3, log=print, groups=None):
                 plan.append("Tech")
             continue
         c, tries[g] = queues[g].pop(0), tries[g] + 1
-        voice = os.environ.get("NIS_VOICE") or "en-IN-PrabhatNeural"
+        voice = os.environ.get("NIS_VOICE") or "en-IN-NeerjaNeural"
         name = c.get("title") or c.get("name")
         try:
             if g == "Explore":

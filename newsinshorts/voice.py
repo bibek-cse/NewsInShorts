@@ -11,6 +11,10 @@ BLEND = {"af_sweet": [("af_heart", .62), ("af_bella", .38)], "hf_sweet": [("hf_a
 SR = 24000
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 VOICES = {
+    "en-IN-NeerjaNeural": ("Neerja, Indian English", "en-IN"),
+    "hi-IN-SwaraNeural": ("Swara, Hindi", "hi"),
+    "bn-IN-TanishaaNeural": ("Tanishaa, Bengali", "bn"),
+    "bn-BD-NabanitaNeural": ("Nabanita, Bengali backup", "bn"),
     "en-IN-PrabhatNeural": ("Prabhat, Indian English", "en-IN"),
     "hi-IN-MadhurNeural": ("Madhur, Hindi", "hi"),
     "bn-BD-PradeepNeural": ("Pradeep, Bengali backup", "bn"),
@@ -85,6 +89,17 @@ def pause(sentence, base):
     return base + (.09 if sentence.endswith("?") else .04 if len(sentence.split()) > 13 else 0) + (len(sentence) % 7 - 3) * .014
 
 
+def delivery(text):
+    """Phrase-level variation, with slower readings for dates and figures."""
+    import hashlib
+    a, b = hashlib.blake2s(text.encode(), digest_size=2).digest()
+    pace = 1 + (a / 255 - .5) * .055
+    if re.search(r"\d", text):
+        pace -= .035
+    pitch = (b / 255 - .5) * .68 + (.32 if text.endswith("?") else 0)
+    return pace, pitch
+
+
 def broadcast(text, voice, speed, gap):
     import edge_tts
     import subprocess
@@ -100,11 +115,12 @@ def broadcast(text, voice, speed, gap):
                 audio.append(silence)
                 offset += len(silence)
             previous = sentence
-            rate = round(100 * (speed - 1)) + (len(sentence) % 5 - 3)
-            pitch = -7 if sentence.endswith("?") else -12 + len(sentence) % 4
+            pace, semitones = delivery(sentence)
+            rate = round(100 * (speed * pace - 1))
+            pitch = round(205 * (2 ** (semitones / 12) - 1))
             if voice == "local-bn":
                 path = Path(tmp) / "speech.wav"
-                subprocess.run(["espeak-ng", "-v", "bn+m3", "-p", str(48 + pitch),
+                subprocess.run(["espeak-ng", "-v", "bn+f3", "-p", str(48 + pitch),
                                 "-s", str(round(155 * (1 + rate / 100))), "-w", str(path), "--stdin"],
                                input=sentence.encode("utf-8"), check=True, timeout=25)
             else:
@@ -132,7 +148,8 @@ def narrate(text, voice, speed=1.0, gap=0.28):
             return broadcast(text, voice, speed, gap)
         if voice.startswith("bn-"):
             return broadcast(text, "local-bn", speed, gap)
-        voice = "hm_omega" if voice.startswith("hi-") else "bm_george"
+        voice = {"hi-IN-SwaraNeural": "hf_sweet", "en-IN-NeerjaNeural": "af_sweet"}.get(
+            voice, "hm_omega" if voice.startswith("hi-") else "bm_george")
     lang = VOICES[voice][1]
     k = _kokoro()
     out, words, t = [], [], 0.0
@@ -141,7 +158,11 @@ def narrate(text, voice, speed=1.0, gap=0.28):
         toks = s.split()
         hindi = lang == "hi"
         ph = re.sub(r"\([a-z\-]+\)", "", k.tokenizer.phonemize(" ".join(spoken(w, hindi) for w in toks), lang))     # drop language tags, or they are read aloud
-        audio, _ = k.create(ph, voice=style(voice), speed=speed, lang=lang, is_phonemes=True)
+        pace, semitones = delivery(s)
+        # Small phrase-level pitch offsets preserve the neural voice's own contour.
+        ratio = 2 ** (semitones / 12)
+        audio, _ = k.create(ph, voice=style(voice), speed=speed * pace / ratio, lang=lang, is_phonemes=True)
+        audio = np.interp(np.arange(0, len(audio), ratio), np.arange(len(audio)), audio)
         audio = _trim(np.asarray(audio, np.float32))
         weights = []
         for w in toks:

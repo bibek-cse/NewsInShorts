@@ -23,6 +23,17 @@ The feed only queues new entries while visibility is configured. Before uploadin
 
 Use a specific, verified headline that makes viewers want the explanation. Answer it immediately, show the source, then explain the consequence. Keep qualifiers and credit the source. Examples of question-led titles include this [BBC News Short](https://www.youtube.com/watch?v=pmuwkS9KCzE) and [Prashant Dhawan explainer](https://www.youtube.com/watch?v=DdiW06O41kU). The generated title uses the checked hook so metadata does not introduce a new claim.
 
-Scheduled narration defaults to local Kokoro male voices in English and Hindi and eSpeak NG for Bengali. Install espeak-ng for local Bengali rendering. Its sound is more mechanical than the neural option.
+Scheduled narration defaults to local Kokoro female voices in English and Hindi and a female eSpeak NG voice for Bengali. Install espeak-ng for local Bengali rendering. Its sound is more mechanical than the neural option.
 
-Only set the repository variable `NIS_ONLINE_SPEECH=1` if you approve external processing. Network speech sends the script to Microsoft's online speech service via edge-tts. It uses Indian male voices with a changing rate and pauses. English and Hindi can fall back to local Kokoro. Bengali retries with a Bangladesh voice and skips the edition if both fail. Set NIS_BANGLA=0 to disable Bengali. Device-generated headlines use the voices available on the viewer's phone.
+Only set the repository variable `NIS_ONLINE_SPEECH=1` if you approve external processing. Network speech sends the script to Microsoft's online speech service via edge-tts. It uses Indian female voices with a changing rate and pauses. English and Hindi can fall back to local Kokoro. Bengali retries with a Bangladesh voice and skips the edition if both fail. Set NIS_BANGLA=0 to disable Bengali. Device-generated headlines use the voices available on the viewer's phone.
+
+
+## Documentary footage and sound
+
+The renderer matches the story title and sources against the reviewed clips in [the catalogue](../config/footage.yaml). The clips play silently under the opening and the original evidence pages. They are illustrative views, with their own credits. Source photos remain on their original beats. Paid and shopping stories keep their product visuals.
+
+For a named Explore subject or a supported concrete keyword the pipeline can also try Wikimedia Commons. It requires a matching video title, public domain or CC0 metadata, no declared restrictions and a bounded download. Metadata alone cannot establish what the camera recorded. Review new matches before relying on them as evidence. A miss keeps the existing photographs or source captures.
+
+To add a cleared clip, place a short silent MP4 in both the project root and web/site. Add its specific phrases, filename, credit, source URL and terms to config/footage.yaml. Keep the matching web entry in the clips array of both index files in sync. Use unique subject phrases. Do not pass footage off as a recording of the reported event.
+
+The two featured English web stories use timed female narration mixes. Other instant stories prefer a matching female voice on the device and use the available system voice if needed. Existing uploaded MP4s retain their original audio.

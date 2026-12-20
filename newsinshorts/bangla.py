@@ -28,6 +28,6 @@ Return JSON {"supported":[true,false]} with one boolean per pair in order.\n"""
         raise ValueError("Bengali verification failed")
     for beat, line in zip(st["beats"], lines):
         beat["text"] = line.strip()
-    st.update(id=story["id"] + "-bn", pair=story["id"], lang="bn", voice="bn-IN-BashkarNeural",
+    st.update(id=story["id"] + "-bn", pair=story["id"], lang="bn", voice="bn-IN-TanishaaNeural",
               hook=lines[0], hook_lines=split_lines(lines[0]))
     return st

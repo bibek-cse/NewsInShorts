@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
-from . import FONTS, voice as V, sound
+from . import FONTS, voice as V, sound, footage
 
 W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
@@ -131,7 +131,7 @@ class PageShot:
         s.bg = backdrop(root, d, page)
         s.side = d.get("tilt", 1)
 
-    def frame(s, t, dur):
+    def frame(s, t, dur, background=None):
         page = s.page
         if s.rects:
             total = sum(r[2] for r in s.rects)
@@ -169,7 +169,7 @@ class PageShot:
             dst.append([sx + X * k, sy + Y * k])
         M = cv2.getPerspectiveTransform(pts, np.float32(dst))
         off = np.float32([[1, 0, -s.PAD], [0, 1, -s.PAD], [0, 0, 1]])
-        f = s.bg.copy()
+        f = s.bg.copy() if background is None else cv2.convertScaleAbs(background, alpha=.58)
         sh = cv2.warpPerspective(s.shadow, M @ off, (W, H), flags=cv2.INTER_LINEAR)
         f = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(sh, alpha=.75)] * 3), scale=1 / 255)
         cv2.warpPerspective(page, M, (W, H), dst=f, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
@@ -425,9 +425,9 @@ def plan(story):
     t, audio, cuts = 0.12, [np.zeros(int(.12 * V.SR), np.float32)], []
     for i, b in enumerate(story["beats"]):
         last = i == len(story["beats"]) - 1
-        pace = .95 if i == 0 else .97 if last else 1.02 if i % 2 else 1.0          # a presenter's rhythm: land the hook, move, then settle
+        pace = .96 if i == 0 else .94 if last else 1.0          # a presenter's rhythm: land the hook, move, then settle
         a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.34 if i == 0 else .26)
-        g = V.pause(b["text"], GAP + (.18 if i == 0 else 0))
+        g = V.pause(b["text"], GAP + (.19 if i == 0 else .1 if last else .05 if "," in b["text"] else -.055))
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
         if i:
@@ -442,16 +442,18 @@ def plan(story):
 def title_layers(story):
     """The poster and first shot share a full-bleed editorial title."""
     lang = story.get("lang", "en")
-    face, lines = fit_copy(story["hook"], "cap", lang, 820, 4, 124)
+    face, lines = fit_copy(story["hook"], "cap", lang, 752, 4, 104)
     canvas = Image.new("RGBA", (W,H))
     ramp = np.interp(np.arange(H), [0, 570, 1010, 1410, H], [70, 0, 170, 245, 255])
     mask = np.repeat((255 - ramp).astype("uint8")[:, None], W, axis=1)
     dr = ImageDraw.Draw(canvas)
     step = int(face.size * (1.16 if lang == "en" else 1.45))
-    y = 1400 - step * len(lines)
-    dr.rectangle((66, y - 52, 210, y - 41), fill=RED)
+    y = 1330 - step * len(lines)
+    width = int(max(face.getlength(line) for line in lines)) + 66
+    dr.rectangle((50, y - 10, width + 50, 1372), fill=RED)
+    dr.rectangle((68, y - 30, width + 68, 1352), fill=PAPER)
     for j, line in enumerate(lines):
-        dr.text((64, y + j * step), line, font=face, fill=PAPER, anchor="lt")
+        dr.text((98, y + j * step), line, font=face, fill=INK, anchor="lt")
     return cv2.merge([mask] * 3), np.asarray(canvas)[y-60:1440], y-60
 
 
@@ -469,7 +471,9 @@ class Film:
         try:
             s.audio, s.cuts, s.total = plan(story)
         except Exception:
-            fallback = {"en-IN-PrabhatNeural": "bm_george", "hi-IN-MadhurNeural": "hm_omega",
+            fallback = {"en-IN-NeerjaNeural": "af_sweet", "hi-IN-SwaraNeural": "hf_sweet",
+                        "bn-IN-TanishaaNeural": "bn-BD-NabanitaNeural",
+                        "en-IN-PrabhatNeural": "bm_george", "hi-IN-MadhurNeural": "hm_omega",
                         "bn-IN-BashkarNeural": "bn-BD-PradeepNeural"}
             if story["voice"] not in fallback:
                 raise
@@ -479,7 +483,10 @@ class Film:
         s.kind = story.get("template", "tech")
         s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang)) for b in story["beats"]]
         s.title = title_layers(story)
-        s.cover = headline_cover(story, s.shots[0].frame(.1, story["beats"][0]["_dur"]), s.title)
+        s.clip, s.clip_label = footage.open_clip(story, s.root)
+        s.cover = s.scene(0, 0)
+        if s.clip and s.clip.frame is not None:
+            blend(s.cover, credit_layer(s.clip_label), 0, 1440)
         s.strips = [source_strip(story, b, i) for i, b in enumerate(story["beats"])]
         s.chunks = [chunk(b["_words"], max_words=8, max_chars=42) for b in story["beats"]]
         last = s.shots[-1]
@@ -492,11 +499,23 @@ class Film:
             f = s.endbg.copy()
             blend(f, s.end, 0, int(30 * (1 - out_expo(min(1, (t - s.cuts[-1]) / .7)))), ease((t - s.cuts[-1]) / .35))
             return f
-        if i == 0:
-            shot = s.shots[0].frame(t, s.story["beats"][0]["_dur"] + XF / FPS)
-            return headline_cover(s.story, shot, s.title)
-        b = s.story["beats"][i]
-        return s.shots[i].frame(max(0, t - b["_start"]), b["_dur"] + XF / FPS)
+        beat = s.story["beats"][i]
+        elapsed = max(0, t - beat["_start"])
+        dur = beat["_dur"] + XF / FPS
+        shot = s.shots[i]
+        # Reserve the first part for a moving opener and the next for evidence.
+        # Keep original photos and montages visible on their own beats.
+        raw = s.clip.read(t) if s.clip and (not i or isinstance(shot, PageShot)) else None
+        if raw is not None:
+            h, w = raw.shape[:2]
+            crop = min(w, round(h * W / H))
+            left = (w - crop) // 2
+            moving = cv2.resize(raw[:, left:left+crop], (W, H))
+            if not i:
+                return headline_cover(s.story, moving, s.title)
+            return shot.frame(elapsed, dur, background=moving)
+        frame = shot.frame(elapsed, dur)
+        return frame if i else headline_cover(s.story, frame, s.title)
 
     def frame(s, n):
         t = n / FPS
@@ -529,8 +548,10 @@ class Film:
                     blend(f, layer, 0, CAP_Y - layer.shape[0] // 2)
                     break
         credit = s.shots[i].credit(t - b["_start"], b["_dur"] + XF / FPS) if b["shot"]["type"] == "montage" else b["shot"].get("credit")
+        if s.clip and (not i or isinstance(s.shots[i], PageShot)) and s.clip.frame is not None and t * s.clip.fps < s.clip.length:
+            credit = s.clip_label
         if credit:
-            blend(f, credit_layer(credit), 0, 1490)
+            blend(f, credit_layer(credit), 0, 1460)
 
 
 def render(story_path, out, progress=lambda p: None, stills=None):
@@ -548,7 +569,7 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     sf.write(m, sound.score(film.total, film.cuts, mood=film.kind), sound.SR)
     mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,"
            "equalizer=f=3200:t=q:w=1.2:g=2,aformat=channel_layouts=stereo,asplit[v][k];"
-           "[2:a]volume=0.55[m];[m][k]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=450[d];"
+           "[2:a]volume=0.36,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"
            "[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-i", v, "-i", m, "-filter_complex", mix, "-map", "0:v", "-map", "[a]",

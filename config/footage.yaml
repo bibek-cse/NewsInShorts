@@ -1,0 +1,13 @@
+# Reviewed, illustrative footage. Add exact topic phrases or story IDs, never a generic fallback.
+- file: orbit.mp4
+  phrases: [NavIC, NVS-03, Earth observation, International Space Station, satellite navigation]
+  credit: "NASA · Earth from the ISS"
+  title: Earth Views from the ISS
+  url: https://images.nasa.gov/details/NHQ_2019_0626_Earth%20Views%20from%20the%20ISS
+  terms: "NASA archive, cropped and accelerated"
+- file: starlight.mp4
+  phrases: [Milky Way, Galactic Centre, Galactic Center, La Silla]
+  credit: "ESO/S. Brunier · La Silla"
+  title: La Silla Milky Way time-lapse
+  url: https://www.eso.org/public/videos/brunier_la_silla/
+  terms: "Cropped excerpt, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
