@@ -30,8 +30,8 @@ Review, edit and re-render shorts on your computer. You need Python 3.11 or newe
 
 ```bash
 pip install -r requirements.txt && playwright install chromium
-ollama pull qwen2.5:7b
-export LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:7b LLM_SOURCE_CHARS=5000
+ollama pull gemma4:e4b && ollama pull translategemma:12b
+export LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=gemma4:e4b LLM_NO_THINK=1 LLM_TRANSLATOR=translategemma:12b LLM_SOURCE_CHARS=5000
 export OLLAMA_CONTEXT_LENGTH=12000   # set this for the Ollama app too, then restart it
 python -m newsinshorts serve         # open http://localhost:8000
 ```
