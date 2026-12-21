@@ -1,0 +1,35 @@
+name: Sync archive to Diya
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/archive-render.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  video:
+    if: github.repository == 'bibek-cse/NewsInShorts'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3, 4]}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: public}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50738975013
+          github-token: ${{ github.token }}
+          name: tracks-${{ matrix.part }}
+          path: dub
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy PyYAML soundfile
+          python -m newsinshorts.remix ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'videos-${{ matrix.part }}', path: finished, retention-days: 5, compression-level: 0}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'checks-${{ matrix.part }}', path: checks, retention-days: 5}
