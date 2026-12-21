@@ -104,6 +104,8 @@ def pause(sentence, base):
 def delivery(text):
     """Steady register. Slow down for figures and let the engine shape intonation."""
     pace = .96 if re.search(r"\d", text) else .98 if len(text.split()) <= 5 else 1.
+    if text.rstrip().endswith(("?", "？")):
+        pace = .95
     return pace, 0.
 
 
