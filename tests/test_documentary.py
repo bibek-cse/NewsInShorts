@@ -61,8 +61,8 @@ def test_bounded_zoom_and_photo(tmp_path):
 
 
 def test_wire_archive(monkeypatch):
-    items = [dict(title="ChatGPT"), dict(title="NavIC"), dict(title="Shop", paid=True)]
+    items = [dict(title="wind turbines"), dict(title="NavIC"), dict(title="Shop", paid=True)]
     monkeypatch.setattr(footage, "discover", lambda story: {"title": story["hook"]})
     footage.enrich_wire(items, float("inf"))
-    assert items[0]["archive_clip"]["title"] == "ChatGPT"
+    assert items[0]["archive_clip"]["title"] == "wind turbines"
     assert all("archive_clip" not in x for x in items[1:])

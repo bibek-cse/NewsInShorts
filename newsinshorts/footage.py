@@ -87,6 +87,8 @@ def prepare(story, folder):
     try:
         clip = match(story) or discover(story, folder)
         if clip:
+            if clip["file"] == "chat.mp4":
+                clip["terms"] += " · Combined edit also CC BY-SA 4.0, except third-party rights"
             story["footage"] = clip
             story.setdefault("photos", []).append(dict(title=clip["title"], url=clip["url"],
                 credit=f"Illustrative footage: {clip['credit']} · {clip['terms']}"))
@@ -134,8 +136,9 @@ def open_clip(story, folder):
         return Clip(path), "Archive footage · " + item["credit"]
     return None, None
 
+
 def enrich_wire(items, deadline):
-    """Backfill at most three distinct subjects per scan, including older stories."""
+    """Backfill at most three items per scan, including older stories."""
     import time
     budget = 3
     for item in items:
@@ -146,12 +149,11 @@ def enrich_wire(items, deadline):
         story = dict(hook=item["title"], sources=[])
         if match(story):
             continue  # Bundled footage is resolved by the player.
+        budget -= 1
         try:
             clip = discover(story)
         except (httpx.HTTPError, ValueError, KeyError, TypeError):
-            budget -= 1
             continue
         item["clip_checked"] = True
         if clip:
             item["archive_clip"] = clip
-            budget -= 1

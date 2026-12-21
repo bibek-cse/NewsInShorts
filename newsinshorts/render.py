@@ -390,6 +390,8 @@ def end_layer(story):
         dr.text((96, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
         dr.text((64, 380), title, font=font("cap", 98, lang), fill=PAPER)
         dr.text((64, 1520), "Voice by Diya", font=font("text", 37), fill=PAPER)
+        dr.text((64, 1574), "Original explainers. Sources on screen.", font=font("text", 38), fill=PAPER)
+        dr.text((64, 1630), "Subscribe to News In Shorts", font=font("cap", 40), fill=(255, 141, 130))
         cited = list(dict.fromkeys(b["evidence"]["source"] for b in story["beats"]))
         order = cited + [i for i in range(len(story["sources"])) if i not in cited]
         for j, idx in enumerate(order[:4]):
