@@ -228,7 +228,7 @@ def meta(story):
     cred = sorted(set(cred) | {b["shot"]["bg_credit"] for b in story["beats"] if b.get("shot", {}).get("bg_credit")})
     return dict(title=story["hook"][:95], tags=[story["domain"], "news", "shorts"] + [s["publisher"] for s in story["sources"]],
                 description="\n".join(b["text"] for b in story["beats"][1:]) + f"\n\nSources\n{src}\n" + ("\n" + "\n".join(cred) if cred else "")
-                + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + ("Emma" if story.get("lang", "en") == "en" else "Diya") + " · Synthetic narration. Crops, highlights and handwritten notes guide you through the source pages.\n#shorts")
+                + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + voice.narrator(story.get("lang","en")) + " · Synthetic narration. Crops, highlights and handwritten notes guide you through the source pages.\n#shorts")
 
 
 def problems(sid, story=None):
@@ -268,7 +268,7 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                 st = script.outline(arts)
             if st:
                 hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
-                story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.05, hook=st["hook"],
+                story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.0, hook=st["hook"],
                              hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template="news" if kind == "cross" else kind)
                 if kind == "cross":
                     story["cross"] = True

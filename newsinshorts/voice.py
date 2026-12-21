@@ -58,8 +58,8 @@ def _kokoro():
 
 @lru_cache(8)
 def narrator(lang):
-    """The name in the credits: Emma speaks English, Diya speaks Hindi and Bengali."""
-    return "Emma" if lang == "en" else "Diya"
+    """Channel narrator credit, independent of the speech engine."""
+    return "Diya"
 
 
 def style(voice):
@@ -92,23 +92,53 @@ def _trim(a, thr=0.006, pad=0.03):
 
 
 def pause(sentence, base):
-    """Small, repeatable differences between a question, a short line and a long one."""
-    return base + (.09 if sentence.endswith("?") else .04 if len(sentence.split()) > 13 else 0) + (len(sentence) % 7 - 3) * .014
+    """Hold a question or a short statement. Connect clauses without a hard stop."""
+    line = sentence.rstrip(' ”’"')
+    if line.endswith((",", ":", "—", "–")):
+        return min(.22, base)
+    if line.endswith(("?", "？")):
+        return base + .13
+    return base + (.07 if len(line.split()) <= 5 else 0)
 
 
 def delivery(text):
-    """Phrase-level variation, with slower readings for dates and figures."""
-    import hashlib
-    a, b = hashlib.blake2s(text.encode(), digest_size=2).digest()
-    pace = 1 + (a / 255 - .5) * .055
-    if re.search(r"\d", text):
-        pace -= .035
-    pitch = (b / 255 - .5) * .68 + (.32 if text.endswith("?") else 0)
-    return pace, pitch
+    """Steady register. Slow down for figures and let the engine shape intonation."""
+    pace = .96 if re.search(r"\d", text) else .98 if len(text.split()) <= 5 else 1.
+    return pace, 0.
+
+
+def sentences(text):
+    # Avoid resetting the voice inside names, initials or common abbreviations.
+    out = []
+    for line in re.split(r"(?<=[.!?।])\s+", text.strip()):
+        if out and re.search(r"(?:\b(?:Dr|Mr|Mrs|Ms|Prof|St|No|Rs)|\b[A-Z]|(?:[A-Z]\.)+[A-Z])\.$", out[-1]):
+            out[-1] += " " + line
+        elif line:
+            out.append(line)
+    if not out:
+        raise ValueError("Empty narration")
+    return out
+
+
+def beat_timing(index, count):
+    """A measured lead, connected middle and a deliberate close."""
+    if index == 0:
+        return .96, .62
+    if index == count - 1:
+        return .95, .58
+    return 1., .38
+
+
+def offline(voice):
+    if voice.startswith("bn-"):
+        return "local-bn"
+    return {"hi-IN-SwaraNeural": "hf_beta", "en-IN-NeerjaNeural": "bf_emma"}.get(
+        voice, "hm_omega" if voice.startswith("hi-") else "bm_george")
 
 
 def broadcast(text, voice, speed, gap):
-    import edge_tts
+    if voice != "local-bn":
+        import edge_tts
     import subprocess
     import tempfile
     from pathlib import Path
@@ -116,23 +146,31 @@ def broadcast(text, voice, speed, gap):
     offset = 0
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "speech.mp3"
-        for i, sentence in enumerate(re.split(r"(?<=[.!?।])\s+", text.strip())):
+        for i, sentence in enumerate(sentences(text)):
             if i:
                 silence = np.zeros(round(pause(previous, gap) * SR), np.float32)
                 audio.append(silence)
                 offset += len(silence)
             previous = sentence
-            pace, semitones = delivery(sentence)
+            pace, _ = delivery(sentence)
             rate = round(100 * (speed * pace - 1))
-            pitch = round(205 * (2 ** (semitones / 12) - 1))
+            pitch = -4 if voice in {"en-IN-NeerjaNeural", "hi-IN-SwaraNeural", "bn-IN-TanishaaNeural"} else 0
             if voice == "local-bn":
                 path = Path(tmp) / "speech.wav"
                 subprocess.run(["espeak-ng", "-v", "bn+f3", "-p", str(48 + pitch),
                                 "-s", str(round(155 * (1 + rate / 100))), "-w", str(path), "--stdin"],
                                input=sentence.encode("utf-8"), check=True, timeout=25)
             else:
-                edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz",
-                                     connect_timeout=8, receive_timeout=20).save_sync(str(path))
+                import time
+                for attempt in range(2):
+                    try:
+                        edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz",
+                                             connect_timeout=8, receive_timeout=20).save_sync(str(path))
+                        break
+                    except Exception:
+                        if attempt:
+                            raise
+                        time.sleep(1)
             raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", str(path),
                                            "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"])
             a = _trim(np.frombuffer(raw, dtype="<f4"))
@@ -147,74 +185,32 @@ def broadcast(text, voice, speed, gap):
     return np.concatenate(audio), words
 
 
-# Broadcast pacing: newsreaders pause at grammatical boundaries far more often than in conversation.
-# About 0.2 s at a comma or a clause, 0.45 s between sentences and 0.6 s or more between ideas,
-# with words at roughly 3 a second, so the whole read lands near 130 words a minute: short crisp lines with a held pause every few sentences, as prime-time anchors deliver.
-PHRASE = .18
-RATE = 1.0           # unhurried anchor delivery: short crisp lines, about 130 words a minute with the pauses
-JOIN = r"\s+(?=(?:and|but|while|which|who|after|before|because|so|as|with|where|when|though|although|despite)\s)"
-JOIN_HI = r"\s+(?=(?:और|लेकिन|जबकि|क्योंकि|जो|जिससे|ताकि|फिर|इसलिए)\s)"
-
-
-def phrases(sentence, hindi=False):
-    """Breath groups: split at commas and dashes, and long clauses before a joining word. No piece is under 3 words."""
-    parts = [p for p in re.split(r"(?<=[,;:–—])\s+", sentence.strip()) if p]
-    out = []
-    for p in parts:
-        if len(p.split()) > 11:
-            cut = re.split(JOIN_HI if hindi else JOIN, p)
-            chunk = ""
-            for c in cut:
-                chunk = f"{chunk} {c}".strip() if chunk and (len(chunk.split()) < 5 or len(c.split()) < 3) else (out.append(chunk) or c) if chunk else c
-            p = chunk
-        out.append(p)
-    merged = []
-    for p in [x for x in out if x]:
-        if merged and (len(p.split()) < 3 or len(merged[-1].split()) < 3):
-            merged[-1] += " " + p
-        else:
-            merged.append(p)
-    return merged
-
-
-def narrate(text, voice, speed=1.0, gap=0.48):
+def narrate(text, voice, speed=1.0, gap=0.34):
     """Return (audio, [(word, start, end)]). Sentences are voiced whole, so intonation
     stays natural; each sentence start is exact and words inside are spaced by phoneme length."""
     if voice.endswith("Neural"):
         if os.environ.get("NIS_ONLINE_SPEECH") == "1":
             return broadcast(text, voice, speed, gap)
-        if voice.startswith("bn-"):
-            return broadcast(text, "local-bn", speed, gap)
-        voice = {"hi-IN-SwaraNeural": "hf_beta", "en-IN-NeerjaNeural": "bf_emma"}.get(
-            voice, "hm_omega" if voice.startswith("hi-") else "bm_george")
+        voice = offline(voice)
+    if voice == "local-bn":
+        return broadcast(text, voice, speed, gap)
     lang = VOICES[voice][1]
     k = _kokoro()
-    speed *= RATE
     out, words, t = [], [], 0.0
-    sents = [s for s in re.split(r"(?<=[.!?।])\s+", text.strip()) if s]
+    sents = sentences(text)
     hindi = lang == "hi"
     for i, s in enumerate(sents):
-        pace, semitones = delivery(s)
-        if len(sents) > 1 and i == len(sents) - 1 and not s.endswith("?"):
-            pace, semitones = pace * .95, semitones - .35       # land the point: the closing line of a thought is slower and lower
-        ratio = 2 ** (semitones / 12)       # small phrase-level pitch offsets keep the voice's own contour
-        parts = phrases(s, hindi)
-        for j, part in enumerate(parts):
-            toks = part.split()
-            said = part if j == len(parts) - 1 or re.search(r"[,;:–—]$", part) else part + ","     # a comma keeps the voice up: the thought goes on
-            ph = re.sub(r"\([a-z\-]+\)", "", k.tokenizer.phonemize(" ".join(spoken(w, hindi) for w in said.split()), lang))     # drop language tags, or they are read aloud
-            audio, _ = k.create(ph, voice=style(voice), speed=speed * pace / ratio, lang=lang, is_phonemes=True)
-            audio = np.interp(np.arange(0, len(audio), ratio), np.arange(len(audio)), audio)
-            audio = _trim(np.asarray(audio, np.float32))
-            weights = [len(re.sub(r"\([a-z\-]+\)| ", "", k.tokenizer.phonemize(spoken(w, hindi), lang))) + 0.8 for w in toks]
-            dur = len(audio) / SR
-            edges = np.concatenate([[0], np.cumsum(weights)]) / sum(weights) * dur
-            words += [(w, t + edges[q], t + edges[q + 1]) for q, w in enumerate(toks)]
-            out.append(audio)
-            t += dur
-            if j < len(parts) - 1:          # a breath between phrases
-                out.append(np.zeros(round((PHRASE + (len(part) % 5 - 2) * .012) * SR), np.float32))
-                t += len(out[-1]) / SR
+        pace, _ = delivery(s)
+        toks = s.split()
+        ph = re.sub(r"\([a-z\-]+\)", "", k.tokenizer.phonemize(" ".join(spoken(w, hindi) for w in toks), lang))     # drop language tags, or they are read aloud
+        audio, _ = k.create(ph, voice=style(voice), speed=speed * pace, lang=lang, is_phonemes=True)
+        audio = _trim(np.asarray(audio, np.float32))
+        weights = [len(re.sub(r"\([a-z\-]+\)| ", "", k.tokenizer.phonemize(spoken(w, hindi), lang))) + 0.8 for w in toks]
+        dur = len(audio) / SR
+        edges = np.concatenate([[0], np.cumsum(weights)]) / sum(weights) * dur
+        words += [(w, t + edges[q], t + edges[q + 1]) for q, w in enumerate(toks)]
+        out.append(audio)
+        t += dur
         if i < len(sents) - 1:
             out.append(np.zeros(round(pause(s, gap) * SR), np.float32))
             t += len(out[-1]) / SR

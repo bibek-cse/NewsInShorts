@@ -1,5 +1,5 @@
 """Vertical documentary renderer: real page captures, a highlighter, slow camera, captions."""
-import json, re, subprocess
+import json, os, re, subprocess
 from functools import lru_cache
 from pathlib import Path
 import cv2
@@ -12,7 +12,7 @@ W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
 TINT = {"Space": (38, 62, 128), "AI": (104, 52, 122), "Science": (20, 104, 104), "Economy": (30, 104, 62), "India": (132, 72, 24),
         "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122), "Shop": (128, 44, 84), "World": (96, 34, 40), "Technology": (24, 84, 140), "Defence": (62, 78, 44)}
-GAP, XF, END = 0.7, 9, 4.0       # pause between beats (a new idea), crossfade frames, source card seconds
+XF, END = 9, 4.0       # pause between beats (a new idea), crossfade frames, source card seconds
 CAP_Y = 1330                       # caption centre: clear of the Shorts buttons and title
 
 
@@ -625,10 +625,9 @@ def plan(story):
     """Voice every beat and lay the timeline out."""
     t, audio, cuts = 0.12, [np.zeros(int(.12 * V.SR), np.float32)], []
     for i, b in enumerate(story["beats"]):
-        last = i == len(story["beats"]) - 1
-        pace = .96 if i == 0 else .94 if last else 1.0          # a presenter's rhythm: land the hook, move, then settle
-        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.52 if i == 0 else .48)
-        g = V.pause(b["text"], GAP + (.28 if i == 0 else .12 if last else 0))      # the headline gets the longest pause
+        pace, hold = V.beat_timing(i, len(story["beats"]))
+        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.34)
+        g = V.pause(b["text"], hold)
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
         if i:
@@ -680,14 +679,11 @@ class Film:
         try:
             s.audio, s.cuts, s.total = timed_audio if timed_audio is not None else plan(story)
         except Exception:
-            fallback = {"en-IN-NeerjaNeural": "bf_emma", "hi-IN-SwaraNeural": "hf_beta",
-                        "bn-IN-TanishaaNeural": "bn-BD-NabanitaNeural",
-                        "en-IN-PrabhatNeural": "bm_george", "hi-IN-MadhurNeural": "hm_omega",
-                        "bn-IN-BashkarNeural": "bn-BD-PradeepNeural"}
-            if story["voice"] not in fallback:
+            if not story["voice"].endswith("Neural") or os.environ.get("NIS_ONLINE_SPEECH") != "1":
                 raise
-            print("Primary speech unavailable, retrying the full track with a backup voice")
-            story["voice"] = fallback[story["voice"]]
+            # Rebuild every beat so the speaker never changes halfway through a story.
+            print("Online narration unavailable. Rebuilding the complete track offline.")
+            story["voice"] = V.offline(story["voice"])
             s.audio, s.cuts, s.total = plan(story)
         s.kind = story.get("template", "tech")
         s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang, quote=b.get("evidence", {}).get("quote", ""))) for b in story["beats"]]
@@ -783,9 +779,9 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     v, m, tmp = f"{work}.voice.wav", f"{work}.music.wav", f"{work}.part.mp4"
     V.save(v, film.audio)
     sf.write(m, sound.score(film.total, film.cuts, seed=film.seed, mood=film.kind), sound.SR)
-    mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,"
-           "equalizer=f=3200:t=q:w=1.2:g=2,aformat=channel_layouts=stereo,asplit[v][k];"
-           "[2:a]volume=0.36,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"
+    mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=18:release=150:makeup=2,"
+           "equalizer=f=3200:t=q:w=1.2:g=0.8,aformat=channel_layouts=stereo,asplit[v][k];"
+           "[2:a]volume=0.28,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"
            "[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-i", v, "-i", m, "-filter_complex", mix, "-map", "0:v", "-map", "[a]",

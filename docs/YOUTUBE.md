@@ -46,10 +46,7 @@ The feed only queues new entries while visibility is configured. Before uploadin
 
 Use a specific, verified headline that makes viewers want the explanation. Answer it immediately, show the source, then explain the consequence. Keep qualifiers and credit the source. Examples of question-led titles include this [BBC News Short](https://www.youtube.com/watch?v=pmuwkS9KCzE) and [Prashant Dhawan explainer](https://www.youtube.com/watch?v=DdiW06O41kU). The generated title uses the checked hook so metadata does not introduce a new claim.
 
-Scheduled narration defaults to local Kokoro female voices in English and Hindi and a female eSpeak NG voice for Bengali. Install espeak-ng for local Bengali rendering. Its sound is more mechanical than the neural option.
-
-Only set the repository variable `NIS_ONLINE_SPEECH=1` if you approve external processing. Network speech sends the script to Microsoft's online speech service via edge-tts. It uses Indian female voices with a changing rate and pauses. English and Hindi can fall back to local Kokoro. Bengali retries with a Bangladesh voice and skips the edition if both fail. Set NIS_BANGLA=0 to disable Bengali. Device-generated headlines use the voices available on the viewer's phone.
-
+Scheduled videos use the Diya presenter credit. In this repository, narration text goes to Microsoft online speech for Neerja (Indian English), Swara (Hindi) or Tanishaa (Bengali). Set NIS_ONLINE_SPEECH to 0 in Actions variables to use only local speech. Forks default to offline. If a voice fails after a retry, the entire story uses local Kokoro for English or Hindi, or eSpeak NG for Bengali. Offline English has a British accent. Local Bengali sounds more mechanical. The Narration preview workflow renders three downloadable clips using fixed sample scripts and does not publish to YouTube.
 
 ## Documentary footage and sound
 

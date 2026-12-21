@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 150
     env:
       YT_VISIBILITY: ${{ vars.YT_VISIBILITY || (github.repository == 'bibek-cse/NewsInShorts' && 'public' || '') }}
-      NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH }}
+      NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH || (github.repository == 'bibek-cse/NewsInShorts' && '1' || '0') }}
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
