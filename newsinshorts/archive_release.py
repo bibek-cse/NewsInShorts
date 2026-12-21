@@ -85,21 +85,49 @@ def youtube(feed,stories):
     for sid in UPLOADED[1:]:
         if inventory[prior[sid]]["status"]["privacyStatus"]!="private":
             raise RuntimeError("Original privacy changed")
-    for sid in UPLOADED:
+    from googleapiclient.errors import HttpError
+    if IDS[0] not in fresh:
+        raise RuntimeError("Expected the already staged ChatGPT Short")
+    new = fresh[IDS[0]]
+    if sys.argv[1]=="switch":
+        info = inventory[new]
+        if info["status"]["uploadStatus"] != "processed":
+            raise RuntimeError("Replacement not processed")
+        visibility(api,new,"public")
+        print("Confirmed public",new,flush=True)
+        visibility(api,ORIGINAL,"unlisted")
+        print("Confirmed previous unlisted",flush=True)
+        stories[IDS[0]]["youtube"] = new
+        stories[IDS[0]]["youtubeNarration"] = "Diya"
+        stories[IDS[0]].pop("ytSamples",None)
+        FEED.write_text(json.dumps(feed,ensure_ascii=False,separators=(",",":")))
+        try:
+            playlist(api,stories[IDS[0]],new)
+        except Exception:
+            print("Check playlist separately")
+        return
+    if sys.argv[1] != "private":
+        raise ValueError("Unknown task")
+    for sid in UPLOADED[1:]:
+        assert stories[sid].get("narration") == "Diya"
+        if stories[sid].get("youtubeNarration") == "Diya" and sid not in fresh:
+            raise RuntimeError("Previously verified replacement missing. Check Studio")
+    for sid in UPLOADED[1:]:
         if sid in fresh:
             continue
         body = mirror.metadata(stories[sid],"private")
         snippet = body["snippet"]
-        if sid == IDS[0]:
-            original = inventory[ORIGINAL]["snippet"]
-            for key in ("title","tags","description","categoryId"):
-                if key in original:
-                    snippet[key] = original[key]
         desc = snippet["description"].replace("NewsInShorts · Synthetic narration","NewsInShorts · Voice by Diya · Synthetic narration")
         snippet["description"] = desc+"\n\n"+MARK
         media = MediaFileUpload(str(ROOT/"media"/(sid+".mp4")),mimetype="video/mp4",resumable=True)
-        result = api.videos().insert(part="snippet,status,paidProductPlacementDetails",body=body,
+        try:
+            result = api.videos().insert(part="snippet,status,paidProductPlacementDetails",body=body,
                                       media_body=media,notifySubscribers=False).execute(num_retries=3)
+        except HttpError as exc:
+            if b"uploadLimitExceeded" in exc.content:
+                print("::warning::YouTube upload limit reached. Retaining completed private uploads.")
+                break
+            raise
         fresh[sid] = result["id"]
         print("Staged private",sid,flush=True)
     for attempt in range(60):
@@ -114,19 +142,11 @@ def youtube(feed,stories):
     else:
         raise RuntimeError("Processing pending")
     for sid in UPLOADED[1:]:
-        assert current[fresh[sid]]["status"]["privacyStatus"] == "private"
-    new = fresh[IDS[0]]
-    visibility(api,new,"public")
-    print("Confirmed public",new,flush=True)
-    visibility(api,ORIGINAL,"unlisted")
-    print("Confirmed previous unlisted and eight private replacements",flush=True)
-    stories[IDS[0]]["youtube"] = new
-    stories[IDS[0]].pop("ytSamples",None)
+        if sid in fresh:
+            assert current[fresh[sid]]["status"]["privacyStatus"] == "private"
+            stories[sid]["youtubeNarration"] = "Diya"
+    print("Confirmed private replacements",len(fresh)-1,flush=True)
     FEED.write_text(json.dumps(feed,ensure_ascii=False,separators=(",",":")))
-    try:
-        playlist(api,stories[IDS[0]],new)
-    except Exception:
-        print("Check playlist separately")
 
 
 if __name__ == "__main__":
@@ -134,5 +154,5 @@ if __name__ == "__main__":
     stories = {s["id"]:s for s in feed["shorts"]}
     if sys.argv[1]=="site":
         update_site(feed,stories)
-    elif sys.argv[1]=="youtube":
+    elif sys.argv[1] in ("switch","private"):
         youtube(feed,stories)

@@ -1,15 +1,18 @@
-name: December narration release
+name: Finish December YouTube narrations
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/december-release.yml']
-permissions: {contents: write, actions: read}
+  schedule:
+    - cron: '47 6,18 * * *'
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
 concurrency: {group: edition}
 jobs:
   release:
-    if: github.repository == 'bibek-cse/NewsInShorts'
+    if: github.repository == 'bibek-cse/NewsInShorts' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -17,53 +20,54 @@ jobs:
         with: {ref: gh-pages, path: public}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 50738975013
-          github-token: ${{ github.token }}
-          pattern: tracks-*
-          merge-multiple: true
-          path: dub
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 50739195671
-          github-token: ${{ github.token }}
-          pattern: videos-*
-          merge-multiple: true
-          path: finished
-      - name: Check and finish the three ChatGPT end cards
+      - name: Check remaining work
+        id: todo
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          pip install -q google-api-python-client google-auth-oauthlib cryptography soundfile numpy PyYAML
-          python - <<'PY'
-          from newsinshorts.remix import render, SITE, IDS, json
-          for story in json.loads((SITE/"feed.json").read_text())["shorts"]:
-              if story["id"] in IDS[:3]:
-                  render(story)
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from newsinshorts.archive_release import UPLOADED, FEED, json
+          states = {s["id"]:s.get("youtubeNarration") for s in json.loads(FEED.read_text())["shorts"]}
+          print("done="+str(all(states.get(s)=="Diya" for s in UPLOADED)).lower())
+          print("switch="+str(states.get(UPLOADED[0])!="Diya").lower())
           PY
-      - uses: actions/upload-artifact@v4
-        with: {name: final-checks, path: checks, retention-days: 5}
-      - name: Replace verified website MP4s
-        run: |
-          python -m newsinshorts.archive_release site
-          cd public
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add feed.json media
-          git diff --cached --quiet || git commit -qm "Update 15 December narrations with Diya"
-          git push origin HEAD:gh-pages
       - name: Get channel sign-in
-        run: git -C public fetch -q origin yt-login && git -C public show FETCH_HEAD:youtube-login.enc > .yt-login.enc
-      - name: Verify replacements and switch the one public Short
+        if: steps.todo.outputs.done != 'true'
+        run: |
+          pip install -q google-api-python-client google-auth-oauthlib cryptography
+          git -C public fetch -q origin yt-login
+          git -C public show FETCH_HEAD:youtube-login.enc > .yt-login.enc
+          git -C public config user.name 'github-actions[bot]'
+          git -C public config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Switch the verified public Short
+        if: steps.todo.outputs.switch == 'true'
         env:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_PLAYLISTS: ${{ vars.YT_PLAYLISTS }}
-          PYTHONUNBUFFERED: "1"
-        run: python -m newsinshorts.archive_release youtube
-      - name: Record confirmed public link
         run: |
+          python -m newsinshorts.archive_release switch
           cd public
           git add feed.json
-          git diff --cached --quiet || git commit -qm "Point ChatGPT story to the new public Short"
+          git commit -qm "Link verified public ChatGPT replacement"
           git push origin HEAD:gh-pages
+      - name: Resume only unfinished private uploads
+        if: steps.todo.outputs.done != 'true' && github.event_name != 'push'
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python -m newsinshorts.archive_release private
+          cd public
+          git add feed.json
+          git diff --cached --quiet || git commit -qm "Record verified private narration updates"
+          git push origin HEAD:gh-pages
+      - name: Stop retrying once complete
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          if python - <<'PY'
+          from newsinshorts.archive_release import UPLOADED, FEED, json
+          done = {s["id"] for s in json.loads(FEED.read_text())["shorts"] if s.get("youtubeNarration")=="Diya"}
+          print(len(set(UPLOADED)-done),"replacements remaining")
+          raise SystemExit(int(not set(UPLOADED)<=done))
+          PY
+          then
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/december-release.yml/disable"
+          fi
