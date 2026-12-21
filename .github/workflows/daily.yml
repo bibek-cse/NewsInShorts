@@ -1,8 +1,8 @@
 name: New shorts
 
 on:
-  schedule:            # India time: 6:17 in the morning and 6:17 in the evening, one story each (a short in every language)
-    - cron: "47 0,12 * * *"
+  schedule:            # wakes every hour; newsinshorts/slots.py picks 3 to 7 irregular hours each day (7 am to 10 pm India time)
+    - cron: "11 * * * *"
   workflow_dispatch:
     inputs:
       limit: {description: "How many stories (each comes in English and Hindi)", default: "1"}
@@ -14,12 +14,27 @@ permissions:
   contents: write      # updates the gh-pages branch
   actions: write       # also reads held shorts from an earlier run; keeps the schedule switched on
 
-concurrency: {group: edition}
-
 jobs:
-  edition:
+  slot:
     # A private copy would burn its monthly free minutes, so the timer waits until the repository is public.
     if: github.event_name != 'schedule' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {go: "${{ steps.plan.outputs.go }}", wait: "${{ steps.plan.outputs.wait }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: newsinshorts/slots.py, sparse-checkout-cone-mode: false}
+      - id: plan
+        run: python3 newsinshorts/slots.py
+        env: {SLOT_SALT: "${{ secrets.SLOT_SALT }}"}
+      - name: Keep the schedule alive
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"
+        env: {GH_TOKEN: "${{ github.token }}"}
+
+  edition:
+    needs: slot
+    if: github.event_name != 'schedule' || needs.slot.outputs.go == 'true'
+    concurrency: {group: edition}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
@@ -35,6 +50,9 @@ jobs:
       NIS_NEWS_AUTO: ${{ vars.NEWS_AUTO }}
       OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
     steps:
+      - name: Wait a few minutes, so posts never land on the same minute
+        if: github.event_name == 'schedule'
+        run: sleep $(( ${{ needs.slot.outputs.wait || 0 }} * 60 ))
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
