@@ -476,6 +476,32 @@ def chunk(words, max_words=5, max_chars=27):
 
 
 RED = (245, 52, 52)
+LOOK = dict(caption=0, title=0)
+ACCENTS = [(245, 52, 52), (255, 168, 0), (0, 186, 168), (46, 140, 255), (232, 64, 140)]
+WHY = {"en": "WHY IT MATTERS", "hi": "यह क्यों अहम है", "bn": "কেন গুরুত্বপূর্ণ"}
+
+
+def story_seed(story):
+    import hashlib
+    key = story.get("pair") or re.sub(r"-(hi|bn)$", "", str(story.get("id") or story.get("hook", "")))
+    return int.from_bytes(hashlib.blake2s(key.encode(), digest_size=4).digest(), "big")
+
+
+def set_look(story):
+    """Every story gets its own accent colour, caption style, title card and caption height, kept across its
+    languages, so the channel does not look stamped from one template."""
+    global RED, CAP_Y
+    n = story_seed(story)
+    RED = ACCENTS[n % 5]
+    CAP_Y = (1330, 1250, 1290)[n // 5 % 3]
+    LOOK.update(caption=n // 15 % 3, title=n // 45 % 3)
+    for f in (caption_layer, title_layers, why_layer):
+        getattr(f, "cache_clear", lambda: None)()
+    return n
+
+
+def dark_on(rgb):
+    return .299 * rgb[0] + .587 * rgb[1] + .114 * rgb[2] > 150
 
 
 def fit_copy(text, kind, lang, width, max_lines, size):
@@ -499,12 +525,31 @@ def caption_layer(text, lang):
     step = int(face.size * 1.42)
     h = step * len(lines) + 48
 
+    style = LOOK["caption"]
+
     def draw(dr):
-        dr.rectangle((48, 0, 898, h), fill=INK + (234,))
-        dr.rectangle((48, 0, 57, h), fill=RED)
+        box, ink = (PAPER + (240,), INK) if style == 1 else (INK + (234,), PAPER)
+        dr.rectangle((48, 0, 898, h), fill=box)
+        if style == 2:
+            dr.rectangle((48, h - 9, 898, h), fill=RED)            # an underline in place of the side bar
+        else:
+            dr.rectangle((48, 0, 57, h), fill=RED)
         for j, line in enumerate(lines):
-            dr.text((88, 24 + step * j), line, font=face, fill=PAPER, anchor="lt")
+            dr.text((88, 24 + step * j), line, font=face, fill=ink, anchor="lt")
     return text_layer(draw, W, h, shadow=False)
+
+
+@lru_cache(4)
+def why_layer(lang):
+    """A small tag over the closing line of news and tech stories, marking the original context."""
+    face = font("cap", 34, lang)
+    label = WHY.get(lang, WHY["en"])
+    w = int(face.getlength(label)) + 44
+
+    def draw(dr):
+        dr.rectangle((48, 0, 48 + w, 58), fill=RED)
+        dr.text((70, 29), label, font=face, fill=INK if dark_on(RED) else PAPER, anchor="lm")
+    return text_layer(draw, W, 58, shadow=False)
 
 
 def source_strip(story, beat, index):
@@ -601,10 +646,11 @@ def title_layers(story):
     step = int(face.size * (1.16 if lang == "en" else 1.45))
     y = 1330 - step * len(lines)
     width = int(max(face.getlength(line) for line in lines)) + 66
-    dr.rectangle((50, y - 10, width + 50, 1372), fill=RED)
-    dr.rectangle((68, y - 30, width + 68, 1352), fill=PAPER)
+    card, ink, back = [(PAPER, INK, RED), (INK, PAPER, RED), (RED, INK if dark_on(RED) else PAPER, PAPER)][LOOK["title"]]
+    dr.rectangle((50, y - 10, width + 50, 1372), fill=back)
+    dr.rectangle((68, y - 30, width + 68, 1352), fill=card)
     for j, line in enumerate(lines):
-        dr.text((98, y + j * step), line, font=face, fill=INK, anchor="lt")
+        dr.text((98, y + j * step), line, font=face, fill=ink, anchor="lt")
     return cv2.merge([mask] * 3), np.asarray(canvas)[y-60:1440], y-60
 
 
@@ -619,6 +665,7 @@ def headline_cover(story, scene, layers=None):
 class Film:
     def __init__(s, story, root, timed_audio=None):
         s.story, s.root, s.lang = story, Path(root), story.get("lang", "en")
+        s.seed = set_look(story)
         try:
             s.audio, s.cuts, s.total = timed_audio if timed_audio is not None else plan(story)
         except Exception:
@@ -699,6 +746,8 @@ class Film:
                 if t >= c[0][1]:
                     layer = caption_layer(" ".join(w[0] for w in c), s.lang)
                     blend(f, layer, 0, CAP_Y - layer.shape[0] // 2)
+                    if i == count - 1 and count >= 3 and s.story.get("template") in ("tech", "news", "investigate"):
+                        blend(f, why_layer(s.lang), 0, CAP_Y - layer.shape[0] // 2 - 72)
                     break
         credit = s.shots[i].credit(t - b["_start"], b["_dur"] + XF / FPS) if b["shot"]["type"] == "montage" else b["shot"].get("credit")
         if isinstance(s.shots[i], PageShot) and s.shots[i].bg_credit:
@@ -721,7 +770,7 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     work = out.with_suffix("")
     v, m, tmp = f"{work}.voice.wav", f"{work}.music.wav", f"{work}.part.mp4"
     V.save(v, film.audio)
-    sf.write(m, sound.score(film.total, film.cuts, mood=film.kind), sound.SR)
+    sf.write(m, sound.score(film.total, film.cuts, seed=film.seed, mood=film.kind), sound.SR)
     mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,"
            "equalizer=f=3200:t=q:w=1.2:g=2,aformat=channel_layouts=stereo,asplit[v][k];"
            "[2:a]volume=0.36,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"

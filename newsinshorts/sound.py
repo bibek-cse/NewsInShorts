@@ -141,8 +141,11 @@ def styled(dur, cuts, style, seed=7):
         for at in np.arange(b/2, dur, b): add(hat(45), at, .12)
         riser(8*b, 1.5, .06)
     elif style == "uplift":                       # positive stories: warm piano chords, string swells, gentle pulse
-        bpm = 90; b = 60 / bpm
-        prog = [(0, 4, 7, 12), (7, 11, 14, 19), (9, 12, 16, 21), (5, 9, 12, 17)]
+        # Each story gets its own key, tempo and chord order, so no two shorts share one music bed
+        A *= 2 ** ([-3, -2, 0, 2, 3, 5][seed % 6] / 12)
+        bpm = [84, 88, 90, 94, 96][seed // 6 % 5]; b = 60 / bpm
+        I, V5, vi, IV = (0, 4, 7, 12), (7, 11, 14, 19), (9, 12, 16, 21), (5, 9, 12, 17)
+        prog = [[I, V5, vi, IV], [vi, IV, I, V5], [I, IV, vi, V5], [IV, I, V5, vi]][seed // 30 % 4]
         for i, at in enumerate(np.arange(0, dur, 2*b)):
             ch = prog[int(at / (4*b)) % 4]
             for j, c in enumerate(ch): add(piano(A*4*2**((c-2)/12), 3.2), at + j*.012, .07)

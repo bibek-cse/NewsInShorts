@@ -6,7 +6,7 @@ How to publish it, change it and run it yourself.
 
 1. Make the repository **public** (Settings > General > Change visibility).
 2. Turn on Pages: Settings > Pages > Deploy from a branch > `gh-pages`, `/ (root)`.
-3. Open the Actions tab, choose **New shorts**, and press **Run workflow** for an edition right away. After that it runs six times a day, at about 6:17 am, 9:17 am, 12:17 pm, 3:17 pm, 6:17 pm and 9:17 pm India time. Each run tries for two stories, picked for that hour: news in the morning and evening, tech at midday, places at night. Each short goes online as soon as it passes its checks, and the app loads new ones when a viewer comes back online. GitHub sometimes starts scheduled jobs late.
+3. Open the Actions tab, choose **New shorts**, and press **Run workflow** for an edition right away. After that it runs twice a day, at about 6:17 am and 6:17 pm India time. Each run makes one story, in every language, picked for that hour (news first in the morning and evening). Fewer, checked shorts keep the channel clear of YouTube's mass-produced content rule. Each story gets its own accent colour, caption style, title card and music key, and news and tech shorts end on a "Why it matters" line. Each short goes online as soon as it passes its checks, and the app loads new ones when a viewer comes back online. GitHub sometimes starts scheduled jobs late.
 
 For sharper writing, use a larger hosted model: add the secrets `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` for any OpenAI-compatible service. Nothing else changes.
 
