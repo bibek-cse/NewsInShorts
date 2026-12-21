@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      YT_VISIBILITY: ${{ vars.YT_VISIBILITY || ((secrets.YOUTUBE_OAUTH != '' || secrets.YT_REFRESH_TOKEN != '' || secrets.YT_CLIENT_SECRET != '') && 'private' || '') }}
+      YT_VISIBILITY: ${{ vars.YT_VISIBILITY }}          # set to public once Google's API audit passes; until then uploads would be locked private
       NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH }}
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
