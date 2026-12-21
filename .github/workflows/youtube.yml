@@ -9,8 +9,12 @@ on:
         type: choice
         options: [private, unlisted, public]
         default: private
+      test:
+        description: "Only send one short, privately, to check the connection (runs at once, leaves the site alone)"
+        type: boolean
+        default: false
 permissions: {contents: write}
-concurrency: {group: edition}
+concurrency: {group: "${{ inputs.test && 'youtube-test' || 'edition' }}"}
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -34,4 +38,5 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_VISIBILITY: ${{ inputs.visibility }}
           GH_TOKEN: ${{ github.token }}
-        run: python -m newsinshorts.mirror --all && python -m newsinshorts.mirror
+          TEST: ${{ inputs.test }}
+        run: if [ "$TEST" = true ]; then python -m newsinshorts.mirror --test; else python -m newsinshorts.mirror --all && python -m newsinshorts.mirror; fi

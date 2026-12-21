@@ -98,9 +98,28 @@ def metadata(s, privacy):
                 paidProductPlacementDetails=dict(hasPaidProductPlacement=bool(s.get("paid"))))
 
 
-def sync(site, api, privacy, checkpoint, media):
+def on_channel(api):
+    """Shorts already on the channel, found by the site link in each description: {short id: video id}.
+    Keeps a retried or test upload from going up twice."""
+    up = api.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    found, token = {}, None
+    for _ in range(4):                                   # the latest 200 uploads
+        page = api.playlistItems().list(part="snippet", playlistId=up, maxResults=50, pageToken=token).execute()
+        for it in page.get("items", []):
+            m = re.search(re.escape(SITE) + r"([A-Za-z0-9_-]+)", it["snippet"].get("description", ""))
+            if m:
+                found.setdefault(m.group(1), it["snippet"]["resourceId"]["videoId"])
+        token = page.get("nextPageToken")
+        if not token:
+            break
+    return found
+
+
+def sync(site, api, privacy, checkpoint, media, feed=None):
     verify(api)
-    feed = json.loads((site / "feed.json").read_text())
+    print("Connected to", HANDLE)
+    feed = feed or json.loads((site / "feed.json").read_text())
+    have = on_channel(api)
     for s in reversed(feed["shorts"]):
         if s.get("youtube") != "queued":
             if s.get("youtube") == "sending":
@@ -112,6 +131,11 @@ def sync(site, api, privacy, checkpoint, media):
         path = site / "media" / (sid + ".mp4")
         if path.is_symlink() or not path.is_file() or path.resolve().parent != site.resolve() / "media":
             raise ValueError("Missing published MP4")
+        if sid in have:
+            s["youtube"] = "uploaded"
+            print(sid, "is already on the channel: https://youtube.com/shorts/" + have[sid])
+            checkpoint(feed)
+            continue
         body = metadata(s, privacy)
         if privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
             body["status"].update(privacyStatus="private", publishAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s["added"])))
@@ -154,6 +178,13 @@ def main():
         f.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
         print(n, "shorts queued for YouTube")
     creds = Credentials.from_authorized_user_info(login(), SCOPES)
+    if sys.argv[1:] == ["--test"]:                      # one private upload to check the connection; the site is left alone
+        feed = json.loads((site / "feed.json").read_text())
+        pick = next(s for s in feed["shorts"] if s["lang"] == "en" and not s.get("youtube") and (site / "media" / (s["id"] + ".mp4")).is_file())
+        test = dict(shorts=[dict(pick, youtube="queued")])
+        sync(site, build("youtube", "v3", credentials=creds), "private", lambda f: None, MediaFileUpload, feed=test)
+        print("Test done. The full upload records it and does not send it twice.")
+        return
 
     def checkpoint(feed):
         (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
