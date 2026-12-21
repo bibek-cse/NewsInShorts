@@ -101,7 +101,10 @@ def metadata(s, privacy):
 def on_channel(api):
     """Shorts already on the channel, found by the site link in each description: {short id: video id}.
     Keeps a retried or test upload from going up twice."""
-    up = api.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    try:
+        up = api.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    except (KeyError, IndexError, TypeError):
+        return {}
     found, token = {}, None
     for _ in range(4):                                   # the latest 200 uploads
         page = api.playlistItems().list(part="snippet", playlistId=up, maxResults=50, pageToken=token).execute()
