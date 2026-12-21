@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the channel is connected
-        env: {HAS: "${{ secrets.YOUTUBE_OAUTH != '' }}"}
+        env: {HAS: "${{ secrets.YOUTUBE_OAUTH != '' || secrets.YT_REFRESH_TOKEN != '' }}"}
         run: |
           [ "$HAS" = true ] || { echo "::error::Connect the channel first: see docs/YOUTUBE.md (one-time setup, step 1 and 2)"; exit 1; }
       - uses: actions/setup-python@v5
@@ -29,6 +29,9 @@ jobs:
       - name: Upload
         env:
           YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_VISIBILITY: ${{ inputs.visibility }}
           GH_TOKEN: ${{ github.token }}
         run: python -m newsinshorts.mirror --all && python -m newsinshorts.mirror

@@ -11,6 +11,19 @@ SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
 
 
+def login():
+    """The channel login: either the YOUTUBE_OAUTH JSON, or three plain secrets that are easy to add from a phone
+    (YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN, from the OAuth Playground steps in docs/YOUTUBE.md)."""
+    if os.environ.get("YOUTUBE_OAUTH", "").strip():
+        return json.loads(os.environ["YOUTUBE_OAUTH"])
+    parts = {k: os.environ.get(e, "").strip() for k, e in
+             (("client_id", "YT_CLIENT_ID"), ("client_secret", "YT_CLIENT_SECRET"), ("refresh_token", "YT_REFRESH_TOKEN"))}
+    missing = [e for k, e in (("client_id", "YT_CLIENT_ID"), ("client_secret", "YT_CLIENT_SECRET"), ("refresh_token", "YT_REFRESH_TOKEN")) if not parts[k]]
+    if missing:
+        raise RuntimeError("Connect the channel first (docs/YOUTUBE.md). Missing: " + ", ".join(missing))
+    return dict(parts, token_uri="https://oauth2.googleapis.com/token")
+
+
 def verify(api):
     def channels(**params):
         return {c["id"] for c in api.channels().list(part="id", **params).execute()["items"]}
@@ -140,7 +153,7 @@ def main():
                 s["youtube"], n = "queued", n + 1
         f.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
         print(n, "shorts queued for YouTube")
-    creds = Credentials.from_authorized_user_info(json.loads(os.environ["YOUTUBE_OAUTH"]), SCOPES)
+    creds = Credentials.from_authorized_user_info(login(), SCOPES)
 
     def checkpoint(feed):
         (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))

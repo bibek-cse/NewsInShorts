@@ -2,20 +2,29 @@
 
 The public website and YouTube use the same 720 × 1280 MP4. The New shorts workflow checks the feed after deployment, including manually approved stories. It skips old videos, held drafts and personalised browser-only headlines. The separate manual uploader still uploads privately.
 
-## One-time setup
+## One-time setup (about 15 minutes, works from a phone browser)
 
-1. In [Google Cloud](https://console.cloud.google.com/apis/library/youtube.googleapis.com), enable YouTube Data API v3, configure OAuth consent and create a **Desktop app** client. Download it into the cloned repository as `data/client_secret.json`. The data directory is ignored by Git. Never paste these files into chat or commit them.
-2. In a terminal on a computer with a browser, run the commands below from the repository. Sign in as **@ainewsinshorts**. The helper requests upload and read-only access and checks the channel ID against the handle. Use GitHub CLI signed in to an account that manages repository secrets.
+Only you can do these steps: they sign in to your Google account and grant access to your channel. Never paste the keys into a chat, an issue or a file.
 
-```sh
-python -m pip install google-api-python-client google-auth-oauthlib
-python -m newsinshorts.mirror authorize
-gh secret set YOUTUBE_OAUTH --repo bibek-cse/NewsInShorts < data/mirror.json
-gh variable set YT_VISIBILITY --repo bibek-cse/NewsInShorts --body private
-```
+1. **Make the API project.** Open [Google Cloud](https://console.cloud.google.com/projectcreate), signed in as the Google account that owns **@ainewsinshorts**. Create a project named `NewsInShorts`, then open [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and press **Enable**.
+2. **Consent screen.** Open [Google Auth Platform → Branding](https://console.cloud.google.com/auth/branding) and fill the app name `News In Shorts`, your email for support and contact. Under **Audience** choose **External**, then press **Publish app** so it is *In production*. In testing mode the login expires after 7 days.
+3. **Client keys.** Open [Clients → Create client](https://console.cloud.google.com/auth/clients/create). Type: **Web application**. Under *Authorized redirect URIs* add `https://developers.google.com/oauthplayground` and press **Create**. Keep the window with the **Client ID** and **Client secret** open.
+4. **Get the login.** Open the [OAuth Playground](https://developers.google.com/oauthplayground). Tap the gear ⚙ (top right), tick **Use your own OAuth credentials**, and enter the Client ID and secret. In *Step 1* type both scopes on their own line and press **Authorize APIs**:
+   `https://www.googleapis.com/auth/youtube.upload`
+   `https://www.googleapis.com/auth/youtube.readonly`
+   Choose the **@ainewsinshorts** channel. Google warns that the app is unverified: tap **Advanced → Go to News In Shorts** (it is your own app) and allow. In *Step 2* press **Exchange authorization code for tokens** and copy the **Refresh token**.
+5. **Give it to GitHub.** Open the repository's [Actions secrets](https://github.com/bibek-cse/NewsInShorts/settings/secrets/actions) and add three repository secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+6. **First upload.** Open [Actions → Upload to YouTube](https://github.com/bibek-cse/NewsInShorts/actions/workflows/youtube.yml), press **Run workflow**, keep **private**, and run. It checks that the login belongs to @ainewsinshorts, then sends every published short. Watch them in [YouTube Studio](https://studio.youtube.com/).
 
-3. Check the next scheduled edition in [Actions](https://github.com/bibek-cse/NewsInShorts/actions/workflows/daily.yml) and watch the private test in Studio. For automatic public releases run `gh variable set YT_VISIBILITY --repo bibek-cse/NewsInShorts --body public`. Existing private uploads stay private. Remove the variable to pause. The [Actions settings](https://github.com/bibek-cse/NewsInShorts/settings/secrets/actions) also accept the JSON as a secret and visibility as a variable. Google may restrict unverified API projects to private uploads. See [videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert). OAuth testing credentials may expire and require reauthorization.
-4. In [YouTube Studio](https://studio.youtube.com/) open Customization → Profile. Choose [the logo](../icon.png) and [channel banner](img/youtube.jpg), check mobile cropping and publish. The website poster is also the opening frame. Use the YouTube mobile Shorts thumbnail editor to select that frame.
+From then on it is automatic: every new short is uploaded right after it is made, privately until you choose otherwise. When you are happy, add the repository variable `YT_VISIBILITY` = `public` under [Actions variables](https://github.com/bibek-cse/NewsInShorts/settings/variables/actions). Public shorts are then scheduled on YouTube for their audience's peak time. Set it to `private` to pause public releases.
+
+**Public uploads need Google's audit.** Videos uploaded through the API by an unverified project created after 28 July 2020 are locked to private until the project passes [Google's API audit](https://support.google.com/youtube/contact/yt_api_form). Apply once the private uploads look right. Until then you can make videos public by hand in Studio.
+
+Quota: a project may upload about 100 videos a day through the API, well above the 3 to 7 stories a day (each in two or three languages).
+
+Prefer a computer? Create a **Desktop app** client instead, save it as `data/client_secret.json`, then run `python -m newsinshorts.mirror authorize` and `gh secret set YOUTUBE_OAUTH --repo bibek-cse/NewsInShorts < data/mirror.json`.
+
+**Channel look.** In [YouTube Studio](https://studio.youtube.com/) open Customization → Profile. Choose [the logo](../icon.png) and [channel banner](img/youtube.jpg), check mobile cropping and publish. The website poster is also the opening frame. Use the YouTube mobile Shorts thumbnail editor to select that frame.
 
 ## Publishing checks
 
