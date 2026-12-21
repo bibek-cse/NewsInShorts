@@ -5,7 +5,7 @@
 <title>News In Shorts: official news in under a minute</title>
 <meta name="description" content="Short news videos made from official sources, with the original page on screen. New shorts every day.">
 <meta property="og:title" content="News In Shorts"><meta property="og:description" content="Official news in under a minute, with the proof on screen.">
-<meta name="theme-color" content="#090a0e"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#090a0e"><link rel="manifest" href="manifest.json"><link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="logo-512.png">
 <style>
 @font-face{font-family:Anton;src:url(fonts/Anton.ttf),url(assets/fonts/Anton.ttf);font-display:swap}
 @font-face{font-family:UI;src:url(fonts/InterDisplay-Medium.otf),url(assets/fonts/InterDisplay-Medium.otf);font-weight:500;font-display:swap}
@@ -222,11 +222,12 @@ nis-film.has-footage .back{opacity:0}
 nis-film video.archive{opacity:.72}
 nis-film .still-source{position:absolute;left:5%;top:54.5%;font:500 3cqw UI,sans-serif;background:#07090bbb;color:white;padding:2px 5px;max-width:78%}
 nis-film.has-footage .still-source,.still-source:empty{display:none}
+.snd .diya{width:20px;height:20px;border-radius:5px;flex:none;vertical-align:-5px}
 </style>
 </head>
 <body>
 <div id="front"></div><div id="app" hidden>
- <header class="mast"><button data-front>‹ <img src="icon.png" alt="" width="30" height="30">News In Shorts</button><a href="https://www.youtube.com/@ainewsinshorts" target="_blank" rel="noopener">▶ YouTube</a></header>
+ <header class="mast"><button data-front>‹ <img src="logo-192.png" alt="" width="30" height="30">News In Shorts</button><a href="https://www.youtube.com/@ainewsinshorts" target="_blank" rel="noopener">▶ YouTube</a></header>
  <div class="top"><button class="ic" id="mute" aria-label="Turn sound on"></button><nav class="tabs" aria-label="Groups"><button data-group="All">For you</button><button data-group="Tech">Tech</button><button data-group="Explore">Explore</button><button data-group="News">News</button><button data-group="Shop">Shop</button></nav></div>
  <button class="sound" id="hint" hidden>Tap for sound</button><button class="sound" id="fresh" hidden></button>
  <main id="feed" tabindex="0" aria-label="News shorts"><div class="msg"><p>Loading</p></div></main>
@@ -721,7 +722,7 @@ function draw(id){
  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}">${s.live?`<nis-film data-id="${esc(s.id)}"></nis-film>`:`<video class="primary" playsinline loop muted preload="none" poster="${base}media/${esc(s.id)}.jpg" data-src="${base}media/${esc(s.id)}.mp4"></video>`}
  ${channelLink('subscribe')}<button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
- <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd">${I('<path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')}Voice by Diya</p></div>
+ <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd"><img class="diya" src="logo-192.png" alt="" width="20" height="20">Voice by Diya</p></div>
  <div class="rail"><button class="like" aria-pressed="${has('likes',s)}">${I(HEART)}${tr('Like')}</button><button class="proof"><span>${I(s.group=='Shop'?TAG:CHECK)}</span>${tr(s.group=='Shop'?'Price':'Proof')}</button><button class="save" aria-pressed="${has('saves',s)}">${I(BOOK)}${tr('Save')}</button><button class="share">${I(SHARE)}<em style="font-style:normal">${tr('Share')}</em></button></div>
  <div class="line"><i></i></div></section>`).join('')
  :'<div class="msg"><div><h1>'+tr('Nothing here yet')+'</h1><p>'+tr('New shorts appear here as soon as they pass the fact check.')+'</p></div></div>';
@@ -1420,7 +1421,7 @@ function home(){
  cur?.querySelector(SEL)?.pause();
  app.hidden=true;front.hidden=false;view='front';
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- const logo='<img src="icon.png" alt="" width="38" height="38">News In Shorts';
+ const logo='<img src="logo-192.png" alt="" width="38" height="38">News In Shorts';
  front.innerHTML=`<header class="headbar"><div class="wrap">
  <button class="brand" data-front>${logo}</button>
  <nav class="links"><button class="active" data-front>${tr('Home')}</button>

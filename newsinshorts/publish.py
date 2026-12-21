@@ -2,6 +2,7 @@
 
 Only shorts that pass every fact check are added. `feed.json` in the site folder is the only state,
 so this runs the same on a laptop or on a fresh GitHub Actions machine."""
+from PIL import Image
 import json, os, re, shutil, subprocess, time
 from pathlib import Path
 from . import ROOT, db, explore, news, pipeline, script, shop, sources
@@ -47,13 +48,19 @@ def refresh_slides(site, item):
         length = float(subprocess.check_output([
             "ffprobe", "-v", "error", "-show_entries", "format=duration",
             "-of", "csv=p=0", str(src)], timeout=15))
+        from PIL import ImageFont
+        from .render import logo_layer
+        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength("Voice by Diya")
+        badge = src.with_suffix(".logo.png")
+        Image.fromarray(logo_layer(31)).save(badge)
         graph = ("[0:v]split[back][front];[back]scale=864:1536,crop=720:1280,"
                  "gblur=sigma=1.8,eq=brightness=-0.14[bg];"
                  "[front]scale=660:1174,setsar=1[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
                  "drawtext=fontfile=assets/fonts/Gloock.ttf:fontcolor=white:box=1:"
                  "boxcolor=black@0.67:boxborderw=8:x=(w-tw)/2:y=1010:fontsize=27:"
-                 f"text='Voice by Diya':enable='gte(t,{length-3.4})'[v]")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src.resolve()),
+                 f"text='Voice by Diya':enable='gte(t,{length-3.4})'[t];"
+                 f"[t][1:v]overlay={round((720 - tw) / 2 - 45)}:1005:enable='gte(t,{length-3.4})'[v]")      # the logo beside "Voice by Diya"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src.resolve()), "-i", str(badge.resolve()),
                         "-filter_complex", graph, "-map", "[v]", "-map", "0:a", "-c:a", "copy",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-pix_fmt",
                         "yuv420p", "-movflags", "+faststart", str(tmp.resolve())],
@@ -64,6 +71,7 @@ def refresh_slides(site, item):
         print("Retaining original slideshow", src.name, type(exc).__name__)
     finally:
         tmp.unlink(missing_ok=True)
+        src.with_suffix(".logo.png").unlink(missing_ok=True)
 
 
 def save(site, feed):

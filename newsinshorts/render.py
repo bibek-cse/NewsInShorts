@@ -33,6 +33,15 @@ def out_expo(x):
     return 1 - 2 ** (-10 * x) if x < 1 else 1.0
 
 
+def blend_rgba(base, layer, x, y):
+    """Put an RGBA layer on an RGBA layer."""
+    h, w = layer.shape[:2]
+    a = layer[..., 3:4].astype(np.float32) / 255
+    roi = base[y:y + h, x:x + w]
+    roi[..., :3] = (roi[..., :3] * (1 - a) + layer[..., :3] * a + .5).astype(np.uint8)
+    roi[..., 3:] = np.maximum(roi[..., 3:], layer[..., 3:])
+
+
 def blend(frame, layer, x, y, alpha=1.0):
     """Alpha-blend an RGBA layer on a BGR frame, clipped to the frame."""
     h, w = layer.shape[:2]
@@ -487,6 +496,16 @@ def source_strip(story, beat, index):
     return text_layer(draw, W, 128, shadow=False)
 
 
+@lru_cache(8)
+def logo_layer(size, alpha=255):
+    """The app logo with rounded corners, as an RGBA layer."""
+    im = Image.open(Path(__file__).resolve().parent.parent / "assets" / "logo.png").convert("RGB").resize((size, size), Image.LANCZOS)
+    m = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), size * 4 // 5, fill=alpha)
+    im.putalpha(m.resize((size, size), Image.LANCZOS))
+    return np.array(im)
+
+
 @lru_cache(64)
 def credit_layer(text):
     f = font("text", 28)
@@ -498,10 +517,9 @@ def end_layer(story):
         lang = story.get("lang", "en")
         title = {"hi": "मूल स्रोत", "bn": "মূল সূত্র"}.get(lang, "Sources")
         dr.rectangle((0, 0, W, H), fill=INK + (175,))
-        dr.rectangle((64, 260, 76, 320), fill=RED)
-        dr.text((96, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
+        dr.text((140, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
         dr.text((64, 380), title, font=font("cap", 98, lang), fill=PAPER)
-        dr.text((64, 1520), "Voice by Diya", font=font("text", 37), fill=PAPER)
+        dr.text((124, 1520), "Voice by Diya", font=font("text", 37), fill=PAPER)
         dr.text((64, 1574), "Original explainers. Sources on screen.", font=font("text", 38), fill=PAPER)
         dr.text((64, 1630), "Subscribe to News In Shorts", font=font("cap", 40), fill=(255, 141, 130))
         cited = list(dict.fromkeys(b["evidence"]["source"] for b in story["beats"]))
@@ -519,7 +537,11 @@ def end_layer(story):
                 dr.text((64, y + 71 + k * 49), line, font=f, fill=PAPER)
             host = src["url"].split("/")[2].removeprefix("www.")
             dr.text((64, y + 175), host, font=font("text", 30), fill=(195, 201, 214))
-    return text_layer(draw, W, H, shadow=False)
+    layer = text_layer(draw, W, H, shadow=False)
+    blend_rgba(layer, logo_layer(60), 64, 256)                       # logo beside the name
+    blend_rgba(layer, logo_layer(46), 64, 1517)                      # logo beside "Voice by Diya"
+    return layer
+
 
 
 def plan(story):
@@ -629,6 +651,7 @@ class Film:
             f = cv2.addWeighted(s.scene(i - 1, t), 1 - a, f, a, 0)
         if i < len(s.shots):
             s.overlay(f, i, t)
+            blend(f, logo_layer(104), W - 48 - 104, 156, .92)         # the logo, in every frame but the end card
         return cv2.addWeighted(f, 1, shades()[1][n // 2 % 6], .05, -6.4)
 
     def overlay(s, f, i, t):
