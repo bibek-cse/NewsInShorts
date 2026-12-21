@@ -1,5 +1,5 @@
 """Publish new, already-public feed MP4s to the verified channel."""
-import json
+import json, time
 import os
 from pathlib import Path
 import re
@@ -100,6 +100,8 @@ def sync(site, api, privacy, checkpoint, media):
         if path.is_symlink() or not path.is_file() or path.resolve().parent != site.resolve() / "media":
             raise ValueError("Missing published MP4")
         body = metadata(s, privacy)
+        if privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
+            body["status"].update(privacyStatus="private", publishAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s["added"])))
         request = api.videos().insert(part="snippet,status,paidProductPlacementDetails",
                                       body=body, media_body=media(str(path), mimetype="video/mp4", resumable=True),
                                       notifySubscribers=privacy == "public")
@@ -107,7 +109,8 @@ def sync(site, api, privacy, checkpoint, media):
         s["youtube"] = "sending"
         checkpoint(feed)
         result = request.execute(num_retries=3)
-        s["youtube"] = result["id"] if result.get("status", {}).get("privacyStatus") == "public" else "uploaded"
+        st = result.get("status", {})
+        s["youtube"] = result["id"] if st.get("privacyStatus") == "public" or st.get("publishAt") else "uploaded"
         print(sid, "https://youtube.com/shorts/" + result["id"])
         checkpoint(feed)
 

@@ -1497,7 +1497,8 @@ function note(t){const b=$('#fresh');b.textContent=t;b.hidden=!t;if(t)$('#hint')
 // now = the person has just come back, so new shorts go straight in. Otherwise a button offers them, and the video carries on.
 async function pull(now){if(busy)return;busy=true;clearTimeout(again);const first=!all.some(s=>!s.archive);
  try{const q='feed.json?'+Math.floor(Date.now()/6e4);let r=await fetch(base+q,{cache:'no-store'});if(!r.ok&&!base){base=RAW;r=await fetch(base+q,{cache:'no-store'})}      // works from either branch
- if(!r.ok)throw 0;const f=(await r.json()).shorts.concat(await wire());if(!waiting)note('');
+ if(!r.ok)throw 0;const f=(await r.json()).shorts.filter(s=>s.added<=Date.now()/1e3+60).concat(await wire());      // a short scheduled for its audience's peak appears at that time
+ if(!waiting)note('');
  if(first){all=editions(f);if(view=='front')shelf();else if(!cur?.isConnected||view!='home'){draw(decodeURIComponent(location.hash.slice(1)));if(view!='home')show(view)}}
  else{const fresh=f.filter(s=>!all.some(a=>a.id==s.id)),n=new Set(fresh.map(s=>s.pair||s.id)).size;
   if(now&&!n&&all.some(a=>!a.archive&&!f.some(s=>s.id==a.id))){waiting=editions(f);if(!sheet.open)swap()}      // a short was taken down

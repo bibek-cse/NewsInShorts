@@ -28,6 +28,10 @@ def add(site, story, video, poster, feed, when=None):
     if story.get("template") == "shop":                  # a newer short replaces the old one for the same product
         feed["shorts"] = [s for s in feed["shorts"] if not (s.get("place") == story["place"] and s["lang"] == story["lang"] and s["group"] == "Shop")]
     mirror = {"youtube": "queued"} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
+    if when is None and os.environ.get("NIS_RELEASE_NOW") != "1":     # each language goes out at its own audience's peak
+        from . import slots
+        taken = [x["added"] for x in feed["shorts"] if x["lang"] == story["lang"] and x["added"] > time.time() - 3600]
+        when = slots.release(story["lang"], taken=taken)
     feed["shorts"].insert(0, dict(**mirror, id=sid, place=story.get("place"), group=sources.group_of(story["domain"]) if story.get("template") not in ("explore",) else "Explore", domain=story["domain"], photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
