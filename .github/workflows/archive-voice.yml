@@ -1,0 +1,29 @@
+name: Prepare December voice tracks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/archive-voice.yml']
+permissions: {contents: read}
+jobs:
+  audio:
+    if: github.repository == 'bibek-cse/NewsInShorts'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3, 4]}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: gh-pages, path: public}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy PyYAML soundfile 'edge-tts>=7.2,<8'
+      - run: python -m newsinshorts.redub ${{ matrix.part }}
+        env: {NIS_ONLINE_SPEECH: '1'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'tracks-${{ matrix.part }}', path: dub, retention-days: 5}
