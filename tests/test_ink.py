@@ -58,7 +58,7 @@ def test_whole_source_page_is_the_background_when_there_is_no_photo(tmp_path):
     data = dict(file="page.png",crop=[0,500,1080,1300],highlights=[[170,760,480,42]])
     shot = PageShot(tmp_path,data)
     first = shot.frame(0,1)
-    assert np.abs(first[700,540].astype(int) - 128).max() <= 3      # white paper, mixed 50% with black
+    assert np.abs(first[700,540].astype(int) - 64).max() <= 3      # white paper, darkened 75%
     band = first[150:300,540]                           # the band from the top of the page shows behind the quote
     assert (band.max(1) < 120).any()
     assert first[700,30].max() < 80                     # dark desk around the cut-out

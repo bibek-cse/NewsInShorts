@@ -102,7 +102,7 @@ class ImageShot:
         return f
 
 
-SOFT, DIM = 5, .5                    # behind the quote the source page is blurred, then mixed 50% with black
+SOFT, DIM = 5, .25                   # behind the quote the source page is blurred, then darkened 75% with black
 
 
 def page_strip(page):
