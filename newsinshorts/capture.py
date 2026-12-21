@@ -133,11 +133,21 @@ class Camera:
         r = s.page.evaluate(FIND, norm(q).strip('"'))
         if not r or not r["lines"]:
             return None
+        # Lazy images higher up can shift a quote after the initial measurement.
+        # Bring the quote into view, then locate it again before clipping.
+        s.page.evaluate("y=>scrollTo({top: Math.max(0,y-180), behavior:'instant'})", r["lines"][0][1])
+        s.page.wait_for_timeout(180)
+        r = s.page.evaluate(FIND, norm(q).strip('"'))
+        if not r or not r["lines"]:
+            return None
         l0, l1 = r["lines"][0][1], r["lines"][-1][1] + r["lines"][-1][3]
         top, bottom = max(r["top"], l0 - 64) - 14, min(r["bottom"], l1 + 64) + 14
         if bottom - top < 190:                     # very short paragraph: show what surrounds it
             top, bottom = top - (190 - bottom + top) / 2, bottom + (190 - bottom + top) / 2
         f, top = s._shoot(name, top, bottom, "quote", q)
+        final = s.page.evaluate(FIND, norm(q).strip('"'))
+        if not final or final["lines"] != r["lines"]:
+            return None  # The layout moved. Avoid highlighting unrelated text.
         return f, [[round(x * SCALE), round((y - top) * SCALE), round(w * SCALE), round(h * SCALE)] for x, y, w, h in r["lines"]]
 
     def images(s, prefix, publisher, limit=3):

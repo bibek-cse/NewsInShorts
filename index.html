@@ -501,13 +501,13 @@ const archiveWindows={
   [19.4, 24.0]
  ],
  "durga-puja-2c5c90-bn": [
-  [21.2, 26.0]
+  [20.6, 26.1]
  ],
  "durga-puja-2c5c90-hi": [
-  [22.0, 27.8]
+  [21.4, 27.95]
  ],
  "durga-puja-2c5c90": [
-  [20.0, 24.0]
+  [19.3, 24.1]
  ],
  "federal-reserve-board-invites-comment-on-13eb67-hi": [
   [5.8, 15.8],
@@ -608,7 +608,7 @@ const lineBands={
 };
 function drawArchiveCut(section,main,s,i,p){
  const reel=section.querySelector('.context video');
- if(!reel||reel.readyState<2||main.readyState<2||main.videoWidth!==720||main.videoHeight!==1280)return false;
+ if(!reel||main.readyState<2||main.videoWidth!==720||main.videoHeight!==1280)return false;
  if(!section.cut){
   const canvas=document.createElement('canvas');
   canvas.width=720;canvas.height=1280;
@@ -618,16 +618,32 @@ function drawArchiveCut(section,main,s,i,p){
  const canvas=section.cut,ctx=canvas.getContext('2d');
  canvas.hidden=false;
  const [top,end]=lineBands[s.id.split('-')[0]][i];
- const k=Math.max(720/reel.videoWidth,640/reel.videoHeight);
- const w=reel.videoWidth*k,h=reel.videoHeight*k;
- ctx.fillStyle='#090b10';ctx.fillRect(0,0,720,1280);
- ctx.globalAlpha=.72;ctx.drawImage(reel,(720-w)/2,470-h/2,w,h);ctx.globalAlpha=1;
+ if(reel.readyState>=2){
+  const k=Math.max(720/reel.videoWidth,640/reel.videoHeight);
+  const w=reel.videoWidth*k,h=reel.videoHeight*k;
+  ctx.fillStyle='#090b10';ctx.fillRect(0,0,720,1280);
+  ctx.globalAlpha=.65;ctx.drawImage(reel,(720-w)/2,470-h/2,w,h);ctx.globalAlpha=1;
+ }else if(!section.hadScene){
+  ctx.fillStyle='#151a23';ctx.fillRect(0,0,720,1280);
+ }
+ if(reel.readyState>=2)section.hadScene=true;
  ctx.drawImage(main,0,0,720,188,0,0,720,188);
  ctx.drawImage(main,0,773,720,507,0,773,720,507);
  const width=548*(.95+.05*smoothInk(p/.22)*smoothInk((1-p)/.18)),height=width*(end-top)/720;
  ctx.save();ctx.shadowColor='#000b';ctx.shadowBlur=23;
- ctx.drawImage(main,0,top,720,end-top,338-width/2,508-height/2,width,height);
+ if(section.puja){
+  const img=section.puja,k=width/860,x=338-width/2,y=508-78*k;
+  if(img.naturalWidth){
+   ctx.drawImage(img,x,y,width,156*k);
+   ctx.shadowBlur=0;ctx.globalCompositeOperation='multiply';ctx.fillStyle='#ffe47b';
+   let done=1224*Math.min(1,Math.max(0,(p-.12)/.65));
+   for(const [row,len] of [[12,266],[60,824],[108,134]]){
+    ctx.fillRect(x+18*k,y+row*k,Math.max(0,Math.min(len,done))*k,34*k);done-=len;
+   }
+  }
+ }else ctx.drawImage(main,0,top,720,end-top,338-width/2,508-height/2,width,height);
  ctx.restore();
+ if(!section.hadScene)return true;
  ctx.fillStyle='#090b10de';ctx.fillRect(30,706,591,44);
  ctx.fillStyle='white';ctx.font='21px sans-serif';ctx.fillText(section.querySelector('.context small').textContent,42,735,565);
  return true;
@@ -636,6 +652,9 @@ function attachNotes(section,main,s){
  const windows=archiveWindows[s.id],labels=archiveNotes[s.id.split('-')[0]];
  if(!Array.isArray(windows)||!labels)return;
  main.insertAdjacentHTML('afterend',noteMarkup(''));
+ if(s.id.startsWith('durga-puja-')){
+  section.puja=new Image();section.puja.src='puja-quote.png';
+ }
  const note=main.nextElementSibling;
  note.hidden=true;
  note.prepend(document.createTextNode(''));

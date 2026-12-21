@@ -18,3 +18,7 @@ These silent excerpts illustrate the subject. They do not document the particula
 * [Cleveland, Vault Opening Procedure](https://commons.wikimedia.org/wiki/File:Cleveland_-_Vault_Opening_Procedure_video.webm) by Federal Reserve Bank of Cleveland · Vault. Silent cropped excerpt, Public domain
 
 The [adapted ChatGPT recording](https://bibek-cse.github.io/NewsInShorts/chat.mp4) and the combined ChatGPT video edits are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), subject to third-party rights. Changes include excerpting, resizing, removing sound and combining with commentary. See each story for the source pages and still photographers.
+
+## Source cutout
+
+The Durga Puja player uses three cropped lines from [Durga Puja in Kolkata](https://en.wikipedia.org/wiki/Durga_Puja_in_Kolkata) by [Wikipedia contributors](https://en.wikipedia.org/w/index.php?title=Durga_Puja_in_Kolkata&action=history), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The excerpt is arranged with spacing and animated highlighting under the same license.
