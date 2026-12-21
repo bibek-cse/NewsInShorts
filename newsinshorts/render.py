@@ -102,7 +102,7 @@ class ImageShot:
         return f
 
 
-BLUE = (140, 57, 11)                 # #0b398c, mixed 50% over the source page
+SOFT, DIM = 5, .5                    # behind the quote the source page is blurred, then mixed 50% with black
 
 
 def page_strip(page):
@@ -120,7 +120,10 @@ def page_strip(page):
     shade = cv2.GaussianBlur(shade, (0, 0), 24)[..., None] / 255
     strip = (strip * (1 - .7 * shade)).astype(np.uint8)
     strip[y:y + ch, x:x + width] = cut
-    return cv2.addWeighted(strip, .5, np.full_like(strip, BLUE), .5, 0)
+    h2, w2 = strip.shape[0] // 2, strip.shape[1] // 2           # blur at half size: same look, a quarter of the work
+    small = cv2.GaussianBlur(cv2.resize(strip, (w2, h2), interpolation=cv2.INTER_AREA), (0, 0), SOFT / 2)
+    soft = cv2.resize(small, (strip.shape[1], strip.shape[0]), interpolation=cv2.INTER_LINEAR)
+    return cv2.convertScaleAbs(soft, alpha=DIM)
 
 
 def strip_window(strip, p):
