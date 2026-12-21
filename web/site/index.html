@@ -222,6 +222,7 @@ nis-film video.archive{opacity:.72}
 nis-film .still-source{position:absolute;left:5%;top:54.5%;font:500 3cqw UI,sans-serif;background:#07090bbb;color:white;padding:2px 5px;max-width:78%}
 nis-film.has-footage .still-source,.still-source:empty{display:none}
 nis-film::after{content:"";position:absolute;top:calc(3% + 60px);right:4%;width:min(10cqw,54px);aspect-ratio:1;background:url(logo-192.png?v=2) center/cover;border-radius:22%;box-shadow:0 2px 10px #0006;z-index:5;pointer-events:none}
+.info .yt{display:inline-block;margin-top:7px;padding:5px 10px;border-radius:14px;background:#ff0033;color:#fff;font:650 13px UI,sans-serif;text-decoration:none}
 .snd .diya{width:20px;height:20px;border-radius:5px;flex:none;vertical-align:-5px}
 </style>
 </head>
@@ -722,7 +723,7 @@ function draw(id){
  document.querySelectorAll('.tabs button').forEach(b=>b.dataset.group==group?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
  feed.innerHTML=shown.length?shown.map(s=>`<section class="s" id="${esc(s.id)}" aria-label="${esc(s.hook)}">${s.live?`<nis-film data-id="${esc(s.id)}"></nis-film>`:`<video class="primary" playsinline loop muted preload="none" poster="${base}media/${esc(s.id)}.jpg" data-src="${base}media/${esc(s.id)}.mp4"></video>`}
  ${channelLink('subscribe')}<button class="hit" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.500v15l13-7.500z"/></svg></button>
- <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd"><img class="diya" src="logo-192.png?v=2" alt="" width="20" height="20">Voice by Diya</p></div>
+ <div class="info">${s.live?'':`<button class="proof notes">${I(CHECK)}${local('Story notes','विस्तार से','বিস্তারিত')} · ${s.proof.length}</button>`}<p class="who">${esc(s.place||s.sources[0].publisher)}<small>${esc(ago(s.added))}</small>${s.paid?`<i>${lang=='hi'?'विज्ञापन':'AD'}</i>`:''}</p><button class="cap proof">${esc(s.text.length>66?s.text.slice(0,66).replace(/[\s,.।]+\S*$/,'')+'… ':s.text+' ')}<b>${tr('more')}</b></button><p class="snd"><img class="diya" src="logo-192.png?v=2" alt="" width="20" height="20">Voice by Diya</p>${/^[\w-]{11}$/.test(s.youtube||"")?`<a class="yt" href="https://youtube.com/shorts/${s.youtube}" target="_blank" rel="noopener">▶ ${lang=="hi"?"YouTube पर देखें":"Watch on YouTube"}</a>`:""}</div>
  <div class="rail"><button class="like" aria-pressed="${has('likes',s)}">${I(HEART)}${tr('Like')}</button><button class="proof"><span>${I(s.group=='Shop'?TAG:CHECK)}</span>${tr(s.group=='Shop'?'Price':'Proof')}</button><button class="save" aria-pressed="${has('saves',s)}">${I(BOOK)}${tr('Save')}</button><button class="share">${I(SHARE)}<em style="font-style:normal">${tr('Share')}</em></button></div>
  <div class="line"><i></i></div></section>`).join('')
  :'<div class="msg"><div><h1>'+tr('Nothing here yet')+'</h1><p>'+tr('New shorts appear here as soon as they pass the fact check.')+'</p></div></div>';

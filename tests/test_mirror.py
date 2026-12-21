@@ -49,7 +49,7 @@ def test_mirror(tmp_path, interrupted):
     body = insert.call_args.kwargs["body"]
     assert body["snippet"]["defaultAudioLanguage"] == "bn"
     assert "https://example.org" in body["snippet"]["description"]
-    assert body["status"]["privacyStatus"] == "public"
+    assert body["status"]["privacyStatus"] == "public" and "#Shorts" in body["snippet"]["description"] and body["snippet"]["tags"]
     assert json.loads(feed.read_text())["shorts"][1]["youtube"] == ("sending" if interrupted else "vid")
 
 
@@ -57,3 +57,13 @@ def test_default_voice_is_offline(monkeypatch):
     monkeypatch.delenv("NIS_ONLINE_SPEECH", raising=False)
     monkeypatch.setattr(voice, "broadcast", lambda text, v, *args: v)
     assert voice.narrate("খবর", "bn-IN-BashkarNeural") == "local-bn"
+
+
+def test_titles_tags_and_hashtags_stay_true():
+    s = dict(id="navic", hook="India's answer to GPS is back.", lang="en", text="NVS-03 went into service.", group="Tech", domain="Space",
+             sources=[dict(publisher="ISRO", url="https://isro.gov.in/x", title="Update on GSLV-F18/NVS-03 Mission")])
+    b = mirror.metadata(s, "public")["snippet"]
+    assert b["title"] == "ISRO: India's answer to GPS is back. #Shorts"
+    assert "ISRO" in b["tags"] and "Space" in b["tags"] and len(",".join(b["tags"])) <= 500
+    assert b["description"].splitlines()[-1] == "#Shorts #Space #Isro #News #NewsInShorts"
+    assert mirror.title_of(dict(s, hook="ISRO restores India's GPS")) == "ISRO restores India's GPS #Shorts"

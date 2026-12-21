@@ -1,0 +1,34 @@
+name: Upload to YouTube
+# The button: Actions → Upload to YouTube → Run workflow. Sends every published short that is not on YouTube yet.
+# New shorts also go up by themselves after each edition once the YT_VISIBILITY variable is set.
+on:
+  workflow_dispatch:
+    inputs:
+      visibility:
+        description: "Who can see the uploads"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+permissions: {contents: write}
+concurrency: {group: edition}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the channel is connected
+        env: {HAS: "${{ secrets.YOUTUBE_OAUTH != '' }}"}
+        run: |
+          [ "$HAS" = true ] || { echo "::error::Connect the channel first: see docs/YOUTUBE.md (one-time setup, step 1 and 2)"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q google-api-python-client google-auth-oauthlib
+      - name: Get the current site
+        run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git
+      - name: Upload
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+          YT_VISIBILITY: ${{ inputs.visibility }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m newsinshorts.mirror --all && python -m newsinshorts.mirror

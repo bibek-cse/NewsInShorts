@@ -19,29 +19,67 @@ def verify(api):
         raise RuntimeError("Sign in to " + HANDLE + " only")
 
 
+STOP = set("the a an and or of to in on for with from by at as is are was were be this that these those its it his her their our your new how why what who when where after before over into about than more most just now says said".split())
+TAGS = {"en": ["news shorts", "news explained", "latest news"], "hi": ["hindi news", "समाचार", "ताज़ा खबर"], "bn": ["bangla news", "খবর", "বাংলা সংবাদ"]}
+
+
+def named(text):
+    """Names in the headline (ISRO, NASA, Kolkata...), the words people search for."""
+    out = []
+    for m in re.finditer(r"[A-Z][\w.-]*[A-Za-z0-9](?:[ -][A-Z][\w-]*)*", text):
+        w, start = m[0], not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".:!?|"
+        plain = " " not in w and not re.search(r"[A-Z]{2}|\d", w)
+        if w.lower() not in STOP and len(w) > 2 and not (start and plain) and w not in out:
+            out.append(w)      # a plain word that only starts a sentence ("Rivers", "Update") is not a name
+    return out
+
+
+def title_of(s):
+    """The checked hook, led by the subject when the hook leaves it out. Nothing is added that the short does not show."""
+    hook = " ".join(s["hook"].split())
+    subject = (s.get("place") or s["sources"][0]["publisher"]).split(" (")[0].strip()
+    title = hook if not subject or subject.lower() in hook.lower() or len(subject) + len(hook) + 2 > 70 else f"{subject}: {hook}"
+    return title + (" #Shorts" if len(title) <= 92 else "")
+
+
+def keywords(s):
+    """Tags: the topic, the source, the names in the headline and the language. YouTube allows 500 characters."""
+    pub = s["sources"][0]["publisher"]
+    tags = [s["domain"], s.get("group", ""), pub, s.get("place", ""), *named(s["hook"] if s["lang"] == "en" else s["sources"][0].get("title", "")), *TAGS[s["lang"]], "NewsInShorts", "News In Shorts"]
+    out = []
+    for t in tags:
+        t = re.sub(r"[<>,]", "", t or "").strip()
+        if t and t.lower() not in {x.lower() for x in out} and len(",".join(out + [t])) <= 480:
+            out.append(t)
+    return out[:20]
+
+
+def hashtags(s):
+    """#Shorts and four more. Up to three show above the title; more than 60 makes YouTube ignore them all."""
+    tag = lambda x: "#" + re.sub(r"\W", "", x.title()) if x else ""
+    lang = {"en": "#News", "hi": "#HindiNews", "bn": "#BanglaNews"}[s["lang"]]
+    return " ".join(dict.fromkeys(filter(lambda t: len(t) > 2, ["#Shorts", tag(s["domain"]), tag(s["sources"][0]["publisher"].split(" (")[0]), lang, "#NewsInShorts"])))
+
+
 def metadata(s, privacy):
     if privacy not in ("private", "public", "unlisted"):
         raise ValueError("Invalid visibility")
     lang = s["lang"]
-    label = {"en": "English", "hi": "हिन्दी", "bn": "বাংলা"}[lang]
-    title = " ".join(s["hook"].split())
-    suffix = f" | {label} #Shorts"
-    if len(title + suffix) > 100:
-        suffix = ""
+    title = title_of(s)
     if not title or len(title) > 100 or "<" in title or ">" in title:
         raise ValueError("Review title before publishing")
     sources = [f'{x["publisher"]} — {x["url"]}' for x in s["sources"]]
     credits = [f'{p.get("credit", "")} {p["url"]}' for p in s.get("photos", [])]
     lines = (["Paid link. We may earn a commission."] if s.get("paid") else [])
-    lines += [s["text"], SITE + s["id"], "Sources", *sources, *credits,
-              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "#Shorts #NewsInShorts"]
+    lines += [s["text"], "", "Watch with the original source: " + SITE + s["id"], "", "Sources", *sources, *credits, "",
+              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
     description = "\n".join(lines).replace("<", "").replace(">", "")
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
-    return dict(snippet=dict(title=title + suffix, description=description,
+    return dict(snippet=dict(title=title, description=description,
                              categoryId={"Explore": "19", "Shop": "26"}.get(s["group"], "25"),
                              defaultLanguage=lang, defaultAudioLanguage=lang,
-                             tags=[s["domain"], label, "NewsInShorts"]),
+                             tags=keywords(s)),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False,
                             containsSyntheticMedia=True),
                 paidProductPlacementDetails=dict(hasPaidProductPlacement=bool(s.get("paid"))))
@@ -64,7 +102,7 @@ def sync(site, api, privacy, checkpoint, media):
         body = metadata(s, privacy)
         request = api.videos().insert(part="snippet,status,paidProductPlacementDetails",
                                       body=body, media_body=media(str(path), mimetype="video/mp4", resumable=True),
-                                      notifySubscribers=False)
+                                      notifySubscribers=privacy == "public")
         # Persist before the first network write. An ambiguous response needs review.
         s["youtube"] = "sending"
         checkpoint(feed)
@@ -90,6 +128,15 @@ def main():
         print("Verified channel. Saved data/mirror.json")
         return
     site = Path("public")
+    if sys.argv[1:] == ["--all"]:                       # the Upload to YouTube button: every short not on YouTube yet
+        f = site / "feed.json"
+        feed = json.loads(f.read_text())
+        n = 0
+        for s in feed["shorts"]:
+            if not s.get("youtube") and re.fullmatch(r"[A-Za-z0-9_-]+", s["id"]) and (site / "media" / (s["id"] + ".mp4")).is_file():
+                s["youtube"], n = "queued", n + 1
+        f.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
+        print(n, "shorts queued for YouTube")
     creds = Credentials.from_authorized_user_info(json.loads(os.environ["YOUTUBE_OAUTH"]), SCOPES)
 
     def checkpoint(feed):
