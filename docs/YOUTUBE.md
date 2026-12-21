@@ -1,6 +1,6 @@
 # Connect @ainewsinshorts
 
-The public website and YouTube use the same 720 × 1280 MP4. The New shorts workflow checks the feed after deployment, including manually approved stories. It skips old videos, held drafts and personalised browser-only headlines. The separate manual uploader still uploads privately.
+The public website and YouTube use the same 720 × 1280 MP4. The New shorts workflow checks the feed after deployment, including manually approved stories. It skips old videos, held drafts and personalised browser-only headlines. The manual workflow defaults to private.
 
 ## Connect the channel (5 minutes, from a phone)
 
@@ -27,15 +27,18 @@ Only you can do these steps: they sign in to your Google account and grant acces
 5. **Give it to GitHub.** Open the repository's [Actions secrets](https://github.com/bibek-cse/NewsInShorts/settings/secrets/actions) and add three repository secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
 6. **First upload.** Open [Actions → Upload to YouTube](https://github.com/bibek-cse/NewsInShorts/actions/workflows/youtube.yml), press **Run workflow**, keep **private**, and run. It checks that the login belongs to @ainewsinshorts, then sends every published short. Watch them in [YouTube Studio](https://studio.youtube.com/).
 
-From then on it is automatic: every new short is uploaded right after it is made, privately until you choose otherwise. When you are happy, add the repository variable `YT_VISIBILITY` = `public` under [Actions variables](https://github.com/bibek-cse/NewsInShorts/settings/variables/actions). Public shorts are then scheduled on YouTube for their audience's peak time. Set it to `private` to pause public releases.
+## December publishing trial
 
-**Public uploads need Google's audit.** Videos uploaded through the API by an unverified project created after 28 July 2020 are locked to private until the project passes [Google's API audit](https://support.google.com/youtube/contact/yt_api_form). Apply once the private uploads look right. Until then you can make videos public by hand in Studio.
+On bibek-cse/NewsInShorts the automatic edition schedules at most one new eligible story per run. The trial runs through 3 January 2027 IST. Set YT_VISIBILITY to off to stop new uploads, private for private uploads, or public for scheduled releases. Existing schedules must be changed separately in Studio. YT_TRIAL_END is the exclusive ISO end date. Leave the manual bulk action alone unless you intend to send the entire backlog. Its visibility choice is independent of these controls.
 
-Quota: a project may upload about 100 videos a day through the API, well above the 3 to 7 stories a day (each in two or three languages).
+The trial uses 08:00, 13:00 and 19:30 IST. A missed run can leave a slot empty. Up to three releases per day are counted from public and scheduled video IDs in the current feed. Old queued entries without ytAuto, paid stories, shopping, outdated news, missing news dates and dated Explore headlines are excluded. Indian trending searches only influence ordering. They never become claims or tags. A successful match on the channel resolves an interrupted upload without sending it again.
 
-Prefer a computer? Create a **Desktop app** client instead, save it as `data/client_secret.json`, then run `python -m newsinshorts.mirror authorize` and `gh secret set YOUTUBE_OAUTH --repo bibek-cse/NewsInShorts < data/mirror.json`.
+Public like and view counts are sampled on the first edition in the 24–48 hour and 168–192 hour windows. The feed records the actual sample age in hours. Seven-day performance affects topic and title selection after at least three qualifying videos per group with at least 100 views each. This is an observational comparison. Public counts cannot measure swipe rate.
 
-**Channel look.** In [YouTube Studio](https://studio.youtube.com/) open Customization → Profile. Choose [the logo](../icon.png) and [channel banner](img/youtube.jpg), check mobile cropping and publish. The website poster is also the opening frame. Use the YouTube mobile Shorts thumbnail editor to select that frame.
+Optional settings
+- YT_ANALYTICS_OAUTH is a separate authorized-user JSON **secret** with youtube.readonly and yt-analytics.readonly. Enable YouTube Analytics API for that client. The existing device login continues working without this extra grant. Private retention data stays in memory. The 28-day report uses average percentage viewed for ranking when enough videos qualify.
+- YT_PLAYLISTS is a repository variable mapping topic or group to existing channel playlist IDs, e.g. `{"Space":"PL...","Tech":"PL..."}`. An empty mapping leaves playlists unchanged.
+- See [YouTube API revision history](https://developers.google.com/youtube/data/revision_history) for current upload policy.
 
 ## Publishing checks
 

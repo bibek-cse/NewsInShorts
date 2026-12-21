@@ -63,7 +63,7 @@ def test_titles_tags_and_hashtags_stay_true():
     s = dict(id="navic", hook="India's answer to GPS is back.", lang="en", text="NVS-03 went into service.", group="Tech", domain="Space",
              sources=[dict(publisher="ISRO", url="https://isro.gov.in/x", title="Update on GSLV-F18/NVS-03 Mission")])
     b = mirror.metadata(s, "public")["snippet"]
-    assert b["title"] == "ISRO: India's answer to GPS is back. #Shorts"
+    assert b["title"] == "ISRO: India's answer to GPS is back."
     assert "ISRO" in b["tags"] and "Space" in b["tags"] and len(",".join(b["tags"])) <= 500
-    assert b["description"].splitlines()[-1] == "#Shorts #Space #Isro #News #NewsInShorts"
-    assert mirror.title_of(dict(s, hook="ISRO restores India's GPS")) == "ISRO restores India's GPS #Shorts"
+    assert b["description"].splitlines()[-1] == "#Shorts #ISRO #GPS #NVS03 #NewsInShorts"
+    assert mirror.title_of(dict(s, hook="ISRO restores India's GPS")) == "ISRO restores India's GPS"

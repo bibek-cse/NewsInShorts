@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      YT_VISIBILITY: ${{ vars.YT_VISIBILITY }}          # set to public once Google's API audit passes; until then uploads would be locked private
+      YT_VISIBILITY: ${{ vars.YT_VISIBILITY || (github.repository == 'bibek-cse/NewsInShorts' && 'public' || '') }}
       NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH }}
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
@@ -95,9 +95,12 @@ jobs:
         run: bash .github/put_online.sh public
         env: {GH_TOKEN: "${{ github.token }}"}
       - name: Mirror published videos to YouTube
-        if: env.YT_VISIBILITY != ''
+        if: contains(fromJSON('["public","unlisted","private"]'), env.YT_VISIBILITY)
         continue-on-error: true          # a missing or expired sign-in must not fail the edition
         env:
+          YT_TRIAL_END: ${{ vars.YT_TRIAL_END || '2027-01-04' }}
+          YT_PLAYLISTS: ${{ vars.YT_PLAYLISTS }}
+          YT_ANALYTICS_OAUTH: ${{ secrets.YT_ANALYTICS_OAUTH }}
           YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -106,7 +109,7 @@ jobs:
         run: |
           pip install -q google-api-python-client google-auth-oauthlib cryptography
           git fetch -q origin yt-login && git show origin/yt-login:youtube-login.enc > .yt-login.enc || true
-          python -m newsinshorts.mirror
+          python -m newsinshorts.mirror --auto
       - name: Keep the schedule alive
         if: always()
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"

@@ -27,7 +27,7 @@ def add(site, story, video, poster, feed, when=None):
     cv2.imwrite(str(site / "media" / f"{sid}.jpg"), cv2.resize(cv2.imread(str(poster)), (540, 960), interpolation=cv2.INTER_AREA), [1, 80])
     if story.get("template") == "shop":                  # a newer short replaces the old one for the same product
         feed["shorts"] = [s for s in feed["shorts"] if not (s.get("place") == story["place"] and s["lang"] == story["lang"] and s["group"] == "Shop")]
-    mirror = {"youtube": "queued"} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
+    mirror = {"youtube": "queued", "ytAuto": True} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
     if when is None and os.environ.get("NIS_RELEASE_NOW") != "1":     # each language goes out at its own audience's peak
         from . import slots
         taken = [x["added"] for x in feed["shorts"] if x["lang"] == story["lang"] and x["added"] > time.time() - 3600]
@@ -303,8 +303,10 @@ def remake(site, only=None, log=print):
                 tmp = dict(shorts=[], seen=[])
                 add(site, st, video, poster, tmp, when=(before or s)["added"])
                 item = tmp["shorts"][0]
-                if before and before.get("youtube") not in (None, "queued"):
-                    item["youtube"] = before["youtube"]
+                for field in ("youtube", "ytAuto", "ytSamples"):
+                    item.pop(field, None)
+                    if before and field in before:
+                        item[field] = before[field]
                 if before:
                     feed["shorts"][feed["shorts"].index(before)] = item
                 else:

@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from datetime import timezone
+from .discovery import title_of, keywords, hashtags
 
 HANDLE = "@ainewsinshorts"
 SITE = "https://bibek-cse.github.io/NewsInShorts/#"
@@ -39,60 +41,18 @@ def verify(api):
         raise RuntimeError("Sign in to " + HANDLE + " only")
 
 
-STOP = set("the a an and or of to in on for with from by at as is are was were be this that these those its it his her their our your new how why what who when where after before over into about than more most just now says said".split())
-TAGS = {"en": ["news shorts", "news explained", "latest news"], "hi": ["hindi news", "समाचार", "ताज़ा खबर"], "bn": ["bangla news", "খবর", "বাংলা সংবাদ"]}
-
-
-def named(text):
-    """Names in the headline (ISRO, NASA, Kolkata...), the words people search for."""
-    out = []
-    for m in re.finditer(r"[A-Z][\w.-]*[A-Za-z0-9](?:[ -][A-Z][\w-]*)*", text):
-        w, start = m[0], not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".:!?|"
-        plain = " " not in w and not re.search(r"[A-Z]{2}|\d", w)
-        if w.lower() not in STOP and len(w) > 2 and not (start and plain) and w not in out:
-            out.append(w)      # a plain word that only starts a sentence ("Rivers", "Update") is not a name
-    return out
-
-
-def title_of(s):
-    """The checked hook, led by the subject when the hook leaves it out. Nothing is added that the short does not show."""
-    hook = " ".join(s["hook"].split())
-    subject = (s.get("place") or s["sources"][0]["publisher"]).split(" (")[0].strip()
-    title = hook if not subject or subject.lower() in hook.lower() or len(subject) + len(hook) + 2 > 70 else f"{subject}: {hook}"
-    return title + (" #Shorts" if len(title) <= 92 else "")
-
-
-def keywords(s):
-    """Tags: the topic, the source, the names in the headline and the language. YouTube allows 500 characters."""
-    pub = s["sources"][0]["publisher"]
-    tags = [s["domain"], s.get("group", ""), pub, s.get("place", ""), *named(s["hook"] if s["lang"] == "en" else s["sources"][0].get("title", "")), *TAGS[s["lang"]], "NewsInShorts", "News In Shorts"]
-    out = []
-    for t in tags:
-        t = re.sub(r"[<>,]", "", t or "").strip()
-        if t and t.lower() not in {x.lower() for x in out} and len(",".join(out + [t])) <= 480:
-            out.append(t)
-    return out[:20]
-
-
-def hashtags(s):
-    """#Shorts and four more. Up to three show above the title; more than 60 makes YouTube ignore them all."""
-    tag = lambda x: "#" + re.sub(r"\W", "", x.title()) if x else ""
-    lang = {"en": "#News", "hi": "#HindiNews", "bn": "#BanglaNews"}[s["lang"]]
-    return " ".join(dict.fromkeys(filter(lambda t: len(t) > 2, ["#Shorts", tag(s["domain"]), tag(s["sources"][0]["publisher"].split(" (")[0]), lang, "#NewsInShorts"])))
-
-
-def metadata(s, privacy):
+def metadata(s, privacy, signals=None):
     if privacy not in ("private", "public", "unlisted"):
         raise ValueError("Invalid visibility")
     lang = s["lang"]
-    title = title_of(s)
+    title = title_of(s, signals)
     if not title or len(title) > 100 or "<" in title or ">" in title:
         raise ValueError("Review title before publishing")
     sources = [f'{x["publisher"]} — {x["url"]}' for x in s["sources"]]
     credits = [f'{p.get("credit", "")} {p["url"]}' for p in s.get("photos", [])]
     lines = (["Paid link. We may earn a commission."] if s.get("paid") else [])
     lines += [s["text"], "", "Watch with the original source: " + SITE + s["id"], "", "Sources", *sources, *credits, "",
-              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + ("Emma" if lang == "en" else "Diya") + " · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
+              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
     description = "\n".join(lines).replace("<", "").replace(">", "")
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
@@ -125,12 +85,28 @@ def on_channel(api):
     return found
 
 
-def sync(site, api, privacy, checkpoint, media, feed=None):
+def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
     verify(api)
     print("Connected to", HANDLE)
     feed = feed or json.loads((site / "feed.json").read_text())
     have = on_channel(api)
-    for s in reversed(feed["shorts"]):
+    for story in feed["shorts"]:
+        if story.get("youtube") in ("queued", "sending") and story["id"] in have:
+            story["youtube"] = "uploaded"
+            checkpoint(feed)
+    signals, slot = {}, None
+    if automatic:
+        if not have:
+            raise RuntimeError("No matching channel uploads. Check the sign-in before scheduling.")
+        from .performance import collect
+        (pick, slot), signals = collect(api, feed, checkpoint)
+        if not pick:
+            print("No eligible story or open slot")
+            return
+        queue = [pick]
+    else:
+        queue = reversed(feed["shorts"])
+    for s in queue:
         if s.get("youtube") != "queued":
             if s.get("youtube") == "sending":
                 print("::warning::Check Studio for interrupted upload", s["id"])
@@ -146,8 +122,10 @@ def sync(site, api, privacy, checkpoint, media, feed=None):
             print(sid, "is already on the channel: https://youtube.com/shorts/" + have[sid])
             checkpoint(feed)
             continue
-        body = metadata(s, privacy)
-        if privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
+        body = metadata(s, privacy, signals)
+        if slot and privacy == "public":
+            body["status"].update(privacyStatus="private", publishAt=slot.astimezone(timezone.utc).isoformat().replace("+00:00","Z"))
+        elif privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
             body["status"].update(privacyStatus="private", publishAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s["added"])))
         request = api.videos().insert(part="snippet,status,paidProductPlacementDetails",
                                       body=body, media_body=media(str(path), mimetype="video/mp4", resumable=True),
@@ -160,6 +138,12 @@ def sync(site, api, privacy, checkpoint, media, feed=None):
         s["youtube"] = result["id"] if st.get("privacyStatus") == "public" or st.get("publishAt") else "uploaded"
         print(sid, "https://youtube.com/shorts/" + result["id"])
         checkpoint(feed)
+        if automatic and os.environ.get("YT_PLAYLISTS"):
+            from .performance import playlist
+            try:
+                playlist(api, s, result["id"])
+            except Exception:
+                print("::warning::Playlist assignment failed. Upload is already recorded.")
 
 
 def main():
@@ -191,7 +175,7 @@ def main():
     creds = Credentials.from_authorized_user_info(info, info.get("scopes") or SCOPES)
     if sys.argv[1:] == ["--test"]:                      # one private upload to check the connection; the site is left alone
         feed = json.loads((site / "feed.json").read_text())
-        pick = next(s for s in feed["shorts"] if s["lang"] == "en" and not s.get("youtube") and (site / "media" / (s["id"] + ".mp4")).is_file())
+        pick = next(s for s in feed["shorts"] if s["lang"] == "en" and s.get("youtube") in (None, "queued") and (site / "media" / (s["id"] + ".mp4")).is_file())
         test = dict(shorts=[dict(pick, youtube="queued")])
         sync(site, build("youtube", "v3", credentials=creds), "private", lambda f: None, MediaFileUpload, feed=test)
         print("Test done. The full upload records it and does not send it twice.")
@@ -202,7 +186,7 @@ def main():
         subprocess.run(["bash", ".github/put_online.sh", str(site)], check=True)
 
     sync(site, build("youtube", "v3", credentials=creds),
-         os.environ["YT_VISIBILITY"], checkpoint, MediaFileUpload)
+         os.environ["YT_VISIBILITY"], checkpoint, MediaFileUpload, automatic=sys.argv[1:] == ["--auto"])
 
 
 if __name__ == "__main__":

@@ -520,7 +520,7 @@ def fit_copy(text, kind, lang, width, max_lines, size):
 
 
 @lru_cache(40)
-def caption_layer(text, lang):
+def caption_layer(text, lang, focus=""):
     face, lines = fit_copy(text, "cap", lang, 766, 2, 64)
     step = int(face.size * 1.42)
     h = step * len(lines) + 48
@@ -535,7 +535,12 @@ def caption_layer(text, lang):
         else:
             dr.rectangle((48, 0, 57, h), fill=RED)
         for j, line in enumerate(lines):
-            dr.text((88, 24 + step * j), line, font=face, fill=ink, anchor="lt")
+            y = 24 + step * j
+            dr.text((88, y), line, font=face, fill=ink, anchor="lt")
+            if focus and focus in line:
+                left = 88 + int(face.getlength(line.split(focus, 1)[0]))
+                dr.rectangle((left, y+step-6, left+int(face.getlength(focus)), y+step-1),
+                             fill=INK if style == 1 else MARK)
     return text_layer(draw, W, h, shadow=False)
 
 
@@ -638,7 +643,13 @@ def plan(story):
 def title_layers(story):
     """The poster and first shot share a full-bleed editorial title."""
     lang = story.get("lang", "en")
-    face, lines = fit_copy(story["hook"], "cap", lang, 752, 4, 104)
+    from .discovery import candidates
+    hook = story["hook"]
+    if story.get("sources") and story["sources"][0].get("publisher"):
+        options = candidates(dict(story, lang=lang, text=" ".join(b["text"] for b in story["beats"])))
+        if len(options[2]) <= 58 and not options[2].endswith(hook):
+            hook = options[2]
+    face, lines = fit_copy(hook, "cap", lang, 752, 4, 104)
     canvas = Image.new("RGBA", (W,H))
     ramp = np.interp(np.arange(H), [0, 570, 1010, 1410, H], [70, 0, 170, 245, 255])
     mask = np.repeat((255 - ramp).astype("uint8")[:, None], W, axis=1)
@@ -744,7 +755,8 @@ class Film:
         if i:
             for c in reversed(s.chunks[i]):
                 if t >= c[0][1]:
-                    layer = caption_layer(" ".join(w[0] for w in c), s.lang)
+                    focus = next((w[0] for w in reversed(c) if t >= w[1]), "")
+                    layer = caption_layer(" ".join(w[0] for w in c), s.lang, focus)
                     blend(f, layer, 0, CAP_Y - layer.shape[0] // 2)
                     if i == count - 1 and count >= 3 and s.story.get("template") in ("tech", "news", "investigate"):
                         blend(f, why_layer(s.lang), 0, CAP_Y - layer.shape[0] // 2 - 72)
