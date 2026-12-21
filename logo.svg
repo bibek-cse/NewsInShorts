@@ -5,5 +5,5 @@
   <rect width="512" height="512" fill="url(#r)"/>
   <path fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"
         d="M120 392V120H196L318 288V120H392V392H318L196 224V392Z"/>
-  <path fill="#090a0e" stroke="#090a0e" stroke-width="10" stroke-linejoin="round" d="M340 216L404 256L340 296Z"/>
+  <path fill="#090a0e" stroke="#090a0e" stroke-width="8" stroke-linejoin="round" d="M339 226L377 256L339 286Z"/>
 </svg>
