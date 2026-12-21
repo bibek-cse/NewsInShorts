@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
-from . import FONTS, voice as V, sound, footage
+from . import ROOT, FONTS, voice as V, sound, footage
 
 W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
@@ -106,8 +106,35 @@ def backdrop(root, d, page):
     return cv2.multiply(cv2.convertScaleAbs(bg, alpha=.42 if d.get("bg") else .8), shades()[0], scale=1 / 255)
 
 
+def margin_note(quote):
+    """Use a literal, compact excerpt. Never generate a new factual claim."""
+    for pattern in (r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, \d{4}\b",
+                    r"\b(?:over |under |about |up to )?\d[\d,.]*[ -](?:million|billion|gigapixel|km|minutes|days|hours|years|satellites)\b",
+                    r"\b[A-Z]{2,8}(?:-\d+)?\b"):
+        found = re.search(pattern, quote)
+        if found and len(found[0]) <= 24:
+            return found[0]
+    return "Key passage"
+
+
+@lru_cache(64)
+def pen_label(text):
+    face = ImageFont.truetype(str(ROOT / "Caveat.ttf"), 74)
+    width = int(face.getlength(text)) + 48
+    img = Image.new("RGBA", (width, 108))
+    dr = ImageDraw.Draw(img)
+    dr.rounded_rectangle((0, 0, width-1, 107), 15, fill=(11, 16, 26, 234))
+    dr.text((24, 50), text, anchor="lm", font=face, fill=(255, 231, 127))
+    return np.array(img)
+
+
+def ink_phase(p):
+    # Hold long enough for the viewer to read before pulling back.
+    return ease(p / .24) * ease((1 - p) / .16), min(1., max(0., (p - .14) / .60))
+
+
 class PageShot:
-    """A real capture laid on a dark desk. Pixels are never redrawn: only a highlighter is added."""
+    """A real capture laid on a dark desk. Keep source type intact and annotations in a separate layer."""
     PAD = 70
 
     def __init__(s, root, d):
@@ -125,8 +152,14 @@ class PageShot:
                        min(880, d.get("max_h", 880)) * page.shape[1] / page.shape[0])
         k = s.card_w * max(1.15, 1 + s.push) / page.shape[1]
         s.page = cv2.resize(page, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
-        s.rects = [[int((x - x0 + pad) * k) - 8, int((y - y0 + pad) * k) - 9, int(w * k) + 16, int(h * k) + 18]
-                   for x, y, w, h in d.get("highlights", [])]
+        s.rects = []
+        for x, y, w, h in d.get("highlights", []):
+            if w <= 0 or h <= 0:
+                continue
+            dy = min(9, int(h * k * .16))
+            s.rects.append([int((x - x0 + pad) * k) - 8, int((y - y0 + pad) * k) - dy,
+                            int(w * k) + 16, int(h * k) + 2 * dy])
+        s.note = pen_label(margin_note(d.get("quote", ""))) if s.rects else None
         s.cy = d.get("y", 760)
         ph, pw = s.page.shape[:2]
         mask = np.zeros((ph + 2 * s.PAD, pw + 2 * s.PAD), np.uint8)
@@ -136,30 +169,64 @@ class PageShot:
 
     def frame(s, t, dur, background=None):
         page = s.page
+        ph, pw = page.shape[:2]
+        p = min(1., max(0., t / max(dur, .001)))
+        lens, sweep = ink_phase(p)
+        tip = None
         if s.rects:
-            total = sum(r[2] for r in s.rects)
-            start, span = .45, min(1.9, dur * .5)
-            done = ease((t - start) / span) * total
-            dim = 1 - .13 * ease((t - start + .3) / .6)
-            page = cv2.convertScaleAbs(page, alpha=dim)
-            for x, y, w, h in s.rects:
-                x, y = max(0, x), max(0, y)
-                r = int(min(w, done))
-                if r > 2:
-                    page[y:y + h, x:x + r] = cv2.multiply(s.page[y:y + h, x:x + r], (MARK[2] + 45., MARK[1] + 6., 255., 0), scale=1 / 255)
+            # Zoom around the union of the lines, keeping space for the pen.
+            left = max(0, min(x for x,y,w,h in s.rects) - 22)
+            top = max(0, min(y for x,y,w,h in s.rects) - 42)
+            right = min(pw, max(x+w for x,y,w,h in s.rects) + 22)
+            bottom = min(ph, max(y+h for x,y,w,h in s.rects) + 42)
+            base = min(s.card_w / pw, 700 / ph) * .86
+            target = min((W-54) / max(1,right-left), 692 / max(1,bottom-top), 1.85)
+            scale = base + (max(base, target) - base) * lens
+            fx = pw/2 + ((left+right-pw)/2) * lens
+            fy = ph/2 + ((top+bottom-ph)/2) * lens
+            tx = np.clip(W/2-fx*scale, min(26,W-26-pw*scale), max(26,W-26-pw*scale))
+            ty = np.clip(800-fy*scale, min(452,1148-ph*scale), max(452,1148-ph*scale))
+            M = np.float64([[scale,0,tx],[0,scale,ty],[0,0,1]])
+            done = sum(r[2] for r in s.rects) * sweep
+            page = cv2.convertScaleAbs(page, alpha=1-.14*lens)
+            for x,y,w,h in s.rects:
+                a,b = max(x,0),max(y,0)
+                u,v = min(pw,x+int(min(w,done))),min(ph,y+h)
+                if u>a and v>b:
+                    page[b:v,a:u] = cv2.multiply(s.page[b:v,a:u], (91.,222.,255.,0), scale=1/255)
+                    tip = (int(tx+scale*u), int(ty+scale*(v+b)/2))
                 done -= w
                 if done <= 0:
                     break
-        ph, pw = page.shape[:2]
-        zoom = (1 + s.push * ease(t / dur)) / (1 + s.push)
-        w, h = s.card_w * zoom, s.card_w * zoom * ph / pw
-        cy = np.clip(s.cy, 296 + h / 2, 1180 - h / 2)
-        M = np.float64([[w / pw, 0, (W - w) / 2], [0, h / ph, cy - h / 2], [0, 0, 1]])
+        else:
+            zoom = (1 + s.push * ease(p)) / (1 + s.push)
+            w, h = s.card_w * zoom, s.card_w * zoom * ph / pw
+            cy = np.clip(s.cy, 296 + h / 2, 1180 - h / 2)
+            M = np.float64([[w / pw, 0, (W - w) / 2], [0, h / ph, cy - h / 2], [0, 0, 1]])
         off = np.float32([[1, 0, -s.PAD], [0, 1, -s.PAD], [0, 0, 1]])
         f = s.bg.copy() if background is None else cv2.convertScaleAbs(background, alpha=.58)
         sh = cv2.warpPerspective(s.shadow, M @ off, (W, H), flags=cv2.INTER_LINEAR)
         f = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(sh, alpha=.75)] * 3), scale=1 / 255)
-        cv2.warpPerspective(page, M, (W, H), dst=f, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
+        if s.rects:
+            roi = f[452:1148, 26:W-26]
+            M[:2,2] -= (26,452)
+            cv2.warpPerspective(page, M, (roi.shape[1],roi.shape[0]), dst=roi,
+                                flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
+            if tip and sweep < 1:
+                x,y = tip
+                cv2.line(f,(x,y+9),(x+7,y-9),(29,54,89),13,cv2.LINE_AA)
+                cv2.line(f,(x,y+9),(x+7,y-9),(36,211,255),8,cv2.LINE_AA)
+            # Write the note in the margin and finish it with a freehand stroke.
+            width = s.note.shape[1]
+            reveal = int(width*ease((p-.25)/.37))
+            if reveal:
+                blend(f, s.note[:,:reveal], 65, 316)
+            n = int(75*ease((p-.62)/.19))
+            if n > 1:
+                path = [(80+int((width-26)*i/74), int(428-7*np.sin(i*.042)+2*np.sin(i*.13))) for i in range(n)]
+                cv2.polylines(f, [np.int32(path)], False, (66,76,255), 6, cv2.LINE_AA)
+        else:
+            cv2.warpPerspective(page, M, (W, H), dst=f, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_TRANSPARENT)
         return f
 
 
@@ -456,10 +523,10 @@ def headline_cover(story, scene, layers=None):
 
 
 class Film:
-    def __init__(s, story, root):
+    def __init__(s, story, root, timed_audio=None):
         s.story, s.root, s.lang = story, Path(root), story.get("lang", "en")
         try:
-            s.audio, s.cuts, s.total = plan(story)
+            s.audio, s.cuts, s.total = timed_audio if timed_audio is not None else plan(story)
         except Exception:
             fallback = {"en-IN-NeerjaNeural": "af_sweet", "hi-IN-SwaraNeural": "hf_sweet",
                         "bn-IN-TanishaaNeural": "bn-BD-NabanitaNeural",
@@ -471,7 +538,7 @@ class Film:
             story["voice"] = fallback[story["voice"]]
             s.audio, s.cuts, s.total = plan(story)
         s.kind = story.get("template", "tech")
-        s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang)) for b in story["beats"]]
+        s.shots = [dict(image=ImageShot, montage=Montage, wall=Wall, page=PageShot, spec=Spec, price=Price)[b["shot"]["type"]](s.root, dict(b["shot"], domain=story["domain"], lang=s.lang, quote=b.get("evidence", {}).get("quote", ""))) for b in story["beats"]]
         s.title = title_layers(story)
         s.clip, s.clip_label = footage.open_clip(story, s.root)
         s.cover = s.scene(0, 0)
@@ -493,6 +560,10 @@ class Film:
         elapsed = max(0, t - beat["_start"])
         dur = beat["_dur"] + XF / FPS
         shot = s.shots[i]
+        if isinstance(shot, PageShot) and shot.rects and beat.get("_words"):
+            # Drive the sweep by the spoken interval, excluding the following silence.
+            first, last = beat["_words"][0][1], beat["_words"][-1][2]
+            elapsed, dur = max(0., t - first), max(.1, last - first)
         # Reserve the first part for a moving opener and the next for evidence.
         # Keep original photos and montages visible on their own beats.
         raw = s.clip.read(t) if s.clip and (not i or isinstance(shot, PageShot)) else None
