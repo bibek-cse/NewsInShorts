@@ -51,21 +51,28 @@ def test_compact_paper_stays_small(tmp_path):
         assert np.ptp(cols)<=820 and np.ptp(rows)<=460
 
 
-def test_source_page_tint_only_behind_quote(tmp_path):
+def test_whole_source_page_is_the_background_when_there_is_no_photo(tmp_path):
     page = np.full((1920,1080,3),255,np.uint8)
-    page[80,10] = (20,31,67)
+    page[60:120] = (20,31,67)                          # a dark band far outside the quote's crop
     cv2.imwrite(str(tmp_path / "page.png"),page)
     data = dict(file="page.png",crop=[0,500,1080,1300],highlights=[[170,760,480,42]])
     shot = PageShot(tmp_path,data)
-    # This single pixel is outside the crop. A blur would blend it with its neighbours.
-    assert tuple(shot.bg[80,10]) == (80,44,39)
-    assert tuple(shot.bg[80,11]) == (198,156,133)
+    first = shot.frame(0,1)
+    assert np.abs(first[700,540].astype(int) - (198,156,133)).max() <= 3      # white paper, mixed 50% with the blue
+    band = first[150:300,540]                           # the band from the top of the page shows behind the quote
+    assert (band.max(1) < 120).any()
+    assert first[700,30].max() < 80                     # dark desk around the cut-out
+    assert shot.strip.shape[0] > 1920 and not np.array_equal(first, shot.frame(1,1))    # it moves down the page
     assert (shot.page == 255).all()
     video = np.full_like(page,100)
     assert tuple(shot.frame(.5,1,video)[80,10]) == (74,74,74)
     cv2.imwrite(str(tmp_path / "photo.png"),video)
     photo = PageShot(tmp_path,dict(data,bg="photo.png",bg_credit="Example"))
-    assert tuple(photo.bg[80,10]) == (67,67,67)
+    assert tuple(photo.bg[80,10]) == (67,67,67) and photo.strip is None
     assert photo.bg_credit == "Example"
     broken = PageShot(tmp_path,dict(data,bg="missing.png",bg_credit="Example"))
     assert broken.bg_credit is None and np.array_equal(broken.bg,shot.bg)
+    whole = np.full((6000,1080,3),255,np.uint8); whole[5000:5100] = 0
+    cv2.imwrite(str(tmp_path / "full.jpg"),whole)
+    long = PageShot(tmp_path,dict(data,full="full.jpg"))
+    assert long.strip.shape[0] <= 3 * 1920 + 300        # long pages are shrunk, not raced past

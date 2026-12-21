@@ -122,6 +122,22 @@ class Camera:
         s.log.append(dict(file=f.name, kind=kind, page=s.url, image_url=src, quote=quote,
                           captured=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
 
+    def full(s, name, longest=4500):
+        """The whole page, top to bottom, for the background when the story has no photo or footage of its own."""
+        import cv2
+        f = s.out / f"{name}.png"
+        h = min(s.page.evaluate("document.documentElement.scrollHeight"), longest)
+        s.page.evaluate("scrollTo(0,0)")
+        s.page.screenshot(path=str(f), full_page=True, animations="disabled", clip=dict(x=0, y=0, width=VW, height=h))
+        a = cv2.imread(str(f)); f.unlink()
+        if a is None:
+            return None
+        k = min(1, 1000 / a.shape[1])
+        j = f.with_suffix(".jpg")
+        cv2.imwrite(str(j), cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [1, 88])
+        s._record(j, "page")
+        return j.name
+
     def headline(s, name):
         b = s.page.evaluate("() => { const h = [...document.querySelectorAll('h1')].find(h => h.getClientRects().length && h.innerText.trim().length > 8); if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
         top, bottom = b or [0, 220]

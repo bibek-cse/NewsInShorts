@@ -66,7 +66,7 @@ def shoot(sid, story, setup=None):
     from .capture import Camera
     root = folder(sid) / "shots"
     root.mkdir(exist_ok=True)
-    pics, heads = [], {}
+    pics, heads, fulls = [], {}, {}
     with Camera(root, setup) as cam:
         for si, s in enumerate(story["sources"]):
             mine = [(i, b) for i, b in enumerate(story["beats"]) if b["evidence"]["source"] == si]
@@ -74,6 +74,7 @@ def shoot(sid, story, setup=None):
                 continue
             cam.open(s["url"])
             heads[si] = cam.headline(f"head_{si}")
+            fulls[si] = cam.full(f"full_{si}")
             if sources.source_for(s["url"]).get("images"):
                 pics += [dict(p, source=si) for p in cam.images(f"img_{si}", s["publisher"])]
             if s.get("outlet"):
@@ -84,6 +85,8 @@ def shoot(sid, story, setup=None):
     for i, b in enumerate(story["beats"]):
         q, si = b.pop("_q", None), b["evidence"]["source"]
         page = dict(type="page", max_h=860, file=f"shots/{q[0] if q else heads[si]}", highlights=q[1] if q else [], tilt=1 if i % 2 else -1)
+        if fulls.get(si):
+            page["full"] = f"shots/{fulls[si]}"
         same_source = [p for p in pics if p["source"] == si]
         if same_source:
             photo = same_source[i % len(same_source)]
@@ -108,7 +111,8 @@ def shoot(sid, story, setup=None):
             a, z = moves[k]
             story["beats"][i]["shot"] = {"type": "image", "file": f"shots/{p['file']}", "from": a, "to": z, "credit": p["credit"]}
     if not pics:
-        story["beats"][0]["shot"] = dict(type="page", file=f"shots/{heads[story['beats'][0]['evidence']['source']]}", y=480, max_h=470, highlights=[])
+        s0 = story["beats"][0]["evidence"]["source"]
+        story["beats"][0]["shot"] = dict(type="page", file=f"shots/{heads[s0]}", y=480, max_h=470, highlights=[], **({"full": f"shots/{fulls[s0]}"} if fulls.get(s0) else {}))
     return story
 
 
@@ -178,14 +182,15 @@ def shop_shots(sid, story, product, setup=None, finder=None):
     with Camera(root, setup) as cam:
         cam.open(story["sources"][0]["url"])
         head = cam.headline("head_0")
+        whole = cam.full("full_0")
         quotes = {i: cam.quote(f"quote_{i}", b["evidence"]["quote"]) for i, b in enumerate(beats) if b.get("big")}
         cam.save_log()
-    bg = {"bg": f"shots/{pics[0]['file']}"} if pics else {}
+    bg = {"bg": f"shots/{pics[0]['file']}"} if pics else ({"full": f"shots/{whole}"} if whole else {})
     for i, b in enumerate(beats):
         if i == 0 and pics:
             b["shot"] = {"type": "image", "file": f"shots/{pics[0]['file']}", "from": [.5, .5, 1.02], "to": [.5, .5, 1.16], "credit": pics[0]["credit"]}
         elif i == 0:
-            b["shot"] = dict(type="page", file=f"shots/{head}", y=480, max_h=470, highlights=[])
+            b["shot"] = dict(type="page", file=f"shots/{head}", y=480, max_h=470, highlights=[], **bg)
         elif b.get("price"):
             b["shot"] = dict(type="price", stores=story["stores"])
         elif i == 2 and quotes.get(i):

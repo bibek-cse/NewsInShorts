@@ -102,16 +102,35 @@ class ImageShot:
         return f
 
 
+BLUE = (140, 57, 11)                 # #0b398c, mixed 50% over the source page
+
+
+def page_strip(page):
+    """The whole source page as a paper cut-out on a tall strip. A frame shows one window of it,
+    moving from the top of the page to the bottom during the shot."""
+    h, w = page.shape[:2]
+    most = 3 * H                                       # longer pages would race past; the rest is mostly footer
+    width = int(np.clip(most * w / h, 560, 940))
+    cut = cv2.resize(page, (width, max(1, round(h * width / w))), interpolation=cv2.INTER_AREA if w > width else cv2.INTER_CUBIC)[:most]
+    ch, top = cut.shape[0], 150
+    strip = np.full((max(H, ch + 2 * top), W, 3), INK[::-1], np.uint8)
+    x, y = (W - width) // 2, top if ch + 2 * top > H else (H - ch) // 2
+    shade = np.zeros(strip.shape[:2], np.uint8)
+    cv2.rectangle(shade, (x - 4, y + 16), (x + width + 4, y + ch + 22), 255, -1)
+    shade = cv2.GaussianBlur(shade, (0, 0), 24)[..., None] / 255
+    strip = (strip * (1 - .7 * shade)).astype(np.uint8)
+    strip[y:y + ch, x:x + width] = cut
+    return cv2.addWeighted(strip, .5, np.full_like(strip, BLUE), .5, 0)
+
+
+def strip_window(strip, p):
+    y = round(ease(p) * (strip.shape[0] - H))
+    return strip[y:y + H]
+
+
 def source_backdrop(page):
-    """Keep the source at full width. Mix the original pixels with 50% #0b398c."""
-    height = max(1, round(page.shape[0] * W / page.shape[1]))
-    visible = page[:int(np.ceil(H * page.shape[1] / W)) + 1]
-    view = cv2.resize(visible, (W, min(height, round(visible.shape[0]*W/page.shape[1]))),
-                      interpolation=cv2.INTER_AREA if page.shape[1] > W else cv2.INTER_LINEAR)
-    canvas = np.full((H,W,3), INK[::-1], dtype=np.uint8)
-    y = max(0,(H-len(view))//2)
-    canvas[y:y+len(view)] = view[:H]
-    return cv2.addWeighted(canvas, .5, np.full_like(canvas, (140,57,11)), .5, 0)
+    """The top of the whole-page cut-out, for shots that do not move."""
+    return strip_window(page_strip(page), 0).copy()
 
 
 def backdrop(root, d, page):
@@ -228,7 +247,9 @@ class PageShot:
         s.shadow = cv2.GaussianBlur(mask, (0, 0), 26)
         photo = cv2.imread(str(root / d["bg"])) if d.get("bg") else None
         s.bg_credit = d.get("bg_credit") if photo is not None else None
-        s.bg = cv2.convertScaleAbs(cover(photo), alpha=.67) if photo is not None else source_backdrop(original)
+        whole = cv2.imread(str(root / d["full"])) if d.get("full") and photo is None else None
+        s.strip = page_strip(whole if whole is not None else original) if photo is None else None
+        s.bg = cv2.convertScaleAbs(cover(photo), alpha=.67) if photo is not None else strip_window(s.strip, 0).copy()
 
     def frame(s, t, dur, background=None):
         page = s.page
@@ -257,7 +278,10 @@ class PageShot:
             cy = np.clip(s.cy, 296 + h / 2, 1180 - h / 2)
             M = np.float64([[w / pw, 0, (W - w) / 2], [0, h / ph, cy - h / 2], [0, 0, 1]])
         off = np.float32([[1, 0, -s.PAD], [0, 1, -s.PAD], [0, 0, 1]])
-        f = s.bg.copy() if background is None else cv2.convertScaleAbs(background, alpha=.74)
+        if background is not None:
+            f = cv2.convertScaleAbs(background, alpha=.74)
+        else:
+            f = strip_window(s.strip, p).copy() if s.strip is not None else s.bg.copy()
         sh = cv2.warpPerspective(s.shadow, M @ off, (W, H), flags=cv2.INTER_LINEAR)
         f = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(sh, alpha=.75)] * 3), scale=1 / 255)
         if s.rects:
