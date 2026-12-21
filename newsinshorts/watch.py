@@ -125,6 +125,15 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
                     log(f"Skipped {s['name']}: {i['title'][:70]} ({type(e).__name__}: {str(e).splitlines()[0][:100] if str(e) else ''})"); continue
                 if not shot:
                     log(f"Skipped {s['name']}: {i['title'][:70]} (headline or lines not found on the page)"); continue
+                if s.get("images") and not s.get("outlet"):
+                    try:
+                        photos = cam.images(key(i["url"])+"_scene", s["name"], limit=1)
+                        if photos:
+                            photo = photos[0]
+                            shot.update(background=photo["file"], background_credit=photo["credit"],
+                                        background_url=photo["src"])
+                    except Exception as exc:
+                        log(f"Optional article photo unavailable ({type(exc).__name__})")
                 made.append(dict(id=key(i["url"]), lang=s.get("lang", "en"), title=i["title"], url=i["url"], publisher=s["name"], outlet=bool(s.get("outlet")),
                                  domain=s["domain"], group=sources.group_of(s["domain"]), published=int(i["published"]), added=int(now), **shot))
                 log(f"New: {s['name']}: {i['title'][:80]} ({len(shot['lines'])} lines)")
@@ -142,6 +151,10 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     from .footage import enrich_wire
     enrich_wire(wire["items"], stop)
     live = {x["img"] for x in wire["items"]}
+    live.update(x.get("background") for x in wire["items"])
+    for p in site.glob("w-*_scene_*.jpg"):
+        if p.name not in live:
+            p.unlink()
     for p in site.glob("*.webp"):
         if p.name not in live:
             p.unlink()

@@ -96,7 +96,7 @@ class ImageShot:
 def backdrop(root, d, page):
     img = cv2.imread(str(root / d["bg"])) if d.get("bg") else None
     if img is not None or page is not None:
-        return still_background(page if img is None else img)
+        return cv2.convertScaleAbs(cover(img), alpha=.67) if img is not None else still_background(page)
     else:                                         # no licensed picture: a lit wall in the topic's colour
         y, x = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
         glow = np.exp(-(((x / W - (.3 if d.get("tilt", 1) > 0 else .7)) / .62) ** 2 + ((y / H - .36) / .34) ** 2))[..., None]
@@ -133,6 +133,47 @@ def ink_phase(p):
     return ease(p / .24) * ease((1 - p) / .16), min(1., max(0., (p - .14) / .60))
 
 
+def readable_rows(row):
+    """Split wide text only inside a clear run of paper, never through a glyph."""
+    h, w = row.shape[:2]
+    if w > h*21:
+        gray = cv2.cvtColor(row, cv2.COLOR_BGR2GRAY)
+        clear = np.max(np.abs(gray.astype(float)-np.median(gray)), axis=0) < 42
+        gaps = np.flatnonzero(np.diff(np.r_[False,clear,False])).reshape(-1,2)
+        cuts = [(b-a,(a+b)//2) for a,b in gaps if b-a>=h*.19 and w*.32<(a+b)/2<w*.68]
+        if cuts:
+            _,cut = max(cuts,key=lambda pair: pair[0]-.016*abs(pair[1]-w/2))
+            return readable_rows(row[:,:cut])+readable_rows(row[:,cut:])
+    return [row]
+
+
+def quote_cutout(page, rects, x0=0, y0=0):
+    """Lift only the captured line pixels, in source order, onto a small paper mat."""
+    strips = []
+    for x, y, w, h in rects:
+        if min(w,h) <= 0:
+            continue
+        x, y = x-x0, y-y0
+        left, top = max(0,x-2), max(0,y-2)
+        right, bottom = min(page.shape[1],x+w+2), min(page.shape[0],y+h+2)
+        if right>left and bottom>top:
+            strips.extend(readable_rows(page[top:bottom,left:right]))
+    if not strips:
+        return page, []
+    gap = max(4, round(np.median([r.shape[0] for r in strips])*.32))
+    pad = gap*2
+    width = max(r.shape[1] for r in strips)+pad*2
+    height = sum(r.shape[0] for r in strips)+gap*(len(strips)-1)+pad*2
+    paper = np.full((height,width,3), np.median(strips[0],axis=(0,1)), np.uint8)
+    y, boxes = pad, []
+    for row in strips:
+        h,w = row.shape[:2]
+        paper[y:y+h,pad:pad+w] = row
+        boxes.append((pad,y,w,h))
+        y += h+gap
+    return paper, boxes
+
+
 class PageShot:
     """A real capture laid on a dark desk. Keep source type intact and annotations in a separate layer."""
     PAD = 70
@@ -143,29 +184,25 @@ class PageShot:
             raise FileNotFoundError(root / d["file"])
         x0, y0, x1, y1 = d.get("crop") or (0, 0, page.shape[1], page.shape[0])
         page = page[y0:y1, x0:x1]
-        pad = d.get("margin", 0)       # blank paper around a paragraph-only capture
+        page, boxes = quote_cutout(page, d.get("highlights", []), x0, y0)
+        pad = 0 if boxes else d.get("margin", 0)
         if pad:
             page = cv2.copyMakeBorder(page, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=[int(c) for c in page[2, 2]])
         s.push = min(.08, max(0, d.get("push", .08)))
         # Fit the largest frame first, then animate up to it.
-        s.card_w = min(W - 40, d.get("width", 1040) * 1.06,
-                       min(880, d.get("max_h", 880)) * page.shape[1] / page.shape[0])
-        k = s.card_w * max(1.15, 1 + s.push) / page.shape[1]
-        s.page = cv2.resize(page, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
-        s.rects = []
-        for x, y, w, h in d.get("highlights", []):
-            if w <= 0 or h <= 0:
-                continue
-            dy = min(9, int(h * k * .16))
-            s.rects.append([int((x - x0 + pad) * k) - 8, int((y - y0 + pad) * k) - dy,
-                            int(w * k) + 16, int(h * k) + 2 * dy])
+        max_w, max_h = (820, 460) if boxes else (850, 620)
+        s.card_w = min(max_w, d.get("width", max_w), page.shape[1]*1.45,
+                       min(max_h,d.get("max_h",max_h))*page.shape[1]/page.shape[0])
+        k = max(1., s.card_w/page.shape[1])
+        s.page = cv2.resize(page, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        s.rects = [[round(x*k),round(y*k),round(w*k),round(h*k)] for x,y,w,h in boxes]
         s.note = pen_label(margin_note(d.get("quote", ""))) if s.rects else None
         s.cy = d.get("y", 760)
         ph, pw = s.page.shape[:2]
         mask = np.zeros((ph + 2 * s.PAD, pw + 2 * s.PAD), np.uint8)
         cv2.rectangle(mask, (s.PAD, s.PAD + 18), (s.PAD + pw, s.PAD + ph + 18), 255, -1)
         s.shadow = cv2.GaussianBlur(mask, (0, 0), 26)
-        s.bg = backdrop(root, d, page)
+        s.bg = backdrop(root, d, None)
 
     def frame(s, t, dur, background=None):
         page = s.page
@@ -174,18 +211,8 @@ class PageShot:
         lens, sweep = ink_phase(p)
         tip = None
         if s.rects:
-            # Zoom around the union of the lines, keeping space for the pen.
-            left = max(0, min(x for x,y,w,h in s.rects) - 22)
-            top = max(0, min(y for x,y,w,h in s.rects) - 42)
-            right = min(pw, max(x+w for x,y,w,h in s.rects) + 22)
-            bottom = min(ph, max(y+h for x,y,w,h in s.rects) + 42)
-            base = min(s.card_w / pw, 700 / ph) * .86
-            target = min((W-54) / max(1,right-left), 692 / max(1,bottom-top), 1.85)
-            scale = base + (max(base, target) - base) * lens
-            fx = pw/2 + ((left+right-pw)/2) * lens
-            fy = ph/2 + ((top+bottom-ph)/2) * lens
-            tx = np.clip(W/2-fx*scale, min(26,W-26-pw*scale), max(26,W-26-pw*scale))
-            ty = np.clip(800-fy*scale, min(452,1148-ph*scale), max(452,1148-ph*scale))
+            scale = s.card_w/pw * (.95+.05*lens)
+            tx,ty = (W-pw*scale)/2, 820-ph*scale/2
             M = np.float64([[scale,0,tx],[0,scale,ty],[0,0,1]])
             done = sum(r[2] for r in s.rects) * sweep
             page = cv2.convertScaleAbs(page, alpha=1-.14*lens)
@@ -204,7 +231,7 @@ class PageShot:
             cy = np.clip(s.cy, 296 + h / 2, 1180 - h / 2)
             M = np.float64([[w / pw, 0, (W - w) / 2], [0, h / ph, cy - h / 2], [0, 0, 1]])
         off = np.float32([[1, 0, -s.PAD], [0, 1, -s.PAD], [0, 0, 1]])
-        f = s.bg.copy() if background is None else cv2.convertScaleAbs(background, alpha=.58)
+        f = s.bg.copy() if background is None else cv2.convertScaleAbs(background, alpha=.74)
         sh = cv2.warpPerspective(s.shadow, M @ off, (W, H), flags=cv2.INTER_LINEAR)
         f = cv2.multiply(f, cv2.merge([255 - cv2.convertScaleAbs(sh, alpha=.75)] * 3), scale=1 / 255)
         if s.rects:
@@ -606,6 +633,8 @@ class Film:
                     blend(f, layer, 0, CAP_Y - layer.shape[0] // 2)
                     break
         credit = s.shots[i].credit(t - b["_start"], b["_dur"] + XF / FPS) if b["shot"]["type"] == "montage" else b["shot"].get("credit")
+        if isinstance(s.shots[i], PageShot) and b["shot"].get("bg_credit"):
+            credit = b["shot"]["bg_credit"]
         if s.clip and (not i or isinstance(s.shots[i], PageShot)) and s.clip.frame is not None and t * s.clip.fps < s.clip.length:
             credit = s.clip_label
         if credit:

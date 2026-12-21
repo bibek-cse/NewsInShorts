@@ -81,12 +81,13 @@ def shoot(sid, story, setup=None):
             for i, b in mine:
                 b["_q"] = cam.quote(f"quote_{i}", b["evidence"]["quote"])
         cam.save_log()
-    bg = f"shots/{pics[0]['file']}" if pics else None
     for i, b in enumerate(story["beats"]):
         q, si = b.pop("_q", None), b["evidence"]["source"]
         page = dict(type="page", max_h=860, file=f"shots/{q[0] if q else heads[si]}", highlights=q[1] if q else [], tilt=1 if i % 2 else -1)
-        if bg:
-            page["bg"] = bg
+        same_source = [p for p in pics if p["source"] == si]
+        if same_source:
+            photo = same_source[i % len(same_source)]
+            page.update(bg=f"shots/{photo['file']}", bg_credit=photo["credit"])
         b["shot"] = page
     if story.get("template") == "news":
         cards = [dict(file=f"shots/{heads[i]}", name=s["publisher"]) for i, s in enumerate(story["sources"]) if s.get("outlet") and i in heads]
@@ -219,6 +220,7 @@ def meta(story):
     """Title, description and tags for the upload, with every source linked."""
     src = "\n".join(f"{s['publisher']}{' (' + s['date'] + ')' if s['date'] else ''}: {s['title']}\n{s['url']}" for s in story["sources"])
     cred = sorted({b["shot"]["credit"] for b in story["beats"] if b.get("shot", {}).get("credit")} | {f"{p['credit']} {p['url']}" for p in story.get("photos", [])})
+    cred = sorted(set(cred) | {b["shot"]["bg_credit"] for b in story["beats"] if b.get("shot", {}).get("bg_credit")})
     return dict(title=story["hook"][:95], tags=[story["domain"], "news", "shorts"] + [s["publisher"] for s in story["sources"]],
                 description="\n".join(b["text"] for b in story["beats"][1:]) + f"\n\nSources\n{src}\n" + ("\n" + "\n".join(cred) if cred else "")
                 + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration. Crops, highlights and handwritten notes guide you through the source pages.\n#shorts")

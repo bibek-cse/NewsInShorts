@@ -210,6 +210,16 @@ nis-film .card.annotated{top:24%;height:32%}
 .pen-note svg{position:absolute;left:1%;bottom:-.55em;width:100%;height:.8em;overflow:visible}
 nis-film .nib{position:absolute;width:1.3cqw;height:3cqw;background:#ffcb24;box-shadow:0 0 0 1.2px #261827;border-radius:3px;transform:translate(-50%,-50%) rotate(21deg)}
 .s>.pen-note{font-size:clamp(18px,5.4vw,26px);pointer-events:none}
+nis-film .card,nis-film .card.annotated{top:29%;height:25%;left:9%;right:15%}
+nis-film .card.annotated{filter:drop-shadow(0 7px 11px #0008)}
+nis-film .card.annotated .page img{display:none}
+nis-film .page canvas{display:block;width:100%}
+nis-film .page{box-shadow:none;isolation:isolate}
+nis-film .back{opacity:.66}
+nis-film.has-footage .back{opacity:0}
+nis-film video.archive{opacity:.72}
+nis-film .still-source{position:absolute;left:5%;top:54.5%;font:500 3cqw UI,sans-serif;background:#07090bbb;color:white;padding:2px 5px;max-width:78%}
+nis-film.has-footage .still-source,.still-source:empty{display:none}
 </style>
 </head>
 <body>
@@ -273,30 +283,72 @@ function drawNote(note,p){
  note.style.clipPath='inset(-20% '+(100-100*smoothInk((p-.25)/.37))+'% -80% 0)';
  note.querySelector('path').style.strokeDashoffset=1-smoothInk((p-.62)/.19);
 }
+// Copy photographed text as pixels. Only break long rows at wide, clear gaps.
+function splitRow(ctx,x,y,w,h){
+ if(w<=21*h)return [[x,y,w,h]];
+ const data=ctx.getImageData(x,y,w,h).data;
+ let gap=0,best=0,cut=0;
+ for(let i=0;i<w;i++){
+  let lo=255,hi=0;
+  for(let j=0;j<h;j++){
+   const value=data[(j*w+i)*4+1];lo=Math.min(lo,value);hi=Math.max(hi,value);
+  }
+  if(hi-lo<42){gap++;continue}
+  const mid=i-Math.floor(gap/2),score=gap-.016*Math.abs(mid-w/2);
+  if(gap>=.19*h&&mid>.32*w&&mid<.68*w&&score>best){best=score;cut=mid}
+  gap=0;
+ }
+ return cut?[...splitRow(ctx,x,y,cut,h),...splitRow(ctx,x+cut,y,w-cut,h)]:[[x,y,w,h]];
+}
+function paperCut(pg,img,x,w){
+ const sw=img.naturalWidth,sh=img.naturalHeight,sx=sw/(x.size?.[0]||w.w),sy=sh/(x.size?.[1]||w.h);
+ const source=document.createElement('canvas');source.width=sw;source.height=sh;
+ const ctx=source.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+ const rows=[];
+ for(const [a,b,c,d] of x.b){
+  const left=Math.max(0,Math.round(a*sx)-2),top=Math.max(0,Math.round(b*sy)-2);
+  const width=Math.min(sw-left,Math.round(c*sx)+4),height=Math.min(sh-top,Math.round(d*sy)+4);
+  if(c<=0||d<=0||width<=0||height<=0)continue;
+  try{rows.push(...splitRow(ctx,left,top,width,height))}
+  catch{rows.push([left,top,width,height])}
+ }
+ if(!rows.length)return;
+ const gap=Math.max(4,Math.round(.32*rows[0][3])),pad=gap*2;
+ const paper=document.createElement('canvas'),box=[];
+ paper.width=Math.max(...rows.map(r=>r[2]))+2*pad;
+ paper.height=rows.reduce((n,r)=>n+r[3]+gap,2*pad-gap);
+ const ink=paper.getContext('2d');ink.fillStyle='#fff';ink.fillRect(0,0,paper.width,paper.height);
+ let y=pad;
+ pg.replaceChildren(img,paper);
+ for(const [a,b,c,d] of rows){
+  ink.drawImage(img,a,b,c,d,pad,y,c,d);
+  box.push([pad,y,c,d]);
+  const mark=document.createElement('i');
+  mark.style.cssText=`left:${100*pad/paper.width}%;top:${100*y/paper.height}%;width:${100*c/paper.width}%;height:${100*d/paper.height}%`;
+  pg.append(mark);y+=d+gap;
+ }
+ return {box,width:paper.width,height:paper.height};
+}
 function markPage(card,x,w,p){
  const pg=card.firstChild,img=pg.firstElementChild,W=card.clientWidth,H=card.clientHeight;
- if(!W||!H||!w.w||!w.h)return;
- const h=img.naturalWidth?W*img.naturalHeight/img.naturalWidth:W*w.h/w.w;
- const boxes=x.b.filter(b=>b[2]>0&&b[3]>0).map(([a,b,c,d])=>[a*W/w.w,b*h/w.h,c*W/w.w,d*h/w.h]);
- const full=Math.min(1,H/h);
- if(!boxes.length){
-  const scale=full*(1+.08*smoothInk(p))/1.08;
+ if(!W||!H||!img.naturalWidth)return;
+ const lens=smoothInk(p/.24)*smoothInk((1-p)/.16);
+ if(!card.classList.contains('annotated')){
+  const h=W*img.naturalHeight/img.naturalWidth,scale=Math.min(1,H/h)*(.95+.05*lens);
   pg.style.transform=`translate(${(W-W*scale)/2}px,${(H-h*scale)/2}px) scale(${scale})`;return;
  }
- const left=Math.max(0,Math.min(...boxes.map(b=>b[0]))-6),right=Math.min(W,Math.max(...boxes.map(b=>b[0]+b[2]))+6);
- const top=Math.max(0,Math.min(...boxes.map(b=>b[1]))-12),bottom=Math.min(h,Math.max(...boxes.map(b=>b[1]+b[3]))+12);
- const lens=smoothInk(p/.24)*smoothInk((1-p)/.16);
- const base=full*.86,scale=base+(Math.max(base,Math.min(W/(right-left),H/(bottom-top),1.9))-base)*lens;
- const place=(view,size,focus)=>{const gap=view-size*scale;return Math.max(Math.min(gap,0),Math.min(Math.max(gap,0),gap/2+(size/2-focus)*lens*scale))};
- const tx=place(W,W,(left+right)/2),ty=place(H,h,(top+bottom)/2);
- pg.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+ const paper=card.paper??=paperCut(pg,img,x,w);
+ if(!paper)return;
+ const k=Math.min(W/paper.width,H/paper.height,1.45)*(.95+.05*lens);
+ const tx=(W-k*paper.width)/2,ty=(H-k*paper.height)/2;
+ pg.style.transform=`translate(${tx}px,${ty}px) scale(${paper.width*k/W})`;
  const progress=Math.min(1,Math.max(0,(p-.14)/.60)),nib=card.querySelector('.nib');
- let paint=boxes.reduce((v,b)=>v+b[2],0)*progress;
+ let paint=paper.box.reduce((v,b)=>v+b[2],0)*progress;
  nib.hidden=true;
  pg.querySelectorAll('i').forEach((e,i)=>{
-  const [x,y,width,height]=boxes[i],f=Math.min(1,Math.max(0,paint/width));paint-=width;
+  const [x,y,width,height]=paper.box[i],f=Math.min(1,Math.max(0,paint/width));paint-=width;
   e.style.transform='scaleX('+f+')';
-  if(f>0&&f<1){nib.hidden=false;nib.style.left=(tx+(x+f*width)*scale)+'px';nib.style.top=(ty+(y+height/2)*scale)+'px'}
+  if(f>0&&f<1){nib.hidden=false;nib.style.left=(tx+(x+f*width)*k)+'px';nib.style.top=(ty+(y+height/2)*k)+'px'}
  });
  drawNote(card.nextElementSibling,p);
 }
@@ -335,6 +387,7 @@ class Film extends HTMLElement{
   }
   const active=['page','hook','line'].includes(this.scenes[this.at]?.k);
   if(!active||this.paused){this.classList.remove("has-footage");el.pause();el.hidden=true;label.textContent='';return}
+  if(el.duration&&this.t>=el.duration){el.pause();el.hidden=true;label.textContent='';this.classList.remove('has-footage');return}
   if(Math.abs(el.currentTime-this.t)>.2)el.currentTime=this.t;
   if(el.ended)return;
   el.hidden=false;
@@ -343,15 +396,16 @@ class Film extends HTMLElement{
  connectedCallback(){const s=all.find(x=>x.id==this.dataset.id);if(!s)return;const w=s.live,L=w.lang,say=t=>Math.max(1.8,t.split(/\s+/).length*(L=='hi'?.4:.37)+.7);this.s=s;
   const sc=[{k:'hook',say:w.title,d:Math.max(2.8,say(w.title))}];
   if(w.outlet){sc.push({k:'page',y:0,b:[],cap:`${tr('Reported by')} ${w.publisher}`,say:L=='hi'?`यह खबर ${w.publisher} ने दी है।`:`Reported by ${w.publisher}.`,d:3});for(const l of w.lines)sc.push({k:'line',cap:l.t,say:l.t,d:say(l.t)})}
-  else for(const i of s.picks){const l=w.lines[i];sc.push({k:l.photo?'photo':'page',b:l.b||[],cap:l.t,say:l.t,d:say(l.t),photo:l.photo,credit:l.credit,source:l.source||0})}
+  else for(const i of s.picks){const l=w.lines[i],excerpt=s.archive&&({'resolution.jpg':[[1565,413],[[88,20,1315,36],[72,90,253,36]]],'focus.jpg':[[1565,276],[[71,87,880,38]]]})[l.photo];sc.push({k:l.photo&&!excerpt?'photo':'page',b:excerpt?.[1]||l.b||[],size:excerpt?.[0],cut:excerpt?l.photo:null,cap:l.t,say:l.t,d:say(l.t),photo:l.photo,credit:l.credit,source:l.source||0})}
   sc.push({k:'end',d:Math.max(4,3*s.sources.length),say:''});let a=0;for(const x of sc){x.a=a;a=x.z=a+x.d}this.mix=mixes[s.id];
   if(this.mix)sc.forEach((x,j)=>{x.a=this.mix.cuts[j-1]||0;x.z=this.mix.cuts[j];x.d=x.z-x.a});
   this.scenes=sc;
   const img=w.img?`${s.at}${encodeURIComponent(w.img)}`:'';this.style.background='linear-gradient(155deg,#242932,#0b0c10 70%)';
   this.clip=clipFor(s);
-  this.innerHTML='<div class="back"></div>'+(this.clip?'<video class="archive" hidden muted playsinline preload="none"></video>':'')+'<div class="tag"></div><div class="stage"></div><small class="archive-source"></small>';this.img=img;this.at=null;this.draw()}
+  this.innerHTML='<div class="back"></div>'+(this.clip?'<video class="archive" hidden muted playsinline preload="none"></video>':'')+'<div class="tag"></div><div class="stage"></div><small class="still-source"></small><small class="archive-source"></small>';this.img=img;this.at=null;this.draw()}
  draw(){if(!this.scenes)return;const n=this.scenes.findIndex(x=>this.t<x.z),i=n<0?this.scenes.length-1:n,x=this.scenes[i],w=this.s.live,st=this.querySelector('.stage'),p=Math.max(0,Math.min(1,(this.t-x.a)/x.d));
-  if(i!=this.at){this.at=i;this.classList.toggle('opening',x.k=='hook');this.archive();const W=x.k=='hook'?w.title.split(/\s+/):[],back=this.querySelector('.back');const still=x.photo||(x.k=='hook'&&this.s.cover)||this.img;
+  if(i!=this.at){this.at=i;this.classList.toggle('opening',x.k=='hook');this.archive();const W=x.k=='hook'?w.title.split(/\s+/):[],back=this.querySelector('.back');const still=x.k=='photo'?x.photo:(w.background?this.s.at+encodeURIComponent(w.background):this.s.cover);
+   this.querySelector('.still-source').textContent=x.k=='page'&&still?(w.background_credit||(this.s.archive?(w.publisher=='NASA'?'NASA, STScI, Caltech/IPAC':'ISRO'):'')):'';
    back.style.backgroundImage=this.seen&&still?'url('+JSON.stringify(still)+')':'none';
    const src=this.s.sources[x.source||0],num=v=>String(v).padStart(2,'0');
    const info=this.closest('.s')?.querySelector('.who');
@@ -359,7 +413,7 @@ class Film extends HTMLElement{
    this.querySelector('.tag').innerHTML=`<b>${esc(tr(this.s.domain||this.s.group||"News"))} &nbsp; / &nbsp; ${num(i+1)} / ${num(this.scenes.length)}</b><small>${esc([src.outlet?tr('Reported by'):'',src.publisher,src.date].filter(Boolean).join(' · '))}</small><i style="width:${100*(i+1)/this.scenes.length}%"></i>`;
    st.innerHTML=x.k=='hook'?`${this.s.cover?`<img class="photo" alt="" src="${esc(this.s.cover)}">`:''}<h2 lang="${w.lang}" class="${w.title.length>78?'l':w.title.length>46?'m':''}">${W.map((q,k)=>`<span class="${k>=W.length-Math.ceil(W.length/3)?'y':''}">${esc(q)}</span>`).join(' ')}</h2>`
     :x.k=='photo'?`<img class="photo detail" alt="" src="${esc(x.photo)}"><small class="credit">${esc(x.credit)}</small><p class="say"></p>`
-    :x.k=='page'?`<div class="card"><div class="page"><img alt="" src="${this.img}">${x.b.filter(b=>b[2]>0&&b[3]>0).map(b=>`<i style="left:${b[0]/w.w*100}%;top:${b[1]/w.h*100}%;width:${b[2]/w.w*100}%;height:${b[3]/w.h*100}%;transform:scaleX(0)"></i>`).join('')}</div></div><p class="say"></p>`
+    :x.k=='page'?`<div class="card"><div class="page"><img alt="" src="${esc(x.cut||this.img)}"></div></div><p class="say"></p>`
     :x.k=='line'?`<h2 lang="${w.lang}" class="l">${x.cap.split(/\s+/).map(q=>`<span>${esc(q)}</span>`).join(' ')}</h2>`
     :`<div class="end"><b>${tr('Read the originals')}</b>${this.s.sources.map(o=>`<p><strong>${esc(o.publisher)}</strong> · ${esc(o.date)}<br>${esc(o.title)}<br>${esc(url(o.url)=='#'?'':new URL(o.url).hostname)}</p>`).join('')}</div>`;
    if(x.k=='page'||x.k=='photo'){
@@ -373,7 +427,7 @@ class Film extends HTMLElement{
    }
    if(x.k=='page'){
     const g=st.querySelector('img'),card=g.closest('.card');
-    g.onerror=()=>{card.remove();st.querySelector('.pen-note')?.remove()};
+    g.onload=()=>{if(g.isConnected)this.draw()};g.onerror=()=>{card.remove();st.querySelector('.pen-note')?.remove()};
     if(x.b.some(b=>b[2]>0&&b[3]>0)){
      card.classList.add('annotated');
      card.insertAdjacentHTML('beforeend','<span class="nib" hidden></span>');
@@ -542,6 +596,42 @@ const archiveNotes={
   "60 days"
  ]
 };
+// Vertical bounds of the highlighted text in the six original 720x1280 masters.
+// Match by story and interval only. New exports already have native cutouts.
+const lineBands={
+ '300':[[417,487],[476,527]],
+ durga:[[416,551]],
+ federal:[[382,546],[400,528],[426,665],[382,546],[462,548]],
+ how:[[432,564],[426,600],[480,612],[416,511],[440,572],[416,511]],
+ living:[[438,616]],
+ navic:[[604,694],[629,720],[382,506]]
+};
+function drawArchiveCut(section,main,s,i,p){
+ const reel=section.querySelector('.context video');
+ if(!reel||reel.readyState<2||main.readyState<2||main.videoWidth!==720||main.videoHeight!==1280)return false;
+ if(!section.cut){
+  const canvas=document.createElement('canvas');
+  canvas.width=720;canvas.height=1280;
+  canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;background:#080a0e;pointer-events:none';
+  main.after(canvas);section.cut=canvas;
+ }
+ const canvas=section.cut,ctx=canvas.getContext('2d');
+ canvas.hidden=false;
+ const [top,end]=lineBands[s.id.split('-')[0]][i];
+ const k=Math.max(720/reel.videoWidth,640/reel.videoHeight);
+ const w=reel.videoWidth*k,h=reel.videoHeight*k;
+ ctx.fillStyle='#090b10';ctx.fillRect(0,0,720,1280);
+ ctx.globalAlpha=.72;ctx.drawImage(reel,(720-w)/2,470-h/2,w,h);ctx.globalAlpha=1;
+ ctx.drawImage(main,0,0,720,188,0,0,720,188);
+ ctx.drawImage(main,0,773,720,507,0,773,720,507);
+ const width=548*(.95+.05*smoothInk(p/.22)*smoothInk((1-p)/.18)),height=width*(end-top)/720;
+ ctx.save();ctx.shadowColor='#000b';ctx.shadowBlur=23;
+ ctx.drawImage(main,0,top,720,end-top,338-width/2,508-height/2,width,height);
+ ctx.restore();
+ ctx.fillStyle='#090b10de';ctx.fillRect(30,706,591,44);
+ ctx.fillStyle='white';ctx.font='21px sans-serif';ctx.fillText(section.querySelector('.context small').textContent,42,735,565);
+ return true;
+}
 function attachNotes(section,main,s){
  const windows=archiveWindows[s.id],labels=archiveNotes[s.id.split('-')[0]];
  if(!Array.isArray(windows)||!labels)return;
@@ -552,6 +642,7 @@ function attachNotes(section,main,s){
  section.updateInk=t=>{
   const i=windows.findIndex(([a,b])=>t>=a&&t<b);
   if(i<0){
+   if(section.cut)section.cut.hidden=true;
    if(!note.hidden){note.hidden=true;main.style.scale=''}
    return;
   }
@@ -559,7 +650,9 @@ function attachNotes(section,main,s){
   if(note.hidden||note.dataset.i!=i){
    note.hidden=false;note.dataset.i=i;note.firstChild.data=labels[i];
   }
-  const opening=section.classList.contains('show-context');
+  const compact=drawArchiveCut(section,main,s,i,p);
+  if(!compact&&section.cut)section.cut.hidden=true;
+  const opening=!compact&&section.classList.contains('show-context');
   note.style.top=opening?'33%':'15%';
   main.style.scale=.94+.06*smoothInk(p/.22)*smoothInk((1-p)/.18);
   drawNote(note,p);
@@ -575,13 +668,16 @@ function attachArchive(section,s){
  label.textContent='Archive · '+clip.label;
  box.append(reel,label);main.before(box);
  const hide=()=>{reel.pause();section.classList.remove('show-context')};
+ const active=()=>archiveWindows[s.id]?.some(([a,b])=>main.currentTime>=a&&main.currentTime<b);
  const sync=()=>{
-  if(main.paused||main.currentTime>=9||reel.error||!section.isConnected)return hide();
+  if(main.paused||(!active()&&main.currentTime>=9)||reel.error||!section.isConnected)return hide();
   if(!reel.src)reel.src=clip.file;
-  if(reel.readyState&&Math.abs(main.currentTime-reel.currentTime)>.5)reel.currentTime=main.currentTime;
+  const target=reel.duration?main.currentTime%reel.duration:main.currentTime;
+  if(reel.readyState&&Math.abs(target-reel.currentTime)>.5)reel.currentTime=target;
+  section.classList.toggle('show-context',main.currentTime<9&&!reel.paused);
   if(reel.paused)reel.play().catch(hide);
  };
- reel.onplaying=()=>{if(main.paused||main.currentTime>=9)return hide();section.classList.add('show-context')};
+ reel.onplaying=()=>{if(main.paused||(!active()&&main.currentTime>=9))return hide();section.classList.toggle('show-context',main.currentTime<9)};
  reel.onerror=reel.onended=hide;
  main.onplaying=main.ontimeupdate=sync;
  main.onpause=main.onwaiting=hide;
@@ -1351,7 +1447,7 @@ addEventListener('keydown',e=>{if(sheet.open||view=='front')return;if(e.key=='Es
 let busy=false,again=0,agent=null,asked=new Set(),made=(()=>{try{return JSON.parse(mem.get('made-v2')||'{}')}catch{return{}}})();
 const quick=w=>{const k=new Set(w.title.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]);return w.lines.map((l,i)=>[i,(l.t.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(x=>k.has(x)).length-i*.3]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]).sort((a,b)=>a-b)};
 function short(w,at){const m=made[w.id],p=(m?.p||quick(w)).filter(i=>w.lines[i]),L=w.outlet?w.lines:p.map(i=>w.lines[i]);return{id:w.id,lang:w.lang,group:w.group,domain:w.domain,hook:w.title,text:L.map(l=>l.t).join(' ')||w.title,added:w.added,picks:p,also:m?.a,live:w,at,place:w.publisher,
- sources:[{publisher:w.publisher,title:w.title,url:w.url,outlet:w.outlet,date:w.published?new Date(w.published*1e3).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}],proof:(L.length?L:[{t:w.title}]).map(l=>({source:0,quote:l.t}))}}
+ photos:w.background?[{credit:w.background_credit,title:w.title,url:w.background_url}]:[],sources:[{publisher:w.publisher,title:w.title,url:w.url,outlet:w.outlet,date:w.published?new Date(w.published*1e3).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}],proof:(L.length?L:[{t:w.title}]).map(l=>({source:0,quote:l.t}))}}
 const c=navigator.connection,thrifty=()=>c&&(c.saveData||/2g/.test(c.effectiveType)||c.type=='cellular');
 const smart=()=>mem.get('agent')!='off'&&(mem.get('agent')=='on'||!thrifty());
 // All new posts go to the agent together. The shorts play at once with a simple pick, and get the better one as soon as it is ready.
