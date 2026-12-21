@@ -12,7 +12,7 @@ W, H, FPS = 1080, 1920, 30
 INK, PAPER, MARK = (12, 13, 16), (244, 242, 236), (255, 214, 10)   # RGB
 TINT = {"Space": (38, 62, 128), "AI": (104, 52, 122), "Science": (20, 104, 104), "Economy": (30, 104, 62), "India": (132, 72, 24),
         "Cybersecurity": (124, 34, 44), "Health": (22, 92, 122), "Shop": (128, 44, 84), "World": (96, 34, 40), "Technology": (24, 84, 140), "Defence": (62, 78, 44)}
-GAP, XF, END = 0.38, 9, 4.0       # pause between beats, crossfade frames, source card seconds
+GAP, XF, END = 0.5, 9, 4.0       # pause between beats (a new idea), crossfade frames, source card seconds
 CAP_Y = 1330                       # caption centre: clear of the Shorts buttons and title
 
 
@@ -577,8 +577,8 @@ def plan(story):
     for i, b in enumerate(story["beats"]):
         last = i == len(story["beats"]) - 1
         pace = .96 if i == 0 else .94 if last else 1.0          # a presenter's rhythm: land the hook, move, then settle
-        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.34 if i == 0 else .26)
-        g = V.pause(b["text"], GAP + (.19 if i == 0 else .1 if last else .05 if "," in b["text"] else -.055))
+        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.48 if i == 0 else .42)
+        g = V.pause(b["text"], GAP + (.28 if i == 0 else .12 if last else 0))      # the headline gets the longest pause
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
         if i:

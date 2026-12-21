@@ -147,7 +147,37 @@ def broadcast(text, voice, speed, gap):
     return np.concatenate(audio), words
 
 
-def narrate(text, voice, speed=1.0, gap=0.28):
+# Broadcast pacing: newsreaders pause at grammatical boundaries far more often than in conversation.
+# About 0.2 s at a comma or a clause, 0.45 s between sentences and 0.6 s or more between ideas,
+# with words at roughly 3 a second, so the whole read lands near 140 to 150 words a minute, a TV newsreader's pace.
+PHRASE = .18
+RATE = 1.12          # words inside a phrase run at about 3 a second; the pauses bring the whole read down to about 145
+JOIN = r"\s+(?=(?:and|but|while|which|who|after|before|because|so|as|with|where|when|though|although|despite)\s)"
+JOIN_HI = r"\s+(?=(?:और|लेकिन|जबकि|क्योंकि|जो|जिससे|ताकि|फिर|इसलिए)\s)"
+
+
+def phrases(sentence, hindi=False):
+    """Breath groups: split at commas and dashes, and long clauses before a joining word. No piece is under 3 words."""
+    parts = [p for p in re.split(r"(?<=[,;:–—])\s+", sentence.strip()) if p]
+    out = []
+    for p in parts:
+        if len(p.split()) > 11:
+            cut = re.split(JOIN_HI if hindi else JOIN, p)
+            chunk = ""
+            for c in cut:
+                chunk = f"{chunk} {c}".strip() if chunk and (len(chunk.split()) < 5 or len(c.split()) < 3) else (out.append(chunk) or c) if chunk else c
+            p = chunk
+        out.append(p)
+    merged = []
+    for p in [x for x in out if x]:
+        if merged and (len(p.split()) < 3 or len(merged[-1].split()) < 3):
+            merged[-1] += " " + p
+        else:
+            merged.append(p)
+    return merged
+
+
+def narrate(text, voice, speed=1.0, gap=0.44):
     """Return (audio, [(word, start, end)]). Sentences are voiced whole, so intonation
     stays natural; each sentence start is exact and words inside are spaced by phoneme length."""
     if voice.endswith("Neural"):
@@ -159,29 +189,30 @@ def narrate(text, voice, speed=1.0, gap=0.28):
             voice, "hm_omega" if voice.startswith("hi-") else "bm_george")
     lang = VOICES[voice][1]
     k = _kokoro()
+    speed *= RATE
     out, words, t = [], [], 0.0
     sents = [s for s in re.split(r"(?<=[.!?।])\s+", text.strip()) if s]
+    hindi = lang == "hi"
     for i, s in enumerate(sents):
-        toks = s.split()
-        hindi = lang == "hi"
-        ph = re.sub(r"\([a-z\-]+\)", "", k.tokenizer.phonemize(" ".join(spoken(w, hindi) for w in toks), lang))     # drop language tags, or they are read aloud
         pace, semitones = delivery(s)
-        # Small phrase-level pitch offsets preserve the neural voice's own contour.
-        ratio = 2 ** (semitones / 12)
-        audio, _ = k.create(ph, voice=style(voice), speed=speed * pace / ratio, lang=lang, is_phonemes=True)
-        audio = np.interp(np.arange(0, len(audio), ratio), np.arange(len(audio)), audio)
-        audio = _trim(np.asarray(audio, np.float32))
-        weights = []
-        for w in toks:
-            n = len(re.sub(r"\([a-z\-]+\)| ", "", k.tokenizer.phonemize(spoken(w, hindi), lang))) + 0.8
-            if re.search(r"[,;:–—]$", w):
-                n += 4.5
-            weights.append(n)
-        dur = len(audio) / SR
-        edges = np.concatenate([[0], np.cumsum(weights)]) / sum(weights) * dur
-        words += [(w, t + edges[j], t + edges[j + 1]) for j, w in enumerate(toks)]
-        out.append(audio)
-        t += dur
+        ratio = 2 ** (semitones / 12)       # small phrase-level pitch offsets keep the voice's own contour
+        parts = phrases(s, hindi)
+        for j, part in enumerate(parts):
+            toks = part.split()
+            said = part if j == len(parts) - 1 or re.search(r"[,;:–—]$", part) else part + ","     # a comma keeps the voice up: the thought goes on
+            ph = re.sub(r"\([a-z\-]+\)", "", k.tokenizer.phonemize(" ".join(spoken(w, hindi) for w in said.split()), lang))     # drop language tags, or they are read aloud
+            audio, _ = k.create(ph, voice=style(voice), speed=speed * pace / ratio, lang=lang, is_phonemes=True)
+            audio = np.interp(np.arange(0, len(audio), ratio), np.arange(len(audio)), audio)
+            audio = _trim(np.asarray(audio, np.float32))
+            weights = [len(re.sub(r"\([a-z\-]+\)| ", "", k.tokenizer.phonemize(spoken(w, hindi), lang))) + 0.8 for w in toks]
+            dur = len(audio) / SR
+            edges = np.concatenate([[0], np.cumsum(weights)]) / sum(weights) * dur
+            words += [(w, t + edges[q], t + edges[q + 1]) for q, w in enumerate(toks)]
+            out.append(audio)
+            t += dur
+            if j < len(parts) - 1:          # a breath between phrases
+                out.append(np.zeros(round((PHRASE + (len(part) % 5 - 2) * .012) * SR), np.float32))
+                t += len(out[-1]) / SR
         if i < len(sents) - 1:
             out.append(np.zeros(round(pause(s, gap) * SR), np.float32))
             t += len(out[-1]) / SR
