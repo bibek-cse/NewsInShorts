@@ -149,9 +149,9 @@ def broadcast(text, voice, speed, gap):
 
 # Broadcast pacing: newsreaders pause at grammatical boundaries far more often than in conversation.
 # About 0.2 s at a comma or a clause, 0.45 s between sentences and 0.6 s or more between ideas,
-# with words at roughly 3 a second, so the whole read lands near 140 to 150 words a minute, a TV newsreader's pace.
+# with words at roughly 3 a second, so the whole read lands near 130 words a minute: short crisp lines with a held pause every few sentences, as prime-time anchors deliver.
 PHRASE = .18
-RATE = 1.12          # words inside a phrase run at about 3 a second; the pauses bring the whole read down to about 145
+RATE = 1.0           # unhurried anchor delivery: short crisp lines, about 130 words a minute with the pauses
 JOIN = r"\s+(?=(?:and|but|while|which|who|after|before|because|so|as|with|where|when|though|although|despite)\s)"
 JOIN_HI = r"\s+(?=(?:और|लेकिन|जबकि|क्योंकि|जो|जिससे|ताकि|फिर|इसलिए)\s)"
 
@@ -177,7 +177,7 @@ def phrases(sentence, hindi=False):
     return merged
 
 
-def narrate(text, voice, speed=1.0, gap=0.44):
+def narrate(text, voice, speed=1.0, gap=0.48):
     """Return (audio, [(word, start, end)]). Sentences are voiced whole, so intonation
     stays natural; each sentence start is exact and words inside are spaced by phoneme length."""
     if voice.endswith("Neural"):
@@ -195,6 +195,8 @@ def narrate(text, voice, speed=1.0, gap=0.44):
     hindi = lang == "hi"
     for i, s in enumerate(sents):
         pace, semitones = delivery(s)
+        if len(sents) > 1 and i == len(sents) - 1 and not s.endswith("?"):
+            pace, semitones = pace * .95, semitones - .35       # land the point: the closing line of a thought is slower and lower
         ratio = 2 ** (semitones / 12)       # small phrase-level pitch offsets keep the voice's own contour
         parts = phrases(s, hindi)
         for j, part in enumerate(parts):
