@@ -22,12 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the channel is connected
-        env: {HAS: "${{ secrets.YOUTUBE_OAUTH != '' || secrets.YT_REFRESH_TOKEN != '' }}"}
+        env: {HAS: "${{ secrets.YOUTUBE_OAUTH != '' || secrets.YT_REFRESH_TOKEN != '' || secrets.YT_CLIENT_SECRET != '' }}"}
         run: |
           [ "$HAS" = true ] || { echo "::error::Connect the channel first: see docs/YOUTUBE.md (one-time setup, step 1 and 2)"; exit 1; }
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q google-api-python-client google-auth-oauthlib
+      - run: pip install -q google-api-python-client google-auth-oauthlib cryptography
+      - name: Get the YouTube sign-in
+        run: git fetch -q origin yt-login && git show origin/yt-login:youtube-login.enc > .yt-login.enc || true
       - name: Get the current site
         run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git
       - name: Upload

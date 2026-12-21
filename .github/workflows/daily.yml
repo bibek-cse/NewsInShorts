@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      YT_VISIBILITY: ${{ vars.YT_VISIBILITY || ((secrets.YOUTUBE_OAUTH != '' || secrets.YT_REFRESH_TOKEN != '') && 'private' || '') }}
+      YT_VISIBILITY: ${{ vars.YT_VISIBILITY || ((secrets.YOUTUBE_OAUTH != '' || secrets.YT_REFRESH_TOKEN != '' || secrets.YT_CLIENT_SECRET != '') && 'private' || '') }}
       NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH }}
       KOKORO_DIR: ${{ github.workspace }}/../kokoro
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
@@ -96,6 +96,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
       - name: Mirror published videos to YouTube
         if: env.YT_VISIBILITY != ''
+        continue-on-error: true          # a missing or expired sign-in must not fail the edition
         env:
           YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -103,7 +104,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install -q google-api-python-client google-auth-oauthlib
+          pip install -q google-api-python-client google-auth-oauthlib cryptography
+          git fetch -q origin yt-login && git show origin/yt-login:youtube-login.enc > .yt-login.enc || true
           python -m newsinshorts.mirror
       - name: Keep the schedule alive
         if: always()

@@ -19,6 +19,13 @@ def login():
     parts = {k: os.environ.get(e, "").strip() for k, e in
              (("client_id", "YT_CLIENT_ID"), ("client_secret", "YT_CLIENT_SECRET"), ("refresh_token", "YT_REFRESH_TOKEN"))}
     missing = [e for k, e in (("client_id", "YT_CLIENT_ID"), ("client_secret", "YT_CLIENT_SECRET"), ("refresh_token", "YT_REFRESH_TOKEN")) if not parts[k]]
+    sealed = Path(os.environ.get("YT_LOGIN_FILE", ".yt-login.enc"))
+    if parts["client_secret"] and not parts["refresh_token"]:
+        if sealed.is_file() and sealed.stat().st_size:          # made by the Connect YouTube button
+            from .connect import unseal, client_id, SCOPE
+            return dict(client_id=client_id(), client_secret=parts["client_secret"], scopes=[SCOPE],
+                        refresh_token=unseal(sealed.read_bytes(), parts["client_secret"]), token_uri="https://oauth2.googleapis.com/token")
+        missing = ["the Connect YouTube sign-in (Actions -> Connect YouTube)"]
     if missing:
         raise RuntimeError("Connect the channel first (docs/YOUTUBE.md). Missing: " + ", ".join(missing))
     return dict(parts, token_uri="https://oauth2.googleapis.com/token")
@@ -180,7 +187,8 @@ def main():
                 s["youtube"], n = "queued", n + 1
         f.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
         print(n, "shorts queued for YouTube")
-    creds = Credentials.from_authorized_user_info(login(), SCOPES)
+    info = login()
+    creds = Credentials.from_authorized_user_info(info, info.get("scopes") or SCOPES)
     if sys.argv[1:] == ["--test"]:                      # one private upload to check the connection; the site is left alone
         feed = json.loads((site / "feed.json").read_text())
         pick = next(s for s in feed["shorts"] if s["lang"] == "en" and not s.get("youtube") and (site / "media" / (s["id"] + ".mp4")).is_file())

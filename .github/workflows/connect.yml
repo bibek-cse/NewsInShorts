@@ -1,0 +1,21 @@
+name: Connect YouTube
+# One-time sign-in, Google's TV style: run this, then open google.com/device on your phone and type the code
+# shown in the log (also on the yt-login branch, CODE.txt). Choose @ainewsinshorts and allow. Needs the
+# YT_CLIENT_SECRET repository secret from the "NewsInShorts connect (TV)" client.
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+concurrency: {group: connect-youtube, cancel-in-progress: true}
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests cryptography google-api-python-client google-auth
+      - name: Sign in (open google.com/device and type the code below)
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m newsinshorts.connect

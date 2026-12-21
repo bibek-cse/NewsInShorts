@@ -2,7 +2,18 @@
 
 The public website and YouTube use the same 720 × 1280 MP4. The New shorts workflow checks the feed after deployment, including manually approved stories. It skips old videos, held drafts and personalised browser-only headlines. The separate manual uploader still uploads privately.
 
-## One-time setup (about 15 minutes, works from a phone browser)
+## Connect the channel (5 minutes, from a phone)
+
+The Google project, consent screen and the **NewsInShorts connect (TV)** sign-in client are already set up.
+
+1. Open [the TV client](https://console.cloud.google.com/auth/clients/132252089383-r4mkhojv866gf6mrf7kmcsansl30d5hd.apps.googleusercontent.com?project=newsinshorts-518403), tap **ⓘ** (top right), then **+ Add secret** and copy the new `GOCSPX-…` code.
+2. [Add a repository secret](https://github.com/bibek-cse/NewsInShorts/settings/secrets/actions/new) named `YT_CLIENT_SECRET` with that code.
+3. Run [Actions → Connect YouTube](https://github.com/bibek-cse/NewsInShorts/actions/workflows/connect.yml). Its log shows a short code. Open [google.com/device](https://www.google.com/device), type it, choose **@ainewsinshorts** and allow (tap Advanced → Go to News In Shorts at the unverified-app warning).
+4. Run [Actions → Upload to YouTube](https://github.com/bibek-cse/NewsInShorts/actions/workflows/youtube.yml) with **test** ticked to send one private short.
+
+The login is stored encrypted on the `yt-login` branch; it only works together with the `YT_CLIENT_SECRET` secret. To disconnect, delete that secret or remove access at [Google account permissions](https://myaccount.google.com/permissions).
+
+## Other ways to connect
 
 Only you can do these steps: they sign in to your Google account and grant access to your channel. Never paste the keys into a chat, an issue or a file.
 
