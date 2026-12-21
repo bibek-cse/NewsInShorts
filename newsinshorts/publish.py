@@ -50,7 +50,7 @@ def refresh_slides(site, item):
             "-of", "csv=p=0", str(src)], timeout=15))
         from PIL import ImageFont
         from .render import logo_layer
-        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength("Voice by Diya")
+        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength(credit := "Voice by " + ("Emma" if item.get("lang", "en") == "en" else "Diya"))
         badge = src.with_suffix(".logo.png")
         Image.fromarray(logo_layer(31)).save(badge)
         graph = ("[0:v]split[back][front];[back]scale=864:1536,crop=720:1280,"
@@ -58,8 +58,8 @@ def refresh_slides(site, item):
                  "[front]scale=660:1174,setsar=1[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
                  "drawtext=fontfile=assets/fonts/Gloock.ttf:fontcolor=white:box=1:"
                  "boxcolor=black@0.67:boxborderw=8:x=(w-tw)/2:y=1010:fontsize=27:"
-                 f"text='Voice by Diya':enable='gte(t,{length-3.4})'[t];"
-                 f"[t][1:v]overlay={round((720 - tw) / 2 - 45)}:1005:enable='gte(t,{length-3.4})'[v]")      # the logo beside "Voice by Diya"
+                 f"text='{credit}':enable='gte(t,{length-3.4})'[t];"
+                 f"[t][1:v]overlay={round((720 - tw) / 2 - 45)}:1005:enable='gte(t,{length-3.4})'[v]")      # the logo beside the voice credit
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src.resolve()), "-i", str(badge.resolve()),
                         "-filter_complex", graph, "-map", "[v]", "-map", "0:a", "-c:a", "copy",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-pix_fmt",

@@ -19,6 +19,8 @@ VOICES = {
     "hi-IN-MadhurNeural": ("Madhur, Hindi", "hi"),
     "bn-BD-PradeepNeural": ("Pradeep, Bengali backup", "bn"),
     "bn-IN-BashkarNeural": ("Bashkar, Bengali", "bn"),  # voice id -> (label, language)
+    "bf_emma": ("Emma, British English female", "en-gb"),
+    "hf_beta": ("Diya, Hindi female", "hi"),
     "af_sweet": ("Asha, sweet and warm female", "en-us"),
     "hf_sweet": ("Asha, sweet and warm female, Hindi", "hi"),
     "af_heart": ("Heart, warm female (US)", "en-us"),
@@ -55,6 +57,11 @@ def _kokoro():
 
 
 @lru_cache(8)
+def narrator(lang):
+    """The name in the credits: Emma speaks English, Diya speaks Hindi and Bengali."""
+    return "Emma" if lang == "en" else "Diya"
+
+
 def style(voice):
     if voice not in BLEND:
         return voice
@@ -148,7 +155,7 @@ def narrate(text, voice, speed=1.0, gap=0.28):
             return broadcast(text, voice, speed, gap)
         if voice.startswith("bn-"):
             return broadcast(text, "local-bn", speed, gap)
-        voice = {"hi-IN-SwaraNeural": "hf_sweet", "en-IN-NeerjaNeural": "af_sweet"}.get(
+        voice = {"hi-IN-SwaraNeural": "hf_beta", "en-IN-NeerjaNeural": "bf_emma"}.get(
             voice, "hm_omega" if voice.startswith("hi-") else "bm_george")
     lang = VOICES[voice][1]
     k = _kokoro()

@@ -3,7 +3,7 @@
  "domain": "Space",
  "title": "NavIC positioning service restored",
  "lang": "hi",
- "voice": "hf_sweet",
+ "voice": "hf_beta",
  "speed": 1.04,
  "hook": "GPS का भारतीय जवाब फिर चालू।",
  "hook_lines": [

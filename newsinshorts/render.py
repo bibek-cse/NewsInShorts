@@ -546,7 +546,7 @@ def end_layer(story):
         dr.rectangle((0, 0, W, H), fill=INK + (175,))
         dr.text((140, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
         dr.text((64, 380), title, font=font("cap", 98, lang), fill=PAPER)
-        dr.text((124, 1520), "Voice by Diya", font=font("text", 37), fill=PAPER)
+        dr.text((124, 1520), f"Voice by {V.narrator(lang)}", font=font("text", 37), fill=PAPER)
         dr.text((64, 1574), "Original explainers. Sources on screen.", font=font("text", 38), fill=PAPER)
         dr.text((64, 1630), "Subscribe to News In Shorts", font=font("cap", 40), fill=(255, 141, 130))
         cited = list(dict.fromkeys(b["evidence"]["source"] for b in story["beats"]))
@@ -566,7 +566,7 @@ def end_layer(story):
             dr.text((64, y + 175), host, font=font("text", 30), fill=(195, 201, 214))
     layer = text_layer(draw, W, H, shadow=False)
     blend_rgba(layer, logo_layer(60), 64, 256)                       # logo beside the name
-    blend_rgba(layer, logo_layer(46), 64, 1517)                      # logo beside "Voice by Diya"
+    blend_rgba(layer, logo_layer(46), 64, 1517)                      # logo beside the voice credit
     return layer
 
 
@@ -622,7 +622,7 @@ class Film:
         try:
             s.audio, s.cuts, s.total = timed_audio if timed_audio is not None else plan(story)
         except Exception:
-            fallback = {"en-IN-NeerjaNeural": "af_sweet", "hi-IN-SwaraNeural": "hf_sweet",
+            fallback = {"en-IN-NeerjaNeural": "bf_emma", "hi-IN-SwaraNeural": "hf_beta",
                         "bn-IN-TanishaaNeural": "bn-BD-NabanitaNeural",
                         "en-IN-PrabhatNeural": "bm_george", "hi-IN-MadhurNeural": "hm_omega",
                         "bn-IN-BashkarNeural": "bn-BD-PradeepNeural"}

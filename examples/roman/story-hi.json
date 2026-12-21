@@ -3,7 +3,7 @@
  "domain": "Space",
  "title": "Roman telescope images the Milky Way core",
  "lang": "hi",
- "voice": "hf_sweet",
+ "voice": "hf_beta",
  "speed": 1.0,
  "hook": "30 करोड़ तारे। एक तस्वीर।",
  "hook_lines": [

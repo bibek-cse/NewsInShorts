@@ -72,7 +72,7 @@ def metadata(s, privacy):
     credits = [f'{p.get("credit", "")} {p["url"]}' for p in s.get("photos", [])]
     lines = (["Paid link. We may earn a commission."] if s.get("paid") else [])
     lines += [s["text"], "", "Watch with the original source: " + SITE + s["id"], "", "Sources", *sources, *credits, "",
-              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
+              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + ("Emma" if lang == "en" else "Diya") + " · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
     description = "\n".join(lines).replace("<", "").replace(">", "")
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
