@@ -67,14 +67,14 @@ def render(s):
     sf.write("music.wav", music, sound.SR)
     graph = (
         f"[0:v]settb=AVTB,setpts='({timeline(old,new)})/TB',fps=30,"
-        f"drawbox=x=79:y=1009:w=265:h=37:color=0x101116:t=fill:enable='gte(t,{new[-2]+.13})',"
-        f"drawtext=fontfile=assets/fonts/InterDisplay-Medium.otf:text='Voice by Diya':fontcolor=white:fontsize=25:x=83:y=1017:enable='gte(t,{new[-2]+.13})'[v];"
+        f"drawbox=x=79:y=1009:w=265:h=37:color=0x101116:t=fill:enable='gte(t,{new[-2]+.03})',"
+        f"drawtext=fontfile=assets/fonts/InterDisplay-Medium.otf:text='Voice by Diya':fontcolor=white:fontsize=25:x=83:y=1017:enable='gte(t,{new[-2]+.03})'[v];"
         "[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=18:release=150:makeup=2,"
         "equalizer=f=3200:t=q:w=1.2:g=0.8,aformat=channel_layouts=stereo,asplit[voice][key];"
         "[2:a]volume=0.28,highpass=f=65,lowpass=f=5500[bg];[bg][key]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[duck];"
         "[voice][duck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
-    if legacy:
-        graph = graph.replace("x=79:y=1009:w=265:h=37","x=80:y=968:w=555:h=75").replace("x=83:y=1017","x=(w-tw)/2:y=997")
+    if legacy or sid.startswith("how-we-built-"):
+        graph = graph.replace("x=79:y=1009:w=265:h=37","x=68:y=990:w=555:h=56").replace("x=83:y=1017","x=(w-tw)/2:y=1006")
     subprocess.run(["ffmpeg","-y","-v","error","-i",str(src),"-i",str(OUT/(sid+".wav")),"-i","music.wav",
         "-filter_complex",graph,"-map","[v]","-map","[a]","-c:v","libx264","-preset","veryfast",
         "-crf","22","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(dst)],check=True)
