@@ -37,7 +37,7 @@ Public like and view counts are sampled on the first edition in the 24–48 hour
 
 Optional settings
 - YT_ANALYTICS_OAUTH is a separate authorized-user JSON **secret** with youtube.readonly and yt-analytics.readonly. Enable YouTube Analytics API for that client. The existing device login continues working without this extra grant. Private retention data stays in memory. The 28-day report uses average percentage viewed for ranking when enough videos qualify.
-- YT_PLAYLISTS is a repository variable mapping topic or group to existing channel playlist IDs, e.g. `{"Space":"PL...","Tech":"PL..."}`. An empty mapping leaves playlists unchanged.
+- YT_PLAYLISTS is a repository variable mapping topic or group to existing channel playlist IDs, e.g. `{"Space":"PL...","Tech":"PL..."}`. With the variable unset, the daily workflow looks for a unique exact match for AI & Technology Explained | NewsInShorts for AI, Technology and Cybersecurity. Set the variable to {} to disable this.
 - See [YouTube API revision history](https://developers.google.com/youtube/data/revision_history) for current upload policy.
 
 ## Publishing checks

@@ -57,3 +57,30 @@ class TestDiscovery(unittest.TestCase):
         self.assertEqual(len(taken),1)
         self.assertFalse(result)
         self.assertEqual(weights([feed["shorts"][0]["ytSamples"]["7"]]*3)["Space"],1)
+
+    def test_automatic_release(self):
+        from unittest.mock import patch
+        import tempfile
+        from pathlib import Path
+        from newsinshorts import mirror
+        api = MagicMock()
+        api.channels().list().execute.return_value = {"items":[{"id":"target"}]}
+        insert = api.videos().insert
+        insert.return_value.execute.return_value = {"id":"12345678901","status":{"privacyStatus":"private","publishAt":"2026-12-21T02:30:00Z"}}
+        api.playlists().list().execute.return_value = {"items":[{"id":"ai","snippet":{"title":"AI & Technology Explained | NewsInShorts"}}]}
+        item = dict(self.item, domain="AI")
+        feed = dict(shorts=[dict(item, id="old",ytAuto=False),item])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(mirror,"on_channel",return_value={"prior":"known"}), \
+                patch("newsinshorts.performance.datetime") as clock, patch("newsinshorts.performance.trending_india",return_value=[]), \
+                patch.dict("os.environ",{"YT_PLAYLISTS":"","YT_ANALYTICS_OAUTH":"","YT_TRIAL_END":"2027-01-04"}):
+            clock.now.return_value = self.now
+            (Path(tmp)/"media").mkdir()
+            (Path(tmp)/"media"/"abc.mp4").write_bytes(b"video")
+            sync(Path(tmp),api,"public",MagicMock(),MagicMock(),feed,automatic=True)
+        insert.assert_called_once()
+        status = insert.call_args.kwargs["body"]["status"]
+        self.assertEqual(status["publishAt"], "2026-12-21T02:30:00Z")
+        self.assertEqual(status["privacyStatus"],"private")
+        self.assertEqual(feed["shorts"][0]["youtube"],"queued")
+        self.assertEqual(item["youtube"],"12345678901")
+        self.assertEqual(api.playlistItems().insert.call_args.kwargs["body"]["snippet"]["playlistId"],"ai")

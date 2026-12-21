@@ -104,9 +104,15 @@ def trending_india():
 
 
 def playlist(api, story, video_id):
-    """Only use existing, explicitly mapped channel playlists."""
+    """Resolve the channel’s AI playlist by exact title unless explicitly mapped."""
     mapping = json.loads(os.environ.get("YT_PLAYLISTS") or "{}")
     target = mapping.get(story["domain"]) or mapping.get(story["group"])
+    if not target and story["domain"] in {"AI", "Technology", "Cybersecurity"} and "YT_PLAYLISTS" in os.environ and not os.environ["YT_PLAYLISTS"]:
+        page = api.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+        matches = [item["id"] for item in page["items"]
+                   if item["snippet"]["title"] == "AI & Technology Explained | NewsInShorts"]
+        if len(matches) == 1:
+            target = matches[0]
     if target:
         api.playlistItems().insert(part="snippet", body={"snippet": {
             "playlistId": target, "resourceId": {"kind": "youtube#video", "videoId": video_id}

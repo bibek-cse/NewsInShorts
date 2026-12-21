@@ -138,7 +138,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         s["youtube"] = result["id"] if st.get("privacyStatus") == "public" or st.get("publishAt") else "uploaded"
         print(sid, "https://youtube.com/shorts/" + result["id"])
         checkpoint(feed)
-        if automatic and os.environ.get("YT_PLAYLISTS"):
+        if automatic and privacy == "public" and s["youtube"] == result["id"]:
             from .performance import playlist
             try:
                 playlist(api, s, result["id"])
