@@ -41,3 +41,28 @@ def test_phrase_delivery():
     styles = {voice.delivery(text) for text in phrases}
     assert len(styles) == 3
     assert all(.93 < speed < 1.04 and abs(pitch) < .7 for speed, pitch in styles)
+
+
+def test_bounded_zoom_and_photo(tmp_path):
+    import cv2
+    from newsinshorts import render
+    for height, width in [(120, 520), (520, 120)]:
+        cv2.imwrite(str(tmp_path / "frame.png"), np.full((height, width, 3), 255, np.uint8))
+        for cls in (render.PageShot, render.ImageShot):
+            shot = cls(tmp_path, dict(file="frame.png", width=1800, push=.6, y=100))
+            last = 0
+            for t in (0, .5, 1, 1.2):
+                frame = shot.frame(t, 1)
+                y, x = np.where(frame[:, :, 0] > 220)
+                assert x.min() >= 19 and x.max() < render.W - 18
+                assert y.min() >= 295 and y.max() <= 1181
+                assert len(x) >= last
+                last = len(x)
+
+
+def test_wire_archive(monkeypatch):
+    items = [dict(title="ChatGPT"), dict(title="NavIC"), dict(title="Shop", paid=True)]
+    monkeypatch.setattr(footage, "discover", lambda story: {"title": story["hook"]})
+    footage.enrich_wire(items, float("inf"))
+    assert items[0]["archive_clip"]["title"] == "ChatGPT"
+    assert all("archive_clip" not in x for x in items[1:])

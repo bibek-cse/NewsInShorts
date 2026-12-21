@@ -37,6 +37,35 @@ def load(site):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else dict(shorts=[], seen=[])
 
 
+def refresh_slides(site, item):
+    """Update flattened archive slides once, keeping the original audio and timing."""
+    if not item.get("refresh_slides") or not re.fullmatch(r"[a-zA-Z0-9_-]+", item["id"]):
+        return
+    src = site / "media" / (item["id"] + ".mp4")
+    tmp = src.with_suffix(".part.mp4")
+    try:
+        length = float(subprocess.check_output([
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "csv=p=0", str(src)], timeout=15))
+        graph = ("[0:v]split[back][front];[back]scale=864:1536,crop=720:1280,"
+                 "gblur=sigma=1.8,eq=brightness=-0.14[bg];"
+                 "[front]scale=660:1174,setsar=1[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+                 "drawtext=fontfile=assets/fonts/Gloock.ttf:fontcolor=white:box=1:"
+                 "boxcolor=black@0.67:boxborderw=8:x=(w-tw)/2:y=1010:fontsize=27:"
+                 f"text='Voice by Diya':enable='gte(t,{length-3.4})'[v]")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src.resolve()),
+                        "-filter_complex", graph, "-map", "[v]", "-map", "0:a", "-c:a", "copy",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-pix_fmt",
+                        "yuv420p", "-movflags", "+faststart", str(tmp.resolve())],
+                       cwd=ROOT, check=True, timeout=240)
+        tmp.replace(src)
+        item.pop("refresh_slides")
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print("Retaining original slideshow", src.name, type(exc).__name__)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def save(site, feed):
     removed = set()
     f = ROOT / "config" / "removed.txt"
@@ -49,6 +78,8 @@ def save(site, feed):
     for n in ("Anton.ttf", "InterDisplay-Medium.otf", "InterDisplay-SemiBold.otf"):
         shutil.copy(ROOT / "assets" / "fonts" / n, site / "fonts" / n)
     (site / ".nojekyll").touch()
+    for item in feed["shorts"]:
+        refresh_slides(site, item)
     live = {s["id"] for s in feed["shorts"]}
     for m in (site / "media").glob("*"):
         if m.stem not in live:

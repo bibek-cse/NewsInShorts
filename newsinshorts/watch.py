@@ -139,6 +139,8 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     items = [x for x in items if x["outlet"] or x["lines"]]
     items = [x for n, x in enumerate(items) if not x["outlet"] or sum(y["outlet"] for y in items[:n]) < KEEP // 2]      # channels never take more than half
     wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:])
+    from .footage import enrich_wire
+    enrich_wire(wire["items"], stop)
     live = {x["img"] for x in wire["items"]}
     for p in site.glob("*.webp"):
         if p.name not in live:

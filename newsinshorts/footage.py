@@ -42,14 +42,19 @@ def candidates(pages, phrase):
                    terms=f"{author}, {licence}, cropped excerpt", url=i["descriptionurl"], media=i["url"])
 
 
-def discover(story, folder):
+def discover(story, folder=None):
     # Only use a named subject or a concrete literal phrase. Never guess a location.
     phrase = story.get("place") if story.get("template") == "explore" else None
     if not phrase:
         text = story.get("title", "") + " " + story["hook"]
         subjects = ("solar panels", "wind turbines", "solar eclipse", "lunar eclipse", "coral reef",
                     "rainforest", "glacier", "railway station", "rice field", "data center",
-                    "circuit board", "electric vehicles", "ocean waves", "astronomical telescope")
+                    "circuit board", "electric vehicles", "ocean waves", "astronomical telescope",
+                    "solar panel", "wind turbine", "electric vehicle", "Federal Reserve Board",
+                    "Federal Reserve Building", "living root bridge", "Durga Puja", "ChatGPT",
+                    "rocket launch", "space telescope", "solar flare", "semiconductor factory",
+                    "air traffic control", "high speed rail", "container ship", "coral bleaching",
+                    "sea ice", "solar farm", "offshore wind", "International Space Station")
         phrase = next((x for x in subjects if re.search(r"\b" + x + r"s?\b", text, re.I)), None)
     if not phrase or not re.fullmatch(r"[\w .'-]{3,70}", phrase):
         return
@@ -61,6 +66,8 @@ def discover(story, folder):
         clip = next(candidates(pages, phrase), None)
         if not clip:
             return
+        if folder is None:
+            return clip  # Phone player streams directly from the reviewed Commons host.
         with client.stream("GET", clip.pop("media")) as response:
             response.raise_for_status()
             data = bytearray()
@@ -126,3 +133,25 @@ def open_clip(story, folder):
     if path.is_file():
         return Clip(path), "Archive footage · " + item["credit"]
     return None, None
+
+def enrich_wire(items, deadline):
+    """Backfill at most three distinct subjects per scan, including older stories."""
+    import time
+    budget = 3
+    for item in items:
+        if not budget or time.time() >= deadline:
+            break
+        if item.get("clip_checked") or item.get("paid") or item.get("group") == "Shop":
+            continue
+        story = dict(hook=item["title"], sources=[])
+        if match(story):
+            continue  # Bundled footage is resolved by the player.
+        try:
+            clip = discover(story)
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            budget -= 1
+            continue
+        item["clip_checked"] = True
+        if clip:
+            item["archive_clip"] = clip
+            budget -= 1

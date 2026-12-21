@@ -221,7 +221,7 @@ def meta(story):
     cred = sorted({b["shot"]["credit"] for b in story["beats"] if b.get("shot", {}).get("credit")} | {f"{p['credit']} {p['url']}" for p in story.get("photos", [])})
     return dict(title=story["hook"][:95], tags=[story["domain"], "news", "shorts"] + [s["publisher"] for s in story["sources"]],
                 description="\n".join(b["text"] for b in story["beats"][1:]) + f"\n\nSources\n{src}\n" + ("\n" + "\n".join(cred) if cred else "")
-                + "\n\nNarration uses a synthetic voice. Page captures are unaltered apart from the yellow highlight.\n#shorts")
+                + "\n\nVoice by Diya · Synthetic narration. Page captures are unaltered apart from the yellow highlight.\n#shorts")
 
 
 def problems(sid, story=None):

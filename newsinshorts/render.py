@@ -65,35 +65,38 @@ def shades():
     return cv2.merge([v] * 3), grain
 
 
+def still_background(img):
+    blurred = cv2.GaussianBlur(cover(img), (0, 0), W * .0025)
+    return cv2.convertScaleAbs(blurred, alpha=.43)
+
+
 class ImageShot:
-    """Full-bleed official picture. Move = [centre x, centre y, zoom] from and to, as fractions."""
+    """Keep the complete photograph visible against its own full-frame copy."""
     def __init__(s, root, d):
         img = cv2.imread(str(root / d["file"]))
         if img is None:
             raise FileNotFoundError(root / d["file"])
-        s.a, s.b = d.get("from", [.5, .5, 1.0]), d.get("to", [.5, .5, 1.12])
-        s.fit = max(W / img.shape[1], H / img.shape[0])
-        k = s.fit * (s.a[2] + s.b[2]) / 2
-        s.img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LANCZOS4)
-        s.k = k
+        s.bg = still_background(img)
+        scale = min((W - 48) / img.shape[1], 866 / img.shape[0])
+        s.img = cv2.resize(img, None, fx=scale, fy=scale,
+                           interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
+        s.reverse = d.get("from", [0, 0, 1])[2] > d.get("to", [0, 0, 1.08])[2]
 
     def frame(s, t, dur):
-        p = t / dur
-        p = .75 * p + .25 * ease(p)
-        z = s.a[2] * (s.b[2] / s.a[2]) ** p
-        h, w = s.img.shape[:2]
-        m = s.fit * z / s.k
-        hw, hh = W / 2 / m, H / 2 / m
-        cx = np.clip((s.a[0] + (s.b[0] - s.a[0]) * p) * w, hw, max(hw, w - hw))
-        cy = np.clip((s.a[1] + (s.b[1] - s.a[1]) * p) * h, hh, max(hh, h - hh))
-        M = np.float32([[m, 0, W / 2 - cx * m], [0, m, H / 2 - cy * m]])
-        f = cv2.warpAffine(s.img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        return cv2.multiply(f, shades()[0], scale=1 / 255)
+        p = ease(t / dur)
+        k = (1 + .08 * (1 - p if s.reverse else p)) / 1.08
+        photo = cv2.resize(s.img, None, fx=k, fy=k)
+        h, w = photo.shape[:2]
+        f = s.bg.copy()
+        x, y = (W - w) // 2, 736 - h // 2
+        f[y:y+h, x:x+w] = photo
+        return f
 
 
 def backdrop(root, d, page):
-    if d.get("bg"):
-        bg = cover(cv2.imread(str(root / d["bg"])))
+    img = cv2.imread(str(root / d["bg"])) if d.get("bg") else None
+    if img is not None or page is not None:
+        return still_background(page if img is None else img)
     else:                                         # no licensed picture: a lit wall in the topic's colour
         y, x = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
         glow = np.exp(-(((x / W - (.3 if d.get("tilt", 1) > 0 else .7)) / .62) ** 2 + ((y / H - .36) / .34) ** 2))[..., None]
@@ -116,9 +119,10 @@ class PageShot:
         pad = d.get("margin", 0)       # blank paper around a paragraph-only capture
         if pad:
             page = cv2.copyMakeBorder(page, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=[int(c) for c in page[2, 2]])
-        s.card_w = d.get("width", 1010)
-        s.push = d.get("push", .075)
-        s.card_w = min(s.card_w, d.get("max_h", 900) * page.shape[1] / page.shape[0])      # never reach the date or the captions
+        s.push = min(.08, max(0, d.get("push", .08)))
+        # Fit the largest frame first, then animate up to it.
+        s.card_w = min(W - 40, d.get("width", 1040) * 1.06,
+                       min(880, d.get("max_h", 880)) * page.shape[1] / page.shape[0])
         k = s.card_w * max(1.15, 1 + s.push) / page.shape[1]
         s.page = cv2.resize(page, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
         s.rects = [[int((x - x0 + pad) * k) - 8, int((y - y0 + pad) * k) - 9, int(w * k) + 16, int(h * k) + 18]
@@ -129,7 +133,6 @@ class PageShot:
         cv2.rectangle(mask, (s.PAD, s.PAD + 18), (s.PAD + pw, s.PAD + ph + 18), 255, -1)
         s.shadow = cv2.GaussianBlur(mask, (0, 0), 26)
         s.bg = backdrop(root, d, page)
-        s.side = d.get("tilt", 1)
 
     def frame(s, t, dur, background=None):
         page = s.page
@@ -147,27 +150,11 @@ class PageShot:
                 done -= w
                 if done <= 0:
                     break
-            fx = float(np.mean([r[0] + r[2] / 2 for r in s.rects]))
-            fy = float(np.mean([r[1] + r[3] / 2 for r in s.rects]))
-        else:
-            fx, fy = page.shape[1] / 2, page.shape[0] / 2
         ph, pw = page.shape[:2]
-        p = t / dur
-        z0 = s.card_w / pw
-        q = ease(p * 1.5 - .15) if s.push > .2 else p
-        z = z0 * (1 + s.push * q)
-        turn = (1 - out_expo(min(1, t / 1.1))) * .16 + .010 * (1 - p)     # settles from a tilt
-        lift = (1 - out_expo(min(1, t / .9))) * 150
-        c = q * min(1, s.push / .4)                                       # drift the marked words to centre
-        sx = W / 2 + (fx - pw / 2) * z0 * (1 - c)
-        sy = s.cy + (fy - ph / 2) * z0 * (1 - c) + lift
-        pts = np.float32([[0, 0], [pw, 0], [pw, ph], [0, ph]])
-        dst = []
-        for x, y in pts:
-            X, Y = (x - fx) * z, (y - fy) * z
-            k = 1 / (1 + s.side * turn * X / W + turn * .5 * Y / W)
-            dst.append([sx + X * k, sy + Y * k])
-        M = cv2.getPerspectiveTransform(pts, np.float32(dst))
+        zoom = (1 + s.push * ease(t / dur)) / (1 + s.push)
+        w, h = s.card_w * zoom, s.card_w * zoom * ph / pw
+        cy = np.clip(s.cy, 296 + h / 2, 1180 - h / 2)
+        M = np.float64([[w / pw, 0, (W - w) / 2], [0, h / ph, cy - h / 2], [0, 0, 1]])
         off = np.float32([[1, 0, -s.PAD], [0, 1, -s.PAD], [0, 0, 1]])
         f = s.bg.copy() if background is None else cv2.convertScaleAbs(background, alpha=.58)
         sh = cv2.warpPerspective(s.shadow, M @ off, (W, H), flags=cv2.INTER_LINEAR)
@@ -402,6 +389,7 @@ def end_layer(story):
         dr.rectangle((64, 260, 76, 320), fill=RED)
         dr.text((96, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
         dr.text((64, 380), title, font=font("cap", 98, lang), fill=PAPER)
+        dr.text((64, 1520), "Voice by Diya", font=font("text", 37), fill=PAPER)
         cited = list(dict.fromkeys(b["evidence"]["source"] for b in story["beats"]))
         order = cited + [i for i in range(len(story["sources"])) if i not in cited]
         for j, idx in enumerate(order[:4]):
@@ -507,10 +495,7 @@ class Film:
         # Keep original photos and montages visible on their own beats.
         raw = s.clip.read(t) if s.clip and (not i or isinstance(shot, PageShot)) else None
         if raw is not None:
-            h, w = raw.shape[:2]
-            crop = min(w, round(h * W / H))
-            left = (w - crop) // 2
-            moving = cv2.resize(raw[:, left:left+crop], (W, H))
+            moving = cover(raw)
             if not i:
                 return headline_cover(s.story, moving, s.title)
             return shot.frame(elapsed, dur, background=moving)
