@@ -1,0 +1,41 @@
+name: Voice trial
+on: {push: {branches: [voice-trial]}}
+permissions: {contents: write}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    continue-on-error: true
+    strategy: {fail-fast: false, matrix: {who: [current, microsoft, chatterbox, parler]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: sudo apt-get install -yq ffmpeg espeak-ng > /dev/null
+      - name: Install
+        run: |
+          case "${{ matrix.who }}" in
+            current) pip install -q -r requirements.txt ;;
+            microsoft) pip install -q edge-tts soundfile numpy ;;
+            chatterbox) pip install -q chatterbox-tts soundfile ;;
+            parler) pip install -q git+https://github.com/huggingface/parler-tts.git soundfile ;;
+          esac
+      - uses: actions/cache@v4
+        if: matrix.who == 'current'
+        with: {path: "${{ github.workspace }}/../kokoro", key: kokoro-v1}
+      - run: python trial/samples.py ${{ matrix.who }}
+        env: {KOKORO_DIR: "${{ github.workspace }}/../kokoro", PYTHONPATH: "."}
+      - uses: actions/upload-artifact@v4
+        with: {name: "v-${{ matrix.who }}", path: out}
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: got, merge-multiple: true}
+      - run: |
+          ls -la got || true
+          mkdir s && cp got/*.mp3 s/ 2>/dev/null || true
+          cd s && git init -q -b voice-samples && git add -A && git -c user.name=bot -c user.email=bot@example.com commit -qm samples
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-samples
