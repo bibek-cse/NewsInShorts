@@ -216,6 +216,8 @@ nis-film .card.annotated .page img{display:none}
 nis-film .page canvas{display:block;width:100%}
 nis-film .page{box-shadow:none;isolation:isolate}
 nis-film .back{opacity:.66}
+nis-film .back.source-page{inset:0;background-size:100% auto;background-repeat:no-repeat;background-color:#0c0d10;filter:none;opacity:1}
+nis-film .back.source-page::after{content:"";position:absolute;inset:0;background:rgb(11 57 140 / 50%)}
 nis-film.has-footage .back{opacity:0}
 nis-film video.archive{opacity:.72}
 nis-film .still-source{position:absolute;left:5%;top:54.5%;font:500 3cqw UI,sans-serif;background:#07090bbb;color:white;padding:2px 5px;max-width:78%}
@@ -405,8 +407,19 @@ class Film extends HTMLElement{
   this.innerHTML='<div class="back"></div>'+(this.clip?'<video class="archive" hidden muted playsinline preload="none"></video>':'')+'<div class="tag"></div><div class="stage"></div><small class="still-source"></small><small class="archive-source"></small>';this.img=img;this.at=null;this.draw()}
  draw(){if(!this.scenes)return;const n=this.scenes.findIndex(x=>this.t<x.z),i=n<0?this.scenes.length-1:n,x=this.scenes[i],w=this.s.live,st=this.querySelector('.stage'),p=Math.max(0,Math.min(1,(this.t-x.a)/x.d));
   if(i!=this.at){this.at=i;this.classList.toggle('opening',x.k=='hook');this.archive();const W=x.k=='hook'?w.title.split(/\s+/):[],back=this.querySelector('.back');const still=x.k=='photo'?x.photo:(w.background?this.s.at+encodeURIComponent(w.background):this.s.cover);
-   this.querySelector('.still-source').textContent=x.k=='page'&&still?(w.background_credit||(this.s.archive?(w.publisher=='NASA'?'NASA, STScI, Caltech/IPAC':'ISRO'):'')):'';
-   back.style.backgroundImage=this.seen&&still?'url('+JSON.stringify(still)+')':'none';
+   const credit=this.querySelector('.still-source');
+   const setBack=(url,source)=>{
+    back.classList.toggle('source-page',source);
+    back.style.backgroundImage=url?'url('+JSON.stringify(url)+')':'none';
+    credit.textContent=!source&&x.k=='page'&&url?(w.background_credit||(this.s.archive?(w.publisher=='NASA'?'NASA, STScI, Caltech/IPAC':'ISRO'):'')):'';
+   };
+   const page=this.seen&&(this.img||x.cut);
+   setBack(page||'',!!page);
+   if(this.seen&&still){
+    const photo=new Image();
+    photo.onload=()=>{if(this.at===i&&this.s.live===w)setBack(still,false)};
+    photo.src=still;
+   }
    const src=this.s.sources[x.source||0],num=v=>String(v).padStart(2,'0');
    const info=this.closest('.s')?.querySelector('.who');
    if(info&&this.s.archive)info.textContent=src.publisher;

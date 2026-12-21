@@ -15,3 +15,7 @@ The capture step records the original screenshot and the pixel rectangles of the
 Missing quote coordinates leave a reduced headline capture unmarked. Web playback uses scene timing, while new MP4s use the narration interval. The original 14 flattened videos have matching player cues in archiveWindows, lineBands and archiveNotes. Remove or re-time these cues if replacing those files under the same IDs.
 
 Before publishing, compare dates, numbers, qualifications and names against the source. Check the smallest screen in each language. A hand-drawn note is an editorial aid, never a signature or a mark attributed to the publisher.
+
+## Source page fallback
+
+When matched footage ends or is unavailable, the player and renderer use the related photograph. When that image is missing or fails to load, the original page screenshot sits behind the cropped quote. A 50% blue overlay (#0B398C) applies only to this background. Keep the page at its original aspect ratio with no blur. The foreground quote, handwritten notes, marker and captions retain their colors.

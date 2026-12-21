@@ -141,9 +141,12 @@ class Camera:
         if not r or not r["lines"]:
             return None
         l0, l1 = r["lines"][0][1], r["lines"][-1][1] + r["lines"][-1][3]
-        top, bottom = max(r["top"], l0 - 64) - 14, min(r["bottom"], l1 + 64) + 14
-        if bottom - top < 190:                     # very short paragraph: show what surrounds it
-            top, bottom = top - (190 - bottom + top) / 2, bottom + (190 - bottom + top) / 2
+        # Preserve the surrounding page for the backdrop. The foreground uses only
+        # the matched lines, with coordinates relative to this original capture.
+        height = max(round(VW * 16 / 9), l1 - l0 + 32)
+        limit = s.page.evaluate("document.documentElement.scrollHeight")
+        top = max(0, min((l0 + l1 - height) / 2, limit - height))
+        bottom = top + height
         f, top = s._shoot(name, top, bottom, "quote", q)
         final = s.page.evaluate(FIND, norm(q).strip('"'))
         if not final or final["lines"] != r["lines"]:

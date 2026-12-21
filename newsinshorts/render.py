@@ -93,10 +93,24 @@ class ImageShot:
         return f
 
 
+def source_backdrop(page):
+    """Keep the source at full width. Mix the original pixels with 50% #0b398c."""
+    height = max(1, round(page.shape[0] * W / page.shape[1]))
+    visible = page[:int(np.ceil(H * page.shape[1] / W)) + 1]
+    view = cv2.resize(visible, (W, min(height, round(visible.shape[0]*W/page.shape[1]))),
+                      interpolation=cv2.INTER_AREA if page.shape[1] > W else cv2.INTER_LINEAR)
+    canvas = np.full((H,W,3), INK[::-1], dtype=np.uint8)
+    y = max(0,(H-len(view))//2)
+    canvas[y:y+len(view)] = view[:H]
+    return cv2.addWeighted(canvas, .5, np.full_like(canvas, (140,57,11)), .5, 0)
+
+
 def backdrop(root, d, page):
     img = cv2.imread(str(root / d["bg"])) if d.get("bg") else None
-    if img is not None or page is not None:
-        return cv2.convertScaleAbs(cover(img), alpha=.67) if img is not None else still_background(page)
+    if img is not None:
+        return cv2.convertScaleAbs(cover(img), alpha=.67)
+    if page is not None:
+        return source_backdrop(page)
     else:                                         # no licensed picture: a lit wall in the topic's colour
         y, x = np.mgrid[0:H:8, 0:W:8].astype(np.float32)
         glow = np.exp(-(((x / W - (.3 if d.get("tilt", 1) > 0 else .7)) / .62) ** 2 + ((y / H - .36) / .34) ** 2))[..., None]
@@ -182,6 +196,7 @@ class PageShot:
         page = cv2.imread(str(root / d["file"]))
         if page is None:
             raise FileNotFoundError(root / d["file"])
+        original = page
         x0, y0, x1, y1 = d.get("crop") or (0, 0, page.shape[1], page.shape[0])
         page = page[y0:y1, x0:x1]
         page, boxes = quote_cutout(page, d.get("highlights", []), x0, y0)
@@ -202,7 +217,9 @@ class PageShot:
         mask = np.zeros((ph + 2 * s.PAD, pw + 2 * s.PAD), np.uint8)
         cv2.rectangle(mask, (s.PAD, s.PAD + 18), (s.PAD + pw, s.PAD + ph + 18), 255, -1)
         s.shadow = cv2.GaussianBlur(mask, (0, 0), 26)
-        s.bg = backdrop(root, d, None)
+        photo = cv2.imread(str(root / d["bg"])) if d.get("bg") else None
+        s.bg_credit = d.get("bg_credit") if photo is not None else None
+        s.bg = cv2.convertScaleAbs(cover(photo), alpha=.67) if photo is not None else source_backdrop(original)
 
     def frame(s, t, dur, background=None):
         page = s.page
@@ -282,7 +299,8 @@ class Montage:
 class Wall:
     """Headlines from different channels landing one after another, each under its own name."""
     def __init__(s, root, d):
-        s.bg = backdrop(root, d, None)
+        first = cv2.imread(str(root / d["cards"][0]["file"])) if d["cards"] else None
+        s.bg = backdrop(root, d, first)
         s.cards, y = [], d.get("y", 400)
         for k, c in enumerate(d["cards"][:3]):
             im = cv2.imread(str(root / c["file"]))
@@ -633,8 +651,8 @@ class Film:
                     blend(f, layer, 0, CAP_Y - layer.shape[0] // 2)
                     break
         credit = s.shots[i].credit(t - b["_start"], b["_dur"] + XF / FPS) if b["shot"]["type"] == "montage" else b["shot"].get("credit")
-        if isinstance(s.shots[i], PageShot) and b["shot"].get("bg_credit"):
-            credit = b["shot"]["bg_credit"]
+        if isinstance(s.shots[i], PageShot) and s.shots[i].bg_credit:
+            credit = s.shots[i].bg_credit
         if s.clip and (not i or isinstance(s.shots[i], PageShot)) and s.clip.frame is not None and t * s.clip.fps < s.clip.length:
             credit = s.clip_label
         if credit:

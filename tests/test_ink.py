@@ -49,3 +49,23 @@ def test_compact_paper_stays_small(tmp_path):
         frame=shot.frame(t,1)[452:1148]
         rows,cols=np.where(frame[:,:,2]>200)
         assert np.ptp(cols)<=820 and np.ptp(rows)<=460
+
+
+def test_source_page_tint_only_behind_quote(tmp_path):
+    page = np.full((1920,1080,3),255,np.uint8)
+    page[80,10] = (20,31,67)
+    cv2.imwrite(str(tmp_path / "page.png"),page)
+    data = dict(file="page.png",crop=[0,500,1080,1300],highlights=[[170,760,480,42]])
+    shot = PageShot(tmp_path,data)
+    # This single pixel is outside the crop. A blur would blend it with its neighbours.
+    assert tuple(shot.bg[80,10]) == (80,44,39)
+    assert tuple(shot.bg[80,11]) == (198,156,133)
+    assert (shot.page == 255).all()
+    video = np.full_like(page,100)
+    assert tuple(shot.frame(.5,1,video)[80,10]) == (74,74,74)
+    cv2.imwrite(str(tmp_path / "photo.png"),video)
+    photo = PageShot(tmp_path,dict(data,bg="photo.png",bg_credit="Example"))
+    assert tuple(photo.bg[80,10]) == (67,67,67)
+    assert photo.bg_credit == "Example"
+    broken = PageShot(tmp_path,dict(data,bg="missing.png",bg_credit="Example"))
+    assert broken.bg_credit is None and np.array_equal(broken.bg,shot.bg)
