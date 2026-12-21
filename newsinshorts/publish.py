@@ -259,3 +259,63 @@ def run(site, limit=3, log=print, groups=None):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(out)
     return made
+
+
+EXAMPLES = {"navic-is-back": "navic", "300-million-stars": "roman"}      # hand-built shorts kept in examples/
+
+
+def remake(site, only=None, log=print):
+    """Make published shorts again with the current voice, pacing and music. Each keeps its id, place and date;
+    one that no longer passes every check keeps its old video."""
+    from . import render
+    site = Path(site)
+    feed, notes, done = load(site), [], 0
+    work = Path(os.environ.get("NIS_REMAKE", "remake")); work.mkdir(exist_ok=True)
+    firsts = [s for s in feed["shorts"] if s["lang"] == "en" and (not only or s["id"] in only)]
+    for s in firsts:
+        old = s["id"]
+        try:
+            if old in EXAMPLES:
+                vs = []
+                for f in sorted((ROOT / "examples" / EXAMPLES[old]).glob("story*.json")):
+                    st = json.loads(f.read_text(encoding="utf-8"))
+                    out = work / f"{f.stem}-{old}.mp4"
+                    render.render(f, out)
+                    vs.append((st, out, out.with_suffix(".jpg")))
+            else:
+                kind = dict(Tech="tech", Explore="explore", News="news", Shop="shop")[s["group"]]
+                extra = dict(place=s["place"], photos=s.get("photos", [])) if kind == "explore" else dict(place=s["place"]) if kind == "shop" else {}
+                sid = pipeline.create([x["url"] for x in s["sources"]], s["hook"], s["domain"], voice_id="en-IN-NeerjaNeural", kind=kind, **extra)
+                pipeline.run(sid)
+                row = db.shorts(sid)[0]
+                bad = pipeline.problems(sid) if row["status"] == "review" and kind != "shop" else None
+                if row["status"] != "review" or bad:
+                    raise ValueError(row["error"] or "; ".join(p["message"] for p in bad))
+                vs = versions(sid, notes)
+            for st, video, poster in vs:
+                new = old if st["lang"] == "en" else f"{old}-{st['lang']}"
+                st = dict(st, id=new, pair=old)
+                before = next((x for x in feed["shorts"] if x["id"] == new), None)
+                tmp = dict(shorts=[], seen=[])
+                add(site, st, video, poster, tmp, when=(before or s)["added"])
+                item = tmp["shorts"][0]
+                if before and before.get("youtube") not in (None, "queued"):
+                    item["youtube"] = before["youtube"]
+                if before:
+                    feed["shorts"][feed["shorts"].index(before)] = item
+                else:
+                    feed["shorts"].insert(feed["shorts"].index(next(x for x in feed["shorts"] if x["id"] == old)) + 1, item)
+                log(f"Made again: {new}")
+            done += 1
+            save(site, feed)
+            put_online(site, log)
+        except Exception as e:
+            notes.append(f"Kept the old video for {old} ({type(e).__name__}: {e})"[:300])
+            log(notes[-1])
+    save(site, feed)
+    out = f"## {done} of {len(firsts)} stories made again\n\n" + "\n".join("- " + x for x in notes) + "\n"
+    log(out)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(out)
+    return done
