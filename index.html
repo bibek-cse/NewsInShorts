@@ -216,8 +216,7 @@ nis-film .card.annotated .page img{display:none}
 nis-film .page canvas{display:block;width:100%}
 nis-film .page{box-shadow:none;isolation:isolate}
 nis-film .back{opacity:.66}
-nis-film .back.source-page{inset:0;background-size:100% auto;background-repeat:no-repeat;background-color:#0c0d10;filter:none;opacity:1}
-nis-film .back.source-page::after{content:"";position:absolute;inset:0;background:rgb(11 57 140 / 50%)}
+nis-film .back.source-page{inset:-2%;background-size:100% auto;background-repeat:no-repeat;background-color:#0c0d10;filter:blur(.5cqw) brightness(.25);opacity:1}      /* the source page, blurred and 75% darker, as in the videos */
 nis-film.has-footage .back{opacity:0}
 nis-film video.archive{opacity:.72}
 nis-film .still-source{position:absolute;left:5%;top:54.5%;font:500 3cqw UI,sans-serif;background:#07090bbb;color:white;padding:2px 5px;max-width:78%}
