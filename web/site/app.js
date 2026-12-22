@@ -44,7 +44,7 @@ const filters = {
 const langs = {en:'English',hi:'हिन्दी',bn:'বাংলা'};
 const publishers = {'OpenAI':['openai.com'],'Anthropic':['anthropic.com'],'Google DeepMind':['deepmind.google','blog.google'],
   'Google Research':['research.google'],'Hugging Face':['huggingface.co'],'MIT News':['news.mit.edu'],'arXiv':['arxiv.org'],
-  'UN News':['news.un.org'],'WHO':['who.int'],'BBC News':['bbc.co.uk','bbc.com','bbci.co.uk'],'Al Jazeera':['aljazeera.com'],
+  'WHO':['who.int'],'BBC News':['bbc.co.uk','bbc.com','bbci.co.uk'],'Al Jazeera':['aljazeera.com'],
   'DW':['dw.com'],'NPR':['npr.org'],'The Guardian':['theguardian.com'],'France 24':['france24.com'],'GitHub':['github.com']};
 const sections = {World:'World affairs', AI:'AI news', Trending:'Trending on GitHub'};
 function trusted(ref) {

@@ -4,7 +4,7 @@
 
 Swipe through short explainers in three sections. Each reel links to its original sources.
 
-- **World affairs**: the UN, the WHO and major news agencies (BBC, Al Jazeera, DW, NPR, The Guardian, France 24). A story from news outlets needs at least two different outlets that report the same event.
+- **World affairs**: the WHO and major news agencies (BBC, Al Jazeera, DW, NPR, The Guardian, France 24). A story from news outlets needs at least two different outlets that report the same event.
 - **AI & technology**: labs, research blogs and new arXiv papers. Filter by OpenAI, Anthropic, models, papers, medicine, science, technology or research.
 - **Trending on GitHub**: new AI agents, models and developer tools from the last 14 days, picked by stars. Each reel is based on the project's README.
 
