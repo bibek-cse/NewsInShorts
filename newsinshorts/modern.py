@@ -120,7 +120,7 @@ class Modern(Reel):
             out.append("photo")
         if i in self.pages:
             out.append("page")
-        if i in self.fulls:
+        if i in self.fulls and self.domain != "Trending":       # a repository page starts with a long file list
             out.append("scroll")
         out.append("field")
         return out
