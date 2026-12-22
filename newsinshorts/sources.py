@@ -1,4 +1,5 @@
 """Source registry, safe fetching, discovery and story clustering."""
+import os
 import calendar, html, re, time
 from functools import lru_cache
 from urllib.parse import urljoin, urlsplit
@@ -28,7 +29,7 @@ def agency(url):
 
 
 # GitHub: new repositories that look like tools, models or agents. Licences, lists and jokes are not stories.
-NOT_A_TOOL = re.compile(r"\b(?:licen[cs]e|awesome[- ]list|uncensored|nsfw|jailbreak\w*|crack\w*|pirac\w*|cheat\w*|airdrop|crypto ?wallet|meme ?coin|homework|tutorial list)\b", re.I)
+NOT_A_TOOL = re.compile(r"\b(?:licen[cs]e|awesome\w*|curated (?:list|collection|factory)|trading bots?|casino|betting|uncensored|nsfw|jailbreak\w*|crack\w*|pirac\w*|cheat\w*|airdrop|crypto ?wallet|meme ?coin|homework|tutorial list)\b", re.I)
 
 
 def github_url(s):
@@ -61,7 +62,11 @@ def fetch(url, limit=8_000_000):
         for _ in range(5):
             if not source_for(url):
                 raise ValueError(f"Not an official source in sources.yaml: {url}")
-            with c.stream("GET", url) as r:
+            # The search API allows 10 anonymous calls a minute per address, which shared runners use up.
+            # The workflow token goes only to api.github.com, checked again after every redirect.
+            token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+            auth = {"Authorization": "Bearer " + token} if token and urlsplit(url).hostname == "api.github.com" else {}
+            with c.stream("GET", url, headers=auth) as r:
                 if r.is_redirect:
                     url = urljoin(url, r.headers["location"])
                     continue

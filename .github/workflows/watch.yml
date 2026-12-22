@@ -22,6 +22,7 @@ jobs:
         run: git clone -q --depth 1 --branch wire "https://github.com/${{ github.repository }}" wire && rm -rf wire/.git || mkdir -p wire
       - name: Scan
         run: python -m newsinshorts watch --site wire
+        env: {GITHUB_TOKEN: "${{ github.token }}"}     # only for the GitHub search API
       - name: Put the new posts online
         run: bash .github/put_online.sh wire wire
         env: {GH_TOKEN: "${{ github.token }}"}
