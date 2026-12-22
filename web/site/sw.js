@@ -1,4 +1,4 @@
-const CACHE = 'newsinshorts-ai-1';
+const CACHE = 'newsinshorts-ai-2';
 const ASSETS = ['./','index.html','style.css','app.js','logo.svg','manifest.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(

@@ -4,7 +4,10 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const stream = $('#stream'), dialog = $('dialog');
 const repo = 'https://raw.githubusercontent.com/bibek-cse/NewsInShorts/';
 const wireBase = repo + 'wire/';
-let media = 'media/';
+// The production Pages site serves main. Videos and the feed are published separately.
+const edition = repo + 'gh-pages/';
+const hosted = location.hostname==='bibek-cse.github.io' && location.pathname.startsWith('/NewsInShorts/');
+let media = (hosted ? edition : '')+'media/';
 const paths = {
   home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
@@ -291,6 +294,27 @@ function source() {
   });
   sheet('Original source',html);
 }
+// Download cross-origin videos as a local blob so mobile browsers keep the file name.
+$('#download').addEventListener('click',async e=>{
+  const link=e.currentTarget;
+  if (link.origin===location.origin) return;
+  e.preventDefault();
+  if (link.hasAttribute('aria-busy')) return;
+  const url=link.href, name=current().id+'.mp4';
+  link.setAttribute('aria-busy','true');
+  notice('Preparing MP4…');
+  try {
+    const response=await fetch(url);
+    if (!response.ok) throw Error('Download unavailable');
+    const file=URL.createObjectURL(await response.blob());
+    const save=document.createElement('a');
+    save.href=file;save.download=name;
+    document.body.appendChild(save);save.click();save.remove();
+    setTimeout(()=>URL.revokeObjectURL(file),60000);
+    notice('MP4 ready');
+  } catch {notice('Download unavailable. Please try again.')}
+  finally {link.removeAttribute('aria-busy')}
+});
 async function share() {
   const url=location.href;
   try {
@@ -365,8 +389,11 @@ async function start() {
   const briefs=getJSON(wireBase+'wire.json').then(f=>normalize(f.items,true)).catch(()=>[]);
   try {
     let f;
-    try {f=await getJSON('feed.json')}
-    catch {media=repo+'gh-pages/media/';f=await getJSON(repo+'gh-pages/feed.json')}
+    if (hosted) f=await getJSON(edition+'feed.json');
+    else {
+      try {f=await getJSON('feed.json')}
+      catch {media=edition+'media/';f=await getJSON(edition+'feed.json')}
+    }
     library=normalize(f.shorts,false);
   } catch {library=[]}
   const wait=!library.length || desired.startsWith('w-');

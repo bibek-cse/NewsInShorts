@@ -2,13 +2,13 @@
 
 ## Public app
 
-GitHub Pages serves the root of the gh-pages branch. The main branch holds the code. Edit the player under web/site and copy the same files to the repository root. The design workflow updates the deployed shell. It keeps the existing video feed and media.
+The live GitHub Pages app serves the root of main. The gh-pages branch contains videos, posters and the production feed. Edit the player under web/site and copy the same files to the repository root. The design workflow updates the deployed shell. It keeps the existing video feed and media.
 
 The scanner checks OpenAI, Anthropic, Google DeepMind, Google Research, Hugging Face, MIT News and five arXiv feeds. Approved hosts and source types live in config/sources.yaml. An article also needs an AI subject. The viewer verifies the publisher and domain before displaying an item. Keep its publisher list synchronized with the registry.
 
 | Job | Schedule | Output |
 | --- | --- | --- |
-| Scan for new posts | At minutes 13 and 43 of each hour | Page captures and quick reads on the wire branch |
+| Scan for new posts | At minutes 13 and 43 of each hour and when scanner sources change | Page captures and quick reads on the wire branch |
 | New shorts | Hourly check with 3–7 production windows per day, 07:00–22:00 IST | Checked MP4 editions, posters and feed.json on gh-pages |
 | Update the app design | Changes to web/site on main | Updated player files |
 | Tests | Push or pull request | Fast regression suite |

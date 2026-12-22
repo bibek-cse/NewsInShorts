@@ -1,5 +1,5 @@
-@font-face{font-family:Inter;src:url('fonts/InterDisplay-Medium.otf');font-weight:400 500;font-display:swap}
-@font-face{font-family:Inter;src:url('fonts/InterDisplay-SemiBold.otf');font-weight:600 900;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/fonts/InterDisplay-Medium.otf'),url('fonts/InterDisplay-Medium.otf');font-weight:400 500;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/fonts/InterDisplay-SemiBold.otf'),url('fonts/InterDisplay-SemiBold.otf');font-weight:600 900;font-display:swap}
 :root{color-scheme:dark;--red:#ff514f;--dim:#a6a6af;--border:#27282d;--surface:#202126;--height:calc(100dvh - 36px);--width:min(calc(var(--height)*.5625),calc(100vw - 690px));--side:clamp(220px,19vw,290px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

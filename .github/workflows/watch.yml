@@ -1,6 +1,9 @@
 name: Scan for new posts
 # Looks at every approved site, and puts all new posts online together. The app turns them into shorts on the phone.
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/watch.yml', 'config/sources.yaml', 'newsinshorts/ai.py', 'newsinshorts/watch.py', 'newsinshorts/sources.py']
   schedule: [{cron: "13,43 * * * *"}]      # every 30 minutes; GitHub may start it late
   workflow_dispatch:
 permissions: {contents: write, actions: write}
