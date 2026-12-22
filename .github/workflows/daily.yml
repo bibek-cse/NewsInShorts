@@ -78,11 +78,11 @@ jobs:
       - name: Make published shorts again
         if: ${{ inputs.remake }}
         run: python -m newsinshorts remake --site public --only "$ONLY"
-        env: {ONLY: "${{ inputs.remake != 'all' && inputs.remake || '' }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}"}
+        env: {ONLY: "${{ inputs.remake != 'all' && inputs.remake || '' }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
       - name: Make the shorts
         if: ${{ !inputs.approve_run && !inputs.remake }}
         run: python -m newsinshorts publish --site public --limit "${LIMIT:-1}" --groups "$GROUPS_ONLY"
-        env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}"}
+        env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
       - name: Publish approved shorts
         if: ${{ inputs.approve_run }}
         run: gh run download "$RUN" --name held-for-review --dir held && python -m newsinshorts approve --site public --held held

@@ -379,3 +379,21 @@ def test_lines_that_repeat_the_headline_are_dropped():
     assert not watch.says_more("Successful Development of Crew Module Up-righting System (CMUS) for Gaganyaan G1 mission", t)
     assert not watch.says_more("/ Successful Development of CMUS for Gaganyaan G1 mission", t)
     assert watch.says_more("Ensuring up-right position of Crew Module after splashdown in sea is one of the important crew safety requirements.", t)
+
+
+def test_stock_footage_terms_never_come_from_names(monkeypatch, tmp_path):
+    from newsinshorts import broll
+    s = dict(domain="World", topics=["world", "health"], hook="WHO warns Sudan cholera cases rising", beats=[dict(text="Floods in Khartoum spread disease.")])
+    got = broll.terms(s)
+    assert got[0] == "hospital corridor" and "flood water" in got
+    assert all(t in str(broll.TERMS) for t in got) and not any("sudan" in t or "khartoum" in t for t in got)
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    broll.prepare(s, tmp_path)
+    assert "broll" not in s
+
+
+def test_sound_effects_track_length():
+    from newsinshorts.cinema import track, SR
+    fx = track([(0.05, "impact"), (2.4, "whoosh"), (3.1, "pop")], 4.0)
+    assert len(fx) == int(4 * SR) + 1 and abs(fx).max() > 0

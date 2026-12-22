@@ -786,7 +786,13 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     work = out.with_suffix("")
     v, m, tmp = f"{work}.voice.wav", f"{work}.music.wav", f"{work}.part.mp4"
     V.save(v, film.audio)
-    sf.write(m, sound.score(film.total, film.cuts, seed=film.seed, mood=film.kind), sound.SR)
+    music = sound.score(film.total, film.cuts, seed=film.seed, mood=film.kind)
+    if getattr(film, "cues", None):                 # whooshes on cuts and pops on captions (cinematic-skill)
+        from .cinema import track
+        fx = track(film.cues, film.total, film.seed)
+        fx = np.pad(fx, (0, max(0, len(music) - len(fx))))[:len(music)]
+        music = music + (fx[:, None] if music.ndim == 2 else fx) / .28      # the music bus is turned down to .28 in the mix
+    sf.write(m, music, sound.SR)
     mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=18:release=150:makeup=2,"
            "equalizer=f=3200:t=q:w=1.2:g=0.8,aformat=channel_layouts=stereo,asplit[v][k];"
            "[2:a]volume=0.28,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"

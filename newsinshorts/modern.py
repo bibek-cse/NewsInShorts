@@ -65,6 +65,27 @@ def caption(tokens, lang, active):
     return R.text_layer(paint, W, len(rows) * step + 30, shadow=True)
 
 
+def _vignette():
+    y, x = np.mgrid[0:TOP, 0:W].astype(np.float32)
+    d = ((x - W / 2) / (W * .75)) ** 2 + ((y - TOP * .45) / (TOP * .8)) ** 2
+    v = np.clip(1.08 - .42 * d, .55, 1.0) * 255
+    return cv2.merge([v.astype(np.uint8)] * 3)
+
+
+VIGNETTE = _vignette()
+
+
+@lru_cache(8)
+def stock_label(credit):
+    text = "STOCK FOOTAGE" + (f" · {credit}" if credit else "")
+    f = R.font("label", 26, "en")
+    w = round(f.getlength(text)) + 36
+    def paint(d):
+        d.rounded_rectangle((0, 0, w, 44), 10, fill=(0, 0, 0, 170))
+        d.text((18, 22), text, font=f, anchor="lm", fill=(235, 235, 235))
+    return R.text_layer(paint, w + 2, 46, shadow=False)
+
+
 def zoom(img, s, cx=.5, cy=.5):
     """Scale about a point without changing the size (a punch-in)."""
     h, w = img.shape[:2]
@@ -90,6 +111,10 @@ class Modern(Reel):
     def __init__(self, story, root):
         self.domain = story.get("domain", "AI")
         self.photos, self.fulls = {}, {}
+        from .footage import Clip
+        self.stock = [Clip(Path(root) / c["file"]) for c in story.get("broll") or []
+                      if re.fullmatch(r"broll\d\.mp4", c.get("file", "")) and (Path(root) / c["file"]).is_file()]
+        self.stock_credit = [c["credit"].removeprefix("Stock footage: ") for c in story.get("broll") or []]
         super().__init__(story, root)
         self.kind = {"AI": "ai", "World": "news", "Trending": "tech"}.get(self.domain, "ai")
         root = Path(root)
@@ -112,6 +137,18 @@ class Modern(Reel):
             if b.get("question"):
                 continue
         self.cover = self.frame(int(.6 * FPS))
+        self.cues = [(self.beats[0]["_start"] + .05, "impact")]
+        for i, b in enumerate(self.beats):
+            start, dur = b["_start"], b["_dur"]
+            if i:
+                self.cues.append((start, "whoosh"))
+            k = 1
+            while k * CUT < dur - .8:
+                self.cues.append((start + k * CUT, "whoosh"))
+                k += 1
+            for g in self.clips[i][1:]:
+                if any(re.search(r"\d", w[0]) for w in g):          # a soft pop only when a number lands
+                    self.cues.append((g[0][1], "pop"))
 
     def views(self, i):
         """What the top can show during beat i, in order."""
@@ -122,6 +159,8 @@ class Modern(Reel):
             out.append("page")
         if i in self.fulls and self.domain != "Trending":       # a repository page starts with a long file list
             out.append("scroll")
+        if self.stock and i:
+            out.insert(1 if out else 0, "stock")                  # moving footage right after the source
         out.append("field")
         return out
 
@@ -130,7 +169,15 @@ class Modern(Reel):
         k = int(elapsed // CUT)
         local = elapsed - k * CUT
         view = kinds[k % len(kinds)]
-        if view == "photo":
+        if view == "stock":
+            j = (i + k) % len(self.stock)
+            raw = self.stock[j].read(local + 1.5 * (i % 3))
+            if raw is None:
+                raw = self.stock[j].read(local)
+            img = raw if raw is not None else self.motion.frame(t, i)[(H - TOP) // 2:(H - TOP) // 2 + TOP].copy()
+            if raw is not None:
+                R.blend(img, stock_label(self.stock_credit[j] if j < len(self.stock_credit) else ""), 40, 40)
+        elif view == "photo":
             img = self.photos[i]
         elif view == "page":
             shot = self.pages[i]
@@ -152,6 +199,7 @@ class Modern(Reel):
         # Punch in at every cut, then keep drifting so the picture is never still.
         s = 1.0 + .09 * R.out_expo(min(1., local / .22)) + .025 * local / CUT
         img = zoom(img, s, .5, .45 if view != "scroll" else .5)
+        img = cv2.multiply(img, VIGNETTE, scale=1 / 255)          # film finish: a soft vignette
         if local < 2 / FPS and (k or i):
             img = cv2.addWeighted(img, .55, np.full_like(img, 255), .45, 0)
         elif local < 3 / FPS and (k or i):

@@ -226,8 +226,10 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                 store(sid, shoot(sid, story, setup))
         from .render import render
         from .footage import prepare
+        from . import broll
         story = load(sid)
         prepare(story, d)
+        broll.prepare(story, d)                  # moving stock footage when a free Pexels or Pixabay key is set
         store(sid, story)
         step("Rendering", .45)
         last = [0]
