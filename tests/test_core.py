@@ -387,10 +387,11 @@ def test_stock_footage_terms_never_come_from_names(monkeypatch, tmp_path):
     got = broll.terms(s)
     assert got[0] == "hospital corridor" and "flood water" in got
     assert all(t in str(broll.TERMS) for t in got) and not any("sudan" in t or "khartoum" in t for t in got)
-    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
-    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    monkeypatch.setenv("NIS_STOCK", "off")
     broll.prepare(s, tmp_path)
     assert "broll" not in s
+    assert broll.FREE.match("CC0") and broll.FREE.match("CC BY 4.0") and not broll.FREE.match("CC BY-SA 4.0") and not broll.FREE.match("CC BY-NC 2.0")
+    assert broll.EVENT.search("Protest in the capital, 2024") and broll.EVENT.search("NASA Earth simulation") and not broll.EVENT.search("Storm clouds over a field")
 
 
 def test_sound_effects_track_length():

@@ -5,8 +5,9 @@ of things anyone could film (servers, a lab, storm clouds, a port), chosen from 
 and words. Nothing is searched from names, places or events. Every clip carries a "Stock footage"
 label on screen and a credit in the end card and the YouTube description.
 
-Needs a free key in the PEXELS_API_KEY or PIXABAY_API_KEY repository secret. Without one,
-the reel keeps the source pages and photos it already has."""
+With no key at all it still works: NASA's video library (public domain, no key) for sky,
+weather, Earth and science scenes, then Wikimedia Commons videos under CC0, public domain or
+CC BY. A free PEXELS_API_KEY or PIXABAY_API_KEY secret adds those libraries first."""
 import json
 import os
 import re
@@ -38,7 +39,19 @@ TERMS = {
         "_": ["computer code screen", "programmer typing laptop"],
     },
 }
-HOSTS = {"pexels": ("videos.pexels.com", "player.vimeo.com"), "pixabay": ("cdn.pixabay.com",)}
+HOSTS = {"pexels": ("videos.pexels.com", "player.vimeo.com"), "pixabay": ("cdn.pixabay.com",),
+         "nasa": ("images-assets.nasa.gov",), "commons": ("upload.wikimedia.org",)}
+UA = {"User-Agent": "NewsInShorts/1.0 (+https://github.com/bibek-cse/NewsInShorts)"}
+# NASA only for scenes it really films; everything else goes to Commons.
+NASA = {"night sky stars": "stars night sky", "storm clouds": "hurricane from space", "world map globe": "earth from space",
+        "flood water": "flooding from space", "forest fire smoke": "wildfire smoke from space", "drought cracked earth": "drought",
+        "scientist laboratory": "laboratory scientist", "circuit board": "electronics clean room", "robot arm": "robotic arm",
+        "data center servers": "supercomputer", "abstract technology": "supercomputer visualization"}
+# Titles that suggest a real event, a person speaking or something made up are skipped.
+EVENT = re.compile(r"protest|riot|war\b|attack|bomb|military|soldier|army|police|funeral|election|rally|interview|speech|"
+                   r"press conference|briefing|news|report|trailer|advert|animation|simulation|render|generated|reconstruction|cartoon|"
+                   r"game ?play|music video|lecture", re.I)
+FREE = re.compile(r"^(?:cc0|public domain|pd|cc by \d(?:\.\d)?|cc-by-\d(?:\.\d)?)$", re.I)
 
 
 def terms(story, n=3):
@@ -76,11 +89,52 @@ def search_pixabay(term, key):
             yield dict(media=f["url"], url=v.get("pageURL", "https://pixabay.com"), credit=f"Stock footage: {v.get('user', 'Pixabay')} / Pixabay", provider="pixabay")
 
 
+def search_nasa(term, key=None):
+    q = NASA.get(term)
+    if not q:
+        return
+    with httpx.Client(timeout=30, headers=UA) as c:
+        items = c.get("https://images-api.nasa.gov/search", params=dict(q=q, media_type="video")).raise_for_status().json()
+        for it in items.get("collection", {}).get("items", [])[:12]:
+            data = (it.get("data") or [{}])[0]
+            title = data.get("title", "")
+            if EVENT.search(title + " " + " ".join(data.get("keywords") or [])[:300]):
+                continue
+            files = c.get(it["href"]).raise_for_status().json()         # the item's list of renditions
+            mp4 = [u for u in files if isinstance(u, str) and u.endswith(".mp4")]
+            pick = next((u for tag in ("~mobile", "~small", "~medium", "~orig") for u in mp4 if tag in u), None)
+            if pick:
+                nid = data.get("nasa_id", "")
+                yield dict(media=pick.replace("http://", "https://"), url=f"https://images.nasa.gov/details/{nid}",
+                           credit=f"Stock footage: NASA ({data.get('center') or 'public domain'})", provider="nasa")
+
+
+def search_commons(term, key=None):
+    words = [w for w in term.split() if len(w) > 3]
+    with httpx.Client(timeout=30, headers=UA) as c:
+        r = c.get("https://commons.wikimedia.org/w/api.php", params=dict(action="query", format="json", generator="search",
+                  gsrnamespace=6, gsrlimit=20, gsrsearch=f"{term} filetype:video", prop="imageinfo", iiprop="url|size|mime|extmetadata"))
+        pages = sorted(r.raise_for_status().json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pages:
+        i = (p.get("imageinfo") or [{}])[0]
+        meta = i.get("extmetadata", {})
+        title = p["title"].removeprefix("File:").replace("_", " ")
+        licence = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
+        desc = re.sub(r"<[^>]+>", " ", meta.get("ImageDescription", {}).get("value", ""))[:400]
+        if (not FREE.match(licence) or meta.get("Restrictions", {}).get("value") or EVENT.search(title + " " + desc)
+                or not any(w.lower() in title.lower() for w in words) or i.get("height", 0) < 480
+                or not 0 < i.get("size", 0) <= 60_000_000 or i.get("duration", 99) < 5):
+            continue
+        who = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40] or "Wikimedia Commons"
+        yield dict(media=i["url"], url=i.get("descriptionurl", "https://commons.wikimedia.org"),
+                   credit=f"Stock footage: {who}, {licence} / Wikimedia Commons", provider="commons")
+
+
 def download(clip, path):
     p = urlsplit(clip["media"])
     if p.scheme != "https" or not any(p.hostname == h or (p.hostname or "").endswith("." + h) for h in HOSTS[clip["provider"]]):
         raise ValueError("unexpected stock host")
-    with httpx.Client(timeout=60, follow_redirects=True) as c, c.stream("GET", clip["media"]) as r:
+    with httpx.Client(timeout=60, follow_redirects=True, headers=UA) as c, c.stream("GET", clip["media"]) as r:
         r.raise_for_status()
         data = b""
         for part in r.iter_bytes():
@@ -102,8 +156,8 @@ def prepare(story, folder, n=3):
     if story.get("broll") is not None or story.get("domain") not in ("AI", "World", "Trending"):
         return
     keys = [("pexels", os.environ.get("PEXELS_API_KEY"), search_pexels), ("pixabay", os.environ.get("PIXABAY_API_KEY"), search_pixabay)]
-    keys = [k for k in keys if k[1]]
-    if not keys:
+    keys = [k for k in keys if k[1]] + [("nasa", "-", search_nasa), ("commons", "-", search_commons)]
+    if os.environ.get("NIS_STOCK") == "off":
         return
     got, seen = [], set()
     for term in terms(story, n):
