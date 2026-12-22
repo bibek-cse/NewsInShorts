@@ -1,8 +1,15 @@
 # Only these publishers are polled. newsinshorts/ai.py also checks the subject
-# of each item, including on mixed research feeds. No syndicated news.
+# of each item for its section. Three sections:
+#   AI        AI & Technology: labs, research blogs and new papers
+#   World     World Affairs: official bodies first; major news outlets (agency: true) are used
+#             only when at least two different outlets report the same event, and every
+#             sentence must be backed by two of them (see the CROSS prompt in script.py)
+#   Trending  new GitHub repositories and AI agents gaining stars this fortnight
 max_age_days: 5
 groups:
   AI: [AI]
+  World: [World]
+  Trending: [Trending]
 domains:
   AI:
     - {name: OpenAI, feed: "https://openai.com/news/rss.xml", hosts: [openai.com]}
@@ -17,3 +24,15 @@ domains:
     - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.CV", hosts: [arxiv.org]}
     - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.CL", hosts: [arxiv.org]}
     - {name: arXiv, feed: "https://rss.arxiv.org/rss/eess.IV", hosts: [arxiv.org]}
+  World:
+    - {name: UN News, feed: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", hosts: [news.un.org]}
+    - {name: WHO, feed: "https://www.who.int/rss-feeds/news-english.xml", hosts: [who.int]}
+    - {name: BBC News, feed: "https://feeds.bbci.co.uk/news/world/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
+    - {name: Al Jazeera, feed: "https://www.aljazeera.com/xml/rss/all.xml", hosts: [aljazeera.com], agency: true}
+    - {name: DW, feed: "https://rss.dw.com/rdf/rss-en-world", hosts: [dw.com], agency: true}
+    - {name: NPR, feed: "https://feeds.npr.org/1004/rss.xml", hosts: [npr.org], agency: true}
+    - {name: The Guardian, feed: "https://www.theguardian.com/world/rss", hosts: [theguardian.com], agency: true}
+    - {name: France 24, feed: "https://www.france24.com/en/rss", hosts: [france24.com], agency: true}
+  Trending:
+    # New repositories created in the last 14 days, ranked by stars. The repository page (its README) is the source.
+    - {name: GitHub, api: github, min_stars: 300, max_age_days: 14, hosts: [github.com, api.github.com]}

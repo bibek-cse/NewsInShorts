@@ -18,7 +18,26 @@ def all_sources():
 
 
 def group_of(domain):
-    return "AI" if domain == "AI" else None
+    return domain if domain in ai.SECTIONS else None
+
+
+def agency(url):
+    """A news outlet rather than an official body: its stories need a second outlet."""
+    src = source_for(url)
+    return bool(src and src.get("agency"))
+
+
+# GitHub: new repositories that look like tools, models or agents. Licences, lists and jokes are not stories.
+NOT_A_TOOL = re.compile(r"\b(?:licen[cs]e|awesome[- ]list|uncensored|nsfw|jailbreak\w*|crack\w*|pirac\w*|cheat\w*|airdrop|crypto ?wallet|meme ?coin|homework|tutorial list)\b", re.I)
+
+
+def github_url(s):
+    since = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 14 * 86400))
+    return f"https://api.github.com/search/repositories?q=created:%3E{since}+stars:%3E{int(s.get('min_stars', 300))}&sort=stars&order=desc&per_page=40"
+
+
+def source_url(s):
+    return github_url(s) if s.get("api") == "github" else s.get("feed") or s["listing"]
 
 
 def source_for(url):
@@ -70,7 +89,16 @@ def loose_date(s):
 def read_source(s, body, base):
     """Accept new arXiv submissions and dated posts from the publisher we fetched."""
     out = []
-    if s.get("feed"):
+    if s.get("api") == "github":
+        import json
+        for repo in json.loads(body).get("items", [])[:40]:
+            about = clean(repo.get("description") or "")
+            if repo.get("fork") or repo.get("archived") or len(about.split()) < 5 or NOT_A_TOOL.search(about + " " + repo["full_name"]):
+                continue
+            ts = time.strptime(repo["created_at"][:19], "%Y-%m-%dT%H:%M:%S")
+            out.append(dict(url=repo["html_url"], title=f"{repo['name']}: {about}"[:200],
+                            summary=(about + " Topics: " + ", ".join(repo.get("topics") or []))[:600], published=calendar.timegm(ts)))
+    elif s.get("feed"):
         import feedparser
         doc = feedparser.parse(body)
         for e in doc.entries[:120 if s["name"] == "arXiv" else 40]:
@@ -120,10 +148,10 @@ def read_source(s, body, base):
         key = ai.canonical(i["url"])
         if not owner or owner["name"] != s["name"] or key in seen:
             continue
-        if not ai.relevant(i["title"], i["summary"]) or re.search(SENSITIVE, i["title"] + " " + i["summary"], re.I):
+        if not ai.relevant(i["title"], i["summary"], s["domain"]) or re.search(SENSITIVE, i["title"] + " " + i["summary"], re.I):
             continue
         seen.add(key)
-        result.append(dict(i, domain="AI", publisher=s["name"], seen=now))
+        result.append(dict(i, domain=s["domain"], publisher=s["name"], seen=now))
     return result
 
 
@@ -131,9 +159,10 @@ def discover(log=print):
     days, new, report = registry().get("max_age_days", 5), [], []
     for s in all_sources():
         try:
-            base, body = fetch(s.get("feed") or s["listing"])
+            base, body = fetch(source_url(s))
             items = read_source(s, body, base)
-            fresh = [i for i in items if i["published"] and time.time() - days * 86400 < i["published"] < time.time() + 300]
+            age = s.get("max_age_days", days)
+            fresh = [i for i in items if i["published"] and time.time() - age * 86400 < i["published"] < time.time() + 300]
             new.extend(fresh)
             report.append(dict(source=s["name"], domain=s["domain"], ok=True, items=len(items), fresh=len(fresh)))
         except Exception as e:
@@ -173,21 +202,34 @@ def cluster(items, threshold=0.3):
 
 
 # Never automated: crimes against private people, and anything where a mistake could hurt someone.
-SENSITIVE = r"\b(rap(e|ed|ist)|sexual\w*|molest\w*|suicide|self-harm|murder\w*|stabb\w*|minor (girl|boy)|teen(ager)?s?|pocso|accused|arrest\w*|alleg\w*|affair|divorce|true crime|\d+[- ]year[- ]old)\b|दुष्कर्म|रेप|बलात्कार|आत्महत्या|खुदकुशी|हत्या|चाकू|गिरफ्तार|आरोपी|नाबालिग|तलाक|(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?).{0,60}(मौत|शव)|(मौत|शव).{0,60}(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?)"
+SENSITIVE = r"\b(rap(e|ed|ist)|sexual\w*|molest\w*|suicide|self-harm|murder\w*|stabb\w*|minor (girl|boy)|teen(ager)?s?|pocso|accused|arrest\w*|alleg\w*|(?<!foreign )(?<!external )(?<!world )(?<!public )affairs?|divorce|true crime|\d+[- ]year[- ]old)\b|दुष्कर्म|रेप|बलात्कार|आत्महत्या|खुदकुशी|हत्या|चाकू|गिरफ्तार|आरोपी|नाबालिग|तलाक|(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?).{0,60}(मौत|शव)|(मौत|शव).{0,60}(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?)"
 
 
 def topics(per_domain=8, skip=()):
-    """Reserve space for both research and announcements before ranking."""
+    """Ranked story clusters for each section. Reserve space for both research and announcements.
+
+    World Affairs: a cluster made only of news outlets needs at least two different outlets,
+    so no event rests on one channel's report."""
     used = {ai.canonical(u) for u in db.used_urls() | set(skip)}
     buckets = {}
     now = time.time()
-    for row in db.recent(registry().get("max_age_days", 5)):
+    days = registry().get("max_age_days", 5)
+    for row in db.recent(14):
+        if row["domain"] != "Trending" and row["published"] < now - days * 86400:
+            continue
         if row["published"] > now + 300 or not ai.allowed(row) or ai.canonical(row["url"]) in used:
             continue
-        tag = ai.topics(row["title"], row["summary"], row["url"])[0]
-        bucket = buckets.setdefault((row["publisher"], tag), [])
+        tag = ai.topics(row["title"], row["summary"], row["url"], row["domain"])[0]
+        bucket = buckets.setdefault((row["domain"], row["publisher"], tag), [])
         if len(bucket) < 8:
             bucket.append(row)
-    # Bound the quadratic similarity matrix even on heavy arXiv days.
-    ranked = cluster([item for rows in buckets.values() for item in rows], threshold=.45)
-    return {"AI": ranked[:per_domain]}
+    out = {}
+    for domain in ai.SECTIONS:
+        rows = [item for (d, *_), items in buckets.items() if d == domain for item in items]
+        # Bound the quadratic similarity matrix even on heavy arXiv days.
+        ranked = cluster(rows, threshold=.3 if domain == "World" else .45)
+        if domain == "World":
+            ranked = [c for c in ranked if any(not agency(i["url"]) for i in c["items"])
+                      or len({i["publisher"] for i in c["items"]}) >= 2]
+        out[domain] = ranked[:per_domain]
+    return out

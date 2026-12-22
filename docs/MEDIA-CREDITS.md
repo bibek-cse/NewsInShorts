@@ -22,3 +22,7 @@ The [adapted ChatGPT recording](https://bibek-cse.github.io/NewsInShorts/chat.mp
 ## Source cutout
 
 The Durga Puja player uses three cropped lines from [Durga Puja in Kolkata](https://en.wikipedia.org/wiki/Durga_Puja_in_Kolkata) by [Wikipedia contributors](https://en.wikipedia.org/w/index.php?title=Durga_Puja_in_Kolkata&action=history), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The excerpt is arranged with spacing and animated highlighting under the same license.
+
+## Code
+
+`newsinshorts/ytagent` contains the hook scorer and title checker from [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill), © Jake Schincariol, under the MIT licence included in that folder.

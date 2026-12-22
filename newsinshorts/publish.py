@@ -22,7 +22,7 @@ def web_copy(src, dst):
 def add(site, story, video, poster, feed, when=None):
     import cv2
     if not ai.allowed(story | {"text": " ".join(b["text"] for b in story["beats"])}):
-        raise ValueError("Only sourced AI stories can be published")
+        raise ValueError("Only sourced AI, World and Trending stories can be published")
     sid = story["id"]
     (site / "media").mkdir(parents=True, exist_ok=True)
     web_copy(video, site / "media" / f"{sid}.mp4")
@@ -34,7 +34,7 @@ def add(site, story, video, poster, feed, when=None):
         from . import slots
         taken = [x["added"] for x in feed["shorts"] if x["lang"] == story["lang"] and x["added"] > time.time() - 3600]
         when = slots.release(story["lang"], taken=taken)
-    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), group="AI", domain="AI", topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
+    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
 
@@ -87,10 +87,10 @@ def save(site, feed):
         removed = {l.split("#")[0].strip() for l in f.read_text().splitlines()} - {""}
     feed["shorts"] = [s for s in sorted(feed["shorts"], key=lambda s: -s["added"]) if s["id"] not in removed and ai.allowed(s)][:KEEP]
     for item in feed["shorts"]:
-        item["group"] = "AI"
+        item["group"] = item["domain"]
         if not item.get("topics"):
             ref = item["sources"][0]
-            item["topics"] = ai.topics(ref["title"], item.get("text", ""), ref["url"])
+            item["topics"] = ai.topics(ref["title"], item.get("text", ""), ref["url"], item["domain"])
     feed["seen"] = [url for url in feed["seen"][-1500:] if sources.source_for(url)]
     feed["updated"] = int(time.time())
     shutil.copytree(TEMPLATE, site, dirs_exist_ok=True)
@@ -110,20 +110,54 @@ def save(site, feed):
 ROUTINE = r"invit\w+ (?:public )?comment|request\w* for (?:comment|information|proposal)|comment period|consultation|newsletter|vacanc|webinar|alumn|known exploited|enforcement action|annual report|\bAPOD\b|meeting for the state|action plan|snapshot|bulletin|rapport|informe|flash update|situation (?:report|update)|sitrep|call for (?:papers|proposals|abstracts)"      # true, but nobody stops scrolling for it
 
 
-def ai_queue(feed):
+def ai_queue(feed, domain="AI"):
     """Rotate across labs, applied research and new papers even when one source floods the feed."""
-    history = [s for s in feed["shorts"] if s.get("lang") == "en" and ai.allowed(s)]
+    history = [s for s in feed["shorts"] if s.get("lang") == "en" and ai.allowed(s) and s["domain"] == domain]
     recent = [s["sources"][0]["publisher"] for s in history[:4]]
-    fields = [(s.get("topics") or [""])[0] for s in history[:3]]
-    pool = sources.topics(100, feed["seen"]).get("AI", [])
-    choices = [c for c in pool if c["score"] >= 10 and not re.search(ROUTINE, c["title"], re.I)]
+    fields = [(s.get("topics") or ["", ""])[min(1, len(s.get("topics") or [""]) - 1)] for s in history[:3]]
+    pool = sources.topics(100, feed["seen"]).get(domain, [])
+    floor = {"AI": 10, "World": 6, "Trending": 0}[domain]
+    choices = [c for c in pool if c["score"] >= floor and not re.search(ROUTINE, c["title"], re.I)]
     def rank(c):
         item = c["items"][0]
-        topic = ai.topics(item["title"], item["summary"], item["url"])[0]
+        found = ai.topics(item["title"], item["summary"], item["url"], domain)
+        topic = found[min(1, len(found) - 1)]
         lab = item["publisher"]
-        preferred = 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
-        return c["score"] + preferred - 19 * recent.count(lab) - 11 * fields.count(topic)
+        if domain == "World":       # more outlets on the same event, and official bodies, rank higher
+            preferred = 8 * len({i["publisher"] for i in c["items"]}) + 10 * any(not sources.agency(i["url"]) for i in c["items"])
+        else:
+            preferred = 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
+        return c["score"] + preferred - 19 * recent.count(lab) * (domain != "Trending") - 11 * fields.count(topic)
     return sorted(choices, key=rank, reverse=True)
+
+
+def section_queue(feed, groups=None):
+    """Interleave the sections: World Affairs, AI & Technology, Trending, then round again."""
+    wanted = [g for g in ("World", "AI", "Trending") if not groups or g in groups]
+    queues = {g: ai_queue(feed, g) for g in wanted}
+    history = [s["domain"] for s in feed["shorts"] if s.get("lang") == "en"][:6]
+    order = sorted(wanted, key=lambda g: history.count(g))       # the section seen least lately goes first
+    out = []
+    while any(queues.values()):
+        for g in order:
+            if queues[g]:
+                out.append(dict(queues[g].pop(0), domain=g))
+    return out
+
+
+def urls_for(c):
+    """One page per explainer, except World stories from news outlets, which need two different outlets."""
+    first = c["items"][0]
+    if c["domain"] != "World" or not sources.agency(first["url"]):
+        return [first["url"]]
+    official = [i for i in c["items"] if not sources.agency(i["url"])]
+    if official:
+        return [official[0]["url"]]
+    out, seen = [], set()
+    for i in c["items"]:
+        if i["publisher"] not in seen:
+            seen.add(i["publisher"]); out.append(i["url"])
+    return out[:3]
 
 
 def versions(sid, notes):
@@ -189,9 +223,9 @@ def run(site, limit=3, log=print, groups=None):
     _, report = sources.discover(log)
     notes += [f"Source not readable: {r['source']} ({r['error'].splitlines()[0]})" for r in report if not r["ok"]] + \
              [f"No stories found on: {r['source']}" for r in report if r["ok"] and not r["items"]]
-    if groups and set(groups) != {"AI"}:
-        raise ValueError("Only the AI group is available")
-    queue = ai_queue(feed)
+    if groups and not set(groups) <= set(ai.SECTIONS):
+        raise ValueError("Groups are AI, World and Trending")
+    queue = section_queue(feed, groups)
     attempts = 0
     while queue and made < limit and attempts < max(5, limit * 3) and time.time() < stop:
         c = queue.pop(0)
@@ -200,7 +234,7 @@ def run(site, limit=3, log=print, groups=None):
         # One primary source per explainer so a similar paper cannot supply
         # a result, metric or comparison about a different model.
         try:
-            sid = pipeline.create([item["url"]], item["title"], "AI", voice_id=os.getenv("NIS_VOICE"))
+            sid = pipeline.create(urls_for(c), item["title"], c["domain"], voice_id=os.getenv("NIS_VOICE"))
             pipeline.run(sid)
             row = db.shorts(sid)[0]
             if row["status"] != "review":
@@ -218,7 +252,7 @@ def run(site, limit=3, log=print, groups=None):
         save(site, feed)
         put_online(site, log)
         made += 1
-        notes.append(f"Added AI explainer: {row['title']}")
+        notes.append(f"Added {ai.LABEL[c['domain']]} short: {row['title']}")
         log(notes[-1])
     save(site, feed)
     out = f"## {made} new shorts\n\n" + "\n".join("- " + x.replace("\n", " ") for x in notes) + "\n"
@@ -238,7 +272,7 @@ def remake(site, only=None, log=print):
     for s in firsts:
         old = s["id"]
         try:
-            sid = pipeline.create([x["url"] for x in s["sources"]], s["hook"], "AI")
+            sid = pipeline.create([x["url"] for x in s["sources"]], s["hook"], s["domain"])
             pipeline.run(sid)
             row = db.shorts(sid)[0]
             if row["status"] != "review" or pipeline.problems(sid):

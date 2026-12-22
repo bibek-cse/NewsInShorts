@@ -18,14 +18,32 @@ ENDINGS = {
 }
 
 
+SECTION_ENDINGS = {
+    "World": {
+        "en": ("What should we follow next on this story?", "Which part of this should we explain next?", "Where should we look next?"),
+        "hi": ("इस ख़बर में आगे हम किस पर नज़र रखें?", "इसका कौन सा हिस्सा अगली बार समझाएँ?", "आगे हम कहाँ देखें?"),
+        "bn": ("এই খবরে এরপর আমরা কী দেখব?", "এর কোন অংশটা পরের বার বোঝাব?", "এরপর আমরা কোথায় নজর দেব?"),
+    },
+    "Trending": {
+        "en": ("Would you try this project?", "Which repo should we explain next?", "What would you build with it?"),
+        "hi": ("क्या आप यह प्रोजेक्ट आज़माएँगे?", "अगली बार कौन सा रिपॉज़िटरी समझाएँ?", "आप इससे क्या बनाएँगे?"),
+        "bn": ("আপনি কি এই প্রজেক্টটা চেষ্টা করবেন?", "পরের বার কোন রিপোজিটরি বোঝাব?", "এটা দিয়ে আপনি কী বানাবেন?"),
+    },
+}
+
+
 def timed(story):
     """Give the editorial question its own audio and no fabricated evidence."""
     work = copy.deepcopy(story)
     lang = story["lang"]
-    k = 0 if story.get("preprint") else 1 if "models" in story.get("topics", []) and "science" not in story["topics"] else 2
-    close = dict(text=ENDINGS[lang][k], question=True)
+    endings = SECTION_ENDINGS.get(story.get("domain"), {"en": ENDINGS["en"], "hi": ENDINGS["hi"], "bn": ENDINGS["bn"]})
+    if story.get("domain") in SECTION_ENDINGS:
+        k = R.story_seed(story) % 3
+    else:
+        k = 0 if story.get("preprint") else 1 if "models" in story.get("topics", []) and "science" not in story["topics"] else 2
+    close = dict(text=endings[lang][k], question=True)
     if lang == "hi" and story["beats"][0].get("caption_en"):
-        close["caption_en"] = ENDINGS["en"][k]
+        close["caption_en"] = endings["en"][k]
     work["beats"].append(close)
     audio, cuts, total = R.plan(work)
     return work, audio, cuts, total
@@ -132,6 +150,10 @@ class Field:
 
 def subject(story):
     first = story["sources"][0]
+    if story.get("domain") == "Trending":
+        return first["title"].split(":")[0].strip()[:40] or "GitHub"
+    if story.get("domain") == "World":
+        return " · ".join(dict.fromkeys(s["publisher"] for s in story["sources"]))[:40]
     name = re.search(r"\b(?:GPT[-‑][\w.]+|ChatGPT|Claude(?: (?:Sonnet|Opus))?(?: [\d.]+)?|Gemini(?: [\d.]+)?|DeepSeek|Qwen\S*|Llama\S*|[A-Z][a-z]+[A-Z]\w+)", first["title"])
     if name:
         return name[0].replace('‑','-').strip('.')
@@ -181,7 +203,7 @@ class Reel:
         publisher = story["sources"][0]["publisher"]
         style = "helix" if "medicine" in topics else "cosmos" if "science" in topics else "amber" if publisher=="Anthropic" else "iris" if "papers" in topics else "model"
         self.motion = Field(self.seed,style)
-        tag = "arXiv  /  Preprint" if story.get("preprint") else publisher + "  /  " + ("AI in science" if style=="cosmos" else "AI news")
+        tag = "arXiv  /  Preprint" if story.get("preprint") else publisher + "  /  " + {"World": "World affairs", "Trending": "Open source"}.get(story.get("domain"), "AI in science" if style == "cosmos" else "AI news")
         self.lead = feature(subject(story), tag)
         self.details = {}
         for i, b in enumerate(self.beats[1:-1],1):

@@ -1,4 +1,4 @@
-# AI reel format
+# Reel format
 
 The [presentation reference](https://youtube.com/shorts/PAnT7ZaTcBs) opens with a comparison, introduces the development, explains its significance and ends with a viewer question. The transcript and timeline previews informed the structure. The generated films use their own scripts, music, visuals and voices.
 
@@ -12,6 +12,10 @@ The [presentation reference](https://youtube.com/shorts/PAnT7ZaTcBs) opens with 
 Each script line points to an original passage. A second model pass reviews the paraphrase against that passage. This can still miss errors. The player links to the source for independent reading. For arXiv, the writer only uses the abstract. Labels distinguish preprints and benchmark outcomes from clinical evidence.
 
 ## Picture and sound
+
+All three sections use a split screen. The real source fills the top: the page with the quoted line marked, the whole page scrolling, a photo or a motion background with the subject. The picture changes every 2.4 seconds with a quick zoom and a short flash. Big captions on the dark panel below appear three words at a time, and the spoken word turns yellow. A coloured label names the section (gold for World affairs, purple for AI & technology, green for Trending on GitHub). Set `NIS_STYLE=classic` to render AI stories in the earlier full-screen style.
+
+The writer offers five opening lines. The [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) hook scorer picks the strongest English line whose numbers appear in the sources. Its title checker breaks ties between YouTube titles.
 
 The master is vertical 1080 × 1920 at 30 fps. The website uses a smaller 720 × 1280 H.264 copy with AAC audio. Procedural motion alternates with marked page captures. One word at a time is highlighted on fitted white caption strips. The upper corner carries the channel mark and the lower corner identifies the source. Hindi narration uses the checked English caption line timed to each spoken sentence. Bengali uses its translated text.
 

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NewsInShorts • AI news and research</title>
+  <title>NewsInShorts • World affairs, AI and trending tech</title>
   <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="Swipe through AI news from OpenAI, Anthropic and research labs. Watch short explainers on new AI models, papers, technology, science and medicine, with links to the original sources.">
+  <meta name="description" content="Swipe through short explainers on world affairs, AI and the open-source projects trending on GitHub, built from official sources and major news agencies, with links to every original.">
   <link rel="icon" href="logo.svg">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <link rel="manifest" href="manifest.json">
@@ -23,15 +23,15 @@
   </aside>
   <main>
     <header id="mobile">
-      <button data-action="browse" aria-label="Browse AI topics"><i data-icon="menu"></i></button>
+      <button data-action="browse" aria-label="Browse sections"><i data-icon="menu"></i></button>
       <button data-filter="all">For you</button>
       <button data-filter="latest">Latest</button>
       <button data-filter="saved">Saved</button>
       <button id="selected" data-action="browse" hidden></button>
       <button data-action="mute" aria-label="Sound"><i data-icon="muted"></i></button>
     </header>
-    <div id="stream" tabindex="0" aria-label="AI news reels" aria-busy="true">
-      <div class="empty"><img src="logo.svg" width="42" height="42" alt="NewsInShorts"><p>Loading AI news…</p></div>
+    <div id="stream" tabindex="0" aria-label="News reels" aria-busy="true">
+      <div class="empty"><img src="logo.svg" width="42" height="42" alt="NewsInShorts"><p>Loading reels…</p></div>
     </div>
     <div id="tools" hidden>
       <button data-action="save"><i data-icon="bookmark"></i><small>Save</small></button>

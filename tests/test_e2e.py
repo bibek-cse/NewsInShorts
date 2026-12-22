@@ -53,7 +53,7 @@ def _net(pages):
 
 @pytest.mark.parametrize("domain",["Explore","News","Shop","Space"])
 def test_other_templates_cannot_be_queued(domain):
-    with pytest.raises(ValueError, match="Only AI"):
+    with pytest.raises(ValueError, match="one section: AI, World or Trending"):
         pipeline.create([URL], "Legacy draft", domain, kind=domain.lower())
 
 

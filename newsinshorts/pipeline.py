@@ -20,21 +20,37 @@ def store(sid, story):
     tmp.replace(f)
 
 
-def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="ai", **extra):
+KINDS = {"AI": {"ai"}, "World": {"world", "cross"}, "Trending": {"trending"}}
+
+
+def kind_for(domain, urls):
+    """World Affairs from news outlets only: every sentence must be backed by two different outlets."""
+    if domain == "World":
+        return "cross" if all(sources.agency(u) for u in urls) else "world"
+    return {"AI": "ai", "Trending": "trending"}[domain]
+
+
+def create(urls, title=None, domain=None, lang="en", voice_id=None, kind=None, **extra):
     urls = list(dict.fromkeys(urls))[:4]
     owners = [sources.source_for(u) for u in urls]
     if not urls or not all(owners):
         raise ValueError("Every link must belong to an official source listed in config/sources.yaml")
-    if kind != "ai" or domain not in (None, "AI"):
-        raise ValueError("Only AI news and research can enter the studio")
+    domain = domain or owners[0]["domain"]
+    if domain not in KINDS or any(o["domain"] != domain for o in owners):
+        raise ValueError("Every link must belong to one section: AI, World or Trending")
+    kind = kind or kind_for(domain, urls)
+    if kind not in KINDS[domain]:
+        raise ValueError(f"{kind} is not a format for {domain}")
+    if kind == "cross" and len({o["name"] for o in owners}) < 2:
+        raise ValueError("A World story from news outlets needs two different outlets")
     voice_id = voice_id or ("hi-IN-SwaraNeural" if lang == "hi" else os.environ.get("NIS_VOICE", "en-IN-NeerjaNeural"))
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"
     sid = f"{slug}-{uuid.uuid4().hex[:6]}"
     folder(sid).mkdir(parents=True)
-    (folder(sid) / "request.json").write_text(json.dumps(dict(urls=urls, lang=lang, voice=voice_id, domain=domain or owners[0]["domain"], kind=kind, **extra)))
-    db.new_short(sid, domain or owners[0]["domain"], title or urls[0], urls)
+    (folder(sid) / "request.json").write_text(json.dumps(dict(urls=urls, lang=lang, voice=voice_id, domain=domain, kind=kind, **extra)))
+    db.new_short(sid, domain, title or urls[0], urls)
     return sid
 
 
@@ -52,6 +68,21 @@ def read_article(url):
         if not abstract:
             raise ValueError("Missing arXiv abstract")
         text = " ".join(abstract[0].text_content().split()).removeprefix("Abstract:").strip()
+    if sources.source_for(final)["name"] == "GitHub":
+        # The README is the evidence, not the file list, the sidebar or other people's repositories.
+        from lxml import html
+        doc = html.fromstring(body.decode("utf-8", errors="replace"))
+        readme = doc.xpath('//article[contains(@class, "markdown-body")]')
+        if not readme:                         # the page did not render it: ask the API for the same README
+            import httpx
+            repo = "/".join(final.split("/")[3:5])
+            api = httpx.get(f"https://api.github.com/repos/{repo}/readme", timeout=30,
+                            headers=dict(sources.UA, Accept="application/vnd.github.html+json"))
+            api.raise_for_status()
+            readme = html.fromstring(api.text).xpath('//article | //div[contains(@class, "markdown-body")]') or [html.fromstring(api.text)]
+        for junk in readme[0].xpath('.//pre | .//code | .//table | .//svg'):
+            junk.drop_tree()
+        text = "\n".join(" ".join(p.text_content().split()) for p in readme[0].xpath('.//p | .//li | .//h1 | .//h2 | .//h3'))
     if len(text.split()) < 40:
         raise ValueError(f"Could not read enough text from {url}")
     d = ""
@@ -64,11 +95,13 @@ def read_article(url):
         t = time.gmtime(row["published"])
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"
     owner = sources.source_for(final)
+    if not d and owner["name"] == "GitHub":
+        d = time.strftime("%-d %b %Y", time.gmtime())      # the README as read today
     if not d:
         raise ValueError(f"No publication date found for {url}")
     title = (row and row["title"]) or (m and m.title) or ""
-    if not ai.relevant(title, text) or re.search(sources.SENSITIVE, title + " " + text[:600], re.I):
-        raise ValueError("The article did not pass the AI relevance check")
+    if not ai.relevant(title, text, owner["domain"]) or re.search(sources.SENSITIVE, title + " " + text[:600], re.I):
+        raise ValueError(f"The article did not pass the {owner['domain']} relevance check")
     return dict(publisher=owner["name"], outlet=False, title=title, url=final, date=d, text=text)
 
 
@@ -153,8 +186,8 @@ def problems(sid, story=None):
     story = story or load(sid)
     texts = json.loads((folder(sid) / "texts.json").read_text(encoding="utf-8"))
     out = [dict(beat=i, message=m) for i, m in script.check(story, texts)]
-    if story.get("domain") != "AI":
-        out.append(dict(beat=0, message="Only AI stories can be published"))
+    if story.get("domain") not in KINDS:
+        out.append(dict(beat=0, message="Only AI, World and Trending stories can be published"))
     if story.get("needs_rewrite"):
         out.append(dict(beat=0, message="draft made without a language model: rewrite the sentences in your own words"))
     return out
@@ -167,11 +200,11 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
         if from_stage == "read":
             rq = json.loads((d / "request.json").read_text())
             step("Reading official pages", .05)
-            kind = rq.get("kind", "ai")
+            kind = rq.get("kind") or kind_for(rq["domain"], rq["urls"])
             arts = arts or [read_article(u) for u in rq["urls"]]
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
-            if kind != "ai" or rq["domain"] != "AI":
+            if rq["domain"] not in KINDS or kind not in KINDS[rq["domain"]]:
                 raise ValueError("Archived formats are read only")
             if ask or os.environ.get("LLM_BASE_URL"):
                 st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
@@ -182,10 +215,10 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                 hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
                 story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.0, hook=st["hook"],
                              hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template=kind)
-                story["topics"] = ai.topics(arts[0]["title"], arts[0]["text"], arts[0]["url"])
+                story["topics"] = ai.topics(arts[0]["title"], arts[0]["text"], arts[0]["url"], rq["domain"])
                 story["preprint"] = arts[0]["publisher"] == "arXiv"
                 if not ai.allowed(story | {"text": " ".join(b["text"] for b in story["beats"])}):
-                    raise ValueError("Story did not pass the AI topic check")
+                    raise ValueError(f"Story did not pass the {rq['domain']} topic check")
                 if st.get("needs_rewrite"):
                     story["needs_rewrite"] = True
                 store(sid, story)

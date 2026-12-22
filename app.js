@@ -28,6 +28,7 @@ const paths = {
   download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',
   menu:'M3 6h18M3 12h14M3 18h18', close:'M6 6l12 12M6 18 18 6',
   muted:'M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5',sound:'M2 9h4l6-5v16l-6-5H2ZM16 9q3 3 0 6M19 5q6 7 0 14',
+  repo:'M6 3h11a1 1 0 0 1 1 1v14H7a2 2 0 0 0 0 4h11M6 3a2 2 0 0 0-2 2v14m3-5h7',
   play:'M6 4v16l14-8Z',full:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5'
 };
 const svg = name => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>';
@@ -35,13 +36,17 @@ const icon = name => '<i>'+svg(name)+'</i>';
 const esc = val => String(val ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const filters = {
   all:['For you','home'], latest:['Latest','clock'], saved:['Saved','bookmark'],
+  World:['World affairs','globe'], AI:['AI & Technology','chip'], Trending:['Trending on GitHub','repo'],
   models:['AI models','model'], papers:['New papers','paper'], medicine:['AI in medicine','medicine'],
   science:['AI in science','lab'], technology:['Technology','chip'], research:['Research','research'],
   OpenAI:['OpenAI','spark'], Anthropic:['Anthropic','anthropic']
 };
 const langs = {en:'English',hi:'हिन्दी',bn:'বাংলা'};
 const publishers = {'OpenAI':['openai.com'],'Anthropic':['anthropic.com'],'Google DeepMind':['deepmind.google','blog.google'],
-  'Google Research':['research.google'],'Hugging Face':['huggingface.co'],'MIT News':['news.mit.edu'],'arXiv':['arxiv.org']};
+  'Google Research':['research.google'],'Hugging Face':['huggingface.co'],'MIT News':['news.mit.edu'],'arXiv':['arxiv.org'],
+  'UN News':['news.un.org'],'WHO':['who.int'],'BBC News':['bbc.co.uk','bbc.com','bbci.co.uk'],'Al Jazeera':['aljazeera.com'],
+  'DW':['dw.com'],'NPR':['npr.org'],'The Guardian':['theguardian.com'],'France 24':['france24.com'],'GitHub':['github.com']};
+const sections = {World:'World affairs', AI:'AI news', Trending:'Trending on GitHub'};
 function trusted(ref) {
   try {
     const u = new URL(ref.url);
@@ -64,7 +69,7 @@ const clock = n => Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 const stamp = n => new Date(n*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const canonical = url => url.split(/[?#]/)[0].replace(/\/$/,'').replace(/(arxiv\.org\/abs\/\d+\.\d+)v\d+$/,'$1');
 const title = s => s.hook || s.title;
-const category = s => s.preprint ? 'Preprint' : (filters[s.topics[0]]?.[0] || 'AI news');
+const category = s => s.preprint ? 'Preprint' : s.domain==='AI' ? (filters[s.topics[0]]?.[0] || 'AI news') : sections[s.domain];
 function notice(text) {
   $('#toast').textContent = text; $('#toast').className = 'show';
   clearTimeout(toastTimer); toastTimer = setTimeout(()=>$('#toast').className='',2200);
@@ -73,12 +78,12 @@ function normalize(data, brief) {
   const rows = [];
   for (const x of data || []) {
     const refs = brief ? [x] : x.sources;
-    if (x.domain !== 'AI' || !/^[\w-]+$/.test(x.id) || x.paid || x.outlet || !refs?.length ||
+    if (!sections[x.domain] || !/^[\w-]+$/.test(x.id) || x.paid || x.outlet || !refs?.length ||
         !refs.every(r => !r.outlet && trusted(r)) || x.added > Date.now()/1000 || !title(x)) continue;
     if (brief && (!x.lines?.length || !/^w-[a-z0-9]+\.webp$/.test(x.img) || !x.w || !x.h ||
         x.published < Date.now()/1000 - 7*86400)) continue;
     // The transition from the old archive only accepts AI-tagged stories or the original ChatGPT film.
-    if (!x.topics?.length && !/chatgpt/i.test(refs[0].title)) continue;
+    if (x.domain==='AI' && !x.topics?.length && !/chatgpt/i.test(refs[0].title)) continue;
     const lines = brief ? x.lines.slice(0,4) : [];
     rows.push({...x,brief,refs,lines,topics:x.topics?.length ? x.topics : ['models','technology'],
       pair:x.pair || x.id,publisher:refs[0].publisher,preprint:refs[0].publisher==='arXiv'||x.preprint,
@@ -89,7 +94,7 @@ function normalize(data, brief) {
 }
 function menu() {
   return Object.entries(filters).map(([key,[text,glyph]]) =>
-    (key==='models'?'<h3>Topics</h3>':key==='OpenAI'?'<h3>AI labs</h3>':'')+
+    (key==='World'?'<h3>Sections</h3>':key==='models'?'<h3>AI topics</h3>':key==='OpenAI'?'<h3>AI labs</h3>':'')+
     '<button data-filter="'+key+'">'+icon(glyph)+text+'</button>').join('');
 }
 function highlight() {
@@ -109,7 +114,7 @@ function makeList() {
   const rank = s => s.id===desired ? 5 : s.brief ? 0 : s.lang===language ? 3 : s.lang==='en' ? 2 : 1;
   for (const s of library) {
     if (filter==='saved' ? !saved.has(s.pair) :
-        !['all','latest',s.publisher].includes(filter) && !s.topics.includes(filter)) continue;
+        !['all','latest',s.publisher,s.domain].includes(filter) && !s.topics.includes(filter)) continue;
     const key = canonical(s.url);
     const old = picks.get(key);
     if (!old || rank(s)>rank(old)) picks.set(key,s);
@@ -136,7 +141,7 @@ function display(keep) {
     const isSaved = filter==='saved';
     stream.innerHTML = '<div class="empty">'+icon(isSaved?'bookmark':'clock')+'<h2>'+
       (isSaved?'No saved reels yet':'No reels here yet')+'</h2><p class="muted">'+
-      (isSaved?'Tap Save on a reel to find it here.':'Check back after the next AI news scan.')+
+      (isSaved?'Tap Save on a reel to find it here.':'Check back after the next news scan.')+
       '</p><button '+(filter==='all'?'data-action="retry">Try again':'data-filter="all">Browse all reels')+'</button></div>';
     queue(); return;
   }
@@ -329,7 +334,7 @@ async function share() {
 }
 const actions={
   browse() {
-    sheet('Browse AI news','<div class="options">'+menu()+'<h3>Settings</h3><button data-action="language">'+icon('globe')+langs[language]+
+    sheet('Browse sections','<div class="options">'+menu()+'<h3>Settings</h3><button data-action="language">'+icon('globe')+langs[language]+
       '</button><button data-action="auto">'+icon('play')+'Autoplay · '+(auto?'On':'Off')+'</button>'+
       '<a href="https://www.youtube.com/@ainewsinshorts" rel="noopener" target="_blank">'+icon('youtube')+'YouTube'+icon('external')+'</a></div>');
     highlight();

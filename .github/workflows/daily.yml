@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       limit: {description: "AI stories to render, with checked translations when available", default: "1"}
-      groups: {description: "AI news and research only", default: "AI"}
+      groups: {description: "Sections to make: World, AI, Trending (empty = all three, in turn)", default: ""}
       approve_run: {description: "To publish held shorts you have watched: the number in that run's web address", default: ""}
       remake: {description: "Make published shorts again with the current voice, pacing and music: all, or ids separated by commas", default: ""}
 

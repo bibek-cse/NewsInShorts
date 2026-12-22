@@ -107,10 +107,12 @@ def playlist(api, story, video_id):
     """Resolve the channel’s AI playlist by exact title unless explicitly mapped."""
     mapping = json.loads(os.environ.get("YT_PLAYLISTS") or "{}")
     target = mapping.get(story["domain"]) or mapping.get(story["group"])
-    if not target and story["domain"] == "AI" and "YT_PLAYLISTS" in os.environ and not os.environ["YT_PLAYLISTS"]:
+    names = {"AI": "AI & Technology Explained | NewsInShorts", "World": "World Affairs | NewsInShorts",
+             "Trending": "Trending on GitHub | NewsInShorts"}
+    if not target and story["domain"] in names and "YT_PLAYLISTS" in os.environ and not os.environ["YT_PLAYLISTS"]:
         page = api.playlists().list(part="snippet", mine=True, maxResults=50).execute()
         matches = [item["id"] for item in page["items"]
-                   if item["snippet"]["title"] == "AI & Technology Explained | NewsInShorts"]
+                   if item["snippet"]["title"] == names[story["domain"]]]
         if len(matches) == 1:
             target = matches[0]
     if target:

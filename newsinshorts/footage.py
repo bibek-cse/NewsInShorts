@@ -18,7 +18,7 @@ def match(story):
     text = " ".join([story.get("title", ""), story["hook"], story.get("place") or ""] +
                     [s["title"] for s in story["sources"]])
     for item in yaml.safe_load((ROOT / "config/footage.yaml").read_text()) or []:
-        if story.get("domain") == "AI" and item["file"] != "chat.mp4":
+        if story.get("domain") in ("AI", "World", "Trending") and item["file"] != "chat.mp4":
             continue
         if any(re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", text, re.I) for x in item["phrases"]):
             return item
@@ -87,8 +87,8 @@ def prepare(story, folder):
     if story.get("footage") or story.get("paid") or story.get("template") == "shop":
         return
     try:
-        if story.get("domain") == "AI":
-            # Only the credited ChatGPT cutaway matches the AI edition.
+        if story.get("domain") in ("AI", "World", "Trending"):
+            # Only the credited ChatGPT cutaway matches these editions; real source pages carry the rest.
             clip = match(story)
             if not clip or clip["file"] != "chat.mp4":
                 return

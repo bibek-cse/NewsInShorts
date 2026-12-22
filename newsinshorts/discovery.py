@@ -28,7 +28,8 @@ def topics(s):
 
 def keywords(s):
     names = topics(s)
-    words = [*names, "AI news", *s.get("topics", []), s["sources"][0]["publisher"], s["domain"], s.get("group")]
+    label = {"AI": "AI news", "World": "world news", "Trending": "GitHub trending"}.get(s["domain"], "news")
+    words = [*names, label, *s.get("topics", []), s["sources"][0]["publisher"], s["domain"], s.get("group")]
     words += [alias for k in names for alias in TOPICS.get(k, [])]
     if names:
         words.append(names[0] + " " + LANG[s["lang"]])
@@ -47,7 +48,8 @@ def keywords(s):
 
 def hashtags(s):
     tags = ["#Shorts"]
-    for term in [*topics(s), s["domain"], s["sources"][0]["publisher"]]:
+    section = {"AI": "AI", "World": "WorldNews", "Trending": "OpenSource"}.get(s["domain"], s["domain"])
+    for term in [*topics(s), section, s["sources"][0]["publisher"]]:
         tag = "#" + re.sub(r"[^\w\u0900-\u09ff]", "", term)
         if 2 < len(tag) <= 30 and tag not in tags:
             tags.append(tag)
@@ -71,6 +73,7 @@ def title_of(s, weights=None):
     hook = options[0]
     names = topics(s)
     subject = (s.get("place") or s["sources"][0]["publisher"]).split(" (")[0]
+    from .ytagent import title_score
     def score(i):
         t = options[i]
         prefix = t[:-len(hook)].strip(" :—") if hook and t.endswith(hook) else ""
@@ -78,7 +81,7 @@ def title_of(s, weights=None):
             return -1000
         return (4 * bool(names and names[0].lower() in t.lower()) + 2 * (subject.lower() in t.lower())
                 + 4 * (i == 2 and not prefix) - 0.15 * max(0, len(t)-65)
-                + (weights or {}).get(str(i), 0) - i * .1)
+                + (weights or {}).get(str(i), 0) - i * .1 + .04 * title_score(t))      # the title linter breaks near-ties
     best = max(range(3), key=score)
     if not hook or score(best) < -100:
         raise ValueError("Review title")

@@ -1,4 +1,6 @@
-"""Subject checks shared by discovery, article review, both feeds and release."""
+"""Subject checks shared by discovery, article review, both feeds and release.
+
+Three sections: AI (AI & Technology), World (World Affairs) and Trending (new GitHub repos and AI agents)."""
 import re
 from urllib.parse import urlsplit
 
@@ -21,6 +23,24 @@ FIELDS = {
 }
 FIELDS = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in FIELDS.items()}
 
+SECTIONS = ("AI", "World", "Trending")
+LABEL = {"AI": "AI & Technology", "World": "World Affairs", "Trending": "Trending on GitHub"}
+# Soft news and entertainment never make a World Affairs short.
+SOFT = re.compile(r"\b(?:football|cricket|tennis|olympics?|premier league|world cup|celebrit\w+|recipes?|horoscope|fashion|"
+                  r"box office|film review|album|concert|royal wedding|lottery|quiz|puzzle|crossword|in pictures|photos of the week|live:)\b", re.I)
+WORLD = {
+    "diplomacy": r"summit|talks|treaty|accord|diplomat\w*|foreign minist\w+|ambassador\w*|bilateral|united nations|security council|general assembly|g7|g20|brics|nato|asean|european union|eu",
+    "conflict": r"war|ceasefire|truce|troops|military|missile\w*|drone strikes?|airstrikes?|invasion|peace (?:talks|deal|plan)|hostages?|sanctions?",
+    "climate": r"climate|emissions?|cop\d+|heatwave|floods?|drought|wildfires?|cyclone|hurricane|typhoon|earthquake|glacier",
+    "health": r"who|pandemic|outbreak|vaccin\w+|cholera|measles|malaria|mpox|ebola|health emergency",
+    "economy": r"trade|tariffs?|economy|economic|inflation|imf|world bank|gdp|exports?|imports?|debt",
+    "people": r"refugees?|migrants?|humanitarian|famine|aid|displaced|elections?|vote|parliament|president|prime minister",
+}
+WORLD = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in WORLD.items()}
+AGENT = re.compile(r"\b(?:agents?|agentic|autonomous|multi.agent|mcp|tool.use|browser.use|computer.use|assistant|copilot|swarm|workflow)\b", re.I)
+DEV = re.compile(r"\b(?:framework|library|sdk|cli|toolkit|open.source|self.hosted|inference|fine.tun\w+|rag|vector|embedding|benchmark|"
+                 r"python|typescript|rust|go(?:lang)?|plugin|extension|api|server|compiler|database|terminal|editor|ide)\b", re.I)
+
 
 def canonical(url):
     u = urlsplit(url)
@@ -30,15 +50,25 @@ def canonical(url):
     return (u.hostname or "") + path
 
 
-def relevant(title, summary=""):
-    """Require an AI signal in the title or lead. A publisher alone is insufficient."""
+def relevant(title, summary="", domain="AI"):
+    """Require a signal for the section in the title or lead. A publisher alone is insufficient for AI."""
     if not title or SKIP.search(title):
         return False
-    return bool(AI.search(title) or AI.search((summary or "")[:400]))
+    lead = (summary or "")[:400]
+    if domain == "World":
+        return not SOFT.search(title) and any(p.search(title) or p.search(lead) for p in WORLD.values())
+    if domain == "Trending":
+        return bool(AI.search(title + " " + lead) or AGENT.search(title + " " + lead) or DEV.search(title + " " + lead))
+    return bool(AI.search(title) or AI.search(lead))
 
 
-def topics(title, summary="", url=""):
-    lead = title + " " + summary[:480]
+def topics(title, summary="", url="", domain="AI"):
+    lead = title + " " + (summary or "")[:480]
+    if domain == "World":
+        hits = sorted(WORLD, key=lambda k: -(3 * bool(WORLD[k].search(title)) + len(WORLD[k].findall(lead))))
+        return ["world"] + [k for k in hits[:2] if WORLD[k].search(lead)]
+    if domain == "Trending":
+        return ["trending"] + (["agents"] if AGENT.search(lead) else []) + (["models"] if FIELDS["models"].search(lead) else []) + ["repos"]
     out = []
     for key, pat in FIELDS.items():
         # "A small device like a health tracker" is an example, not a medical study.
@@ -54,15 +84,16 @@ def topics(title, summary="", url=""):
 
 def allowed(item):
     """Fail closed on archived categories, stale queues and unknown publishers."""
-    if item.get("group") not in (None, "AI", "Tech") or item.get("domain") != "AI" or item.get("paid") or item.get("outlet"):
+    domain = item.get("domain")
+    if domain not in SECTIONS or item.get("group") not in (None, domain) + (("Tech",) if domain == "AI" else ()) or item.get("paid") or item.get("outlet"):
         return False
     from .sources import source_for
     refs = item.get("sources") or [item]
     for ref in refs:
         src = source_for(ref.get("url") or "")
-        if not src or src["name"] != ref.get("publisher") or ref.get("outlet"):
+        if not src or src["name"] != ref.get("publisher") or src["domain"] != domain or ref.get("outlet"):
             return False
     title = refs[0].get("title") or item.get("title") or ""
     lead = " ".join(filter(None, [item.get("hook", ""), item.get("summary", ""), item.get("text", "")] +
                     [x.get("t", "") for x in item.get("lines", [])[:3]]))
-    return relevant(title, lead)
+    return relevant(title, lead, domain)

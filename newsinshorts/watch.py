@@ -16,7 +16,7 @@ def key(url):
 def look(s):
     """New items of one source, or the reason it could not be read."""
     try:
-        base, body = sources.fetch(s.get("feed") or s["listing"])
+        base, body = sources.fetch(sources.source_url(s))
         return s, sources.read_source(s, body, base), None
     except Exception as e:
         return s, [], f"{type(e).__name__}: {e}".splitlines()[0][:140]
@@ -25,8 +25,9 @@ def look(s):
 def wanted(i, s):
     t = i["title"] + " " + i["summary"]
     from .script import english
-    return (s.get("domain") == "AI" and not s.get("outlet") and english(i["title"])
-            and ai.relevant(i["title"], i["summary"]) and not re.search(sources.SENSITIVE, t, re.I)
+    # Quick reads quote the page itself, so they come from official bodies, labs and repositories, never news outlets.
+    return (s.get("domain") in ai.SECTIONS and not s.get("outlet") and not s.get("agency") and english(i["title"])
+            and ai.relevant(i["title"], i["summary"], s["domain"]) and not re.search(sources.SENSITIVE, t, re.I)
             and not re.search(ROUTINE, i["title"], re.I))
 
 
@@ -137,7 +138,7 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
                 if not shot:
                     log(f"Skipped {s['name']}: {i['title'][:70]} (headline or lines not found on the page)"); continue
                 wire["known"].append(key(i["url"]))
-                made.append(dict(id=key(i["url"]), topics=ai.topics(i["title"], i["summary"], i["url"]), lang=s.get("lang", "en"), title=i["title"], url=i["url"], publisher=s["name"], outlet=bool(s.get("outlet")),
+                made.append(dict(id=key(i["url"]), topics=ai.topics(i["title"], i["summary"], i["url"], s["domain"]), lang=s.get("lang", "en"), title=i["title"], url=i["url"], publisher=s["name"], outlet=bool(s.get("outlet")),
                                  domain=s["domain"], group=sources.group_of(s["domain"]), published=int(i["published"]), added=int(now), **shot))
                 log(f"New: {s['name']}: {i['title'][:80]} ({len(shot['lines'])} lines)")
     removed = set()
@@ -147,9 +148,9 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     items = [x for x in sorted(made + wire["items"], key=lambda x: (-x["added"], -x["published"])) if x["id"] not in removed and ai.allowed(x) and now - x["published"] < 7 * 86400]
     for x in items:
         x["title"] = re.split(r"(?<=[a-z])(?=We[’']ve )", x["title"], 1)[0]
-        x["group"] = "AI"
+        x["group"] = x["domain"]
         x["lines"] = unique_lines(x["lines"], x["title"])
-        x["topics"] = ai.topics(x["title"], " ".join(l["t"] for l in x["lines"]), x["url"])
+        x["topics"] = ai.topics(x["title"], " ".join(l["t"] for l in x["lines"]), x["url"], x["domain"])
     items = [x for x in items if x["lines"]]
     wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:])
     live = {x["img"] for x in wire["items"]}

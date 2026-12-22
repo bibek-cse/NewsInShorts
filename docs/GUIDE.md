@@ -4,7 +4,7 @@
 
 The live GitHub Pages app serves the root of main. The gh-pages branch contains videos, posters and the production feed. Edit the player under web/site and copy the same files to the repository root. The design workflow updates the deployed shell. It keeps the existing video feed and media.
 
-The scanner checks OpenAI, Anthropic, Google DeepMind, Google Research, Hugging Face, MIT News and five arXiv feeds. Approved hosts and source types live in config/sources.yaml. An article also needs an AI subject. The viewer verifies the publisher and domain before displaying an item. Keep its publisher list synchronized with the registry.
+The scanner checks three sections. AI: OpenAI, Anthropic, Google DeepMind, Google Research, Hugging Face, MIT News and five arXiv feeds. World: UN News, the WHO, BBC News, Al Jazeera, DW, NPR, The Guardian and France 24. Trending: the GitHub search API for repositories created in the last 14 days with at least 300 stars (forks, awesome-lists and crypto or jailbreak projects are skipped). Approved hosts and source types live in config/sources.yaml. An AI article needs an AI subject, a World article a public-affairs topic (sport and celebrity news are skipped), and a repository an AI, agent or developer-tool subject. A World story from news agencies is only made when two different outlets cover the same event, and every line needs a quote from both. The viewer verifies the publisher and domain before displaying an item. Keep its publisher list synchronized with the registry.
 
 | Job | Schedule | Output |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ export LLM_SOURCE_CHARS=5000
 python -m newsinshorts serve
 ```
 
-Open [the local studio](http://127.0.0.1:8000). Select **Find AI stories** or paste a supported article URL. With no writer configured, local extracts require a manual rewrite. The scheduled edition uses an OpenAI-compatible endpoint if configured, otherwise it starts Ollama on the runner. The initial offline narration setup downloads model weights. Set NIS_CHROMIUM to use an existing compatible browser.
+Open [the local studio](http://127.0.0.1:8000). Select **Find stories** or paste a supported article URL. With no writer configured, local extracts require a manual rewrite. The scheduled edition uses an OpenAI-compatible endpoint if configured, otherwise it starts Ollama on the runner. The initial offline narration setup downloads model weights. Set NIS_CHROMIUM to use an existing compatible browser.
 
 ```bash
 python -m newsinshorts check

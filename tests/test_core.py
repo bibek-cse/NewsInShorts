@@ -1,3 +1,4 @@
+import re
 import json, time
 import pytest
 from newsinshorts import db, pipeline, script, sources
@@ -131,12 +132,36 @@ def test_private_crime_is_never_automated():
     import re
     assert re.search(sources.SENSITIVE, "Man arrested over stabbing", re.I) and not re.search(sources.SENSITIVE, "Central bank cuts rates", re.I)
 
-def test_only_ai_sources_are_polled():
-    assert list(sources.registry()["groups"]) == ["AI"]
+def test_only_the_three_sections_are_polled():
+    assert list(sources.registry()["groups"]) == ["AI", "World", "Trending"]
     for src in sources.all_sources():
-        assert src["domain"] == "AI"
-        assert sources.source_for(src.get("feed") or src["listing"])["name"] == src["name"]
+        assert src["domain"] in ("AI", "World", "Trending")
+        if src.get("api") != "github":
+            assert sources.source_for(src.get("feed") or src["listing"])["name"] == src["name"]
+    assert sources.source_for("https://github.com/owner/repo")["name"] == "GitHub"
     assert not sources.source_for("https://www.nasa.gov/")
+
+
+def test_github_trending_skips_lists_and_forks(monkeypatch):
+    from newsinshorts import ai
+    repo = lambda name, desc, **k: dict(dict(name=name, full_name="o/" + name, html_url="https://github.com/o/" + name, description=desc,
+                                             created_at="2026-12-20T00:00:00Z", topics=["ai-agent"], fork=False, archived=False), **k)
+    items = [repo("agentkit", "An open-source framework to build AI agents that use tools"),
+             repo("awesome-agents", "Awesome list of AI agents and LLM tools"),
+             repo("fork", "An open-source framework to build AI agents that use tools", fork=True),
+             repo("short", "agents")]
+    assert ai.relevant(items[0]["description"], "", "Trending")
+    import json
+    gh = next(x for x in sources.all_sources() if x.get("api") == "github")
+    got = sources.read_source(gh, json.dumps(dict(items=items)).encode(), "https://api.github.com/")
+    assert [g["url"] for g in got] == ["https://github.com/o/agentkit"]
+
+
+def test_world_needs_a_public_affairs_topic():
+    from newsinshorts import ai
+    assert ai.relevant("UN warns of cholera outbreak as Sudan aid stalls", "", "World")
+    assert not ai.relevant("Star striker signs record transfer deal", "", "World")
+    assert not re.search(sources.SENSITIVE, "UN foreign affairs ministers meet in Geneva", re.I)
 
 
 def test_cross_checked_line_needs_two_channels():

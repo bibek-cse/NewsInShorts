@@ -5,7 +5,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
-from . import ROOT, db, pipeline, sources, voice
+from . import ai, ROOT, db, pipeline, sources, voice
 
 jobs, state = queue.Queue(), dict(discovering=False, report=[], last=None)
 
@@ -67,7 +67,7 @@ app = FastAPI(title="NewsInShorts", lifespan=life, dependencies=[Depends(auth)])
 
 def row(sid):
     r = db.shorts(sid)
-    if not r or r[0]["domain"] != "AI":
+    if not r or r[0]["domain"] not in ai.SECTIONS:
         raise HTTPException(404, "No such short")
     return r[0]
 
@@ -120,7 +120,7 @@ def config():
 
 @app.get("/api/shorts")
 def listing():
-    return [s for s in db.shorts() if s["domain"] == "AI"]
+    return [s for s in db.shorts() if s["domain"] in ai.SECTIONS]
 
 
 @app.post("/api/shorts")
