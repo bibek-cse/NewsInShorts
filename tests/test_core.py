@@ -398,3 +398,14 @@ def test_sound_effects_track_length():
     from newsinshorts.cinema import track, SR
     fx = track([(0.05, "impact"), (2.4, "whoosh"), (3.1, "pop")], 4.0)
     assert len(fx) == int(4 * SR) + 1 and abs(fx).max() > 0
+
+
+def test_coverr_results_become_credited_clips(monkeypatch):
+    from newsinshorts import broll
+    class R:
+        def raise_for_status(self): pass
+        def json(self): return {"hits": [{"duration": "10.5", "urls": {"mp4_download": "https://storage.coverr.co/v/1.mp4"}, "creator": {"name": "Ana"}, "canonical_url": "https://coverr.co/videos/servers"},
+                                         {"duration": 3, "urls": {"mp4_download": "https://storage.coverr.co/v/2.mp4"}}]}
+    monkeypatch.setattr(broll.httpx, "get", lambda *a, **k: R())
+    got = list(broll.search_coverr("data center servers", "k"))
+    assert len(got) == 1 and got[0]["credit"] == "Stock footage: Ana / Coverr" and got[0]["provider"] == "coverr"

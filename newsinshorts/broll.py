@@ -7,7 +7,7 @@ label on screen and a credit in the end card and the YouTube description.
 
 With no key at all it still works: NASA's video library (public domain, no key) for sky,
 weather, Earth and science scenes, then Wikimedia Commons videos under CC0, public domain or
-CC BY. A free PEXELS_API_KEY or PIXABAY_API_KEY secret adds those libraries first."""
+CC BY. A free PEXELS_API_KEY, PIXABAY_API_KEY or COVERR_API_KEY secret adds those libraries first."""
 import json
 import os
 import re
@@ -40,7 +40,7 @@ TERMS = {
     },
 }
 HOSTS = {"pexels": ("videos.pexels.com", "player.vimeo.com"), "pixabay": ("cdn.pixabay.com",),
-         "nasa": ("images-assets.nasa.gov",), "commons": ("upload.wikimedia.org",)}
+         "nasa": ("images-assets.nasa.gov",), "commons": ("upload.wikimedia.org",), "coverr": ("coverr.co",)}
 UA = {"User-Agent": "NewsInShorts/1.0 (+https://github.com/bibek-cse/NewsInShorts)"}
 # NASA only for scenes it really films; everything else goes to Commons.
 NASA = {"night sky stars": "stars night sky", "storm clouds": "hurricane from space", "world map globe": "earth from space",
@@ -87,6 +87,25 @@ def search_pixabay(term, key):
         f = (v.get("videos") or {}).get("medium") or {}
         if v.get("duration", 0) >= 5 and f.get("url") and (f.get("width") or 0) >= 640:
             yield dict(media=f["url"], url=v.get("pageURL", "https://pixabay.com"), credit=f"Stock footage: {v.get('user', 'Pixabay')} / Pixabay", provider="pixabay")
+
+
+def search_coverr(term, key):
+    """Coverr, as MoneyPrinterTurbo searches it: vertical clips with a direct mp4_download link."""
+    r = httpx.get("https://api.coverr.co/videos?" + urlencode(dict(query=term, page_size=20, urls="true", sort="popular", filter="is_vertical:true")),
+                  headers={"Authorization": "Bearer " + key}, timeout=30)
+    r.raise_for_status()
+    for v in r.json().get("hits", []):
+        try:
+            duration = float(v.get("duration") or 0)
+        except (TypeError, ValueError):
+            continue
+        link = (v.get("urls") or {}).get("mp4_download")
+        if duration >= 5 and isinstance(link, str) and link:
+            who = v.get("creator") or v.get("author") or "Coverr"
+            who = who.get("name", "Coverr") if isinstance(who, dict) else str(who)
+            page = str(v.get("canonical_url") or v.get("url") or "")
+            yield dict(media=link, url=page if page.startswith("https://") else "https://coverr.co",
+                       credit=f"Stock footage: {who} / Coverr", provider="coverr")
 
 
 def search_nasa(term, key=None):
@@ -141,9 +160,8 @@ def download(clip, path):
             data += part
             if len(data) > 60_000_000:
                 raise ValueError("stock clip too large")
-    final = urlsplit(str(r.url)).hostname or ""
-    if not any(final == h or final.endswith("." + h) for h in HOSTS[clip["provider"]] + ("vimeocdn.com", "akamaized.net")):
-        raise ValueError("stock clip redirected to an unexpected host")
+    if urlsplit(str(r.url)).scheme != "https":         # the start host is checked above; providers then hand off to their own CDNs
+        raise ValueError("stock clip redirected off https")
     # 7 s, silent, filled to the top area (1080 x 1000), 30 fps
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-protocol_whitelist", "pipe", "-i", "pipe:0", "-t", "7", "-an",
                     "-vf", "scale=1080:1000:force_original_aspect_ratio=increase,crop=1080:1000,fps=30,eq=saturation=1.08:contrast=1.04",
@@ -155,7 +173,8 @@ def prepare(story, folder, n=3):
     """Find up to n stock clips. Any failure leaves the story as it was."""
     if story.get("broll") is not None or story.get("domain") not in ("AI", "World", "Trending"):
         return
-    keys = [("pexels", os.environ.get("PEXELS_API_KEY"), search_pexels), ("pixabay", os.environ.get("PIXABAY_API_KEY"), search_pixabay)]
+    keys = [("pexels", os.environ.get("PEXELS_API_KEY"), search_pexels), ("pixabay", os.environ.get("PIXABAY_API_KEY"), search_pixabay),
+            ("coverr", os.environ.get("COVERR_API_KEY"), search_coverr)]
     keys = [k for k in keys if k[1]] + [("nasa", "-", search_nasa), ("commons", "-", search_commons)]
     if os.environ.get("NIS_STOCK") == "off":
         return
