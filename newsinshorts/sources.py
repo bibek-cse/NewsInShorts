@@ -3,7 +3,7 @@ import calendar, html, re, time
 from functools import lru_cache
 from urllib.parse import urljoin, urlsplit
 import yaml
-from . import ROOT, db
+from . import ROOT, ai, db
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; NewsInShortsBot/1.0; news summaries with attribution)"}
 
@@ -17,13 +17,8 @@ def all_sources():
     return [dict(s, domain=d) for d, ss in registry()["domains"].items() for s in ss]
 
 
-def hindi_sources():
-    """Hindi news channels. Only the scanner uses them; the long videos are written in English first."""
-    return [dict(s, lang="hi", outlet=True) for s in registry().get("hindi", [])]
-
-
 def group_of(domain):
-    return next((g for g, ds in registry()["groups"].items() if domain in ds), "Tech")
+    return "AI" if domain == "AI" else None
 
 
 def source_for(url):
@@ -35,14 +30,9 @@ def source_for(url):
         return None
     if p.scheme != "https" or p.username or port not in (None, 443):
         return None
-    for s in all_sources() + hindi_sources() + [dict(r, domain="Places") for r in registry().get("reference", [])]:
+    for s in all_sources():
         if any(host == h or host.endswith("." + h) for h in s["hosts"]):
             return s
-    from .shop import maker_of
-    if m := maker_of(host):
-        return m
-    if any(host == x or host.endswith("." + x) for x in registry().get("official_suffixes", [])):
-        return dict(name=host.removeprefix("www."), domain="World", hosts=[host])
     return None
 
 
@@ -78,59 +68,78 @@ def loose_date(s):
 
 
 def read_source(s, body, base):
-    """Parse a feed or a listing page into items. Listing pages carry no dates, so `published` is None."""
+    """Accept new arXiv submissions and dated posts from the publisher we fetched."""
     out = []
     if s.get("feed"):
         import feedparser
-        for e in feedparser.parse(body).entries[:40]:
+        doc = feedparser.parse(body)
+        for e in doc.entries[:120 if s["name"] == "arXiv" else 40]:
             ts = e.get("published_parsed") or e.get("updated_parsed") or loose_date(e.get("published") or e.get("updated"))
-            if e.get("link") and ts:
-                out.append(dict(url=e.link, title=clean(e.get("title")), summary=clean(e.get("summary"))[:600], published=calendar.timegm(ts)))
+            url = e.get("link", "").split("#")[0]
+            title = clean(e.get("title"))
+            summary = clean(e.get("summary"))
+            if s["name"] == "arXiv":
+                if not re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{4,5}(?:v1)?", url):
+                    continue
+                announcement = e.get("arxiv_announce_type") or ""
+                if announcement not in ("new", "cross") or not ts:
+                    continue
+                summary = re.sub(r"^arXiv:.*?Abstract:\s*", "", summary, flags=re.I)
+            if s["name"] == "Hugging Face" and not re.fullmatch(r"https://huggingface\.co/blog/[\w-]+", url):
+                continue  # individual accounts can publish community posts
+            if url and ts:
+                out.append(dict(url=url, title=title, summary=summary[:600], published=calendar.timegm(ts)))
     else:
+        # Anthropic also puts model releases at the site root. Anchor on the
+        # dated article card, never use the navbar or the complete link text.
         from lxml import html as LH
-        seen = set()
-        for a in LH.fromstring(body).iterlinks():
-            el, attr, link, _ = a
-            if el.tag != "a" or attr != "href":
+        doc = LH.fromstring(body.decode("utf-8", errors="replace"))
+        for el in doc.xpath("//main//a[@href][.//h2 or .//h3 or .//h4 or parent::h3 or parent::h2]")[:45]:
+            cards = el.xpath("ancestor::article[1] | parent::div[./header/time]")
+            if not cards:
                 continue
-            u = urljoin(base, link).split("#")[0]
-            t = clean(el.text_content()) or clean(el.get("title"))
-            if u not in seen and re.search(s["pattern"], u) and len(t) > 15:
-                seen.add(u)
-                out.append(dict(url=u, title=t[:200], summary="", published=None))
-            if len(out) >= 25:
-                break
-    now = time.time()
-    return [dict(i, domain=s["domain"], publisher=s["name"], seen=now) for i in out if source_for(i["url"])]
+            article = cards[-1]
+            stamp = article.xpath(".//time")
+            if not stamp:
+                continue
+            raw = stamp[0].get("datetime") or clean(stamp[0].text_content())
+            for fmt in ("%b %d, %Y", "%B %d, %Y", "%Y-%m-%d"):
+                try:
+                    timestamp = calendar.timegm(time.strptime(raw.split("T")[0], fmt))
+                    break
+                except ValueError:
+                    continue
+            else:
+                continue
+            title = clean((el.xpath(".//h2|.//h3|.//h4") or [el])[0].text_content())
+            out.append(dict(url=urljoin(base, el.get("href")).split("#")[0], title=title,
+                            summary=clean(" ".join(el.xpath(".//p//text()")))[:600], published=timestamp))
+    now, seen, result = time.time(), set(), []
+    for i in out:
+        owner = source_for(i["url"])
+        key = ai.canonical(i["url"])
+        if not owner or owner["name"] != s["name"] or key in seen:
+            continue
+        if not ai.relevant(i["title"], i["summary"]) or re.search(SENSITIVE, i["title"] + " " + i["summary"], re.I):
+            continue
+        seen.add(key)
+        result.append(dict(i, domain="AI", publisher=s["name"], seen=now))
+    return result
 
 
 def discover(log=print):
     days, new, report = registry().get("max_age_days", 5), [], []
-    known = db.known_urls()
     for s in all_sources():
         try:
             base, body = fetch(s.get("feed") or s["listing"])
             items = read_source(s, body, base)
-            for i in items:
-                if i["published"] is None and i["url"] not in known:
-                    i["published"] = page_date(i["url"])          # read the date off the page itself
-            fresh = [i for i in items if i["published"] and time.time() - days * 86400 < i["published"] < time.time() + 86400]
-            new += [dict(i, published=i["published"] or 0) for i in items]     # 0 = undated: remembered, never offered
+            fresh = [i for i in items if i["published"] and time.time() - days * 86400 < i["published"] < time.time() + 300]
+            new.extend(fresh)
             report.append(dict(source=s["name"], domain=s["domain"], ok=True, items=len(items), fresh=len(fresh)))
         except Exception as e:
             report.append(dict(source=s["name"], domain=s["domain"], ok=False, error=f"{type(e).__name__}: {e}"[:160]))
         log(report[-1])
     return db.add_items(new), report
-
-
-def page_date(url):
-    import trafilatura
-    try:
-        _, body = fetch(url)
-        m = trafilatura.extract_metadata(body)
-        return calendar.timegm(time.strptime(m.date, "%Y-%m-%d")) if m and m.date else None
-    except Exception:
-        return None
 
 
 def cluster(items, threshold=0.3):
@@ -163,28 +172,22 @@ def cluster(items, threshold=0.3):
     return sorted(out, key=lambda c: -c["score"])
 
 
-def news_stories(skip=()):
-    """The same event in at least two news channels, newest and most widely reported first."""
-    days = 3
-    pool = [i for i in db.recent(days) if group_of(i["domain"]) == "News" or i["domain"] == "World"][:500]
-    out = []
-    for c in cluster(pool, 0.2):
-        items = c["items_all"]
-        outlets = {i["publisher"] for i in items if (source_for(i["url"]) or {}).get("outlet")}
-        text = " ".join(i["title"] for i in items)
-        if len(outlets) < 2 or any(i["url"] in skip for i in items) or re.search(SENSITIVE, text, re.I):
-            continue
-        out.append(dict(c, outlets=sorted(outlets), items=items, score=c["score"] + 12 * len(outlets)))
-    return sorted(out, key=lambda c: -c["score"])
-
-
 # Never automated: crimes against private people, and anything where a mistake could hurt someone.
 SENSITIVE = r"\b(rap(e|ed|ist)|sexual\w*|molest\w*|suicide|self-harm|murder\w*|stabb\w*|minor (girl|boy)|teen(ager)?s?|pocso|accused|arrest\w*|alleg\w*|affair|divorce|true crime|\d+[- ]year[- ]old)\b|दुष्कर्म|रेप|बलात्कार|आत्महत्या|खुदकुशी|हत्या|चाकू|गिरफ्तार|आरोपी|नाबालिग|तलाक|(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?).{0,60}(मौत|शव)|(मौत|शव).{0,60}(बच्ची|बच्चे|बच्चा|मासूम|छात्रा?)"
 
 
 def topics(per_domain=8, skip=()):
-    used, seen = db.used_urls() | set(skip), {}
-    for c in cluster([i for i in db.recent(registry().get("max_age_days", 5)) if not (source_for(i["url"]) or {}).get("outlet")][:400]):
-        if not any(i["url"] in used for i in c["items"]) and len(seen.setdefault(c["domain"], [])) < per_domain:
-            seen[c["domain"]].append(c)
-    return seen
+    """Reserve space for both research and announcements before ranking."""
+    used = {ai.canonical(u) for u in db.used_urls() | set(skip)}
+    buckets = {}
+    now = time.time()
+    for row in db.recent(registry().get("max_age_days", 5)):
+        if row["published"] > now + 300 or not ai.allowed(row) or ai.canonical(row["url"]) in used:
+            continue
+        tag = ai.topics(row["title"], row["summary"], row["url"])[0]
+        bucket = buckets.setdefault((row["publisher"], tag), [])
+        if len(bucket) < 8:
+            bucket.append(row)
+    # Bound the quadratic similarity matrix even on heavy arXiv days.
+    ranked = cluster([item for rows in buckets.values() for item in rows], threshold=.45)
+    return {"AI": ranked[:per_domain]}

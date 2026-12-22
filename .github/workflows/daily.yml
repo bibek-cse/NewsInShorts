@@ -5,8 +5,8 @@ on:
     - cron: "11 * * * *"
   workflow_dispatch:
     inputs:
-      limit: {description: "How many stories (each comes in English and Hindi)", default: "1"}
-      groups: {description: "Only these groups, for example Explore,Shop (empty = all)", default: ""}
+      limit: {description: "AI stories to render, with checked translations when available", default: "1"}
+      groups: {description: "AI news and research only", default: "AI"}
       approve_run: {description: "To publish held shorts you have watched: the number in that run's web address", default: ""}
       remake: {description: "Make published shorts again with the current voice, pacing and music: all, or ids separated by commas", default: ""}
 
@@ -47,7 +47,6 @@ jobs:
       LLM_NO_THINK: ${{ !secrets.LLM_BASE_URL && '1' || '' }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
       PYTHONUNBUFFERED: "1"
-      NIS_NEWS_AUTO: ${{ vars.NEWS_AUTO }}
       OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
     steps:
       - name: Wait a few minutes, so posts never land on the same minute

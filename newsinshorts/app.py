@@ -67,7 +67,7 @@ app = FastAPI(title="NewsInShorts", lifespan=life, dependencies=[Depends(auth)])
 
 def row(sid):
     r = db.shorts(sid)
-    if not r:
+    if not r or r[0]["domain"] != "AI":
         raise HTTPException(404, "No such short")
     return r[0]
 
@@ -120,7 +120,7 @@ def config():
 
 @app.get("/api/shorts")
 def listing():
-    return db.shorts()
+    return [s for s in db.shorts() if s["domain"] == "AI"]
 
 
 @app.post("/api/shorts")
@@ -183,7 +183,7 @@ def action(sid: str, act: str):
         try:
             return {"url": youtube.upload(sid)}
         except ImportError:
-            raise HTTPException(400, "YouTube libraries are not installed. See "Upload to YouTube" in docs/GUIDE.md.")
+            raise HTTPException(400, "YouTube libraries are not installed. See docs/YOUTUBE.md.")
         except (FileNotFoundError, ValueError) as e:
             raise HTTPException(400, str(e))
     else:

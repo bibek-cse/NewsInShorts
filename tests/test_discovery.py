@@ -9,17 +9,17 @@ from newsinshorts.mirror import metadata, sync
 class TestDiscovery(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 21, 7, tzinfo=IST)
-        self.item = dict(id="abc", lang="en", hook="India's answer to GPS is back.",
-                         text="ISRO announced that NavIC uses NVS-03.", group="Tech", domain="Space",
-                         sources=[dict(publisher="ISRO", date="18 Dec 2026", url="https://www.isro.gov.in/")],
+        self.item = dict(id="abc", lang="en", hook="A new interface for every answer.",
+                         text="OpenAI announced that ChatGPT uses Intelligent UI.", group="AI", domain="AI",
+                         sources=[dict(publisher="OpenAI", title="ChatGPT updates", date="18 Dec 2026", url="https://openai.com/")],
                          added=self.now.timestamp(), youtube="queued", ytAuto=True)
 
     def test_copy(self):
         for lang in ["en","hi","bn"]:
             s = dict(self.item, lang=lang)
-            self.assertIn("NavIC", keywords(s))
-            self.assertIn("NVS-03", keywords(s))
-            self.assertIn("NavIC", metadata(s, "private")["snippet"]["title"])
+            self.assertIn("ChatGPT", keywords(s))
+            self.assertIn("Intelligent UI", keywords(s))
+            self.assertIn("ChatGPT", metadata(s, "private")["snippet"]["title"])
 
     def test_schedule(self):
         slots = []
@@ -56,7 +56,7 @@ class TestDiscovery(unittest.TestCase):
         taken, result = snapshot(api,feed,self.now)
         self.assertEqual(len(taken),1)
         self.assertFalse(result)
-        self.assertEqual(weights([feed["shorts"][0]["ytSamples"]["7"]]*3)["Space"],1)
+        self.assertEqual(weights([feed["shorts"][0]["ytSamples"]["7"]]*3)["AI"],1)
 
     def test_automatic_release(self):
         from unittest.mock import patch

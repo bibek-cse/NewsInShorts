@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NewsInShorts</title>
+<title>NewsInShorts • AI studio</title>
 <style>
 @font-face{font-family:Anton;src:url(/fonts/Anton.ttf)}
 @font-face{font-family:UI;src:url(/fonts/InterDisplay-Medium.otf);font-weight:500}
@@ -41,7 +41,7 @@ video{width:100%;max-width:340px;border-radius:12px;background:#000;display:bloc
 </style>
 </head>
 <body>
-<header><b>News<i>InShorts</i></b><button id="scan">Find stories</button></header>
+<header><b>News<i>InShorts</i></b><button id="scan">Find AI stories</button></header>
 <main id="view" aria-live="polite"></main>
 <nav><button data-tab="topics">Stories</button><button data-tab="review">Review</button><button data-tab="done">Approved</button></nav>
 <div id="toast" role="status"></div>
@@ -55,16 +55,16 @@ async function api(p,method='GET',body){const r=await fetch('/api'+p,{method,hea
 const voices=(sel,lang)=>cfg.voices.filter(v=>v.lang==lang).map(v=>`<option value="${v.id}" ${v.id==sel?'selected':''}>${esc(v.label)}</option>`).join('');
 async function showTopics(){
  const t=topics=await api('/topics');if(tab!='topics'||open)return;
- $('#scan').disabled=t.discovering;$('#scan').textContent=t.discovering?'Checking sources':'Find stories';
+ $('#scan').disabled=t.discovering;$('#scan').textContent=t.discovering?'Checking sources':'Find AI stories';
  const typing=document.activeElement?.id=='url';if(typing)return;
  const keep=$('#url')?.value||'';
  const failed=t.report.filter(r=>!r.ok);
- $('#view').innerHTML=`<form class="row" id="link"><input id="url" type="url" required placeholder="Paste a link from an official site" aria-label="Official link" style="flex:1;min-width:220px" value="${esc(keep)}"><button class="go">Make short</button></form>
+ $('#view').innerHTML=`<form class="row" id="link"><input id="url" type="url" required placeholder="Paste an AI lab or arXiv link" aria-label="Official link" style="flex:1;min-width:220px" value="${esc(keep)}"><button class="go">Make short</button></form>
  ${cfg.model?'':'<p class="note err">No language model is set, so drafts copy the official sentences and must be rewritten by you. See "Your own studio" in docs/GUIDE.md.</p>'}
  ${failed.length?`<p class="note">Could not read: ${failed.map(r=>esc(r.source)).join(', ')}. Stories from the others are shown.</p>`:''}
  ${t.order.map(d=>(t.domains[d]||[]).length?`<h2>${esc(d)}</h2>`+t.domains[d].map((c,i)=>`<div class="topic"><div><h3><a href="${safe(c.items[0].url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3>
-  <p>${c.publishers.length>1?`<span class="two">Confirmed by ${c.publishers.map(esc).join(' and ')}</span>`:esc(c.publishers[0])}, ${new Date(c.items[0].published*1e3).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</p></div><button data-make="${esc(d)}|${i}">Make short</button></div>`).join(''):'').join('')
-  ||`<h2>No stories yet</h2><p class="note">${t.discovering?'Reading every official source. This takes a minute or two.':'Press Find stories to read the official sources in config/sources.yaml.'}</p>`}`}
+  <p>${c.publishers.length>1?`<span class="two">Also covered by ${c.publishers.map(esc).join(' and ')}</span>`:esc(c.publishers[0])}, ${new Date(c.items[0].published*1e3).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</p></div><button data-make="${esc(d)}|${i}">Make short</button></div>`).join(''):'').join('')
+  ||`<h2>No stories yet</h2><p class="note">${t.discovering?'Reading every official source. This takes a minute or two.':'Press Find AI stories to read the official sources in config/sources.yaml.'}</p>`}`}
 async function showGrid(){
  const all=await api('/shorts');if(open||tab=='topics')return;
  const s=all.filter(x=>tab=='done'?x.status=='approved':['queued','working','review','failed'].includes(x.status));

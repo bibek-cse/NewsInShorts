@@ -1,6 +1,6 @@
 """One short, end to end: read pages > write > fact check > capture > narrate and render > review queue."""
 import json, os, re, time, traceback, uuid
-from . import DATA, db, script, sources, voice
+from . import DATA, ai, db, script, sources, voice
 
 
 def folder(sid):
@@ -20,11 +20,13 @@ def store(sid, story):
     tmp.replace(f)
 
 
-def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="tech", **extra):
+def create(urls, title=None, domain=None, lang="en", voice_id=None, kind="ai", **extra):
     urls = list(dict.fromkeys(urls))[:4]
     owners = [sources.source_for(u) for u in urls]
     if not urls or not all(owners):
         raise ValueError("Every link must belong to an official source listed in config/sources.yaml")
+    if kind != "ai" or domain not in (None, "AI"):
+        raise ValueError("Only AI news and research can enter the studio")
     voice_id = voice_id or ("hi-IN-SwaraNeural" if lang == "hi" else os.environ.get("NIS_VOICE", "en-IN-NeerjaNeural"))
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
@@ -41,6 +43,15 @@ def read_article(url):
     final, body = sources.fetch(url)
     text = trafilatura.extract(body, include_comments=False, include_tables=False, favor_precision=False) or ""
     m = trafilatura.extract_metadata(body)
+    if sources.source_for(final)["name"] == "arXiv":
+        # Only the abstract is evidence. Exclude navigation, recommendations,
+        # authors' emails and other papers linked below the submission.
+        from lxml import html
+        doc = html.fromstring(body.decode("utf-8", errors="replace"))
+        abstract = doc.xpath('//blockquote[contains(@class, "abstract")]')
+        if not abstract:
+            raise ValueError("Missing arXiv abstract")
+        text = " ".join(abstract[0].text_content().split()).removeprefix("Abstract:").strip()
     if len(text.split()) < 40:
         raise ValueError(f"Could not read enough text from {url}")
     d = ""
@@ -53,12 +64,12 @@ def read_article(url):
         t = time.gmtime(row["published"])
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"
     owner = sources.source_for(final)
-    reference = any(owner["name"] == r["name"] for r in sources.registry().get("reference", []))
-    if reference or owner.get("maker"):                            # encyclopaedia and heritage pages are not dated news
-        d, text = "", re.sub(r"\[(\d+|[a-z]|note \d+|citation needed)\]", "", text)
-    elif not d:
+    if not d:
         raise ValueError(f"No publication date found for {url}")
-    return dict(publisher=owner["name"], outlet=bool(owner.get("outlet")), title=(row and row["title"]) or (m and m.title) or final, url=final, date=d, text=text)
+    title = (row and row["title"]) or (m and m.title) or ""
+    if not ai.relevant(title, text) or re.search(sources.SENSITIVE, title + " " + text[:600], re.I):
+        raise ValueError("The article did not pass the AI relevance check")
+    return dict(publisher=owner["name"], outlet=False, title=title, url=final, date=d, text=text)
 
 
 def shoot(sid, story, setup=None):
@@ -92,15 +103,6 @@ def shoot(sid, story, setup=None):
             photo = same_source[i % len(same_source)]
             page.update(bg=f"shots/{photo['file']}", bg_credit=photo["credit"])
         b["shot"] = page
-    if story.get("template") == "news":
-        cards = [dict(file=f"shots/{heads[i]}", name=s["publisher"]) for i, s in enumerate(story["sources"]) if s.get("outlet") and i in heads]
-        for i, b in enumerate(story["beats"]):
-            if i == 0 and len(cards) > 1:
-                b["shot"] = dict(type="wall", cards=cards[:2], y=270)
-            elif story["sources"][b["evidence"]["source"]].get("outlet"):
-                b["shot"] = dict(type="wall", cards=cards, y=330) if i == 1 and len(cards) > 1 else \
-                    dict(type="wall", cards=[c for c in cards if c["name"] in {story["sources"][x["source"]]["publisher"] for x in (b["evidence"], b["evidence"].get("also")) if x}], y=330 + 30 * (i % 2))     # a channel's headline only, never its article
-        return story
     n = len(story["beats"])
     moves = [([.5, .5, 1.22], [.5, .5, 1.02]), ([.45, .5, 1.0], [.55, .5, 1.16]), ([.5, .42, 1.05], [.5, .55, 1.2])]
     for k, p in enumerate(pics[:3]):                 # pictures carry the hook, the close, and one middle beat
@@ -116,91 +118,6 @@ def shoot(sid, story, setup=None):
     return story
 
 
-def explore_shots(sid, story, setup=None, finder=None):
-    """Licensed photographs on every beat, and one look at the page itself behind the middle fact."""
-    from . import explore
-    rq = json.loads((folder(sid) / "request.json").read_text())
-    root = folder(sid) / "shots"
-    pics = (finder or explore.photos)(rq["photos"], root)
-    if len(pics) < 5:
-        raise ValueError("Fewer than 5 openly licensed photographs were found")
-    beats = story["beats"]
-    proof = None
-    try:
-        from .capture import Camera
-        with Camera(root, setup) as cam:
-            at = None
-            for i in [k for k in (3, 2, 4, 1) if k < len(beats) - 1]:
-                u = story["sources"][beats[i]["evidence"]["source"]]["url"]
-                if u != at:
-                    cam.open(u)
-                    at = u
-                q = cam.quote(f"quote_{i}", beats[i]["evidence"]["quote"])
-                if q:
-                    proof = (i, q); break
-            cam.save_log()
-    except Exception as e:
-        print("page capture skipped:", e)
-    slots = [i for i in range(len(beats)) if not proof or i != proof[0]]
-    share = {i: [] for i in slots}
-    for k, p in enumerate(pics[:2 * len(slots)]):
-        share[slots[k % len(slots)]].append(p)
-    for k, i in enumerate(slots):
-        shots = []
-        for j, p in enumerate(share[i] or [pics[k % len(pics)]]):
-            wide = p["w"] / p["h"] > 1.1
-            a, z = [([.5, .5, 1.02], [.5, .48, 1.16]), ([.36, .5, 1.08], [.64, .5, 1.08]), ([.5, .55, 1.2], [.5, .45, 1.03]), ([.62, .5, 1.1], [.4, .5, 1.1])][(k + j) % 4]
-            if not wide:
-                a, z = [.5, a[1], a[2]], [.5, z[1], z[2]]
-            shots.append({"type": "image", "file": f"shots/{p['file']}", "from": a, "to": z, "credit": p["credit"]})
-        beats[i]["shot"] = dict(type="montage", shots=shots)
-    if proof:
-        i, q = proof
-        beats[i]["shot"] = dict(type="page", max_h=860, file=f"shots/{q[0]}", highlights=q[1], bg=f"shots/{pics[i % len(pics)]['file']}")
-    story["photos"] = [dict(credit=p["credit"], url=p["page"], title=p["title"]) for p in pics]
-    return story
-
-
-def shop_shots(sid, story, product, setup=None, finder=None):
-    """Counted specs, the maker's own words, then the price tags."""
-    from . import explore
-    from .capture import Camera
-    root = folder(sid) / "shots"
-    root.mkdir(exist_ok=True)
-    pics = []
-    if product.get("photo_file"):
-        import shutil
-        from . import ROOT
-        shutil.copy(ROOT / product["photo_file"], root / "photo_own.jpg")
-        pics = [dict(file="photo_own.jpg", credit=product.get("photo_credit", ""), page="", title=product["name"])]
-    elif product.get("photos"):
-        try:
-            pics = (finder or explore.photos)(product["photos"], root, 2, 1)
-        except Exception as e:
-            print("photos skipped:", e)
-    beats = story["beats"]
-    with Camera(root, setup) as cam:
-        cam.open(story["sources"][0]["url"])
-        head = cam.headline("head_0")
-        whole = cam.full("full_0")
-        quotes = {i: cam.quote(f"quote_{i}", b["evidence"]["quote"]) for i, b in enumerate(beats) if b.get("big")}
-        cam.save_log()
-    bg = {"bg": f"shots/{pics[0]['file']}"} if pics else ({"full": f"shots/{whole}"} if whole else {})
-    for i, b in enumerate(beats):
-        if i == 0 and pics:
-            b["shot"] = {"type": "image", "file": f"shots/{pics[0]['file']}", "from": [.5, .5, 1.02], "to": [.5, .5, 1.16], "credit": pics[0]["credit"]}
-        elif i == 0:
-            b["shot"] = dict(type="page", file=f"shots/{head}", y=480, max_h=470, highlights=[], **bg)
-        elif b.get("price"):
-            b["shot"] = dict(type="price", stores=story["stores"])
-        elif i == 2 and quotes.get(i):
-            b["shot"] = dict(type="page", max_h=860, file=f"shots/{quotes[i][0]}", highlights=quotes[i][1], **bg)
-        else:
-            b["shot"] = dict(type="spec", big=b["big"], unit=b["unit"], unit_hi=b["unit_hi"], tilt=1 if i % 2 else -1)
-    story["photos"] = [dict(credit=p["credit"], url=p["page"], title=p["title"]) for p in pics if p.get("page")]
-    return story
-
-
 def hindi(sid, ask=None):
     """Make the Hindi version of a finished short. Returns its story, or None with a note."""
     from . import hindi as H
@@ -209,13 +126,14 @@ def hindi(sid, ask=None):
     try:
         if not (ask or os.environ.get("LLM_BASE_URL")) and not all(b.get("text_hi") for b in load(sid)["beats"]):
             raise ValueError("No language model is set")
-        st = H.edition(load(sid), ask or script.llm, script.translate if not ask and os.environ.get("LLM_TRANSLATOR") else None)
+        original = load(sid)
+        st = H.edition(original, ask or script.llm, script.translate if not ask and os.environ.get("LLM_TRANSLATOR") else None)
     except (ValueError, KeyError, TypeError) as e:
         return None, f"Hindi skipped: {e}"
     script.rest()
-    for b in st["beats"]:
-        if b["shot"]["type"] == "spec" and b["shot"].get("unit_hi"):
-            b["shot"]["unit"] = b["shot"]["unit_hi"]
+    # The reference format pairs a Hindi presenter with English caption strips.
+    for b, en in zip(st["beats"], original["beats"]):
+        b["caption_en"] = en["text"]
     (d / "story-hi.json").write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
     render(d / "story-hi.json", d / "video-hi.mp4")
     return st, None
@@ -228,13 +146,15 @@ def meta(story):
     cred = sorted(set(cred) | {b["shot"]["bg_credit"] for b in story["beats"] if b.get("shot", {}).get("bg_credit")})
     return dict(title=story["hook"][:95], tags=[story["domain"], "news", "shorts"] + [s["publisher"] for s in story["sources"]],
                 description="\n".join(b["text"] for b in story["beats"][1:]) + f"\n\nSources\n{src}\n" + ("\n" + "\n".join(cred) if cred else "")
-                + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + voice.narrator(story.get("lang","en")) + " · Synthetic narration. Crops, highlights and handwritten notes guide you through the source pages.\n#shorts")
+                + ("\n\narXiv preprint. Results reported by the authors." if story.get("preprint") else "") + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + voice.narrator(story.get("lang","en")) + " · Synthetic narration. Source excerpts appear alongside illustrative graphics.\n#shorts")
 
 
 def problems(sid, story=None):
     story = story or load(sid)
     texts = json.loads((folder(sid) / "texts.json").read_text(encoding="utf-8"))
     out = [dict(beat=i, message=m) for i, m in script.check(story, texts)]
+    if story.get("domain") != "AI":
+        out.append(dict(beat=0, message="Only AI stories can be published"))
     if story.get("needs_rewrite"):
         out.append(dict(beat=0, message="draft made without a language model: rewrite the sentences in your own words"))
     return out
@@ -247,21 +167,13 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
         if from_stage == "read":
             rq = json.loads((d / "request.json").read_text())
             step("Reading official pages", .05)
-            kind = rq.get("kind", "tech")
+            kind = rq.get("kind", "ai")
             arts = arts or [read_article(u) for u in rq["urls"]]
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
-            if kind == "shop":
-                from . import shop
-                product = next(p for p in shop.products() if p["name"] == rq["place"])
-                story = shop.story(product, arts[0], sid, rq["voice"])
-                if bad := script.check(story, [a["text"] for a in arts], shop=True):
-                    raise ValueError("A product fact is not on the maker's page: " + "; ".join(m for _, m in bad))
-                store(sid, story)
-                step("Photographing sources", .3)
-                store(sid, shop_shots(sid, story, product, setup, finder))
-                st = None
-            elif ask or os.environ.get("LLM_BASE_URL"):
+            if kind != "ai" or rq["domain"] != "AI":
+                raise ValueError("Archived formats are read only")
+            if ask or os.environ.get("LLM_BASE_URL"):
                 st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
                 script.rest()
             else:
@@ -269,20 +181,16 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
             if st:
                 hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
                 story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.0, hook=st["hook"],
-                             hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template="news" if kind == "cross" else kind)
-                if kind == "cross":
-                    story["cross"] = True
-                if rq.get("place"):
-                    story["place"] = rq["place"]
-                for x in st.get("differences") or []:
-                    a, b = arts[x["news"]["source"]]["publisher"], arts[x["official"]["source"]]["publisher"]
-                    na, nb = (" and ".join(sorted(script.numbers(x[k]["quote"]))) for k in ("news", "official"))
-                    story["beats"].insert(-1, dict(text=f"One detail differs. {a} gives {na}, while {b} gives {nb}.", evidence=x["official"], compare=x))
+                             hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template=kind)
+                story["topics"] = ai.topics(arts[0]["title"], arts[0]["text"], arts[0]["url"])
+                story["preprint"] = arts[0]["publisher"] == "arXiv"
+                if not ai.allowed(story | {"text": " ".join(b["text"] for b in story["beats"])}):
+                    raise ValueError("Story did not pass the AI topic check")
                 if st.get("needs_rewrite"):
                     story["needs_rewrite"] = True
                 store(sid, story)
                 step("Photographing sources", .3)
-                store(sid, explore_shots(sid, story, setup, finder) if kind == "explore" else shoot(sid, story, setup))
+                store(sid, shoot(sid, story, setup))
         from .render import render
         from .footage import prepare
         story = load(sid)

@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from datetime import timezone
+from .ai import allowed
 from .discovery import title_of, keywords, hashtags
 
 HANDLE = "@ainewsinshorts"
@@ -50,14 +51,16 @@ def metadata(s, privacy, signals=None):
         raise ValueError("Review title before publishing")
     sources = [f'{x["publisher"]} — {x["url"]}' for x in s["sources"]]
     credits = [f'{p.get("credit", "")} {p["url"]}' for p in s.get("photos", [])]
-    lines = (["Paid link. We may earn a commission."] if s.get("paid") else [])
+    lines = ["arXiv preprint · Results reported by the authors."] if s.get("preprint") else []
+    if "medicine" in s.get("topics", []):
+        lines.append("Research summary only. Consult a qualified clinician for medical decisions.")
     lines += [s["text"], "", "Watch with the original source: " + SITE + s["id"], "", "Sources", *sources, *credits, "",
               "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
     description = "\n".join(lines).replace("<", "").replace(">", "")
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
     return dict(snippet=dict(title=title, description=description,
-                             categoryId={"Explore": "19", "Shop": "26"}.get(s["group"], "25"),
+                             categoryId="28",
                              defaultLanguage=lang, defaultAudioLanguage=lang,
                              tags=keywords(s)),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False,
@@ -107,7 +110,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
     else:
         queue = reversed(feed["shorts"])
     for s in queue:
-        if s.get("youtube") != "queued":
+        if not allowed(s) or s.get("youtube") != "queued":
             if s.get("youtube") == "sending":
                 print("::warning::Check Studio for interrupted upload", s["id"])
             continue
@@ -167,7 +170,7 @@ def main():
         feed = json.loads(f.read_text())
         n = 0
         for s in feed["shorts"]:
-            if not s.get("youtube") and re.fullmatch(r"[A-Za-z0-9_-]+", s["id"]) and (site / "media" / (s["id"] + ".mp4")).is_file():
+            if allowed(s) and not s.get("youtube") and re.fullmatch(r"[A-Za-z0-9_-]+", s["id"]) and (site / "media" / (s["id"] + ".mp4")).is_file():
                 s["youtube"], n = "queued", n + 1
         f.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
         print(n, "shorts queued for YouTube")
@@ -175,7 +178,7 @@ def main():
     creds = Credentials.from_authorized_user_info(info, info.get("scopes") or SCOPES)
     if sys.argv[1:] == ["--test"]:                      # one private upload to check the connection; the site is left alone
         feed = json.loads((site / "feed.json").read_text())
-        pick = next(s for s in feed["shorts"] if s["lang"] == "en" and s.get("youtube") in (None, "queued") and (site / "media" / (s["id"] + ".mp4")).is_file())
+        pick = next(s for s in feed["shorts"] if allowed(s) and s["lang"] == "en" and s.get("youtube") in (None, "queued") and (site / "media" / (s["id"] + ".mp4")).is_file())
         test = dict(shorts=[dict(pick, youtube="queued")])
         sync(site, build("youtube", "v3", credentials=creds), "private", lambda f: None, MediaFileUpload, feed=test)
         print("Test done. The full upload records it and does not send it twice.")

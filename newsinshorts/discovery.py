@@ -6,13 +6,11 @@ from statistics import median
 
 IST = timezone(timedelta(hours=5, minutes=30))
 TOPICS = {
-    "NavIC": ["Indian GPS", "NavIC explained", "ISRO NavIC"],
-    "ChatGPT": ["Chat GPT", "ChatGPT explained"],
-    "Intelligent UI": ["ChatGPT interface"],
-    "Milky Way": ["Milky Way galaxy"],
-    "Roman Space Telescope": ["NASA Roman"],
-    "Durga Puja": [], "Kolkata": [], "Meghalaya": [], "Living Root Bridge": [],
-    "Federal Reserve": ["US Fed"], "ISRO": [], "NASA": [], "OpenAI": [],
+    "ChatGPT": ["Chat GPT", "ChatGPT explained"], "Claude": ["Claude AI"],
+    "GPT-Ada": [], "Codex": [], "Gemini": ["Google Gemini"], "Qwen": [],
+    "DeepSeek": [], "Mistral": [], "OpenAI": [], "Anthropic": [], "Google DeepMind": [],
+    "Intelligent UI": ["ChatGPT interface"], "arXiv": ["AI papers"],
+    "machine learning": [], "computer vision": [], "medical AI": [],
 }
 LANG = {"en": "Explained", "hi": "हिंदी में", "bn": "বাংলায়"}
 STOP = set("THE AND FOR NEW HOW WHY NOW THIS ARE ALL HAS CAN".split())
@@ -30,7 +28,7 @@ def topics(s):
 
 def keywords(s):
     names = topics(s)
-    words = [*names, s.get("place"), s["sources"][0]["publisher"], s["domain"], s.get("group")]
+    words = [*names, "AI news", *s.get("topics", []), s["sources"][0]["publisher"], s["domain"], s.get("group")]
     words += [alias for k in names for alias in TOPICS.get(k, [])]
     if names:
         words.append(names[0] + " " + LANG[s["lang"]])
@@ -63,14 +61,8 @@ def candidates(s):
     key = next((k for k in names if k in TOPICS), subject)
     options = [hook, f"{subject}: {hook}", f"{key} — {hook}"]
     if s["lang"] == "en":
-        if "NavIC" in names and "GPS" in hook and "back" in hook:
-            options[2] = "NavIC Is Back — India’s Answer to GPS" if "clock" in s.get("text","") else "NavIC — " + hook
-        elif {"ChatGPT", "Intelligent UI"} <= set(names) and "interface" in hook.lower():
+        if {"ChatGPT", "Intelligent UI"} <= set(names) and "interface" in hook.lower():
             options[2] = "How ChatGPT Builds a Custom Interface for Each Answer"
-        elif "Milky Way" in names and hook == "300 million stars. One picture.":
-            options[2] = "The Milky Way in One Picture — 300 Million Stars"
-        elif "Durga Puja" in names and hook == "Kolkata hosts 3,000 Durga Puja pujas in 2022":
-            options[2] = "Kolkata’s 3,000 Durga Pujas in 2022"
     return options
 
 
@@ -94,10 +86,9 @@ def title_of(s, weights=None):
 
 
 def fresh(s, when):
-    if s.get("paid") or s.get("group") == "Shop":
+    from .ai import allowed
+    if not allowed(s):
         return False
-    if s.get("group") == "Explore":
-        return not re.search(r"\b(?:19|20)\d\d\b|[০-৯]{4}|[०-९]{4}", s["hook"])
     raw = s["sources"][0].get("date") or ""
     for fmt in ("%d %b %Y", "%Y-%m-%d", "%B %d, %Y", "%d %B %Y"):
         try:

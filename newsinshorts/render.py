@@ -769,7 +769,11 @@ class Film:
 def render(story_path, out, progress=lambda p: None, stills=None):
     story_path, out = Path(story_path), Path(out)
     story = json.loads(story_path.read_text(encoding="utf-8"))
-    film = Film(story, story_path.parent)
+    if story.get("domain") == "AI":
+        from .reel import Reel
+        film = Reel(story, story_path.parent)
+    else:
+        film = Film(story, story_path.parent)
     n = int(film.total * FPS)
     if stills is not None:
         for t in stills:

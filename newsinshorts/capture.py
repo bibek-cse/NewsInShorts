@@ -1,5 +1,5 @@
 """Photograph the real page at phone width and find the exact on-screen position of each quote."""
-import hashlib, ipaddress, json, re, socket, time
+import hashlib, ipaddress, json, os, re, socket, time
 from functools import lru_cache
 from urllib.parse import urlsplit
 from .sources import source_for
@@ -75,7 +75,7 @@ class Camera:
         s.out, s.log = out, []
         out.mkdir(parents=True, exist_ok=True)
         s.pw = sync_playwright().start()
-        s.browser = s.pw.chromium.launch()
+        s.browser = s.pw.chromium.launch(executable_path=os.environ.get("NIS_CHROMIUM"))
         s.ctx = s.browser.new_context(viewport={"width": VW, "height": 900}, device_scale_factor=SCALE, service_workers="block",
                                       user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36")
         s.ctx.route("**/*", setup or guard)
@@ -139,7 +139,7 @@ class Camera:
         return j.name
 
     def headline(s, name):
-        b = s.page.evaluate("() => { const h = [...document.querySelectorAll('h1')].find(h => h.getClientRects().length && h.innerText.trim().length > 8); if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
+        b = s.page.evaluate("() => { const h = document.querySelector('h1.title') || [...document.querySelectorAll('h1')].find(h => h.getClientRects().length && h.innerText.trim().length > 8); if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
         top, bottom = b or [0, 220]
         return s._shoot(name, top - 46, max(bottom + 40, top + 170), "headline")[0]
 

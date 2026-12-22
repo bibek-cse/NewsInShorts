@@ -43,13 +43,13 @@ def test_thin_story_is_rewritten_then_refused():
         script.write([dict(publisher="ISRO", title="t", url="u", date="d", text=PAGE)], ask=ask)
     assert len(calls) == 3 and "failed these checks" in calls[1]
 
-@pytest.mark.parametrize("u", ["http://www.nasa.gov/x", "https://nasa.gov.evil.com/", "https://evilesa.int/", "https://127.0.0.1/", "file:///etc/passwd",
-                               "https://nasa.gov@evil.com/", "https://www.nasa.gov:8443/", "https://user@www.nasa.gov/"])
+@pytest.mark.parametrize("u", ["http://www.openai.com/x", "https://openai.com.evil.com/", "https://evilesa.int/", "https://127.0.0.1/", "file:///etc/passwd",
+                               "https://openai.com@evil.com/", "https://www.openai.com:8443/", "https://user@www.openai.com/"])
 def test_only_official_hosts(u):
     assert sources.source_for(u) is None
 
 def test_official_subdomain_allowed():
-    assert sources.source_for("https://science.nasa.gov/a")["name"] == "NASA"
+    assert sources.source_for("https://www.anthropic.com/a")["name"] == "Anthropic"
 
 def test_same_event_from_two_publishers_is_one_story():
     now = time.time()
@@ -59,10 +59,10 @@ def test_same_event_from_two_publishers_is_one_story():
     assert sorted(len(x["items"]) for x in c) == [1, 2] and c[0]["publishers"] == ["ISRO", "PIB"]
 
 def test_feed_parsing_drops_foreign_links():
-    xml = b"""<rss version="2.0"><channel><title>x</title><item><title>Real &amp; new</title><link>https://www.nasa.gov/a</link><pubDate>Fri, 18 Dec 2026 11:30:00 GMT</pubDate></item>
-    <item><title>Elsewhere</title><link>https://example.com/a</link><pubDate>Fri, 18 Dec 2026 11:30:00 GMT</pubDate></item></channel></rss>"""
-    out = sources.read_source(dict(name="NASA", domain="Space", feed="f"), xml, "https://www.nasa.gov/feed/")
-    assert [o["title"] for o in out] == ["Real & new"]
+    xml = b"""<rss version="2.0"><channel><title>x</title><item><title>AI &amp; new</title><link>https://www.openai.com/a</link><pubDate>Fri, 18 Dec 2026 11:30:00 GMT</pubDate></item>
+    <item><title>AI elsewhere</title><link>https://example.com/a</link><pubDate>Fri, 18 Dec 2026 11:30:00 GMT</pubDate></item></channel></rss>"""
+    out = sources.read_source(dict(name="OpenAI", domain="AI", feed="f"), xml, "https://www.openai.com/feed/")
+    assert [o["title"] for o in out] == ["AI & new"]
 
 def test_sample_stories_have_captures_and_sources():
     from newsinshorts import ROOT
@@ -103,8 +103,8 @@ def test_judge_fails_closed():
     assert script.judge(s, [PAGE], lambda p: dict(verdicts=[dict(id=0, supported=True), dict(id=1, supported=False, reason="no")]))[0][0] == 0
 
 def test_date_without_time_zone():
-    xml = b"<rss version='2.0'><channel><item><title>Policy rate statement</title><link>https://rbi.org.in/a</link><pubDate>Sat, 19 Dec 2026 17:25:00</pubDate></item></channel></rss>"
-    assert len(sources.read_source(dict(name="RBI", domain="Economy", feed="f"), xml, "https://rbi.org.in/x")) == 1
+    xml = b"<rss version='2.0'><channel><item><title>AI model announcement</title><link>https://openai.com/a</link><pubDate>Sat, 19 Dec 2026 17:25:00</pubDate></item></channel></rss>"
+    assert len(sources.read_source(dict(name="OpenAI", domain="AI", feed="f"), xml, "https://openai.com/x")) == 1
 
 def test_ranking_survives_a_bad_answer():
     c = [dict(domain="A", title=str(i), items=[dict(summary="")]) for i in range(3)]
@@ -131,10 +131,12 @@ def test_private_crime_is_never_automated():
     import re
     assert re.search(sources.SENSITIVE, "Man arrested over stabbing", re.I) and not re.search(sources.SENSITIVE, "Central bank cuts rates", re.I)
 
-def test_every_subject_has_an_approved_page():
-    from newsinshorts import explore
-    subs = explore.subjects()
-    assert len({s["page"] for s in subs}) == len(subs) and all(sources.source_for(s["page"]) and sources.group_of(s["domain"]) == "Explore" for s in subs)
+def test_only_ai_sources_are_polled():
+    assert list(sources.registry()["groups"]) == ["AI"]
+    for src in sources.all_sources():
+        assert src["domain"] == "AI"
+        assert sources.source_for(src.get("feed") or src["listing"])["name"] == src["name"]
+    assert not sources.source_for("https://www.nasa.gov/")
 
 
 def test_cross_checked_line_needs_two_channels():
@@ -190,7 +192,7 @@ def test_product_facts_are_checked_against_the_maker():
     st = shop.story(p, dict(url=p["page"]), "x", "af_sweet", dt.date(2026, 12, 20))
     assert script.check(st, [page], shop=True) == []
     assert script.check(st, [page.replace("50 hours", "30 hours")], shop=True)
-    assert sources.source_for(p["page"])["name"] == p["maker"] and not sources.source_for("https://www.amazon.in/x")
+    assert not sources.source_for(p["page"]) and not sources.source_for("https://www.amazon.in/x")
 
 
 def test_root_copy_of_the_app_is_current():
@@ -200,10 +202,14 @@ def test_root_copy_of_the_app_is_current():
         assert (ROOT / f.name).read_bytes() == f.read_bytes(), f.name
 
 
-def test_hour_decides_the_first_group():
+def test_edition_rotates_publishers(monkeypatch):
     from newsinshorts import publish
-    assert [publish.by_time(h)[0] for h in (6, 9, 12, 15, 18, 21, 2)] == ["News", "News", "Tech", "Tech", "News", "Explore", "Explore"]
-    assert all(sorted(publish.by_time(h)) == sorted(publish.ORDER) for h in range(24))
+    def item(pub):
+        return dict(publisher=pub,title="New AI model",url=f"https://{pub.lower()}.com/news",summary="")
+    pool = [dict(title="AI release",score=50,items=[item(name)]) for name in ("OpenAI","Anthropic")]
+    monkeypatch.setattr(sources,"topics",lambda *a: {"AI":pool})
+    past = dict(lang="en",domain="AI",sources=[item("OpenAI")],topics=["models"])
+    assert publish.ai_queue(dict(shorts=[past],seen=[]))[0]["items"][0]["publisher"] == "Anthropic"
 
 
 def test_each_short_goes_online_and_a_failed_push_does_not_stop_the_edition(tmp_path, monkeypatch):
@@ -293,12 +299,13 @@ def _post(url, title, hours=1, summary="", **k):
 def test_a_scan_takes_every_site_before_taking_a_second_post():
     from newsinshorts import watch
     now = time.time()
-    nasa = [_post(f"https://www.nasa.gov/{i}", f"NASA tells a new story number {i}", i) for i in range(1, 9)]
-    bbc = [_post("https://www.bbc.com/a", "Leaders meet for climate talks"), _post("https://www.bbc.com/b", "Man arrested over stabbing in town"), _post("https://www.bbc.com/c", "An old story from last week", 100)]
-    cisa = [_post("https://www.cisa.gov/a", "CISA Adds 10 Known Exploited Vulnerabilities to Catalog")]
-    found = [(dict(name="BBC", outlet=True), bbc, None), (dict(name="NASA"), nasa, None), (dict(name="CISA"), cisa, None)]
-    got = [i["url"][-5:] for _, i in watch.pick(found, set(), now)]
-    assert got == ["gov/1", "com/a", "gov/2", "gov/3"]
+    lab = [_post(f"https://openai.com/{i}", f"GPT model update number {i}", i) for i in range(1, 9)]
+    other = [_post("https://www.anthropic.com/a","Claude gains new tools",1.5),
+             _post("https://www.anthropic.com/b","Our annual report"),
+             _post("https://www.anthropic.com/c","Claude model update",144)]
+    found = [(dict(name="OpenAI",domain="AI"), lab, None), (dict(name="Anthropic",domain="AI"), other, None)]
+    got = [i["url"][-1] for _, i in watch.pick(found, set(), now)]
+    assert got == ["1","a","2","3"]
     assert not watch.pick(found, {watch.key(i["url"]) for _, i in watch.pick(found, set(), now, per=99)}, now)
 
 
@@ -308,10 +315,9 @@ def test_channels_give_only_their_own_feed_text():
     assert watch.teaser(dict(outlet=True), i) == ["Ministers from 40 countries arrive on Monday."]
 
 
-def test_hindi_channels_stay_out_of_the_long_films():
-    assert all(s["lang"] == "hi" and s["outlet"] for s in sources.hindi_sources())
-    assert not {s["name"] for s in sources.hindi_sources()} & {s["name"] for s in sources.all_sources()}
-    assert sources.source_for(sources.hindi_sources()[0]["feed"])
+def test_syndicated_news_is_excluded_even_with_an_ai_title():
+    from newsinshorts import watch
+    assert not watch.wanted(dict(title="AI models",summary=""),dict(domain="AI",outlet=True))
 
 
 def test_the_phone_agent_picks_the_right_lines():
@@ -336,9 +342,10 @@ def test_private_tragedy_in_hindi_is_never_automated():
 
 def test_bulletins_and_other_languages_are_not_shorts():
     from newsinshorts import watch
-    ok = lambda t: watch.wanted(dict(title=t, summary=""), dict(name="ReliefWeb (UN)"))
+    ok = lambda t: watch.wanted(dict(title=t, summary=""), dict(name="OpenAI", domain="AI"))
     assert not ok("Afghanistan: Humanitarian Access Snapshot (November 2026)") and not ok("Ecuador: ENOS - Lluvia e inundaciones - Flash Update No. 04")
-    assert ok("UK secures £1.2 billion in fishing quota deals for 2027")
+    assert ok("New machine learning tools for radiology")
+    assert not ok("UK secures £1.2 billion in fishing quota deals for 2027")
 
 
 def test_lines_that_repeat_the_headline_are_dropped():

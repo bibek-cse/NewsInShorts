@@ -1,1 +1,33 @@
-{"name": "News In Shorts", "short_name": "News In Shorts", "description": "The news in under a minute, in English, Hindi and Bangla, with the proof on screen.", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#090a0e", "theme_color": "#090a0e", "categories": ["news"], "icons": [{"src": "logo-192.png?v=2", "sizes": "192x192", "type": "image/png"}, {"src": "logo-512.png?v=2", "sizes": "512x512", "type": "image/png"}, {"src": "logo-mask.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+{
+  "name": "NewsInShorts • AI News",
+  "short_name": "NewsInShorts",
+  "description": "Short videos on AI models, new research papers, medicine and science with original sources.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "categories": [
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "logo-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo-mask.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

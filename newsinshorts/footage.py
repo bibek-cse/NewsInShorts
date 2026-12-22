@@ -18,6 +18,8 @@ def match(story):
     text = " ".join([story.get("title", ""), story["hook"], story.get("place") or ""] +
                     [s["title"] for s in story["sources"]])
     for item in yaml.safe_load((ROOT / "config/footage.yaml").read_text()) or []:
+        if story.get("domain") == "AI" and item["file"] != "chat.mp4":
+            continue
         if any(re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", text, re.I) for x in item["phrases"]):
             return item
 
@@ -85,7 +87,13 @@ def prepare(story, folder):
     if story.get("footage") or story.get("paid") or story.get("template") == "shop":
         return
     try:
-        clip = match(story) or discover(story, folder)
+        if story.get("domain") == "AI":
+            # Only the credited ChatGPT cutaway matches the AI edition.
+            clip = match(story)
+            if not clip or clip["file"] != "chat.mp4":
+                return
+        else:
+            clip = match(story) or discover(story, folder)
         if clip:
             if clip["file"] == "chat.mp4":
                 clip["terms"] += " · Combined edit also CC BY-SA 4.0, except third-party rights"
@@ -131,7 +139,7 @@ def open_clip(story, folder):
     name = item["file"]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+\.mp4", name):
         return None, None
-    path = (Path(folder) if name == "cutaway.mp4" else ROOT / "web/site") / name
+    path = (Path(folder) if name == "cutaway.mp4" else ROOT / "assets/archive") / name
     if path.is_file():
         return Clip(path), "Archive footage · " + item["credit"]
     return None, None

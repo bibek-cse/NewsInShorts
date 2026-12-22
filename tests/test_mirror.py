@@ -33,8 +33,8 @@ def test_mirror(tmp_path, interrupted):
     (tmp_path / "media").mkdir()
     (tmp_path / "media" / "story-bn.mp4").write_bytes(b"video")
     item = dict(id="story-bn", youtube="queued", hook="আজকের খবর", lang="bn",
-                text="সংবাদ", sources=[dict(publisher="Example", url="https://example.org")],
-                group="Tech", domain="Space")
+                text="সংবাদ", sources=[dict(publisher="OpenAI", title="ChatGPT update", url="https://openai.com/news")],
+                group="AI", domain="AI")
     feed.write_text(json.dumps(dict(shorts=[dict(id="old"), item])))
     def run():
         mirror.sync(tmp_path, api, "public", lambda f: feed.write_text(json.dumps(f)), MagicMock())
@@ -48,7 +48,7 @@ def test_mirror(tmp_path, interrupted):
     assert insert.call_count == 1
     body = insert.call_args.kwargs["body"]
     assert body["snippet"]["defaultAudioLanguage"] == "bn"
-    assert "https://example.org" in body["snippet"]["description"]
+    assert "https://openai.com/news" in body["snippet"]["description"]
     assert body["status"]["privacyStatus"] == "public" and "#Shorts" in body["snippet"]["description"] and body["snippet"]["tags"]
     assert json.loads(feed.read_text())["shorts"][1]["youtube"] == ("sending" if interrupted else "vid")
 
@@ -60,10 +60,10 @@ def test_default_voice_is_offline(monkeypatch):
 
 
 def test_titles_tags_and_hashtags_stay_true():
-    s = dict(id="navic", hook="India's answer to GPS is back.", lang="en", text="NVS-03 went into service.", group="Tech", domain="Space",
-             sources=[dict(publisher="ISRO", url="https://isro.gov.in/x", title="Update on GSLV-F18/NVS-03 Mission")])
+    s = dict(id="new-model", hook="The new model builds an interface.", lang="en", text="ChatGPT answers.", group="AI", domain="AI",
+             sources=[dict(publisher="OpenAI", url="https://openai.com/x", title="New ChatGPT interface")])
     b = mirror.metadata(s, "public")["snippet"]
-    assert b["title"] == "ISRO: India's answer to GPS is back."
-    assert "ISRO" in b["tags"] and "Space" in b["tags"] and len(",".join(b["tags"])) <= 500
-    assert b["description"].splitlines()[-1] == "#Shorts #ISRO #GPS #NVS03 #NewsInShorts"
-    assert mirror.title_of(dict(s, hook="ISRO restores India's GPS")) == "ISRO restores India's GPS"
+    assert b["title"] == "ChatGPT — The new model builds an interface."
+    assert "OpenAI" in b["tags"] and "AI news" in b["tags"] and len(",".join(b["tags"])) <= 500
+    assert b["description"].splitlines()[-1] == "#Shorts #ChatGPT #OpenAI #AI #NewsInShorts"
+    assert mirror.title_of(dict(s, hook="OpenAI updates ChatGPT")) == "OpenAI updates ChatGPT"

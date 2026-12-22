@@ -5,8 +5,8 @@ from newsinshorts import ROOT, footage
 def test_credited_local_archives():
     page = (ROOT / "web/site/index.html").read_text()
     for entry in yaml.safe_load((ROOT / "config/footage.yaml").read_text()):
-        assert entry["file"] in page and entry["url"] in page
-        assert (ROOT / "web/site" / entry["file"]).is_file()
+        assert entry["file"] not in page and entry["url"] not in page
+        assert (ROOT / "assets/archive" / entry["file"]).is_file()
         assert footage.match(dict(hook="", sources=[dict(title=entry["phrases"][0])])) == entry
         assert entry["credit"] and entry["terms"]
 

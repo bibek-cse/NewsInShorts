@@ -23,7 +23,7 @@ IDS = [
     "300-million-stars",
     "300-million-stars-hi"
 ]
-UPLOADED = [IDS[0],*IDS[7:]]
+UPLOADED = [IDS[0]]  # Only the verified ChatGPT release remains in the AI edition.
 ORIGINAL = "tzD56ky6HoM"
 MARK = "Diya narration edition · December 2026"
 ROOT = Path("public")

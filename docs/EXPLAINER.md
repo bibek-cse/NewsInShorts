@@ -1,21 +1,18 @@
-# News In Shorts visual reporting
+# AI reel format
 
-## Editorial references
+The [presentation reference](https://youtube.com/shorts/PAnT7ZaTcBs) opens with a comparison, introduces the development, explains its significance and ends with a viewer question. The transcript and timeline previews informed the structure. The generated films use their own scripts, music, visuals and voices.
 
-[Vox producer Sam Ellis on visual evidence](https://www.storybench.org/how-vox-explained-chinas-belt-and-road-initiative/) describes building a story around what the viewer can inspect. In our edit, show the publisher and the document first. Move to the supporting sentence before showing a takeaway.
+## Story
 
-[Johnny Harris on making maps](https://www.youtube.com/watch?v=GsojLuJpe_0) uses motion graphics to orient viewers. Our camera uses the boundaries of the quotation as a destination. It pulls back at the end so readers can see the surrounding context.
+1. Lead with a concrete result, an unexpected comparison or a practical change.
+2. Name the model, lab or research question. Explain the setup in everyday language.
+3. Show the baseline and the result when the source provides both. Keep units, uncertainty and limitations attached.
+4. Close with a short question. The renderer adds it separately from the factual claims.
 
-[The New York Times on visual investigations](https://www.youtube.com/watch?v=reTUxfQsSUQ) explains how pieces of evidence fit together. Our source label, captions and narrator notes remain separate. Archive footage provides context. It cannot prove an event occurred.
+Each script line points to an original passage. A second model pass reviews the paraphrase against that passage. This can still miss errors. The player links to the source for independent reading. For arXiv, the writer only uses the abstract. Labels distinguish preprints and benchmark outcomes from clinical evidence.
 
-## Automatic camera and pen
+## Picture and sound
 
-The capture step records the original screenshot and the pixel rectangles of the quotation. Each passage starts with context. The player lifts each quoted line directly from the screenshot, preserving the source pixels. Long lines can wrap at a clear word space. The cutout uses up to 76% of the frame width and 24% of its height. Same-story footage or a credited article image remains visible around it. The camera settles by 24% of the narration. The marker travels across the lines in reading order from 14% to 74%. A short excerpt appears in the margin, followed by a red underline. The final 16% pulls back slightly while keeping the quote isolated. The handwriting uses Caveat under the bundled OFL.
+The master is vertical 1080 × 1920 at 30 fps. The website uses a smaller 720 × 1280 H.264 copy with AAC audio. Procedural motion alternates with marked page captures. One word at a time is highlighted on fitted white caption strips. The upper corner carries the channel mark and the lower corner identifies the source. Hindi narration uses the checked English caption line timed to each spoken sentence. Bengali uses its translated text.
 
-Missing quote coordinates leave a reduced headline capture unmarked. Web playback uses scene timing, while new MP4s use the narration interval. The original 14 flattened videos have matching player cues in archiveWindows, lineBands and archiveNotes. Remove or re-time these cues if replacing those files under the same IDs.
-
-Before publishing, compare dates, numbers, qualifications and names against the source. Check the smallest screen in each language. A hand-drawn note is an editorial aid, never a signature or a mark attributed to the publisher.
-
-## Source page fallback
-
-When matched footage ends or is unavailable, the player and renderer use the related photograph. When that image is missing or fails to load, the original page screenshot sits behind the cropped quote. A 50% blue overlay (#0B398C) applies only to this background. Keep the page at its original aspect ratio with no blur. The foreground quote, handwritten notes, marker and captions retain their colors.
+Quick reads are a separate preview. They use captured page coordinates, timed excerpts and optional browser speech. When an MP4 becomes available for the same source, the video takes priority.

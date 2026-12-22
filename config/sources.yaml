@@ -1,65 +1,19 @@
-# Approved sources, grouped the way the app shows them. A page can be fetched, quoted or
-# screenshotted only if its host is listed here, so this file is also the security allowlist.
-#   feed: RSS/Atom URL          listing: page of links (for sites without a feed), with a link pattern
-#   outlet: true = a news channel. Its headline can be shown and its report compared, never used as proof alone.
-#   images: true = the publisher allows its own pictures to be reused with credit. Without it,
-#                  only captures of the page itself are used. Third-party pictures are never covered.
-#   checked: true = the feed was confirmed live and current on 20 Dec 2026
-# Run `python -m newsinshorts check` to test every entry from your own connection.
+# Only these publishers are polled. newsinshorts/ai.py also checks the subject
+# of each item, including on mixed research feeds. No syndicated news.
 max_age_days: 5
 groups:
-  Tech: [Space, AI, Science, Technology, Defence, Cybersecurity]
-  Explore: [Places, Nature, Culture, Food]        # subjects come from config/explore.yaml
-  Shop: [Shop]                                     # products come from config/products.yaml
-  News: [World, India, Economy, Health]
-# Official sites that a news report may link to, beyond the ones listed below.
-official_suffixes: [gov, mil, gov.in, nic.in, gov.uk, gov.au, gov.sg, go.jp, gc.ca, europa.eu, un.org, who.int, imf.org, worldbank.org, icj-cij.org, iaea.org, wto.org]
+  AI: [AI]
 domains:
-  Space:
-    - {name: ISRO, listing: "https://www.isro.gov.in/index.html", pattern: "isro\\.gov\\.in/[A-Za-z0-9_\\-]{12,}\\.html$", hosts: [isro.gov.in], images: true, checked: true}
-    - {name: NASA, feed: "https://www.nasa.gov/feed/", hosts: [nasa.gov], images: true, checked: true}
-    - {name: ESA, feed: "https://www.esa.int/rssfeed/Our_Activities/Space_Science", hosts: [esa.int], checked: true}
   AI:
-    - {name: OpenAI, feed: "https://openai.com/news/rss.xml", hosts: [openai.com], checked: true}
-    - {name: Google DeepMind, feed: "https://deepmind.google/blog/rss.xml", hosts: [deepmind.google, blog.google], checked: true}
-    - {name: Anthropic, listing: "https://www.anthropic.com/news", pattern: "anthropic\\.com/news/[a-z0-9\\-]+$", hosts: [anthropic.com], checked: true}
-  Science:
-    - {name: NIST, feed: "https://www.nist.gov/news-events/news/rss.xml", hosts: [nist.gov], checked: true}
-    - {name: MIT News, feed: "https://news.mit.edu/rss/feed", hosts: [news.mit.edu], checked: true}
-  Technology:
-    - {name: Google, feed: "https://blog.google/rss/", hosts: [blog.google], checked: true}
-  Defence:
-    - {name: UK Ministry of Defence, feed: "https://www.gov.uk/government/organisations/ministry-of-defence.atom", hosts: [www.gov.uk], checked: true}
-    - {name: US Navy, feed: "https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1067&max=20", hosts: [navy.mil], checked: true}
-  Cybersecurity:
-    - {name: CISA, feed: "https://www.cisa.gov/cybersecurity-advisories/all.xml", hosts: [cisa.gov], checked: true}
-  World:
-    - {name: UK Government, feed: "https://www.gov.uk/search/news-and-communications.atom", hosts: [www.gov.uk]}
-    - {name: ReliefWeb (UN), feed: "https://reliefweb.int/updates/rss.xml", hosts: [reliefweb.int]}
-    - {name: White House, feed: "https://www.whitehouse.gov/news/feed/", hosts: [whitehouse.gov]}
-    - {name: IAEA, feed: "https://www.iaea.org/feeds/topnews", hosts: [iaea.org]}
-    - {name: BBC News, outlet: true, feed: "https://feeds.bbci.co.uk/news/world/rss.xml", hosts: [feeds.bbci.co.uk, bbc.co.uk, bbc.com], checked: true}
-    - {name: Al Jazeera, outlet: true, feed: "https://www.aljazeera.com/xml/rss/all.xml", hosts: [aljazeera.com], checked: true}
-    - {name: DW, outlet: true, feed: "https://rss.dw.com/rdf/rss-en-all", hosts: [dw.com], checked: true}
-    - {name: France 24, outlet: true, feed: "https://www.france24.com/en/rss", hosts: [france24.com], checked: true}
-    - {name: The Guardian, outlet: true, feed: "https://www.theguardian.com/world/rss", hosts: [theguardian.com], checked: true}
-    - {name: NPR, outlet: true, feed: "https://feeds.npr.org/1004/rss.xml", hosts: [npr.org], checked: true}
-  India:      # PIB refuses GitHub's servers, so it works only when you run the studio yourself
-    - {name: PIB, listing: "https://www.pib.gov.in/allRel.aspx", pattern: "PRID=\\d+", hosts: [pib.gov.in]}
-    - {name: The Hindu, outlet: true, feed: "https://www.thehindu.com/news/national/feeder/default.rss", hosts: [thehindu.com], checked: true}
-    - {name: Hindustan Times, outlet: true, feed: "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", hosts: [hindustantimes.com], checked: true}
-  Economy:
-    - {name: RBI, feed: "https://rbi.org.in/pressreleases_rss.xml", hosts: [rbi.org.in], checked: true}
-    - {name: US Federal Reserve, feed: "https://www.federalreserve.gov/feeds/press_all.xml", hosts: [federalreserve.gov], checked: true}
-    - {name: ECB, feed: "https://www.ecb.europa.eu/rss/press.html", hosts: [ecb.europa.eu], checked: true}
-  Health:
-    - {name: NIH, feed: "https://www.nih.gov/news-releases/feed.xml", hosts: [nih.gov], checked: true}
-# Hindi news channels, used by the scanner for the Hindi feed
-hindi:
-  - {name: BBC Hindi, domain: World, feed: "https://feeds.bbci.co.uk/hindi/rss.xml", hosts: [feeds.bbci.co.uk, bbc.co.uk, bbc.com]}
-  - {name: DW Hindi, domain: World, feed: "https://rss.dw.com/rdf/rss-hin-all", hosts: [dw.com]}
-  - {name: Amar Ujala, domain: India, feed: "https://www.amarujala.com/rss/breaking-news.xml", hosts: [amarujala.com]}
-# Used by the Explore group only (no feeds)
-reference:
-  - {name: UNESCO, hosts: [whc.unesco.org, ich.unesco.org]}
-  - {name: Wikipedia, hosts: [en.wikipedia.org, en.m.wikipedia.org]}
+    - {name: OpenAI, feed: "https://openai.com/news/rss.xml", hosts: [openai.com]}
+    - {name: Anthropic, listing: "https://www.anthropic.com/news", hosts: [anthropic.com]}
+    - {name: Anthropic, listing: "https://www.anthropic.com/research", hosts: [anthropic.com]}
+    - {name: Google DeepMind, feed: "https://deepmind.google/blog/rss.xml", hosts: [deepmind.google, blog.google]}
+    - {name: Google Research, feed: "https://research.google/blog/rss/", hosts: [research.google]}
+    - {name: Hugging Face, feed: "https://huggingface.co/blog/feed.xml", hosts: [huggingface.co]}
+    - {name: MIT News, feed: "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml", hosts: [news.mit.edu]}
+    - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.AI", hosts: [arxiv.org]}
+    - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.LG", hosts: [arxiv.org]}
+    - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.CV", hosts: [arxiv.org]}
+    - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.CL", hosts: [arxiv.org]}
+    - {name: arXiv, feed: "https://rss.arxiv.org/rss/eess.IV", hosts: [arxiv.org]}

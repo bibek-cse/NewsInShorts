@@ -9,7 +9,7 @@ def _lowpass(x, hz):
     return np.fft.irfft(f / (1 + (fr / hz) ** 4), x.shape[-1], axis=-1)
 
 
-STYLE = {"tech": "uplift", "news": "uplift", "explore": "uplift", "shop": "uplift", "investigate": "uplift"}     # Uplifting for every kind of story, as chosen
+STYLE = {"ai": "uplift", "tech": "uplift", "news": "uplift", "explore": "uplift", "shop": "uplift", "investigate": "uplift"}     # Uplifting for every kind of story, as chosen
 
 
 def score(dur, cuts, seed=7, root=55.0, mood="tech"):
