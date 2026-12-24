@@ -495,3 +495,9 @@ def test_bengali_and_hindi_lines_have_no_missing_letters():
                 assert all(ord(c) in D.glyphs(lang) for c in part)
             else:
                 assert all(ord(c) < 0x2100 and not 0x900 <= ord(c) < 0xA00 for c in part)
+
+
+def test_world_titles_do_not_borrow_an_outlets_name():
+    from newsinshorts.discovery import title_of
+    s = dict(domain="World", lang="en", hook="Russia and Ukraine agree a truce", text="x", sources=[dict(publisher="PBS News", title="Truce", url="https://www.pbs.org/x")])
+    assert title_of(s) == "Russia and Ukraine agree a truce"
