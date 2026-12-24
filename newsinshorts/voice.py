@@ -11,6 +11,8 @@ BLEND = {"af_sweet": [("af_heart", .62), ("af_bella", .38)], "hf_sweet": [("hf_a
 SR = 24000
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 VOICES = {
+    "en-US-EmmaMultilingualNeural": ("Emma, natural documentary English", "en-us"),
+    "en-US-AndrewMultilingualNeural": ("Andrew, natural documentary English, male", "en-us"),
     "en-IN-NeerjaNeural": ("Neerja, Indian English", "en-IN"),
     "hi-IN-SwaraNeural": ("Swara, Hindi", "hi"),
     "bn-IN-TanishaaNeural": ("Tanishaa, Bengali", "bn"),
@@ -134,8 +136,26 @@ def beat_timing(index, count):
 def offline(voice):
     if voice.startswith("bn-"):
         return "local-bn"
-    return {"hi-IN-SwaraNeural": "hf_beta", "en-IN-NeerjaNeural": "bf_emma"}.get(
+    return {"hi-IN-SwaraNeural": "hf_beta", "en-IN-NeerjaNeural": "bf_emma", "en-US-EmmaMultilingualNeural": "bf_emma"}.get(
         voice, "hm_omega" if voice.startswith("hi-") else "bm_george")
+
+
+def align(tokens, marks, total, lead):
+    """Word times from the engine's own word marks. Its words are cut differently ("5.2", "GPT-6"), so both
+    are laid along the letters of the sentence. None when they do not cover the same letters."""
+    plain = lambda x: len(re.sub(r"[\W_]+", "", x)) or 1
+    have, want = sum(plain(m[0]) for m in marks), sum(plain(t) for t in tokens)
+    if not marks or abs(have - want) > max(2, .12 * want):
+        return None
+    at, xs, ts = 0, [], []
+    for word, start, length in marks:
+        xs += [at / have, (at + plain(word)) / have - 1e-6]
+        ts += [start - lead, start + length - lead]
+        at += plain(word)
+    edges = np.cumsum([0] + [plain(t) for t in tokens]) / want
+    starts = np.clip(np.interp(edges[:-1] + 1e-6, xs, ts), 0, total)
+    ends = np.clip(np.interp(edges[1:] - 2e-6, xs, ts), 0, total)
+    return list(zip(starts.tolist(), np.maximum(ends, starts + .02).tolist()))
 
 
 def broadcast(text, voice, speed, gap):
@@ -149,6 +169,7 @@ def broadcast(text, voice, speed, gap):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "speech.mp3"
         for i, sentence in enumerate(sentences(text)):
+            marks = []
             if i:
                 silence = np.zeros(round(pause(previous, gap) * SR), np.float32)
                 audio.append(silence)
@@ -166,8 +187,14 @@ def broadcast(text, voice, speed, gap):
                 import time
                 for attempt in range(2):
                     try:
-                        edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz",
-                                             connect_timeout=8, receive_timeout=20).save_sync(str(path))
+                        marks = []
+                        with open(path, "wb") as out:
+                            for part in edge_tts.Communicate(sentence, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz", boundary="WordBoundary",
+                                                             connect_timeout=8, receive_timeout=20).stream_sync():
+                                if part["type"] == "audio":
+                                    out.write(part["data"])
+                                elif part["type"] == "WordBoundary":
+                                    marks.append((part["text"], part["offset"] / 1e7, part["duration"] / 1e7))
                         break
                     except Exception:
                         if attempt:
@@ -175,13 +202,17 @@ def broadcast(text, voice, speed, gap):
                         time.sleep(1)
             raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", str(path),
                                            "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"])
-            a = _trim(np.frombuffer(raw, dtype="<f4"))
+            whole = np.frombuffer(raw, dtype="<f4")
+            loud = np.flatnonzero(np.abs(whole) > .006)
+            lead = max(0, loud[0] / SR - .03) if len(loud) else 0
+            a = _trim(whole)
             if not len(a):
                 raise ValueError("Empty voice track")
             tokens = sentence.split()
             weights = [len(w) + 2 + (4 if w.endswith((",", ":", ";")) else 0) for w in tokens]
             edges = (offset + np.cumsum([0] + weights) / sum(weights) * len(a)) / SR
-            words.extend(zip(tokens, edges, edges[1:]))
+            exact = align(tokens, marks, len(a) / SR, lead)
+            words.extend([(w, offset / SR + s, offset / SR + e) for w, (s, e) in zip(tokens, exact)] if exact else zip(tokens, edges, edges[1:]))
             audio.append(a)
             offset += len(a)
     return np.concatenate(audio), words

@@ -17,6 +17,19 @@ def test_decide_matches_the_plan():
     assert isinstance(go, bool) and 3 <= len(hours) <= 7
 
 
+def test_a_late_timer_catches_up():
+    from newsinshorts.slots import due, now_india
+    import calendar, time
+    noon = calendar.timegm((2027, 1, 5, 17, 25, 0))                # 22:55 India time
+    hours, _ = plan("2027-01-05")
+    go, n, _ = due([], noon)
+    assert go and n == 2
+    done = [noon - 3600 * k for k in range(len(hours))]
+    assert due(done, noon)[0] is False
+    assert due([noon - 86400] * 9, noon)[0] is True                # yesterday's reels do not count
+    assert due([], calendar.timegm((2027, 1, 5, 0, 30, 0)))[0] is False     # 6:00 India time
+
+
 def test_releases_fall_in_each_audience_peak():
     import random, time
     from datetime import datetime, timezone

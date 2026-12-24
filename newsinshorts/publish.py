@@ -9,6 +9,7 @@ from . import ROOT, ai, db, pipeline, script, sources
 
 KEEP = 100                    # newest shorts kept online (about 350 MB; GitHub Pages allows 1 GB)
 TEMPLATE = ROOT / "web" / "site"
+STYLE = "documentary"         # only reels in the current style go to YouTube by themselves
 
 
 def web_copy(src, dst):
@@ -34,7 +35,7 @@ def add(site, story, video, poster, feed, when=None):
         from . import slots
         taken = [x["added"] for x in feed["shorts"] if x["lang"] == story["lang"] and x["added"] > time.time() - 3600]
         when = slots.release(story["lang"], taken=taken)
-    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
+    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), style=STYLE, group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
 
@@ -154,10 +155,10 @@ def urls_for(c):
     if official:
         return [official[0]["url"]]
     out, seen = [], set()
-    for i in c["items"]:
+    for i in c.get("items_all") or c["items"]:
         if i["publisher"] not in seen:
             seen.add(i["publisher"]); out.append(i["url"])
-    return out[:3]
+    return out[:4]                              # a spare or two, in case an outlet cannot be read
 
 
 def versions(sid, notes):
@@ -225,6 +226,15 @@ def run(site, limit=3, log=print, groups=None):
              [f"No stories found on: {r['source']}" for r in report if r["ok"] and not r["items"]]
     if groups and not set(groups) <= set(ai.SECTIONS):
         raise ValueError("Groups are AI, World and Trending")
+    if os.environ.get("NIS_SCHEDULED") == "1":          # another edition may have run since the timer looked
+        from . import slots
+        go, limit, _ = slots.due(feed.get("editions", []), salt=os.environ.get("SLOT_SALT", ""))
+        if not go:
+            log("Today's reels up to this hour are already made")
+            return 0
+    for s in feed["shorts"]:                             # reels in an older style stay on the site only
+        if s.get("youtube") == "queued" and s.get("style") != STYLE:
+            s["ytAuto"] = False
     queue = section_queue(feed, groups)
     attempts = 0
     while queue and made < limit and attempts < max(5, limit * 3) and time.time() < stop:
@@ -244,7 +254,8 @@ def run(site, limit=3, log=print, groups=None):
             vs = versions(sid, notes)
             for v in reversed(vs):
                 add(site, *v, feed)
-            feed["seen"].append(item["url"])
+            feed["seen"] += [i["url"] for i in (c.get("items_all") or [item])] if c["domain"] == "World" else [item["url"]]
+            feed["editions"] = [t for t in feed.get("editions", []) if t > time.time() - 3 * 86400] + [int(time.time())]
         except Exception as exc:
             notes.append(f"Skipped {item['title'][:80]} ({type(exc).__name__}: {str(exc)[:160]})")
             log(notes[-1])
@@ -285,10 +296,12 @@ def remake(site, only=None, log=print):
                 tmp = dict(shorts=[], seen=[])
                 add(site, st, video, poster, tmp, when=(before or s)["added"])
                 item = tmp["shorts"][0]
-                for field in ("youtube", "ytAuto", "ytSamples"):
+                for field in ("youtube", "ytAuto", "ytSamples", "ytAt"):
                     item.pop(field, None)
                     if before and field in before:
                         item[field] = before[field]
+                if item.get("youtube") == "queued":
+                    item["ytAuto"] = True              # the new version may go to YouTube
                 if before:
                     feed["shorts"][feed["shorts"].index(before)] = item
                 else:

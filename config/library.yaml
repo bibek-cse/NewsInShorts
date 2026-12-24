@@ -1,0 +1,987 @@
+# Reviewed background pictures from Wikimedia Commons (CC0, public domain or CC BY), checked by eye.
+# The writer picks scenes by name; places are matched to the countries a story names.
+# To add one: run tools/candidates.py, choose from the sheets, and add the file name and credit here.
+scenes:
+- name: computer code
+  words:
+  - ai
+  - code
+  - software
+  - model
+  - open source
+  pictures:
+  - file: Code_on_computer_monitor_(Unsplash).jpg
+    credit: Markus Spiske markusspiske, CC0
+  - file: CSS_code_on_a_screen_(Unsplash).jpg
+    credit: Sai Kiran Anagani _imkiran, CC0
+- name: server room
+  words:
+  - data center
+  - servers
+  - cloud
+  - training
+  pictures:
+  - file: NOIRLab_HQ_Server_Racks_(6V6A0395-CC).jpg
+    credit: NOIRLab/NSF/AURA/T. Slovinský, CC BY 4.0
+  - file: Legrand_S.A._server_rack.jpg
+    credit: OboeBlanket, CC0
+  - file: Server_rack_holes_-_IMG_3429.jpg
+    credit: Jemimus, CC BY 2.0
+- name: laptop typing
+  words:
+  - user
+  - developer
+  - app
+  pictures:
+  - file: Typing_on_a_mac_(Unsplash).jpg
+    credit: Thomas Lefebvre imthebear, CC0
+  - file: Set_square_near_a_laptop_(Unsplash).jpg
+    credit: Stanley Dai tiggerstan, CC0
+  - file: Woman_with_long_nails_typing_on_a_laptop_keyboard.jpg
+    credit: Shixart1985, CC BY 2.0
+  - file: Hand-laptop-notebook-typing_(23698140194).jpg
+    credit: www.Pixel.la Free Stock Photos, CC0
+  - file: Children%27s_learner_typing_on_the_laptop_keyboard_closeup.jpg
+    credit: Shixart1985, CC BY 2.0
+- name: circuit board
+  words:
+  - chip
+  - gpu
+  - hardware
+  pictures:
+  - file: Printed_Circuit_Board_9990.jpg
+    credit: Ashley Pomeroy, CC BY 4.0
+  - file: Circuit_board_(9354056039).jpg
+    credit: Rob Swystun from Winnipeg, Canad, CC BY 2.0
+- name: computer keyboard
+  words: []
+  pictures:
+  - file: Backlit_laptop_keyboard_(Unsplash).jpg
+    credit: Markus Petritz petritzdesigns, CC0
+- name: desk with laptop
+  words: []
+  pictures:
+  - file: Coffee_and_workspace_setup_on_a_desk_during_a_productive_morning_session.jpg
+    credit: Shixart1985, CC BY 2.0
+  - file: Workspace_setup_with_a_computer_monitor_and_desk_lamp_in_an_office_environment.jpg
+    credit: Shixart1985, CC BY 2.0
+  - file: Laptop_and_small_plant_on_a_desk_in_a_modern_workspace_during_daylight_hours.jpg
+    credit: Shixart1985, CC BY 2.0
+- name: empty meeting room
+  words:
+  - company
+  - talks
+  pictures:
+  - file: Minimalist_meeting_room_(Unsplash).jpg
+    credit: Breather breather, CC0
+  - file: Books_in_a_meeting_space_(Unsplash).jpg
+    credit: Breather breather, CC0
+- name: library
+  words:
+  - research
+  - study
+  - paper
+  pictures:
+  - file: International_books_at_Kent_Library.jpg
+    credit: Roc0ast3r, CC0
+  - file: Chantilly_library_study_(Unsplash).jpg
+    credit: Gabriel Ghnassia gabrielghnassia, CC0
+  - file: NYC_Public_Library_Research_Room_Jan_2006-1-_3.jpg
+    credit: Diliff, CC BY 2.5
+- name: city traffic at night
+  words: []
+  pictures:
+  - file: Night_city_traffic_(Unsplash).jpg
+    credit: Vanessa Bumbeers vansbumbeers, CC0
+  - file: Night_Traffic_(177675531).jpeg
+    credit: Aleksey Potapov, CC BY 3.0
+  - file: City_Traffic_(239845887).jpeg
+    credit: Timur Venkov, CC BY 3.0
+- name: hospital ward
+  words:
+  - hospital
+  - patients
+  pictures:
+  - file: Hospital_room_ubt.jpeg
+    credit: 'Tomasz Sienicki [user: tsca , ma, Public domain'
+- name: pills
+  words:
+  - drug
+  - medicine
+  pictures:
+  - file: Tablets_pills_medicine_medical_waste.jpg
+    credit: Pöllö, CC BY 3.0
+- name: dna strand
+  words:
+  - gene
+  - genome
+  - protein
+  pictures:
+  - file: DNA_strands.jpg
+    credit: geralt, CC0
+- name: microscope
+  words:
+  - laboratory
+  - scientists
+  pictures:
+  - file: Nikon_Optiphot_Phase_Contrast_Trinocular_Laboratory_Microscope_(15983505825).jpg
+    credit: Kitmondo Marketplace, CC BY 2.0
+- name: satellite dish
+  words:
+  - satellite
+  pictures:
+  - file: Satellite_dish_saipan.JPG
+    credit: Editor abcdef, CC0
+- name: rocket launch
+  words: []
+  pictures:
+  - file: Ares_I-X_launch_08.jpg
+    credit: NASA/Sandra Joseph and Kevin O'C, Public domain
+  - file: Soyuz_TMA-5_launch.jpg
+    credit: Bill Ingalls, Public domain
+- name: starry sky
+  words:
+  - universe
+  - galaxy
+  pictures:
+  - file: Night_Sky_Stars_Silverthorne_(Unsplash).jpg
+    credit: Nathan Anderson nathananderson, CC0
+  - file: ALMA_and_a_Starry_Night.jpg
+    credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0
+- name: space telescope and nebula
+  words:
+  - astronomy
+  pictures:
+  - file: James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_(30108124923).jpg
+    credit: Chris Gunn, CC BY 2.0
+  - file: The_spectacular_star-forming_Carina_Nebula_imaged_by_the_VLT_Survey_Telescope.jpg
+    credit: ESO, CC BY 4.0
+  - file: Hale_Telescope,_Palomar_Observatory_040.jpg
+    credit: Sebastian Wallroth, CC BY 4.0
+- name: earth from space
+  words:
+  - world
+  - global
+  pictures:
+  - file: Blue_Marble_Western_Hemisphere.jpg
+    credit: NASA images by Reto Stöckli, bas, Public domain
+  - file: Blue_Marble_Eastern_Hemisphere.jpg
+    credit: NASA images by Reto Stöckli, bas, Public domain
+- name: container ship
+  words:
+  - exports
+  - shipping
+  pictures:
+  - file: 2021-11-19_Damaged_container_ship,_MV_ZIM_KINGSTON_-_IMO_9389693.jpg
+    credit: Gordon Leggett, CC BY 4.0
+  - file: Container_ship_exiting_Mombasa_port,_Kenya_01.jpg
+    credit: Ian Kiptoo, CC BY 4.0
+- name: container port
+  words:
+  - trade
+  - tariffs
+  - truce
+  pictures:
+  - file: Large_cargo_port_(Unsplash).jpg
+    credit: chuttersnap chuttersnap, CC0
+  - file: Shipping_containers_in_a_port_(Unsplash).jpg
+    credit: Igor Ovsyannykov igorovsyannykov, CC0
+  - file: The_Docks_in_St._Peter_Port,_Guernsey_(Unsplash).jpg
+    credit: Enrapture Media enrapture, CC0
+- name: freight train
+  words: []
+  pictures:
+  - file: Pacific_National_freight_train_Virginia,_SA.jpg
+    credit: Tomoyn, CC BY 4.0
+- name: truck on a road
+  words: []
+  pictures:
+  - file: CSIRO_ScienceImage_3497_Truck_on_highway_rural_NSW.jpg
+    credit: Carl Davies, CSIRO, CC BY 3.0
+- name: airport
+  words:
+  - flight
+  - airline
+  pictures:
+  - file: Airplane_at_airport_kochine_2.jpg
+    credit: रोहित साव27, CC0
+  - file: Palawan,_Aircraft,_Puerto_Princesa_Airport,_Philippines.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: oil refinery
+  words:
+  - oil
+  - fuel
+  pictures:
+  - file: Anacortes_Refinery_31911.JPG
+    credit: Walter Siegmund (talk), CC BY 2.5
+- name: oil pump
+  words:
+  - crude
+  pictures:
+  - file: Oil_Pump_(8037088873).jpg
+    credit: Tony Hisgett from Birmingham, UK, CC BY 2.0
+- name: solar panels
+  words: []
+  pictures:
+  - file: Solar_panels_in_Talitsa_001.jpg
+    credit: Igor Savin / Игорь Савин, Public domain
+  - file: Solar_panels_near_Dukovany_Nuclear_Power_Station_near_Dukovany,_T%C5%99eb%C3%AD%C4%8D_District.jpg
+    credit: Frettie, CC BY 3.0
+- name: wind turbines
+  words: []
+  pictures:
+  - file: Vierwies_wind_farm,_seen_from_a_hot_air_balloon,_Zele,_2026.jpg
+    credit: DimiTalen, CC0
+  - file: Afsluitdijk_-_wind_turbines.jpg
+    credit: Denkrahm, CC BY 4.0
+  - file: Power_County_Wind_Farm_002.jpg
+    credit: ENERGY.GOV, Public domain
+- name: power lines
+  words:
+  - electricity
+  - blackout
+  - grid
+  pictures:
+  - file: Anchor_pylon_of_high-voltage_overhead_power_line_750_kV.jpg
+    credit: Novoklimov, CC0
+  - file: Bleukensweide_with_overhead_power_line,_Leest,_Mechelen,_2026.jpg
+    credit: DimiTalen, CC0
+- name: nuclear power plant
+  words:
+  - nuclear
+  pictures:
+  - file: De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg
+    credit: Trougnouf, CC BY 4.0
+  - file: De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3862).jpg
+    credit: Trougnouf, CC BY 4.0
+- name: banknotes
+  words:
+  - money
+  - debt
+  - aid
+  pictures:
+  - file: EURO_Cash_Money_Banknote_(49643807026).jpg
+    credit: Markus Spiske from Forchheim, Ba, CC BY 2.0
+- name: gold bars
+  words:
+  - gold
+  pictures:
+  - file: Gold_bullion_bars.jpg
+    credit: Stevebidmead, CC0
+- name: supermarket
+  words:
+  - prices
+  - inflation
+  - food
+  pictures:
+  - file: Supermarket_z_flagami_(ubt).JPG
+    credit: © 2011 by Tomasz Sienicki [user:, CC BY 3.0
+- name: stock exchange
+  words:
+  - markets
+  - shares
+  pictures:
+  - file: New_York_Stock_Exchange_Facade_2015.jpg
+    credit: Jeffrey Zeldman from Manhattan,, CC BY 2.0
+- name: fishing boats
+  words: []
+  pictures:
+  - file: Parked_boats_at_Anjarle_Creek.jpg
+    credit: Dey.sandip, CC BY 3.0
+  - file: Fishing_boats,_morning,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg
+    credit: Jebulon, CC0
+- name: storm clouds
+  words:
+  - storm
+  - cyclone
+  - hurricane
+  - typhoon
+  pictures:
+  - file: Thunder_cloud_over_G%C3%A5seberg.jpg
+    credit: W.carter, CC0
+  - file: Clouds,_cloudscape_over_Lombok_Strait,_West_Nusa_Tenggara,_Indonesia.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: lightning
+  words: []
+  pictures:
+  - file: Lightning_Ground_Storm_(Unsplash).jpg
+    credit: Brandon Morgan littleppl85, CC0
+  - file: Lightning3.jpg
+    credit: U.S. Air Force photo by Edward A, Public domain
+  - file: High_Quality_Lightning_Strike.jpg
+    credit: Rollingskyphoto, CC BY 4.0
+- name: wildfire smoke
+  words:
+  - wildfire
+  pictures:
+  - file: Smoke_from_Dava_Wildfire.jpg
+    credit: KUZUYRA778 2, CC BY 4.0
+  - file: Canada_wildfire_smoke_on_June_7,_2023,_on_Pleasant_Hill_Road_in_Flanders,_NJ.jpg
+    credit: Magpieturtle, CC BY 4.0
+- name: ocean waves
+  words:
+  - sea
+  - tsunami
+  pictures:
+  - file: Ocean_waves_rippling_(Unsplash).jpg
+    credit: Tim Marshall timmarshall, CC0
+  - file: Breaking_waves,_S%C3%A8te_cf03.jpg
+    credit: Christian Ferrer, CC BY 4.0
+  - file: Ocean_waves_at_Karwia_beach_(Unsplash).jpg
+    credit: Kamil Manka kamman, CC0
+- name: river from above
+  words: []
+  pictures:
+  - file: Otisville_river_road_sunset_from_above_(Unsplash).jpg
+    credit: Aaron Burden aaronburden, CC0
+  - file: Roads_along_an_Alpine_river_(Unsplash).jpg
+    credit: Martin Sattler martinsattler, CC0
+- name: dry cracked earth
+  words:
+  - drought
+  - heatwave
+  pictures:
+  - file: Cracked_Earth_(Unsplash).jpg
+    credit: Dan Gold danielcgold, CC0
+  - file: Cracks_in_the_Earth_(Unsplash).jpg
+    credit: Brad Helmink booradley1234, CC0
+- name: glacier
+  words:
+  - ice
+  - climate
+  pictures:
+  - file: River_by_a_mountain_glacier_(Unsplash).jpg
+    credit: bruno camargo brunocamargo, CC0
+  - file: Svalbard_Glacier_(Unsplash).jpg
+    credit: Chris Marquardt chrismarquardt, CC0
+- name: volcano
+  words:
+  - eruption
+  pictures:
+  - file: Tavurvur_volcano_edit.jpg
+    credit: Taro Taylor edit by Richard Bart, CC BY 2.0
+  - file: Etna_eruption_seen_from_the_International_Space_Station.jpg
+    credit: NASA, Public domain
+- name: snowy street
+  words:
+  - snow
+  - cold
+  pictures:
+  - file: Federal_Street_during_snow,_March_2017_(Unsplash_D3M9PyOeY90).jpg
+    credit: Osman Rana osmanrana, CC0
+- name: desert dunes
+  words:
+  - desert
+  pictures:
+  - file: A_sunset_on_the_dunes_of_the_Great_Indian_Thar_Desert_Rajasthan_India.jpg
+    credit: Sankara Subramanian from Bangalo, CC BY 2.0
+  - file: Utah_Dunes_Landscape_-_West_Desert_District.jpg
+    credit: Bureau of Land Management - Utah, Public domain
+- name: parliament chamber
+  words:
+  - parliament
+  - vote
+  - law
+  - election
+  pictures:
+  - file: In_the_Parliament_Chamber_EU.jpg
+    credit: Sinn Féin, CC BY 2.0
+  - file: Inside_the_D%C3%A1il_-_The_Irish_Parliament_Chamber.jpg
+    credit: David Kernan, CC BY 4.0
+- name: newspapers
+  words:
+  - report
+  - media
+  pictures:
+  - file: Newspaper_20250330_120826.jpg
+    credit: Ka23 13, CC BY 4.0
+- name: microphone
+  words:
+  - statement
+  pictures:
+  - file: Blue_Snowflake_USB_microphone.jpg
+    credit: Marie-Lan Nguyen, CC BY 2.5
+- name: courthouse
+  words:
+  - court
+  - judge
+  - ruling
+  pictures:
+  - file: Courthouse_(Unsplash).jpg
+    credit: JD Mason jmason, CC0
+- name: border fence
+  words:
+  - border
+  - migrants
+  pictures:
+  - file: Israel-Egypt_border_fence_(1).jpg
+    credit: Danielrosehill, CC BY 4.0
+  - file: Israel-Egypt_border_fence_(2).jpg
+    credit: Danielrosehill, CC BY 4.0
+- name: barbed wire
+  words:
+  - prison
+  pictures:
+  - file: 2005-02-21_Barbed_wire_with_snow_and_ice.jpg
+    credit: Laurens R. Krol, CC BY 4.0
+- name: military helicopter
+  words: []
+  pictures:
+  - file: An_SH-60_Sea_Hawk_from_Helicopter_Anti-Submarine_Squadron_One_Four_(HS-14)_picks_up_goods_from_the_USNS_RAPPAHANOCK_(T-AO_204)_for_delivery_to_the_USS_KITTY_HAWK_(CV_63)_(not_shown)_-_DPLA_-_d043a1f4632a3fa8c19fabd62b187dd5.jpeg
+    credit: Department of Defense. American, Public domain
+- name: fighter jets
+  words:
+  - air force
+  - airstrike
+  pictures:
+  - file: Strike_fighter_jets_fly_over_ships_during_a_formation_exercise.jpg
+    credit: Official U.S. Navy Page, CC BY 2.0
+- name: navy ship
+  words:
+  - navy
+  - strait
+  pictures:
+  - file: Flickr_-_Official_U.S._Navy_Imagery_-_U.S._Navy_ship_with_Brazilian_ship..jpg
+    credit: Official Navy Page from United S, Public domain
+  - file: Flickr_-_Official_U.S._Navy_Imagery_-_Ship_in_port_for_Buffalo_Navy_Week..jpg
+    credit: Official Navy Page from United S, Public domain
+- name: army tank
+  words:
+  - troops
+  - army
+  - war
+  - offensive
+  - ceasefire
+  - truce
+  pictures:
+  - file: Czech_Leopard_2A4_tank_043_during_NATO_Days_2026,_Ostrava,_20260919_0955_0619.jpg
+    credit: Jakub Hałun, CC BY 4.0
+  - file: Czech_Leopard_2A4_tank_043_during_NATO_Days_2026,_Ostrava,_20260919_0955_0621.jpg
+    credit: Jakub Hałun, CC BY 4.0
+- name: railway station
+  words: []
+  pictures:
+  - file: Skyscrapers_by_railway_station_(Unsplash).jpg
+    credit: Tony Yeung tkwyoung, CC0
+  - file: Light_trails_on_a_railway_station_(Unsplash).jpg
+    credit: Mike Wilson mkwlsn, CC0
+- name: classroom
+  words:
+  - school
+  - students
+  pictures:
+  - file: Classroom_with_greenchairs.jpg
+    credit: MichaellaaRubio, CC BY 4.0
+- name: metro platform
+  words: []
+  pictures:
+  - file: Subway_Train_Arrives_At_Metro_Station_in_Motion_(Unsplash).jpg
+    credit: JESHOOTS.COM jeshoots, CC0
+places:
+- name: Washington
+  words:
+  - us
+  - u.s.
+  - usa
+  - united states
+  - american
+  - america
+  - congress
+  - washington
+  - senate
+  pictures:
+  - file: Capitol_Hill,_Washington,_United_States_(Unsplash).jpg
+    credit: Jomar Thomas jmrthms, CC0
+  - file: Capitol_Building_Full_View.jpg
+    credit: Noclip, Public domain
+  - file: US_Capitol_dome_Jan_2006.jpg
+    credit: Diliff, CC BY 2.5
+- name: White House
+  words:
+  - us
+  - u.s.
+  - white house
+  - trump
+  - american
+  pictures:
+  - file: 2026-10-12_White_House_from_the_Washington_Monument_11-26-22.jpg
+    credit: G. Edward Johnson, CC BY 4.0
+  - file: The_east_garden_of_the_White_House_in_Washington,_D.C._2.jpg
+    credit: Harrison Keely, CC BY 4.0
+- name: New York
+  words:
+  - new york
+  - wall street
+  pictures:
+  - file: Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1042_0894.jpg
+    credit: Jakub Hałun, CC BY 4.0
+  - file: Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1041_0889.jpg
+    credit: Jakub Hałun, CC BY 4.0
+- name: United Nations
+  words:
+  - un
+  - u.n.
+  - united nations
+  - security council
+  pictures:
+  - file: Headquarters_of_the_United_Nations,_New_York_City,_20231001_1103_1006.jpg
+    credit: Jakub Hałun, CC BY 4.0
+  - file: Shore_of_the_East_River_with_Headquarters_of_the_United_Nations,_New_York_City,_20231005_1132_2230.jpg
+    credit: Jakub Hałun, CC BY 4.0
+- name: London
+  words:
+  - uk
+  - britain
+  - british
+  - london
+  - england
+  pictures:
+  - file: Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006-2.jpg
+    credit: Diliff, CC BY 3.0
+  - file: Big_Ben_Elizabeth_Tower_London_2023_01.jpg
+    credit: Julian Herzog ( Website ), CC BY 4.0
+- name: Paris
+  words:
+  - france
+  - french
+  - paris
+  pictures:
+  - file: Paris_skyline_view_(Unsplash).jpg
+    credit: Anthony DELANOIX anthonydelanoix, CC0
+  - file: Paris-pano-wladyslaw.jpg
+    credit: Wladyslaw Sojka, CC BY 3.0
+  - file: Paris_-_Triumphbogen.jpg
+    credit: Taxiarchos228, CC BY 3.0
+- name: Berlin
+  words:
+  - germany
+  - german
+  - berlin
+  pictures:
+  - file: Reichstag_2015_01.jpg
+    credit: Perituss, CC0
+  - file: Reichstag_in_Berlin,_with_Spree.jpg
+    credit: Lwd-fotograaf, CC BY 4.0
+- name: Brussels EU
+  words:
+  - eu
+  - european union
+  - european commission
+  - brussels
+  - nato
+  pictures:
+  - file: European_Commission_in_Brussels.jpg
+    credit: Jai79, CC0
+  - file: European_Commission_building_@_Brussels_(8177616130).jpg
+    credit: Guilhem Vellut from Annecy, Fran, CC BY 2.0
+- name: Moscow
+  words:
+  - russia
+  - russian
+  - moscow
+  - kremlin
+  - putin
+  pictures:
+  - file: Moscow_Kremlin,_Moscow,_Russia.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+  - file: Kremlin_wall_in_winter,_Moscow,_Russia.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+  - file: Iconic_view_of_Moscow_Kremlin,_Moscow,_Russia.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: Beijing
+  words:
+  - china
+  - chinese
+  - beijing
+  pictures:
+  - file: Forbidden_City_Beijing_China4.jpg
+    credit: Philip Nalangan, CC BY 4.0
+  - file: Golden_Water_River_at_the_Forbidden_City_02.jpg
+    credit: xiquinhosilva, CC BY 2.0
+- name: Tiananmen
+  words:
+  - china
+  - chinese
+  - beijing
+  pictures:
+  - file: Tiananmen_Square.pic.jpg
+    credit: Kikolipu, CC0
+  - file: Tiananmen_190714_B.jpg
+    credit: Leiem, CC0
+- name: Shanghai
+  words:
+  - china
+  - chinese
+  - shanghai
+  pictures:
+  - file: Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg
+    credit: Ermell, CC0
+- name: Hong Kong
+  words:
+  - hong kong
+  pictures:
+  - file: Hong_Kong_City_(Unsplash).jpg
+    credit: Annie Spratt anniespratt, CC0
+- name: Taipei
+  words:
+  - taiwan
+  - taiwanese
+  - taipei
+  pictures:
+  - file: 20190418_Taipei_101-5.jpg
+    credit: Balon Greyjoy, CC0
+  - file: 101_Tower_(Taipei),_2005.jpg
+    credit: Unknown author Unknown author, Public domain
+- name: Tokyo
+  words:
+  - japan
+  - japanese
+  - tokyo
+  pictures:
+  - file: Minato_City,_Tokyo,_Japan.jpg
+    credit: David Kernan, CC BY 4.0
+  - file: Tokyo_Tower,_Minato_City.jpg
+    credit: David Kernan, CC BY 4.0
+- name: Seoul
+  words:
+  - south korea
+  - south korean
+  - seoul
+  pictures:
+  - file: '%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C,_Seoul,_South_Korea_(Unsplash).jpg'
+    credit: Jenny Kim jen_nysj, CC0
+  - file: Streets_of_Seoul_(Unsplash).jpg
+    credit: Emile-Victor Portenart emilevict, CC0
+- name: New Delhi
+  words:
+  - india
+  - indian
+  - new delhi
+  - delhi
+  - modi
+  pictures:
+  - file: Parliament_(10521843713).jpg
+    credit: John Hoey from Framingham, MA, U, CC BY 2.0
+- name: Mumbai
+  words:
+  - india
+  - indian
+  - mumbai
+  pictures:
+  - file: Skyline_pic_Mumbai.jpg
+    credit: webhishek, CC BY 2.0
+- name: Kolkata
+  words:
+  - kolkata
+  - west bengal
+  pictures:
+  - file: The_Howrah_Bridge,_Kolkata,_India.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+  - file: Cantilever_howrah_bridge%5E_kolkatta_-_panoramio.jpg
+    credit: rajaraman sundaram, CC BY 3.0
+- name: Islamabad
+  words:
+  - pakistan
+  - pakistani
+  - islamabad
+  pictures:
+  - file: Faisal_Masjid_Islamabad_(Unsplash).jpg
+    credit: Syed Bilal Javaid sbjshah, CC0
+- name: Dhaka
+  words:
+  - bangladesh
+  - bangladeshi
+  - dhaka
+  pictures:
+  - file: Dhaka_14th_March_(32624769393).jpg
+    credit: ASaber91, CC BY 2.0
+  - file: Dhaka_City_Building.jpg
+    credit: S.M.M.Musabbir Uddin, CC BY 4.0
+- name: Colombo
+  words:
+  - sri lanka
+  - sri lankan
+  - colombo
+  pictures:
+  - file: Colombo_skyline_from_Hilton.jpg
+    credit: Sergei Gussev, CC BY 2.0
+  - file: Colombo_skyline_2024.jpg
+    credit: T Chamika, CC0
+- name: Kathmandu
+  words:
+  - nepal
+  - nepali
+  - kathmandu
+  pictures:
+  - file: Swayambhunath,_Kathmandu,_Nepal_(Unsplash).jpg
+    credit: Ben Pauer benpauer, CC0
+- name: Jerusalem
+  words:
+  - israel
+  - israeli
+  - jerusalem
+  pictures:
+  - file: Jerusalem_Dome_of_the_rock_BW_14.JPG
+    credit: Berthold Werner, Public domain
+- name: Istanbul
+  words:
+  - turkey
+  - turkish
+  - istanbul
+  - turkiye
+  pictures:
+  - file: New_Mosque,_Istanbul,_from_Bosphorus.jpg
+    credit: Till Niermann, CC BY 3.0
+- name: Dubai
+  words:
+  - uae
+  - emirates
+  - dubai
+  pictures:
+  - file: Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg
+    credit: Tim Reckmann from Hamm, Deutschl, CC BY 2.0
+  - file: Dubai_skyline_unsplash.jpg
+    credit: Robert Bock, CC0
+- name: Doha
+  words:
+  - qatar
+  - qatari
+  - doha
+  pictures:
+  - file: Doha,_Qatar_(Unsplash).jpg
+    credit: Rob Potvin robpotvin, CC0
+- name: Cairo
+  words:
+  - egypt
+  - egyptian
+  - cairo
+  pictures:
+  - file: Egypt,_Cairo,_Panorama_of_Islamic_Cairo,_also_Medieval_Cairo.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+  - file: Cairo,_Islamic_Cairo,_Egypt.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: Damascus
+  words:
+  - syria
+  - syrian
+  - damascus
+  pictures:
+  - file: Damascus,_Syria,_Panoramic_view_of_Damascus.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+  - file: Damascus,_Syria,_Panorama_at_sunset.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: Sanaa
+  words:
+  - yemen
+  - houthi
+  - houthis
+  - sanaa
+  pictures:
+  - file: Yemen_-_Mosque_in_Sanaa.jpg
+    credit: Niklas Schiffler ( Grmpf ), CC BY 2.5
+- name: Baghdad
+  words:
+  - iraq
+  - iraqi
+  - baghdad
+  pictures:
+  - file: A_view_of_the_city_of_Baghdad,_Iraq,_from_a_distance_during_Operation_IRAQI_FREEDOM_-_DPLA_-_b966d6213bf1ab2a04e7b7600766a33f.jpeg
+    credit: Department of Defense. American, Public domain
+- name: Nairobi
+  words:
+  - kenya
+  - kenyan
+  - nairobi
+  pictures:
+  - file: Skyline_of_Nairobi_07.jpg
+    credit: Cynthia Omondi, CC BY 4.0
+  - file: Skyline_of_Nairobi_03.jpg
+    credit: Cynthia Omondi, CC BY 4.0
+- name: Pretoria
+  words:
+  - south africa
+  - south african
+  - pretoria
+  pictures:
+  - file: Union_Buildings_Pretoria_07.jpg
+    credit: Ruby D-Brown, CC BY 4.0
+  - file: Union_Buildings_Pretoria_03.jpg
+    credit: Ruby D-Brown, CC BY 4.0
+- name: Cape Town
+  words:
+  - south africa
+  - south african
+  - cape town
+  pictures:
+  - file: Cape_Town_sunset_from_Lion%27s_Head_(Unsplash).jpg
+    credit: Clinton Naik clintnaik, CC0
+- name: Brasilia
+  words:
+  - brazil
+  - brazilian
+  pictures:
+  - file: Brasilia_Congresso_Nacional_05_2007_221.jpg
+    credit: Mario Roberto Duran Ortiz, Public domain
+  - file: Congresso_Nacional_-_Brasilia_(14911373813).jpg
+    credit: Marinelson Almeida - Traveling t, CC BY 2.0
+- name: Mexico City
+  words:
+  - mexico
+  - mexican
+  pictures:
+  - file: Monumental_Flag,_Zocalo,_Mexico_20250907_p1.jpg
+    credit: Cvmontuy, CC BY 4.0
+- name: Caracas
+  words:
+  - venezuela
+  - venezuelan
+  - caracas
+  pictures:
+  - file: Panoramic_View_of_Caracas_from_Militar_Hospital.jpg
+    credit: Wilfredo Rodríguez (Wilfredor), CC0
+- name: Havana
+  words:
+  - cuba
+  - cuban
+  - havana
+  pictures:
+  - file: Havana,_Cuba_(Unsplash_oiHMpOha7QI).jpg
+    credit: Linhao Zhang lintaho, CC0
+- name: Ottawa
+  words:
+  - canada
+  - canadian
+  - ottawa
+  pictures:
+  - file: Parliament_Hill_4_(Ottawa,_ON,_12-17-24).jpg
+    credit: DJLeamen, CC0
+  - file: Parliament_Hill_5_(Ottawa,_ON,_12-17-24).jpg
+    credit: DJLeamen, CC0
+- name: Sydney
+  words:
+  - australia
+  - australian
+  - sydney
+  pictures:
+  - file: MC_Sydney_Opera_House.jpg
+    credit: Christian Mehlführer, User:Chmeh, CC BY 2.5
+- name: Jakarta
+  words:
+  - indonesia
+  - indonesian
+  - jakarta
+  pictures:
+  - file: City_activity_Jakarta_(Unsplash).jpg
+    credit: Bagus Ghufron bagusghufron, CC0
+- name: Bangkok
+  words:
+  - thailand
+  - thai
+  - bangkok
+  pictures:
+  - file: Chao_Phraya_River_and_Bangkok_skyline_(267).jpg
+    credit: Gkm563, CC0
+  - file: Bangkok_skyline_at_sunset,_BTS_Skytrain,_Bangkok,_Thailand.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: Singapore
+  words:
+  - singapore
+  pictures:
+  - file: Skyline_of_Singapore_Central_Business_District_20250903.jpg
+    credit: DvTor8303, CC0
+  - file: Singapore_city_skyline_(Zexsen).jpg
+    credit: Zexsen Xie, CC BY 2.0
+- name: Manila
+  words:
+  - philippines
+  - philippine
+  - filipino
+  - manila
+  pictures:
+  - file: Manila_skyline,_Philippines.jpg
+    credit: Vyacheslav Argenberg, CC BY 4.0
+- name: Hanoi
+  words:
+  - vietnam
+  - vietnamese
+  - hanoi
+  pictures:
+  - file: C%E1%BA%A7u_Long_Bi%C3%AAn,_Hanoi,_Vietnam_(Unsplash).jpg
+    credit: Hoach Le Dinh hoachld, CC0
+- name: Rome
+  words:
+  - italy
+  - italian
+  - rome
+  pictures:
+  - file: Colosseum_of_Rome,_Italy.jpg
+    credit: Wilfredo Rodríguez (Wilfredor), CC0
+  - file: Rome_colesium_(Unsplash).jpg
+    credit: Jace Grandinetti jacegrandinetti, CC0
+- name: Madrid
+  words:
+  - spain
+  - spanish
+  - madrid
+  pictures:
+  - file: Madrid_(38624991251).jpg
+    credit: Dmitry Dzhus from London, CC BY 2.0
+  - file: Madrid_palace.jpg
+    credit: Evomp, CC BY 4.0
+- name: Athens
+  words:
+  - greece
+  - greek
+  - athens
+  pictures:
+  - file: View_of_the_Acropolis_of_Athens_from_the_Panathenaic_Stadium,_20240601_1007_0049.jpg
+    credit: Jakub Hałun, CC BY 4.0
+  - file: Erechtheum_Acropolis_Athens.jpg
+    credit: Jebulon, CC0
+- name: Warsaw
+  words:
+  - poland
+  - polish
+  - warsaw
+  pictures:
+  - file: Skyline_of_Warsaw,_Poland.jpg
+    credit: Quintin Soloviev, CC BY 4.0
+- name: Budapest
+  words:
+  - hungary
+  - hungarian
+  - budapest
+  pictures:
+  - file: Orsz%C3%A1gh%C3%A1z_Margit_h%C3%ADd_Budapest_2013.jpg
+    credit: Felix König, CC BY 3.0
+  - file: Amphibious_sightseeing_bus_in_Budapest.jpg
+    credit: Vsatinet, CC0
+- name: Stockholm
+  words:
+  - sweden
+  - swedish
+  - stockholm
+  pictures:
+  - file: Storkyrkan_and_Kungliga_slottet_Stockholm_2016_01.jpg
+    credit: Julian Herzog ( Website ), CC BY 4.0
+  - file: Slussen,_Stockholm,_Sweden._View_from_Katarinahissen._Gamla_stan,_Riddarholm_and_Stockholms_stadshus_in_the_background.jpg
+    credit: OleNeitzel, CC BY 4.0
+- name: Copenhagen
+  words:
+  - denmark
+  - danish
+  - copenhagen
+  pictures:
+  - file: B%C3%B8rsen_Copenhagen_Denmark.jpg
+    credit: Jebulon, CC0
+- name: The Hague
+  words:
+  - icj
+  - icc
+  - the hague
+  - world court
+  - netherlands
+  - dutch
+  pictures:
+  - file: Den_Haag_Peace_Palace_2.jpg
+    credit: Malis, Public domain

@@ -32,6 +32,13 @@ domains:
     - {name: NPR, feed: "https://feeds.npr.org/1004/rss.xml", hosts: [npr.org], agency: true}
     - {name: The Guardian, feed: "https://www.theguardian.com/world/rss", hosts: [theguardian.com], agency: true}
     - {name: France 24, feed: "https://www.france24.com/en/rss", hosts: [france24.com], agency: true}
+    - {name: The Hindu, feed: "https://www.thehindu.com/news/international/feeder/default.rss", hosts: [thehindu.com], agency: true}
+    - {name: NDTV, feed: "https://feeds.feedburner.com/ndtvnews-world-news", hosts: [ndtv.com, feeds.feedburner.com], agency: true}
+    - {name: CBS News, feed: "https://www.cbsnews.com/latest/rss/world", hosts: [cbsnews.com], agency: true}
+    - {name: PBS News, feed: "https://www.pbs.org/newshour/feeds/rss/world", hosts: [pbs.org], agency: true}
+    - {name: Sky News, feed: "https://feeds.skynews.com/feeds/rss/world.xml", hosts: [sky.com, skynews.com], agency: true}
+    - {name: CNA, feed: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", hosts: [channelnewsasia.com], agency: true}
+    - {name: Euronews, feed: "https://www.euronews.com/rss?level=theme&name=news", hosts: [euronews.com], agency: true}
   Trending:
     # New repositories created in the last 14 days, ranked by stars. The repository page (its README) is the source.
     - {name: GitHub, api: github, min_stars: 300, max_age_days: 14, hosts: [github.com, api.github.com]}

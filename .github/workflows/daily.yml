@@ -1,8 +1,11 @@
 name: New shorts
 
 on:
-  schedule:            # wakes every hour; newsinshorts/slots.py picks 3 to 7 irregular hours each day (7 am to 10 pm India time)
-    - cron: "11 * * * *"
+  schedule:            # newsinshorts/slots.py plans 3 to 7 irregular hours each day (7 am to 10 pm India time) and catches up when GitHub starts late
+    - cron: "11,31,51 * * * *"
+  workflow_run:        # every scan is one more wake-up call
+    workflows: [Scan for new posts]
+    types: [completed]
   workflow_dispatch:
     inputs:
       limit: {description: "AI stories to render, with checked translations when available", default: "1"}
@@ -17,10 +20,10 @@ permissions:
 jobs:
   slot:
     # A private copy would burn its monthly free minutes, so the timer waits until the repository is public.
-    if: github.event_name != 'schedule' || !github.event.repository.private
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs: {go: "${{ steps.plan.outputs.go }}", wait: "${{ steps.plan.outputs.wait }}"}
+    outputs: {go: "${{ steps.plan.outputs.go }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: newsinshorts/slots.py, sparse-checkout-cone-mode: false}
@@ -33,14 +36,16 @@ jobs:
 
   edition:
     needs: slot
-    if: github.event_name != 'schedule' || needs.slot.outputs.go == 'true'
+    if: github.event_name == 'workflow_dispatch' || needs.slot.outputs.go == 'true'
     concurrency: {group: edition}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
+      NIS_SCHEDULED: ${{ github.event_name != 'workflow_dispatch' && '1' || '' }}
+      SLOT_SALT: ${{ secrets.SLOT_SALT }}
       YT_VISIBILITY: ${{ vars.YT_VISIBILITY || (github.repository == 'bibek-cse/NewsInShorts' && 'public' || '') }}
       NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH || (github.repository == 'bibek-cse/NewsInShorts' && '1' || '0') }}
-      KOKORO_DIR: ${{ github.workspace }}/../kokoro
+      KOKORO_DIR: /home/runner/models
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
       LLM_TRANSLATOR: ${{ !secrets.LLM_BASE_URL && 'translategemma:12b' || '' }}
@@ -49,9 +54,6 @@ jobs:
       PYTHONUNBUFFERED: "1"
       OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
     steps:
-      - name: Wait a few minutes, so posts never land on the same minute
-        if: github.event_name == 'schedule'
-        run: sleep $(( ${{ needs.slot.outputs.wait || 0 }} * 60 ))
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
@@ -61,7 +63,7 @@ jobs:
           pip install -q -r requirements.txt
           playwright install --with-deps chromium
       - uses: actions/cache@v4
-        with: {path: "${{ github.workspace }}/../kokoro", key: kokoro-v1}
+        with: {path: "/home/runner/models", key: models-v2}
       - name: Start the local writer
         if: env.OWN_LLM != 'true' && !inputs.approve_run
         run: |
@@ -97,7 +99,7 @@ jobs:
         if: contains(fromJSON('["public","unlisted","private"]'), env.YT_VISIBILITY)
         continue-on-error: true          # a missing or expired sign-in must not fail the edition
         env:
-          YT_TRIAL_END: ${{ vars.YT_TRIAL_END || '2027-01-04' }}
+          YT_TRIAL_END: ${{ vars.YT_TRIAL_END }}          # empty: no end date
           YT_PLAYLISTS: ${{ vars.YT_PLAYLISTS }}
           YT_ANALYTICS_OAUTH: ${{ secrets.YT_ANALYTICS_OAUTH }}
           YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}

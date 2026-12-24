@@ -381,17 +381,24 @@ def test_lines_that_repeat_the_headline_are_dropped():
     assert watch.says_more("Ensuring up-right position of Crew Module after splashdown in sea is one of the important crew safety requirements.", t)
 
 
-def test_stock_footage_terms_never_come_from_names(monkeypatch, tmp_path):
+def test_library_is_complete_and_free():
     from newsinshorts import broll
-    s = dict(domain="World", topics=["world", "health"], hook="WHO warns Sudan cholera cases rising", beats=[dict(text="Floods in Khartoum spread disease.")])
-    got = broll.terms(s)
-    assert got[0] == "hospital corridor" and "flood water" in got
-    assert all(t in str(broll.TERMS) for t in got) and not any("sudan" in t or "khartoum" in t for t in got)
-    monkeypatch.setenv("NIS_STOCK", "off")
-    broll.prepare(s, tmp_path)
-    assert "broll" not in s
+    scenes, places = broll.library()
+    assert len(scenes) > 50 and len(places) > 45 and all(set(broll.USUAL[d]) <= set(scenes) for d in broll.USUAL)
+    for x in [*scenes.values(), *places.values()]:
+        assert x["pictures"] and all(broll.FREE.match(p["credit"].rsplit(", ", 1)[1]) and p["file"] for p in x["pictures"])
     assert broll.FREE.match("CC0") and broll.FREE.match("CC BY 4.0") and not broll.FREE.match("CC BY-SA 4.0") and not broll.FREE.match("CC BY-NC 2.0")
-    assert broll.EVENT.search("Protest in the capital, 2024") and broll.EVENT.search("NASA Earth simulation") and not broll.EVENT.search("Storm clouds over a field")
+
+
+def test_places_follow_the_story():
+    from newsinshorts import broll
+    assert broll.places("China and the US extend the truce")[:1] == ["Beijing"] and "Washington" in broll.places("China and the US extend the truce")
+    assert broll.places("Tell us more about it") == []
+    s = dict(title="US and China extend trade truce", beats=[dict(text="US and China extend trade truce"), dict(text="Tariffs stay where they are."), dict(text="Japan welcomed it.")])
+    broll.scenes(s, lambda _: {"scenes": [{"id": 1, "shots": ["container port", "made up scene"]}, {"id": 9, "shots": []}]})
+    assert s["beats"][0]["scenes"][0] in ("Washington", "White House") and s["beats"][1]["scenes"] == ["container port"] and s["beats"][2]["scenes"][0] == "Tokyo"
+    broll.scenes(s, lambda _: 1 / 0)                               # a broken answer falls back to key words
+    assert s["beats"][1]["scenes"] == ["container port"]
 
 
 def test_sound_effects_track_length():
@@ -409,3 +416,64 @@ def test_coverr_results_become_credited_clips(monkeypatch):
     monkeypatch.setattr(broll.httpx, "get", lambda *a, **k: R())
     got = list(broll.search_coverr("data center servers", "k"))
     assert len(got) == 1 and got[0]["credit"] == "Stock footage: Ana / Coverr" and got[0]["provider"] == "coverr"
+
+
+def test_backgrounds_are_looked_at():
+    import numpy as np, cv2
+    from newsinshorts import broll
+    assert broll.looks_bad(np.full((720, 405, 3), 255, np.uint8)) == "blank"
+    slide = np.full((720, 405, 3), 40, np.uint8)
+    for k in range(12):
+        cv2.putText(slide, "words on a title slide", (12, 60 + 50 * k), 0, 1.0, (250, 250, 250), 2)
+    assert broll.looks_bad(slide) == "text"
+    y, x = np.mgrid[0:720, 0:405]
+    field = np.stack([60 + 90 * y / 720, 90 + 40 * np.sin(x / 40), 160 - 90 * y / 720], 2).astype(np.uint8)
+    assert broll.looks_bad(field) is None
+
+
+def test_a_single_outlet_claim_names_the_outlet():
+    from newsinshorts import script
+    src = [dict(publisher="BBC News"), dict(publisher="DW")]
+    texts = ["The port reopened on Monday after 2 days of talks.", "Officials said the port reopened on Monday morning."]
+    beats = [dict(text="The port reopened on Monday.", evidence=dict(source=0, quote="The port reopened on Monday", also=dict(source=1, quote="the port reopened on Monday morning"))),
+             dict(text="Talks lasted 2 days.", evidence=dict(source=0, quote="after 2 days of talks", also=dict(source=1, quote="Officials said the port reopened")))]
+    s = dict(hook="Port reopens on Monday", beats=beats)
+    script.attribute(s, src, texts)
+    assert beats[0]["text"] == "The port reopened on Monday." and "also" in beats[0]["evidence"]
+    assert beats[1]["text"] == "Talks lasted 2 days, BBC News reports." and beats[1]["evidence"]["by"] == "BBC News"
+    assert script.check(s, texts, pairs=True) == []
+
+
+def test_breaking_needs_three_outlets_and_is_called_once():
+    import time
+    from newsinshorts import watch
+    now = time.time()
+    row = lambda p, u: dict(url=u, title="Strong earthquake strikes northern Japan coast", summary="A strong earthquake struck northern Japan on Friday, officials said.", published=now - 3600, publisher=p, domain="World")
+    found = [(dict(name=n, agency=True), [row(n, f"https://www.{h}/a")], None) for n, h in (("BBC News", "bbc.com"), ("DW", "dw.com"), ("NPR", "npr.org"))]
+    hot = watch.breaking(found, [], now)
+    assert hot and hot["outlets"] == 3
+    assert watch.breaking(found, [hot], now + 3 * 3600) is None and watch.breaking(found[:2], [], now) is None
+
+
+def test_typing_follows_the_spoken_words():
+    from newsinshorts.voice import align
+    out = align("Scores rose 5.2 points.".split(), [("Scores", .1, .3), ("rose", .5, .2), ("5.2", .8, .4), ("points", 1.3, .4)], 1.8, .1)
+    assert [round(a, 1) for a, _ in out] == [0.0, .4, .7, 1.2]
+    assert align(["one"], [], 1, 0) is None
+
+
+def test_world_headlines_name_the_countries():
+    from newsinshorts import script
+    names = script.who(["US and China extend trade truce until July 2027", "U.S. and China agree to extend trade truce"])
+    assert names[:2] == ["US", "China"]
+    assert script.unnamed(dict(hook="Six-month truce extends", beats=[dict(text="The truce covers six months.")]), names)
+    assert script.unnamed(dict(hook="US and China extend truce", beats=[dict(text="It runs six months.")]), names) == []
+    assert script.unnamed(dict(hook="Chip rules eased", beats=[]), []) == []
+
+
+def test_conflict_scripts_must_give_both_sides():
+    from newsinshorts import script
+    s = dict(hook="Truce begins", beats=[dict(text="Russia accused Ukraine of violating the truce.")])
+    assert "Ukraine also" in script.unfair(s, ["text"], lambda _: {"fair": False, "missing": "Ukraine also accused Russia."})
+    assert script.unfair(s, ["text"], lambda _: {"fair": True}) is None
+    assert script.unfair(dict(hook="Port opens", beats=[dict(text="Trade grew.")]), ["t"], lambda _: 1 / 0) is None

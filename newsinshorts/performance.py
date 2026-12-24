@@ -3,7 +3,7 @@ import json
 import re
 import os
 from datetime import datetime, timedelta
-from .discovery import IST, weights, candidates, fresh, next_slot
+from .discovery import IST, weights, candidates, fresh
 
 
 def snapshot(api, feed, now):
@@ -55,24 +55,32 @@ def owner_report():
 
 
 def choose(feed, now, taken, signals, trends=()):
-    slot = next_slot(now, taken)
-    if not slot or slot.date().isoformat() >= os.environ.get("YT_TRIAL_END", "9999-12-31"):
-        return None, None
-    options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto")
-               and slot.timestamp() - 7*86400 <= s["added"] <= slot.timestamp() and fresh(s, slot)]
-    if not options:
-        return None, None
+    """The next short to upload and its public time. The language seen least lately goes first, then
+    World news over older stories; each language gets a peak window of its own audience."""
+    from . import slots
+    options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now)]
+    used = [d.timestamp() for d in taken]
+    ends = os.environ.get("YT_TRIAL_END") or "9999-12-31"
+    day = now.timestamp() - 86400
+    recent = [s for s in feed["shorts"] if s.get("ytAt", 0) > day]
     def rank(s):
         copy = (s["hook"] + " " + s["text"]).casefold()
         trend = any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", copy) for t in trends)
-        age = (slot.timestamp() - s["added"]) / 86400
-        recent = sum(x["domain"] == s["domain"] and len(x.get("youtube") or "") == 11
-                     and abs(x["added"] - slot.timestamp()) < 86400 for x in feed["shorts"])
-        return signals.get(s["domain"], 0) - age - recent + int(trend)
-    return max(options, key=rank), slot
+        age = max(0, now.timestamp() - s["added"]) / 86400
+        return (signals.get(s["domain"], 0) + int(trend) + .5 * (s["domain"] == "World") - age
+                - .8 * sum(x["domain"] == s["domain"] for x in recent) - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
+                - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
+    for s in sorted(options, key=rank, reverse=True):
+        at = slots.next_release(s["lang"], used, now.timestamp())
+        if at:
+            slot = now + timedelta(seconds=round(at - now.timestamp()))
+            if slot.date().isoformat() < ends:
+                return s, slot
+    return None, None
 
 
 def collect(api, feed, checkpoint):
+    """Times already taken on the channel, and what has worked so far."""
     now = datetime.now(IST)
     before = json.dumps(feed)
     taken, signals = snapshot(api, feed, now)
@@ -87,7 +95,7 @@ def collect(api, feed, checkpoint):
                 signals[domain] = signals.get(domain, 0) + min(1, sum(values)/len(values)/100)
     except Exception:
         print("::warning::Owner analytics unavailable. Using public statistics only.")
-    return choose(feed, now, taken, signals, trending_india()), signals
+    return taken, signals, trending_india()
 
 
 def trending_india():

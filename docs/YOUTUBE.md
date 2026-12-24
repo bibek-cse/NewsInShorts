@@ -27,11 +27,16 @@ Only you can do these steps: they sign in to your Google account and grant acces
 5. **Give it to GitHub.** Open the repository's [Actions secrets](https://github.com/bibek-cse/NewsInShorts/settings/secrets/actions) and add three repository secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
 6. **First upload.** Open [Actions → Upload to YouTube](https://github.com/bibek-cse/NewsInShorts/actions/workflows/youtube.yml), press **Run workflow**, keep **private**, and run. It checks that the login belongs to @ainewsinshorts, then sends every published short. Watch them in [YouTube Studio](https://studio.youtube.com/).
 
-## December publishing trial
+## Automatic schedule
 
-On bibek-cse/NewsInShorts the automatic edition schedules at most one new eligible story per run. The trial runs through 3 January 2027 IST. Set YT_VISIBILITY to off to stop new uploads, private for private uploads, or public for scheduled releases. Existing schedules must be changed separately in Studio. YT_TRIAL_END is the exclusive ISO end date. Leave the manual bulk action alone unless you intend to send the entire backlog. Its visibility choice is independent of these controls.
+After every edition, up to four waiting reels are uploaded, each with its own public time. YouTube releases them by itself. The rules are in `slots.next_release` and `performance.choose`:
 
-The trial uses 08:00, 13:00 and 19:30 IST. A missed run can leave a slot empty. Up to three releases per day are counted from public and scheduled video IDs in the current feed. Only sourced stories from the three sections (World affairs, AI & technology, Trending on GitHub) with ytAuto and a verified source date within seven days qualify. Paid items and other categories are excluded. Indian trending searches only influence ordering. They never become claims or tags. A successful match on the channel resolves an interrupted upload without sending it again.
+- Hindi and Bengali go out in North and East India's peak windows. English goes out in South India's, the UK's, the US East Coast's and a global window. The minute is random inside the window.
+- At least one hour between uploads, and at most seven public Shorts per India day.
+- The language and section that went out least lately go first.
+- Only reels in the current full-screen style, with a verified source date within seven days, qualify. Older ones stay on the website. Run New shorts with **remake** to make them again; they then qualify too.
+
+Set the repository variable YT_VISIBILITY to `off` to stop new uploads, `private` for private uploads, or `public` (the default) for scheduled releases. YT_TRIAL_END is an optional ISO end date; empty means no end. Change releases that are already scheduled in YouTube Studio. Leave the manual bulk action alone unless you intend to send the entire backlog. Indian trending searches only influence ordering. They never become claims or tags.
 
 Public like and view counts are sampled on the first edition in the 24–48 hour and 168–192 hour windows. The feed records the actual sample age in hours. Seven-day performance affects topic and title selection after at least three qualifying videos per group with at least 100 views each. This is an observational comparison. Public counts cannot measure swipe rate.
 
@@ -46,14 +51,14 @@ The feed only queues new entries while visibility is configured. Before uploadin
 
 Use a specific, verified headline that makes viewers want the explanation. Answer it immediately, show the source, then explain the consequence. Keep qualifiers and credit the source. Examples of question-led titles include this [BBC News Short](https://www.youtube.com/watch?v=pmuwkS9KCzE) and [Prashant Dhawan explainer](https://www.youtube.com/watch?v=DdiW06O41kU). The generated title uses the checked hook so metadata does not introduce a new claim.
 
-Scheduled videos use the Diya presenter credit. In this repository, narration text goes to Microsoft online speech for Neerja (Indian English), Swara (Hindi) or Tanishaa (Bengali). Set NIS_ONLINE_SPEECH to 0 in Actions variables to use only local speech. Forks default to offline. If a voice fails after a retry, the entire story uses local Kokoro for English or Hindi, or eSpeak NG for Bengali. Offline English has a British accent. Local Bengali sounds more mechanical. The Narration preview workflow renders three downloadable clips using fixed sample scripts and does not publish to YouTube.
+Videos credit the Diya presenter and say that the voice is AI. In this repository, narration text goes to Microsoft online speech: Emma Multilingual (English), Swara (Hindi) or Tanishaa (Bengali). To try another English voice, set NIS_VOICE in the workflow, for example `en-US-AndrewMultilingualNeural`. Set NIS_ONLINE_SPEECH to 0 in Actions variables to use only local speech. Forks default to offline. If a voice fails after a retry, the entire story uses local Kokoro for English or Hindi, or eSpeak NG for Bengali. The channel does not copy or clone the voice of a real presenter.
 
-## Documentary footage and sound
+## Footage
 
-The renderer matches the story title and sources against the reviewed clips in [the catalogue](../config/footage.yaml). The clips play silently under the opening and the original evidence pages. They are illustrative views, with their own credits. Source photos remain on their original beats. Paid and shopping stories keep their product visuals.
+Backgrounds come from `config/library.yaml`: Wikimedia Commons photographs (CC0, public domain or CC BY) that were checked by eye. `newsinshorts/broll.py` matches places to the countries and cities a line names, and the writer model picks the other scenes from the list. `newsinshorts/depth.py` estimates how far each part of a photograph is, so the camera can glide through it. Credits appear on screen as File footage, on the site and in the video description.
 
-For a named Explore subject or a supported concrete keyword the pipeline can also try Wikimedia Commons. It requires a matching video title, public domain or CC0 metadata, no declared restrictions and a bounded download. Metadata alone cannot establish what the camera recorded. Review new matches before relying on them as evidence. A miss keeps the existing photographs or source captures.
+With a free `PEXELS_API_KEY`, `PIXABAY_API_KEY` or `COVERR_API_KEY` secret, moving clips are searched first for the general scenes. Each clip is checked for blank frames, title slides, close-up faces and frozen pictures.
 
-To add a cleared clip, place a short silent MP4 in both the project root and web/site. Add its specific phrases, filename, credit, source URL and terms to config/footage.yaml. Keep the matching web entry in the clips array of both index files in sync. Use unique subject phrases. Do not pass footage off as a recording of the reported event.
+To add pictures, edit the scenes in `tools/candidates.py`, run it, choose from the contact sheets and add the file name and credit to the library.
 
-The two featured English web stories use timed female narration mixes. Other instant stories prefer a matching female voice on the device and use the available system voice if needed. Existing uploaded MP4s retain their original audio.
+Do not add footage from TV channels or other creators: it leads to copyright claims.

@@ -102,18 +102,6 @@ def fresh(s, when):
     return False
 
 
-def next_slot(now, taken):
-    for offset in range(2):
-        day = now + timedelta(days=offset)
-        used = [d for d in taken if d.date() == day.date()]
-        if len(used) >= 3:
-            continue
-        for h, m in [(8, 0), (13, 0), (19, 30)]:
-            dt = day.replace(hour=h, minute=m, second=0, microsecond=0)
-            if now + timedelta(minutes=20) <= dt <= now + timedelta(days=1) and all(abs((dt-d).total_seconds()) >= 3600 for d in used):
-                return dt
-
-
 def weights(rows):
     """Use only comparable seven-day samples with at least three stories per bucket."""
     scores = defaultdict(list)

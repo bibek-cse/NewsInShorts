@@ -21,10 +21,15 @@ jobs:
       - name: Get the last scan
         run: git clone -q --depth 1 --branch wire "https://github.com/${{ github.repository }}" wire && rm -rf wire/.git || mkdir -p wire
       - name: Scan
+        id: scan
         run: python -m newsinshorts watch --site wire
         env: {GITHUB_TOKEN: "${{ github.token }}"}     # only for the GitHub search API
       - name: Put the new posts online
         run: bash .github/put_online.sh wire wire
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - name: Breaking news, start a World reel now
+        if: steps.scan.outputs.breaking == 'true'
+        run: gh workflow run daily.yml --repo "${{ github.repository }}" -f limit=1 -f groups=World
         env: {GH_TOKEN: "${{ github.token }}"}
       - name: Keep the schedule alive
         if: always()

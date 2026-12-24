@@ -10,6 +10,7 @@ from .ai import allowed
 from .discovery import title_of, keywords, hashtags
 
 HANDLE = "@ainewsinshorts"
+BATCH = 4                     # uploads per run; the day holds at most seven public shorts
 SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
 
@@ -60,7 +61,7 @@ def metadata(s, privacy, signals=None):
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
     return dict(snippet=dict(title=title, description=description,
-                             categoryId="28",
+                             categoryId="25" if s.get("domain") == "World" else "28",
                              defaultLanguage=lang, defaultAudioLanguage=lang,
                              tags=keywords(s)),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False,
@@ -101,15 +102,23 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
     if automatic:
         if not have:
             raise RuntimeError("No matching channel uploads. Check the sign-in before scheduling.")
-        from .performance import collect
-        (pick, slot), signals = collect(api, feed, checkpoint)
-        if not pick:
-            print("No eligible story or open slot")
-            return
-        queue = [pick]
+        from .performance import choose, collect
+        taken, signals, trends = collect(api, feed, checkpoint)
+        def queue():
+            """Up to BATCH uploads a run, each with its own public time."""
+            nonlocal slot
+            from . import performance
+            for n in range(BATCH):
+                pick, slot = choose(feed, performance.datetime.now(performance.IST), taken, signals, trends)
+                if not pick:
+                    print("Nothing more to upload now" if n else "No new reel is waiting, or the next 30 hours are full")
+                    return
+                taken.append(slot)
+                yield pick
+        waiting = queue()
     else:
-        queue = reversed(feed["shorts"])
-    for s in queue:
+        waiting = reversed(feed["shorts"])
+    for s in waiting:
         if not allowed(s) or s.get("youtube") != "queued":
             if s.get("youtube") == "sending":
                 print("::warning::Check Studio for interrupted upload", s["id"])
@@ -138,6 +147,9 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         checkpoint(feed)
         result = request.execute(num_retries=3)
         st = result.get("status", {})
+        if slot:
+            s["ytAt"] = int(slot.timestamp())
+            print("Public at", slot.strftime("%d %b %H:%M IST"), end=" · ")
         s["youtube"] = result["id"] if st.get("privacyStatus") == "public" or st.get("publishAt") else "uploaded"
         print(sid, "https://youtube.com/shorts/" + result["id"])
         checkpoint(feed)

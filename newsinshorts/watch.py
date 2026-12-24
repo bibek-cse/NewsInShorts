@@ -2,7 +2,7 @@
 
 No language model runs here. Each post becomes its headline, a few exact lines from the page, a picture of that page and
 the position of each line on it. The app on the phone picks the lines and plays the short."""
-import hashlib, json, re, time
+import hashlib, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from . import ai, sources
@@ -111,6 +111,23 @@ def shoot(cam, s, i, lines, folder):
     return dict(img=f.with_suffix(".webp").name, w=VW, h=round(bottom - top), head=round(h1[1] - top), lines=[dict(t=t, b=box(b)) for t, b in rows])
 
 
+def breaking(found, past, now, outlets=3, hours=8, per_day=3, gap=2):
+    """A World event that at least three outlets reported in the last few hours and that has not been called before.
+    past holds earlier calls: {"at": time, "urls": [...]}. The caller starts an extra edition for it."""
+    if sum(now - p["at"] < 86400 for p in past) >= per_day or any(now - p["at"] < gap * 3600 for p in past):
+        return None
+    items = [i for s, rows, _ in found if s.get("agency") for i in rows
+             if i["published"] and now - hours * 3600 < i["published"] < now + 300 and not re.search(ROUTINE, i["title"], re.I)]
+    called = {u for p in past for u in p["urls"]}
+    best = None
+    for c in sources.cluster(items):
+        n = len({i["publisher"] for i in c["items_all"]})
+        urls = [ai.canonical(i["url"]) for i in c["items_all"]]
+        if n >= outlets and not called & set(urls) and (best is None or n > best["outlets"]):
+            best = dict(at=int(now), title=c["title"], outlets=n, urls=urls)
+    return best
+
+
 def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     site = Path(site); site.mkdir(parents=True, exist_ok=True)
     f, now, stop = site / "wire.json", time.time(), time.time() + 60 * minutes
@@ -121,6 +138,13 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
             found = list(pool.map(look, sources.all_sources()))
     for s, items, why in found:
         log(f"{s['name']}: {why or str(len(items)) + ' posts'}")
+    past = [p for p in wire.get("breaking", []) if now - p["at"] < 3 * 86400]
+    if hot := breaking(found, past, now):
+        past.append(hot)
+        log(f"Breaking: {hot['title']} ({hot['outlets']} outlets)")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                out.write("breaking=true\n")
     todo, made = pick(found, known, now), []
     log(f"{len(todo)} new posts in this batch")
     if todo:
@@ -152,7 +176,7 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
         x["lines"] = unique_lines(x["lines"], x["title"])
         x["topics"] = ai.topics(x["title"], " ".join(l["t"] for l in x["lines"]), x["url"], x["domain"])
     items = [x for x in items if x["lines"]]
-    wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:])
+    wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:], breaking=past)
     live = {x["img"] for x in wire["items"]}
     live.update(x.get("background") for x in wire["items"])
     for p in site.glob("w-*_scene_*.jpg"):

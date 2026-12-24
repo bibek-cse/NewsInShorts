@@ -80,6 +80,19 @@ def fetch(url, limit=8_000_000):
     raise ValueError("Too many redirects")
 
 
+def fetch_again(url):
+    """fetch(), with a second try after a timeout or a busy server."""
+    import httpx
+    for attempt in range(2):
+        try:
+            return fetch(url)
+        except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+            code = getattr(getattr(exc, "response", None), "status_code", 599)
+            if attempt or code < 500 and code != 429:
+                raise
+            time.sleep(4)
+
+
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 

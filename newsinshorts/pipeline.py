@@ -43,7 +43,7 @@ def create(urls, title=None, domain=None, lang="en", voice_id=None, kind=None, *
         raise ValueError(f"{kind} is not a format for {domain}")
     if kind == "cross" and len({o["name"] for o in owners}) < 2:
         raise ValueError("A World story from news outlets needs two different outlets")
-    voice_id = voice_id or ("hi-IN-SwaraNeural" if lang == "hi" else os.environ.get("NIS_VOICE", "en-IN-NeerjaNeural"))
+    voice_id = voice_id or ("hi-IN-SwaraNeural" if lang == "hi" else os.environ.get("NIS_VOICE") or "en-US-EmmaMultilingualNeural")
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"
@@ -56,7 +56,7 @@ def create(urls, title=None, domain=None, lang="en", voice_id=None, kind=None, *
 
 def read_article(url):
     import trafilatura
-    final, body = sources.fetch(url)
+    final, body = sources.fetch_again(url)
     text = trafilatura.extract(body, include_comments=False, include_tables=False, favor_precision=False) or ""
     m = trafilatura.extract_metadata(body)
     if sources.source_for(final)["name"] == "arXiv":
@@ -100,9 +100,25 @@ def read_article(url):
     if not d:
         raise ValueError(f"No publication date found for {url}")
     title = (row and row["title"]) or (m and m.title) or ""
-    if not ai.relevant(title, text, owner["domain"]) or re.search(sources.SENSITIVE, title + " " + text[:600], re.I):
+    if not ai.relevant(title, text, owner["domain"]) or re.search(sources.SENSITIVE, title + (" " + text[:600] if owner["domain"] != "World" else ""), re.I):      # diplomats accuse each other in most World stories
         raise ValueError(f"The article did not pass the {owner['domain']} relevance check")
     return dict(publisher=owner["name"], outlet=False, title=title, url=final, date=d, text=text)
+
+
+def read_all(urls, kind):
+    """Every page of the story. A World story survives one outlet being down, as long as two others were read."""
+    if kind != "cross":
+        return [read_article(u) for u in urls]
+    out, why = [], []
+    for u in urls:
+        try:
+            out.append(read_article(u))
+        except Exception as exc:
+            why.append(f"{sources.source_for(u)['name']}: {type(exc).__name__} {str(exc)[:80]}")
+            print("Outlet skipped,", why[-1])
+    if len({a["publisher"] for a in out}) < 2:
+        raise ValueError("Fewer than two outlets could be read (" + "; ".join(why) + ")")
+    return out[:3]
 
 
 def shoot(sid, story, setup=None):
@@ -201,13 +217,16 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
             rq = json.loads((d / "request.json").read_text())
             step("Reading official pages", .05)
             kind = rq.get("kind") or kind_for(rq["domain"], rq["urls"])
-            arts = arts or [read_article(u) for u in rq["urls"]]
+            arts = arts or read_all(rq["urls"], kind)
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
             if rq["domain"] not in KINDS or kind not in KINDS[rq["domain"]]:
                 raise ValueError("Archived formats are read only")
+            from . import broll
             if ask or os.environ.get("LLM_BASE_URL"):
                 st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
+                shots = dict(title=arts[0]["title"], beats=[dict(text=st["hook"])] + [dict(text=b["text"]) for b in st["beats"]])
+                broll.scenes(shots, ask or script.llm)       # which library scenes run behind each line
                 script.rest()
             else:
                 st = script.outline(arts)
@@ -221,15 +240,18 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                     raise ValueError(f"Story did not pass the {rq['domain']} topic check")
                 if st.get("needs_rewrite"):
                     story["needs_rewrite"] = True
+                if ask or os.environ.get("LLM_BASE_URL"):
+                    for b, x in zip(story["beats"], shots["beats"]):
+                        if x.get("scenes"):
+                            b["scenes"] = x["scenes"]
                 store(sid, story)
                 step("Photographing sources", .3)
                 store(sid, shoot(sid, story, setup))
         from .render import render
-        from .footage import prepare
         from . import broll
         story = load(sid)
-        prepare(story, d)
-        broll.prepare(story, d)                  # moving stock footage when a free Pexels or Pixabay key is set
+        step("Finding footage", .38)
+        broll.prepare(story, d)                  # full-screen topic footage for every line
         store(sid, story)
         step("Rendering", .45)
         last = [0]
