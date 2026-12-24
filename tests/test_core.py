@@ -477,3 +477,21 @@ def test_conflict_scripts_must_give_both_sides():
     assert "Ukraine also" in script.unfair(s, ["text"], lambda _: {"fair": False, "missing": "Ukraine also accused Russia."})
     assert script.unfair(s, ["text"], lambda _: {"fair": True}) is None
     assert script.unfair(dict(hook="Port opens", beats=[dict(text="Trade grew.")]), ["t"], lambda _: 1 / 0) is None
+
+
+def test_deaths_name_the_side_the_source_names():
+    from newsinshorts import script
+    q = dict(source=0, quote="after a Russian missile and drone barrage killed 17 people, wounded dozens")
+    assert "russian" in script.unattributed(dict(text="A barrage killed 17 people before the truce.", evidence=q))
+    assert script.unattributed(dict(text="A Russian barrage killed 17 people before the truce.", evidence=q)) is None
+    assert script.unattributed(dict(text="The truce began at 11 p.m.", evidence=q)) is None
+
+
+def test_bengali_and_hindi_lines_have_no_missing_letters():
+    from newsinshorts import documentary as D
+    for lang, text in (("bn", "রাশিয়া, GPT-6.3 Astra ৭৭.২%"), ("hi", "रूस, GPT-6.3 और “ट्रंप” 77.2%")):
+        for font, part in D.Face(80, lang).runs(text):
+            if "NotoSans" in font.path:
+                assert all(ord(c) in D.glyphs(lang) for c in part)
+            else:
+                assert all(ord(c) < 0x2100 and not 0x900 <= ord(c) < 0xA00 for c in part)

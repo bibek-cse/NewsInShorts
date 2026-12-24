@@ -86,13 +86,59 @@ def push(img, z, cx, cy):
     return cv2.warpAffine(img, np.float64([[z, 0, cx * (1 - z) * w], [0, z, cy * (1 - z) * h]]), (w, h), flags=cv2.INTER_LINEAR)
 
 
+@lru_cache(4)
+def glyphs(lang):
+    from fontTools.ttLib import TTFont
+    return frozenset(TTFont(str(R.FONTS / f"NotoSans-{'devanagari' if lang == 'hi' else 'bengali'}.ttf")).getBestCmap())
+
+
+class Face:
+    """One line of text in two fonts: the Indian script font has no Latin letters or commas, so those come from the English one."""
+    def __init__(s, size, lang):
+        s.lang, s.size = lang, size
+        s.main, s.latin = R.font("cap", size, lang), R.font("cap", int(size * .86), "en")
+
+    def runs(s, text):
+        if s.lang not in ("hi", "bn"):
+            return [(s.main, text)]
+        have, out = glyphs(s.lang), []
+        for part in re.findall(r"[ -~‘’“”–—…°€£]+|[^ -~‘’“”–—…°€£]+", text):
+            # A run of plain Latin or punctuation goes to the English font only when the script font lacks some of it.
+            face = s.main if all(ord(c) in have for c in part) else s.latin
+            out.append((face, part))
+        return out
+
+    def getlength(s, text):
+        return sum(f.getlength(t) for f, t in s.runs(text))
+
+    def draw(s, d, x, y, text, fill):
+        """y is the baseline, shared by both fonts."""
+        for f, t in s.runs(text):
+            d.text((x, y), t, font=f, fill=fill, anchor="ls")
+            x += f.getlength(t)
+
+
+def wrap(text, lang, width, rows, size):
+    for pt in range(size, 20, -2):
+        face, lines = Face(pt, lang), []
+        for w in text.split():
+            if lines and face.getlength(lines[-1] + " " + w) <= width:
+                lines[-1] += " " + w
+            else:
+                lines.append(w)
+        if len(lines) <= rows and all(face.getlength(x) <= width for x in lines):
+            break
+    return face, lines
+
+
 class Typed:
     """One phrase, laid out once. frame() shows it up to the letter being spoken."""
     def __init__(s, group, lang, size, rows):
         text = [w[0] for w in group]
         s.times = [(w[1], w[2]) for w in group]
-        s.face, lines = R.fit_copy(" ".join(text), "cap", lang, WIDE, rows, size)
-        s.step = int(s.face.size * (1.17 if lang == "en" else 1.5))
+        s.face, lines = wrap(" ".join(text), lang, WIDE, rows, size)
+        s.step = int(s.face.size * (1.17 if lang == "en" else 1.46))
+        s.base = int(s.face.size * (.97 if lang == "en" else 1.02))        # baseline inside a row; marks above and below stay in it
         s.pad = 24
         s.h = len(lines) * s.step + 2 * s.pad
         s.places = []                            # (row, left, right) of every word
@@ -104,7 +150,7 @@ class Typed:
         def paint(fill):
             def go(d):
                 for r, line in enumerate(lines):
-                    d.text((s.pad, s.pad + r * s.step), line, font=s.face, fill=fill)
+                    s.face.draw(d, s.pad, s.pad + r * s.step + s.base, line, fill)
             return go
         w = WIDE + 2 * s.pad
         s.white = R.text_layer(paint((255, 255, 255)), w, s.h, shadow=True)
@@ -118,7 +164,7 @@ class Typed:
         row, x0, x1 = s.places[now]
         edge = x0 + (x1 - x0) * p
         for r in range(row + 1):
-            low = s.pad + int(.09 * s.step)                 # rows split under the descenders
+            low = s.pad + int(.075 * s.step)                # rows split under the descenders
             top = 0 if r == 0 else low + r * s.step
             bottom = low + (r + 1) * s.step if r < s.places[-1][0] else s.h
             if r < row:

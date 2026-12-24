@@ -264,6 +264,20 @@ def unfair(story, texts, ask):
     return None if r.get("fair") is True else "one side is missing: " + str(r.get("missing", ""))[:200]
 
 
+ACTORS = "russian|ukrainian|israeli|palestinian|iranian|american|us|u\\.s\\.|chinese|indian|pakistani|afghan|syrian|turkish|saudi|houthi|hamas|hezbollah|taliban|sudanese|rwandan|congolese|ethiopian|nigerian|north korean|south korean|british|french|nato|azerbaijani|armenian|thai|cambodian|myanmar|rebel|militant|government|army|military"
+HARM = r"(?:missiles?|drones?|air ?strikes?|strikes?|barrage|attacks?|shelling|bomb(?:ing|s)?|offensive|raids?|artillery|forces|troops|soldiers|gunmen|fire)"
+
+
+def unattributed(beat):
+    """A line about deaths, injuries or damage must name the side its own quote holds responsible."""
+    q, t = norm(beat["evidence"]["quote"]), norm(beat["text"])
+    if not re.search(r"\b(?:kill\w*|dead|died|deaths?|wound\w*|injur\w*|destroy\w*|damag\w*)\b", t):
+        return None
+    m = re.search(rf"\b({ACTORS})\b(?:\W+\w+){{0,3}}?\W+{HARM}\b", q)
+    if m and m[1].replace(".", "")[:5] not in t.replace(".", ""):
+        return f"the quote says it was a {m[1]} attack: name who did it"
+
+
 COMMON = set("the a an of in on at to for and or with after over as by from is are new first world news what why how who when live says say more than amid despite".split())
 
 
@@ -465,7 +479,8 @@ implications or reactions. Skip missing context instead of padding the story."""
         if kind == "cross":
             attribute(story, sources, texts)
         own = lambda: [(i, "copies the page: say it in your own words") for i, b in enumerate(story["beats"]) if copied(b["text"], b["evidence"]["quote"])]
-        for test in (lambda: check(story, texts, pairs=kind == "cross") + own(), lambda: judge(story, texts, ask)):     # cheap rules first, then the second reading
+        blame = lambda: [(i, m) for i, b in enumerate(story["beats"]) if kind in ("cross", "world") and (m := unattributed(b))]
+        for test in (lambda: check(story, texts, pairs=kind == "cross") + own() + blame(), lambda: judge(story, texts, ask)):     # cheap rules first, then the second reading
             if not story["beats"]:
                 break
             bad = test()
