@@ -66,8 +66,11 @@ def choose(feed, now, taken, signals, trends=()):
     def rank(s):
         copy = (s["hook"] + " " + s["text"]).casefold()
         trend = any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", copy) for t in trends)
-        age = max(0, now.timestamp() - s["added"]) / 86400
-        return (signals.get(s["domain"], 0) + int(trend) + 1.5 * (s["domain"] == "World") - age
+        topics = s.get("topics") or []
+        lasting = "learn" in topics or "ranking" in topics          # people search for these for months, so waiting costs nothing
+        age = 0 if lasting else max(0, now.timestamp() - s["added"]) / 86400
+        return (signals.get(s["domain"], 0) + int(trend) + 1.5 * (s["domain"] == "World") + 1.2 * lasting
+                - 1.5 * (s["domain"] == "Trending" or bool(s.get("preprint"))) - age       # few uploads a day: repositories and papers go last
                 - .8 * sum(x["domain"] == s["domain"] for x in recent) - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
                 - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
     for s in sorted(options, key=rank, reverse=True):

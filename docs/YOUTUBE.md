@@ -35,7 +35,7 @@ After every edition, up to eight waiting reels are uploaded, each with its own p
 - World news, and any story that several outlets report, takes the first free time (after 06:00 IST for Hindi and Bengali) instead of waiting for a peak.
 - At least 30 minutes between uploads, and at most 21 public Shorts per India day: seven stories in three languages. If views per video fall, lower `per_day` in `newsinshorts/slots.py`.
 - YouTube also has its own daily upload limit for each channel, and it is lower for new channels. When it is reached, the waiting reels stay in the queue and the next run tries again. [Advanced features](https://support.google.com/youtube/answer/9891124) raise the limit.
-- The language and section that went out least lately go first.
+- "How it works" lessons, AI rankings and world news go first; repositories and papers go last, because the daily limit is small. After that, the language and section that went out least lately go first.
 - Only reels in the current full-screen style, with a verified source date within seven days, qualify. Older ones stay on the website. Run New shorts with **remake** to make them again; they then qualify too.
 
 Set the repository variable YT_VISIBILITY to `off` to stop new uploads, `private` for private uploads, or `public` (the default) for scheduled releases. YT_TRIAL_END is an optional ISO end date; empty means no end. Change releases that are already scheduled in YouTube Studio. Leave the manual bulk action alone unless you intend to send the entire backlog. Indian trending searches only influence ordering. They never become claims or tags.

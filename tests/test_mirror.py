@@ -120,3 +120,21 @@ def test_a_name_that_changed_in_bengali_is_refused():
     assert bangla.edition(st, ask(good), tr)["hook"] == good
     assert not H.sound("4 billion people, three cities", "৪০০ কোটি মানুষ, তিনটি শহর", "bn")
     assert H.sound("13 people", "১২ জন মানুষ", "bn") == "the numbers changed"
+
+
+def test_scarce_uploads_go_to_the_strongest_reels(monkeypatch):
+    from datetime import datetime
+    from newsinshorts import performance
+    from newsinshorts.discovery import IST
+    monkeypatch.setattr(performance, "fresh", lambda s, now: True)
+    now = datetime.now(IST)
+    base = dict(lang="en", text="Text.", youtube="queued", ytAuto=True, added=now.timestamp() - 3600, sources=[dict(publisher="X", title="T", url="https://x.com", date=now.date().isoformat())])
+    feed = dict(shorts=[dict(base, id="repo", hook="A repository", domain="Trending", group="Trending"),
+                        dict(base, id="paper", hook="A paper", domain="AI", group="AI", preprint=True),
+                        dict(base, id="lesson", hook="How chips work", domain="AI", group="AI", topics=["learn"], added=now.timestamp() - 5 * 86400),
+                        dict(base, id="world", hook="World story", domain="World", group="World")])
+    order = []
+    while (s := performance.choose(feed, now, [], {})[0]):
+        order.append(s["id"])
+        s["youtube"] = "done"
+    assert set(order[:2]) == {"world", "lesson"} and set(order[2:]) == {"repo", "paper"}, order
