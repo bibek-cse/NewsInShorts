@@ -11,10 +11,10 @@ Sudan's army says RSF fighters crossed from Ethiopia. The SAF said RSF attacked 
 
 Sources: [Al Jazeera: Sudan says army clashing with RSF fighters who crossed border from Ethiopia](https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss); [The Straits Times: Sudan's military says RSF crossed border from Ethiopia and fighting continues](https://www.straitstimes.com/world/sudans-military-says-rsf-crossed-border-from-ethiopia-and-fighting-continues)
 
-### China urges US to cease threats against Cuba
+### China tells US to stop force threats against Cuba
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417.html)
 
-China stated the US should stop threats against Cuba. US President Trump weighed military operations in Cuba. Guo Jiakun called for an end to blockades and sanctions. Washington imposed sanctions and an oil blockade since January. US sanctions in November included Chinese companies. China called the sanctions illegal and accused Washington.
+China stated it would firmly support Cuba's sovereignty. US President Trump weighed military operations in Cuba. US has imposed sanctions and an oil blockade since January. The US sanctions crippled Cuba's economy and caused shortages. A November US sanction wave included Chinese companies. China called these sanctions illegal and accused Washington.
 
 Sources: [The Straits Times: China says US should ‘cease threats of force’ against Cuba](https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba); [France 24: China urges US to 'cease threats of force' against Cuba as Trump weighs military action](https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action); [Hindustan Times: ‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US](https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html)
 
@@ -32,12 +32,12 @@ Sinckler joined Saracens from French side Toulon. He has played 68 Tests for Eng
 
 Sources: [Sky Sports: Sinckler eligible for England at 2027 World Cup after joining Saracens](https://www.skysports.com/rugby-union/news/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon); [The Guardian: ‘Unfinished business’: Kyle Sinckler to join Saracens from Toulon on one-year deal](https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union); [BBC News: Saracens sign England and Lions prop Sinckler](https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o?at_medium=RSS&at_campaign=rss)
 
-### US and China extend trade truce despite ongoing tensions
+### US and China extend trade truce by six months
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/us-china-agree-to-extend-trade-truce-des-158333.html)
 
-US and China agreed to extend the trade truce. China confirmed the extension via its Ministry of Commerce. Both sides will maintain trade consultation mechanisms.
+The truce extension avoids unnecessary economic disruption. The deal maintains Chinese mineral supplies to the US. Beijing confirmed the extension via its Ministry of Commerce. Both nations will use trade consultation mechanisms.
 
-Sources: [Taipei Times: US, China agree to extend trade truce, despite tensions](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061); [Euronews: US and China extend trade truce until July 2027 despite tensions over chip restrictions](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions); [BBC News: US and China agree to extend trade truce by six months](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss)
+Sources: [Taipei Times: US, China agree to extend trade truce, despite tensions](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061); [Euronews: US and China extend trade truce until July 2027](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions); [BBC News: US and China agree to extend trade truce by six months](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss)
 
 ### Macron urges Iranian president to halt hostile actions
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/in-call-with-macron-iranian-president-re-8e591f.html)
