@@ -11,10 +11,10 @@ The U.S.-brokered ceasefire took effect at 11:01 p.m. Russia's Defense Ministry 
 
 Sources: [PBS News: Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire](https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire); [The Hindu: U.S.-brokered Christmas truce begins between Russia, Ukraine](https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece)
 
-### Trump weighs military action against Cuba
+### Trump weighs Cuba military action necessity
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html)
 
-Trump will decide in the next couple of weeks. He insists Cuba cannot hold offensive weapons. Trump mentioned speaking with Secretary Rubio. Cuban President Diaz-Canel warned of severe consequences.
+Trump will decide in weeks on Cuba action. He insists Cuba cannot hold offensive weapons. Rubio has been speaking with Cuba often. Trump did not expect intervention before year's end. Cuban President Diaz-Canel warned of harsh response.
 
 Sources: [The Hindu: Trump says weighing whether Cuba military action necessary: reports](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece); [CNA: Trump says weighing whether Cuba military action necessary: NBC](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626); [France 24: Trump says weighing whether Cuba military action necessary](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary)
 
