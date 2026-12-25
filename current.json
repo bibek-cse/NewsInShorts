@@ -3,9 +3,9 @@
  "number": 1,
  "made": 1798211379,
  "presenter": {
-  "name": "Bibek",
-  "role": "Deepfake researcher",
-  "hello": "I'm Bibek, and I research how to detect deepfakes."
+  "name": "Deepfake researcher",
+  "role": "News In Shorts",
+  "hello": "I research how to detect deepfakes."
  },
  "show": "Real or Fake?",
  "minutes": 8.8,
@@ -24,7 +24,7 @@
      "say": "Three viral posts. Millions of phones. Were they real, or fake?"
     },
     {
-     "say": "I'm Bibek, and I research how to detect deepfakes. This is Real or Fake, on News In Shorts."
+     "say": "I research how to detect deepfakes. This is Real or Fake, on News In Shorts."
     },
     {
      "say": "We look at what was shared, how it was checked, and what you can do yourself."
