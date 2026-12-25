@@ -74,7 +74,7 @@ def youtube(feed,stories):
     for vid, video in inventory.items():
         desc = video["snippet"]["description"]
         for sid in UPLOADED:
-            if mirror.SITE+sid in desc.split():
+            if sid in mirror.story_ids(desc):
                 group = fresh if MARK in desc else prior
                 if sid in group:
                     raise RuntimeError("Ambiguous upload: "+sid)

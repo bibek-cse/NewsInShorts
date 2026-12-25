@@ -18,6 +18,20 @@ SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
 
 
+REF = "Story reference: "                                   # finds a Short on the channel again, without a link to the website
+NAME = re.compile(r"bibek", re.I)
+
+
+def nameless(text):
+    """The owner's name never goes to YouTube. The website address contains it, so lines with that address go too."""
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(line for line in text.split("\n") if not NAME.search(line)))
+
+
+def story_ids(description):
+    """The story a video belongs to. Older descriptions have the website link, newer ones the reference line."""
+    return re.findall(r"(?:" + re.escape(SITE) + "|" + re.escape(REF) + r")([A-Za-z0-9_-]+)", description or "")
+
+
 def login():
     """The channel login: either the YOUTUBE_OAUTH JSON, or three plain secrets that are easy to add from a phone
     (YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN, from the OAuth Playground steps in docs/YOUTUBE.md)."""
@@ -51,24 +65,23 @@ def metadata(s, privacy, signals=None, more=""):
         raise ValueError("Invalid visibility")
     lang = s["lang"]
     title = title_of(s, signals)
-    if not title or len(title) > 100 or "<" in title or ">" in title:
+    if not title or NAME.search(title) or len(title) > 100 or "<" in title or ">" in title:
         raise ValueError("Review title before publishing")
     sources = [f'{x["publisher"]} — {x["url"]}' for x in s["sources"]]
     credits = [f'{p.get("credit", "")} {p["url"]}' for p in s.get("photos", [])]
     lines = ["arXiv preprint · Results reported by the authors."] if s.get("preprint") else []
     if "medicine" in s.get("topics", []):
         lines.append("Research summary only. Consult a qualified clinician for medical decisions.")
-    lines += [s["hook"], "", s["text"], "", *([more] if more and lang == "en" else []), ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Read with sources: " + SITE.removesuffix("#") + "news/" + s["id"] + ".html", "Watch with the original source: " + SITE + s["id"],
-              "For AI agents: " + SITE.removesuffix("#") + "llms.txt", "", "Sources", *sources, *credits, "",
+    lines += [s["hook"], "", s["text"], "", *([more] if more and lang == "en" else []), ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Sources", *sources, *credits, "",
               *([credit(s["music"])] if s.get("music") else []),
-              "Original explainers. Sources on screen. Synthetic narration and AI-assisted summary.", "", hashtags(s)]
-    description = "\n".join(lines).replace("<", "").replace(">", "")
+              "Original explainers. Sources on screen. Synthetic narration and AI-assisted summary.", REF + s["id"], "", hashtags(s)]
+    description = nameless("\n".join(lines).replace("<", "").replace(">", ""))
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
     return dict(snippet=dict(title=title, description=description,
                              categoryId=KIND.get(kind(s), KIND["AI"])[3],
                              defaultLanguage=lang, defaultAudioLanguage=lang,
-                             tags=keywords(s)),
+                             tags=[k for k in keywords(s) if not NAME.search(k)]),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False,
                             containsSyntheticMedia=True),
                 paidProductPlacementDetails=dict(hasPaidProductPlacement=bool(s.get("paid"))))
@@ -97,13 +110,47 @@ def on_channel(api):
     for _ in range(4):                                   # the latest 200 uploads
         page = api.playlistItems().list(part="snippet", playlistId=up, maxResults=50, pageToken=token).execute()
         for it in page.get("items", []):
-            m = re.search(re.escape(SITE) + r"([A-Za-z0-9_-]+)", it["snippet"].get("description", ""))
-            if m:
-                found.setdefault(m.group(1), it["snippet"]["resourceId"]["videoId"])
+            for sid in story_ids(it["snippet"].get("description"))[:1]:
+                found.setdefault(sid, it["snippet"]["resourceId"]["videoId"])
         token = page.get("nextPageToken")
         if not token:
             break
     return found
+
+
+def take_name_out(api, log=print):
+    """Remove the owner's name and the website address from descriptions that are already on the channel. Nothing else changes."""
+    up = api.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, token = [], None
+    while True:
+        page = api.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50, pageToken=token).execute()
+        ids += [i["contentDetails"]["videoId"] for i in page.get("items", [])]
+        token = page.get("nextPageToken")
+        if not token:
+            break
+    done = 0
+    for k in range(0, len(ids), 50):
+        for v in api.videos().list(part="snippet", id=",".join(ids[k:k + 50])).execute()["items"]:
+            old = v["snippet"]
+            if not NAME.search(old.get("description", "")) and not any(NAME.search(t) for t in old.get("tags", [])):
+                continue
+            text, sid = nameless(old["description"]), story_ids(old["description"])[:1]
+            if sid and REF not in text:
+                text = text.rstrip() + "\n\n" + REF + sid[0]
+            new = {key: old[key] for key in ("title", "categoryId", "defaultLanguage", "defaultAudioLanguage") if old.get(key)}
+            api.videos().update(part="snippet", body=dict(id=v["id"], snippet=dict(new, description=text, tags=[t for t in old.get("tags", []) if not NAME.search(t)]))).execute()
+            done += 1
+            log("Cleaned", v["id"], old["title"][:70])
+            if NAME.search(old["title"]):
+                log("::warning::The title itself has the name:", v["id"])
+    log(done, "of", len(ids), "videos had the name or the website address")
+    ch = api.channels().list(part="snippet,brandingSettings", mine=True).execute()["items"][0]
+    for where, text in (("channel name", ch["snippet"]["title"]), ("channel description", ch["snippet"].get("description", "")), ("channel keywords", ch.get("brandingSettings", {}).get("channel", {}).get("keywords", ""))):
+        log(where + ":", "HAS THE NAME" if NAME.search(text) else "clean")
+    for p in api.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+        if NAME.search(p["snippet"]["title"] + p["snippet"].get("description", "")):
+            log("Playlist with the name:", p["snippet"]["title"])
+    return done
 
 
 def limited(exc):
@@ -234,6 +281,11 @@ def main():
         print(n, "shorts queued for YouTube")
     info = login()
     creds = Credentials.from_authorized_user_info(info, info.get("scopes") or SCOPES)
+    if sys.argv[1:] == ["--nameless"]:
+        api = build("youtube", "v3", credentials=creds)
+        verify(api)
+        take_name_out(api)
+        return
     if sys.argv[1:] == ["--test"]:                      # one private upload to check the connection; the site is left alone
         feed = json.loads((site / "feed.json").read_text())
         pick = next(s for s in feed["shorts"] if allowed(s) and s["lang"] == "en" and s.get("youtube") in (None, "queued") and (site / "media" / (s["id"] + ".mp4")).is_file())

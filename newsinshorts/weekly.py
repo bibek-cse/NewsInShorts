@@ -328,8 +328,9 @@ def words_for(pack, secs):
              *[f"{c['chip'].title()}: {c['title'].rstrip('.')}" for c in cases], "", "Chapters", *[f"{stamp(a)} {b}" for a, b in chapters], "",
              "Seen something suspicious? Write it in the comments.", "Subscribe for a new check every week: https://www.youtube.com/@ainewsinshorts?sub_confirmation=1", "", "Fact checks and sources",
              *[f"{s['source']['publisher']}: {s['source']['url']}" for s in cases], *[f"{c['source']['publisher']}: {c['source']['url']}" for s in secs for c in s["cards"] if c.get("source")], "",
-             "Presented by " + pack["presenter"]["name"] + ", " + pack["presenter"]["role"].lower() + ". Fact checks are credited to the organisations above. Background footage from Wikimedia Commons:", *pack.get("credits", []), "", "#Deepfake #FactCheck #AI"]
-    text = "\n".join(lines).replace("<", "").replace(">", "")
+             "Presented by a " + pack["presenter"]["name"].lower() + ". Fact checks are credited to the organisations above. Background footage from Wikimedia Commons:", *pack.get("credits", []), "", "#Deepfake #FactCheck #AI"]
+    from .mirror import nameless
+    text = nameless("\n".join(lines).replace("<", "").replace(">", ""))
     while len(text.encode()) > 4900 and pack.get("credits"):
         pack = dict(pack, credits=pack["credits"][:-1])
         return words_for(pack, secs)

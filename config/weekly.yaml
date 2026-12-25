@@ -1,6 +1,7 @@
-# The weekly video "Real or Fake?": a script is prepared every Saturday, Bibek records it on his phone,
+# The weekly video "Real or Fake?": a script is prepared every Saturday, the owner records it on his phone,
 # and the finished 16:9 video goes to YouTube. See docs/WEEKLY.md.
-presenter: {name: Bibek, role: "Deepfake researcher", hello: "I'm Bibek, and I research how to detect deepfakes."}
+# No personal name: the owner does not want his name on YouTube.
+presenter: {name: "Deepfake researcher", role: "News In Shorts", hello: "I research how to detect deepfakes."}
 show: "Real or Fake?"
 cases: 3
 news: 3

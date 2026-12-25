@@ -13,6 +13,10 @@ on:
         description: "Only send one short, privately, to check the connection (runs at once, leaves the site alone)"
         type: boolean
         default: false
+      nameless:
+        description: "Only take the owner's name and the website address out of descriptions already on the channel"
+        type: boolean
+        default: false
 permissions: {contents: write}
 concurrency: {group: "${{ inputs.test && 'youtube-test' || 'edition' }}"}
 jobs:
@@ -41,4 +45,5 @@ jobs:
           YT_VISIBILITY: ${{ inputs.visibility }}
           GH_TOKEN: ${{ github.token }}
           TEST: ${{ inputs.test }}
-        run: if [ "$TEST" = true ]; then python -m newsinshorts.mirror --test; else python -m newsinshorts.mirror --all && python -m newsinshorts.mirror; fi
+          NAMELESS: ${{ inputs.nameless }}
+        run: if [ "$NAMELESS" = true ]; then python -m newsinshorts.mirror --nameless; elif [ "$TEST" = true ]; then python -m newsinshorts.mirror --test; else python -m newsinshorts.mirror --all && python -m newsinshorts.mirror; fi

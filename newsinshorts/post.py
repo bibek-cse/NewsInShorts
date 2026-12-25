@@ -98,7 +98,7 @@ def draw(item, photo=None):
     line = " · ".join(filter(None, ["Source: " + names, s0.get("date"), "Preprint" if item.get("preprint") else ""]))
     g, ls = R.fit_copy(line, "label", "en", wide, 1, 29)
     d.text((LEFT, H - 104), line, font=g, anchor="lm", fill=PAPER)
-    d.text((LEFT, H - 66), "@ainewsinshorts  ·  bibek-cse.github.io/NewsInShorts", font=R.font("text", 25), anchor="lm", fill=(150, 154, 168))
+    d.text((LEFT, H - 66), "@ainewsinshorts", font=R.font("text", 25), anchor="lm", fill=(150, 154, 168))
     # The same frame as the reels.
     k = 2
     fr = Image.new("RGBA", (W * k, H * k), INK + (255,))

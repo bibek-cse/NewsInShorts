@@ -138,3 +138,25 @@ def test_scarce_uploads_go_to_the_strongest_reels(monkeypatch):
         order.append(s["id"])
         s["youtube"] = "done"
     assert set(order[:2]) == {"world", "lesson"} and set(order[2:]) == {"repo", "paper"}, order
+
+
+def test_the_owners_name_never_reaches_youtube():
+    s = dict(id="chips-abc123", hook="How chips work", lang="en", text="A chip has layers.", group="AI", domain="AI", topics=["learn"],
+             sources=[dict(publisher="ASML", title="T", url="https://www.asml.com/a")], photos=[dict(credit="Photo: Bibek", url="https://x.org/y")])
+    text = json.dumps(mirror.metadata(s, "public"), ensure_ascii=False)
+    assert "bibek" not in text.lower() and mirror.story_ids(mirror.metadata(s, "public")["snippet"]["description"]) == ["chips-abc123"]
+    old = "Hook\n\nRead with sources: https://bibek-cse.github.io/NewsInShorts/news/abc.html\nWatch with the original source: https://bibek-cse.github.io/NewsInShorts/#abc\n\nSources\nBBC"
+    assert mirror.story_ids(old) == ["abc"] and mirror.nameless(old) == "Hook\n\nSources\nBBC"
+    api = MagicMock()
+    api.channels().list().execute.return_value = dict(items=[dict(contentDetails=dict(relatedPlaylists=dict(uploads="u")), snippet=dict(title="NewsInShorts"))])
+    api.playlistItems().list().execute.return_value = dict(items=[dict(contentDetails=dict(videoId="v1")), dict(contentDetails=dict(videoId="v2"))])
+    api.videos().list().execute.return_value = dict(items=[dict(id="v1", snippet=dict(title="T", description=old, categoryId="25", tags=["a"])), dict(id="v2", snippet=dict(title="T", description="clean", categoryId="25"))])
+    api.playlists().list().execute.return_value = dict(items=[])
+    assert mirror.take_name_out(api, lambda *a: None) == 1
+    body = api.videos().update.call_args.kwargs["body"]
+    assert body["snippet"]["description"] == "Hook\n\nSources\nBBC\n\nStory reference: abc" and body["snippet"]["title"] == "T" and "status" not in body
+
+
+def test_the_weekly_video_has_no_personal_name():
+    from newsinshorts import sources
+    assert "bibek" not in json.dumps(sources.weekly()).lower()
