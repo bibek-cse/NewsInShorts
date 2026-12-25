@@ -11,21 +11,25 @@ from .documentary import INK, PAPER, ROUND, Face, wrap
 from .modern import ACCENT, LABEL
 
 W, H, INSET, LEFT = 1080, 1350, 28, 76
+VERSION = 2                        # raise it to draw every post again at the next edition
 
 
 def facts(text, most=3):
     """The first sentences of the story, each short enough for one point."""
     parts = [x.strip() for x in re.split(r"(?<=[.!?।])\s+(?=\S)", text) if x.strip()]
-    return [p for p in parts if len(p) <= 170][:most]
+    return [p for p in parts if len(p) <= 170 and len(p.split()) >= 5 and not p.endswith("?")][:most]
 
 
 def background(item, folder):
     """A reviewed library photo that fits the story, or None."""
     from . import broll
     words = " ".join([item["hook"], item["text"], item["sources"][0]["title"]])
-    names = broll.places(words)[:2] + broll.by_words(words) + broll.USUAL[item["domain"]]
+    rng = random.Random(item.get("pair", item["id"]))
+    usual, fits = list(broll.USUAL[item["domain"]]), broll.by_words(words)
+    rng.shuffle(usual); rng.shuffle(fits)                       # so that posts of one section do not all look alike
+    names = broll.places(words)[:2] + (fits + usual if item["domain"] == "World" else rng.sample(fits + usual, len(fits + usual)))
     for k, name in enumerate(list(dict.fromkeys(names))[:4]):
-        got = broll.picture(name, folder, f"post{k}", set(), random.Random(item.get("pair", item["id"])))
+        got = broll.picture(name, folder, f"post{k}", set(), rng)
         if got:
             f = Path(folder) / got[0]["file"]
             img = cv2.imread(str(f))
@@ -56,10 +60,10 @@ def draw(item, photo=None):
     im.paste(logo, (LEFT, 78), logo)
     d.text((LEFT + 90, 113), "NEWS IN SHORTS", font=R.font("cap", 40), anchor="lm", fill=PAPER)
     text = LABEL.get(domain, LABEL["AI"]).get(lang) or LABEL["AI"]["en"]
-    c = R.font("cap", 32, lang)
+    c = Face(32, lang)
     w = c.getlength(text) + 48
     d.rounded_rectangle((W - LEFT - w, 82, W - LEFT, 144), 11, fill=accent)
-    d.text((W - LEFT - w / 2, 113), text, font=c, anchor="mm", fill=INK)
+    c.draw(d, W - LEFT - w + 24, 125, text, INK)
     # Headline first; the facts take what is left, and one is dropped rather than squeezed.
     wide = W - 2 * LEFT
     tall = 1.16 if lang == "en" else 1.46
@@ -123,6 +127,6 @@ def make(site, item, photo=None):
         except Exception as exc:
             print("Post without a photo:", type(exc).__name__, str(exc)[:80])
     draw(item, photo).save(out, quality=86, optimize=True)
-    item["post"] = 1
+    item["post"] = VERSION
     if credit and credit["url"] not in {p["url"] for p in item.setdefault("photos", [])}:
         item["photos"].append(dict(title=credit["term"], url=credit["url"], credit="File footage: " + credit["credit"]))

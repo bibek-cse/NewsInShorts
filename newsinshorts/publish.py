@@ -107,7 +107,7 @@ def save(site, feed):
         refresh_slides(site, item)
         item["hook"], item["text"] = script.unquote(item["hook"]), " ".join(script.unquote(x) for x in re.split(r"(?<=[.!?।]) ", item["text"]))
         item["added"] = min(item["added"], int(time.time()))          # nothing waits: older feeds held reels back until a peak hour
-        if not (site / "media" / (item["id"] + "-post.jpg")).is_file():
+        if item.get("post") != post.VERSION or not (site / "media" / (item["id"] + "-post.jpg")).is_file():
             item.pop("post", None)
             if (site / "media" / (item["id"] + ".mp4")).is_file() and os.environ.get("NIS_POSTS", "1") == "1":
                 try:

@@ -542,7 +542,7 @@ def test_picture_post(tmp_path, monkeypatch):
     monkeypatch.setattr(post, "background", lambda *a: (None, None))
     s = story_item(lang="bn", hook="নেতারা যুদ্ধবিরতিতে সম্মত")
     post.make(tmp_path, s)
-    assert Image.open(tmp_path / "media/a-story-1-post.jpg").size == (1080, 1350) and s["post"] == 1
+    assert Image.open(tmp_path / "media/a-story-1-post.jpg").size == (1080, 1350) and s["post"] == post.VERSION
 
 
 def test_translation_quotes():
@@ -564,3 +564,11 @@ def test_world_headlines_for_agents():
     found = [(dict(agency=True, name=p), [row(p, u)], None) for p, u in (("DW", "https://www.dw.com/a?x=1"), ("NPR", "https://www.npr.org/b"))]
     got = watch.headlines(found, 10000)
     assert [l["url"] for l in got[0]["links"]] == ["https://www.dw.com/a", "https://www.npr.org/b"]
+
+
+def test_dramatic_pictures_need_the_word():
+    from newsinshorts import broll
+    story = dict(domain="World", title="Trump weighs military action against Cuba")
+    assert broll.fitting(["volcano", "dna strand", "microphone"], story, story["title"] + " Diaz-Canel warned of severe consequences.") == ["microphone"]
+    assert broll.fitting(["volcano"], story, "The volcano erupted at dawn.") == ["volcano"]
+    assert broll.fitting(["newspapers", "stock exchange"], dict(domain="AI"), "The best rate rose.") == []

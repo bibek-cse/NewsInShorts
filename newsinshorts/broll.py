@@ -155,6 +155,19 @@ STORY: %s
 %s"""
 
 
+# Pictures that would themselves claim something happened. They need the word in the line or the headline: never an
+# erupting volcano behind "severe consequences".
+LITERAL = {"volcano", "dna strand", "wildfire smoke", "storm clouds", "lightning", "rocket launch", "space telescope and nebula", "starry sky", "pills", "hospital ward",
+           "nuclear power plant", "barbed wire", "army tank", "fighter jets", "military helicopter", "glacier", "ocean waves", "microscope", "dry cracked earth", "courthouse",
+           "border fence", "stock exchange", "gold bars", "oil refinery", "oil pump", "snowy street", "desert dunes"}
+
+
+def fitting(names, story, text):
+    strict = LITERAL | (set() if story.get("domain") == "World" else {"newspapers", "parliament chamber"})
+    named = by_words(text)
+    return [n for n in names if n not in strict or n in named]
+
+
 def scenes(story, ask=None):
     """A shot list for every beat: first the places it names, then the writer's picks from the library."""
     picks = {}
@@ -167,7 +180,7 @@ def scenes(story, ask=None):
     main = places((story.get("title") or "") + " " + story["beats"][0]["text"])
     for i, b in enumerate(story["beats"]):
         mine = places(b["text"]) or (main if i == 0 else [])
-        b["scenes"] = list(dict.fromkeys(mine[:2] + (picks.get(i) or by_words(b["text"]))))[:4]
+        b["scenes"] = list(dict.fromkeys(mine[:2] + (fitting(picks.get(i) or [], story, " ".join([story.get("title") or story.get("hook", ""), b["text"]])) or by_words(b["text"]))))[:4]
     return story
 
 
@@ -350,8 +363,6 @@ def prepare(story, folder, minutes=9):
     for i, b in enumerate(story["beats"]):
         mine = 0
         for name in b.get("scenes") or []:
-            if story["domain"] != "World" and name in ("stock exchange", "newspapers", "parliament chamber", "soldiers") and name not in by_words(b["text"]):
-                continue                         # a research line about a "best rate" is not about shares
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
             mine = find(usual.pop(0), i)

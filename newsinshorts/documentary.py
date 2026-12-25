@@ -276,7 +276,7 @@ def heading(story):
     """The brand line: logo and name on the left, the section on the right, the outlets and the date below."""
     domain, lang = story.get("domain", "AI"), story.get("lang", "en")
     text = LABEL.get(domain, LABEL["AI"]).get(lang) or LABEL["AI"]["en"]
-    f = R.font("cap", 30, lang)
+    f = Face(30 if lang == "en" else 31, lang)              # labels such as "AI ও প্রযুক্তি" need both fonts
     names = list(dict.fromkeys(s["publisher"] for s in story["sources"]))[:3]
     line = " · ".join([" + ".join(names)] + ([story["sources"][0]["date"]] if story["sources"][0].get("date") else []) + (["PREPRINT"] if story.get("preprint") else []))
     wide = W - 2 * LEFT
@@ -285,7 +285,7 @@ def heading(story):
         d.text((90, 40), "NEWS IN SHORTS", font=R.font("cap", 36), anchor="lm", fill=PAPER)
         w = max(f.getlength(text), 40) + 44
         d.rounded_rectangle((wide - w + 8, 12, wide + 8, 68), 10, fill=ACCENT.get(domain, ACCENT["AI"]))
-        d.text((wide + 8 - w / 2, 40), text, font=f, anchor="mm", fill=INK)
+        f.draw(d, wide + 8 - w / 2 - f.getlength(text) / 2, 51, text, INK)
         d.text((10, 96), line, font=g, anchor="lt", fill=(240, 242, 246))
     layer = R.text_layer(paint, wide + 16, 144, shadow=True)
     R.blend_rgba(layer, R.logo_layer(64), 8, 8)
@@ -423,8 +423,10 @@ class Documentary:
             if len(posts) == 1:
                 posts[0].draw(f, elapsed, 720 - min(posts[0].h, 566) / 2, -1.2)
             else:                                             # two outlets on the same event, one after the other
-                posts[0].draw(f, elapsed, 330, -2.0, .92)
-                posts[1].draw(f, elapsed - min(1.1, b["_dur"] / 3), min(330 + posts[0].h * .92 - 2, 1130 - posts[1].h * .92), 1.6, .92)
+                # Hindi and Bengali lines are taller, so the cards end higher.
+                k, top, low = (.92, 330, 1130) if self.lang == "en" or b.get("caption_en") else (.84, 300, 1020)
+                posts[0].draw(f, elapsed, top, -2.0, k)
+                posts[1].draw(f, elapsed - min(1.1, b["_dur"] / 3), min(top + posts[0].h * k - 2, low - posts[1].h * k), 1.6, k)
             if clean is not None:
                 f = cv2.addWeighted(clean, 1 - out, f, out, 0)
         self._progress(f, t)

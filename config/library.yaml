@@ -180,7 +180,6 @@ scenes:
   words:
   - trade
   - tariffs
-  - truce
   pictures:
   - file: Large_cargo_port_(Unsplash).jpg
     credit: chuttersnap chuttersnap, CC0
@@ -433,6 +432,10 @@ scenes:
   words:
   - air force
   - airstrike
+  - missile
+  - missiles
+  - airstrikes
+  - air strikes
   pictures:
   - file: Strike_fighter_jets_fly_over_ships_during_a_formation_exercise.jpg
     credit: Official U.S. Navy Page, CC BY 2.0
@@ -453,6 +456,9 @@ scenes:
   - offensive
   - ceasefire
   - truce
+  - military
+  - weapons
+  - soldiers
   pictures:
   - file: Czech_Leopard_2A4_tank_043_during_NATO_Days_2026,_Ostrava,_20260919_0955_0619.jpg
     credit: Jakub Hałun, CC BY 4.0
