@@ -556,3 +556,11 @@ def test_headline_cannot_invent_the_action():
     assert script.invented("Macron meets Iranian president over cyberattack claims", call) == "meets"
     assert script.invented("Iranian president rejects French cyberattack claims", call) is None
     assert script.invented("Quake kills 12 in Peru", "Peru earthquake death toll rises to 12") is None
+
+
+def test_world_headlines_for_agents():
+    from newsinshorts import watch
+    row = lambda pub, url: dict(domain="World", publisher=pub, title="US and China extend trade truce until July", summary="", url=url, published=9000)
+    found = [(dict(agency=True, name=p), [row(p, u)], None) for p, u in (("DW", "https://www.dw.com/a?x=1"), ("NPR", "https://www.npr.org/b"))]
+    got = watch.headlines(found, 10000)
+    assert [l["url"] for l in got[0]["links"]] == ["https://www.dw.com/a", "https://www.npr.org/b"]

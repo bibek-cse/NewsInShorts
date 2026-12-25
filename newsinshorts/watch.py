@@ -138,7 +138,7 @@ def headlines(found, now, hours=24, most=20):
         if len(by) >= 2:
             first = max(by.values(), key=lambda i: i["published"])
             out.append(dict(title=first["title"], published=int(first["published"]), domain="World",
-                            links=[dict(publisher=p, title=i["title"], url=ai.canonical(i["url"])) for p, i in by.items()]))
+                            links=[dict(publisher=p, title=i["title"], url="https://" + ai.canonical(i["url"])) for p, i in by.items()]))
     return sorted(out, key=lambda x: (-len(x["links"]), -x["published"]))[:most]
 
 
