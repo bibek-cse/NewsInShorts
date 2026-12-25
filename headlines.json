@@ -2,6 +2,27 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "Safe Automated Research",
+   "url": "https://arxiv.org/abs/2612.39815",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
+   "url": "https://arxiv.org/abs/2612.39913",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "PlanSight: Grounded Question Answering on Construction Drawing Sets",
+   "url": "https://arxiv.org/abs/2612.39969",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
    "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
    "url": "https://arxiv.org/abs/2612.39780",
    "publisher": "arXiv",
@@ -275,11 +296,11 @@
    "published": "2026-12-22T19:00:00Z"
   },
   {
-   "title": "Bringing real-time security oversight to AI agents",
-   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-   "publisher": "Google DeepMind",
-   "section": "AI",
-   "published": "2026-12-22T14:02:46Z"
+   "title": "FIDE Circuit 2026-27: Sindarov leads before the final competition of the year",
+   "url": "https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-22T16:15:11Z"
   },
   {
    "title": "LokoSpace-AI-Desktop: LokoSpace AI Desktop | Forward Deployed Engineering (FDE), multi-agent collaboration, Agent Harness & AI plugin marketplace. Build and sell plugins with Claude Code, Codex and MC",
@@ -331,52 +352,45 @@
    "published": "2026-12-22T05:00:00Z"
   },
   {
-   "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
-   "url": "https://arxiv.org/abs/2612.31455",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
-   "url": "https://arxiv.org/abs/2612.31470",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "A fast multicriteria model for 3D crack image generation",
-   "url": "https://arxiv.org/abs/2612.31393",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
+   "title": "Trump Should \"Cease Threats Of Force\": China Backs Cuba Against US",
+   "url": "https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473",
+   "publisher": "Hindustan Times + France 24 + The Straits Times + NDTV",
+   "section": "World",
+   "published": "2026-12-25T08:31:48Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US",
+     "url": "https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html"
+    },
+    {
+     "publisher": "France 24",
+     "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
+     "url": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "China says US should ‘cease threats of force’ against Cuba",
+     "url": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Trump Should \"Cease Threats Of Force\": China Backs Cuba Against US",
+     "url": "https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473"
+    }
+   ]
   },
   {
    "title": "Trump says weighing whether Cuba military action necessary: reports",
    "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
-   "publisher": "NDTV + The Straits Times + France 24 + Hindustan Times + CNA + The Hindu",
+   "publisher": "The Straits Times + CNA + The Hindu",
    "section": "World",
    "published": "2026-12-25T03:09:57Z",
    "reports": [
     {
-     "publisher": "NDTV",
-     "title": "Trump Says He'll Decide On Cuba Military Action In \"Next Couple Of Weeks\"",
-     "url": "https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436"
-    },
-    {
      "publisher": "The Straits Times",
      "title": "Trump says weighing whether Cuba military action necessary: NBC",
      "url": "https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Trump says weighing whether Cuba military action necessary",
-     "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Trump says Rubio speaking to 'weakened' Cuba as US weighs possible military action: What we know so far",
-     "url": "https://www.hindustantimes.com/world-news/trump-says-rubio-speaking-to-weakened-cuba-as-us-weighs-possible-military-action-what-we-know-so-far-101798164856339.html"
     },
     {
      "publisher": "CNA",
@@ -393,15 +407,10 @@
   {
    "title": "US, China agree to extend trade truce, despite tensions",
    "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061",
-   "publisher": "NPR + BBC News + Euronews + Taipei Times",
+   "publisher": "BBC News + Euronews + Taipei Times",
    "section": "World",
    "published": "2026-12-25T00:00:00Z",
    "reports": [
-    {
-     "publisher": "NPR",
-     "title": "U.S. and China agree to extend their trade truce for 6 months",
-     "url": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce"
-    },
     {
      "publisher": "BBC News",
      "title": "US and China agree to extend trade truce by six months",
@@ -416,30 +425,6 @@
      "publisher": "Taipei Times",
      "title": "US, China agree to extend trade truce, despite tensions",
      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061"
-    }
-   ]
-  },
-  {
-   "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-   "url": "https://www.japantimes.co.jp/news/2026/12/25/world/ukraine-russia-christmas-truce",
-   "publisher": "The Straits Times + CNA + The Japan Times",
-   "section": "World",
-   "published": "2026-12-25T00:32:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-     "url": "https://www.straitstimes.com/world/europe/ukraine-and-russia-trade-blame-over-violations-as-christmas-truce-begins"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-     "url": "https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-     "url": "https://www.japantimes.co.jp/news/2026/12/25/world/ukraine-russia-christmas-truce"
     }
    ]
   },
@@ -468,30 +453,11 @@
    ]
   },
   {
-   "title": "Libya reopens Tripoli International Airport after 12 years of closure",
-   "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure",
-   "publisher": "The Straits Times + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-25T01:15:21Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://www.straitstimes.com/world/middle-east/libyan-authorities-reopen-tripoli-international-airport-after-12-years-of-closure"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Libya reopens Tripoli International Airport after 12 years of closure",
-     "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure"
-    }
-   ]
-  },
-  {
    "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
    "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill",
    "publisher": "The Straits Times + The Japan Times",
    "section": "World",
-   "published": "2026-12-25T01:02:00Z",
+   "published": "2026-12-25T06:26:00Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -510,7 +476,7 @@
    "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill",
    "publisher": "The Straits Times + The Japan Times",
    "section": "AI",
-   "published": "2026-12-25T01:02:00Z",
+   "published": "2026-12-25T06:26:00Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -521,6 +487,25 @@
      "publisher": "The Japan Times",
      "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
      "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
+    }
+   ]
+  },
+  {
+   "title": "Pope Leo hopes 'peace of Christmas' will spread around the world",
+   "url": "https://www.rfi.fr/en/international/20261225-pope-hopes-peace-of-christmas-will-spread-around-the-world",
+   "publisher": "France 24 + RFI",
+   "section": "World",
+   "published": "2026-12-25T06:12:11Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Pope Leo prays for peace as world celebrates Christmas",
+     "url": "https://www.france24.com/en/europe/20261225-pope-leo-prays-for-peace-as-world-celebrates-christmas"
+    },
+    {
+     "publisher": "RFI",
+     "title": "Pope Leo hopes 'peace of Christmas' will spread around the world",
+     "url": "https://www.rfi.fr/en/international/20261225-pope-hopes-peace-of-christmas-will-spread-around-the-world"
     }
    ]
   },
@@ -544,21 +529,21 @@
    ]
   },
   {
-   "title": "In call with Macron, Iranian president rejects cyberattack accusations",
-   "url": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations",
-   "publisher": "CNA + Al Jazeera",
+   "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+   "url": "https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511",
+   "publisher": "The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-24T23:37:00Z",
+   "published": "2026-12-24T21:19:00Z",
    "reports": [
     {
-     "publisher": "CNA",
-     "title": "Macron says he asked Iranian president to stop ‘hostile actions’ against France",
-     "url": "https://www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476"
+     "publisher": "The Straits Times",
+     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+     "url": "https://www.straitstimes.com/world/europe/ukraine-and-russia-trade-blame-over-violations-as-christmas-truce-begins"
     },
     {
-     "publisher": "Al Jazeera",
-     "title": "In call with Macron, Iranian president rejects cyberattack accusations",
-     "url": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations"
+     "publisher": "CNA",
+     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+     "url": "https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511"
     }
    ]
   },
@@ -616,63 +601,6 @@
      "publisher": "PBS News",
      "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
      "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
-    }
-   ]
-  },
-  {
-   "title": "How England might reshuffle with Tribe 'in isolation' after illness",
-   "url": "https://www.bbc.co.uk/sport/cricket/articles/ck0eenxq137jo",
-   "publisher": "Sky Sports + BBC News",
-   "section": "World",
-   "published": "2026-12-24T13:26:21Z",
-   "reports": [
-    {
-     "publisher": "Sky Sports",
-     "title": "Tribe a doubt for England's Boxing Day Test against South Africa",
-     "url": "https://www.skysports.com/cricket/news/12040/13627272/south-africa-vs-england-cricket-asa-tribe-a-doubt-for-second-test-at-centurion-from-boxing-day-due-to-illness"
-    },
-    {
-     "publisher": "BBC News",
-     "title": "How England might reshuffle with Tribe 'in isolation' after illness",
-     "url": "https://www.bbc.co.uk/sport/cricket/articles/ck0eenxq137jo"
-    }
-   ]
-  },
-  {
-   "title": "Bangladesh: Hasina plans return despite death sentence",
-   "url": "https://www.france24.com/en/video/20261224-bangladesh-hasina-plans-return-despite-death-sentence",
-   "publisher": "ABC News + France 24",
-   "section": "World",
-   "published": "2026-12-24T11:37:09Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
-     "url": "https://abcnews.com/International/wireStory/bangladeshs-ousted-leader-hasina-plans-end-exile-india-139161482"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Bangladesh: Hasina plans return despite death sentence",
-     "url": "https://www.france24.com/en/video/20261224-bangladesh-hasina-plans-return-despite-death-sentence"
-    }
-   ]
-  },
-  {
-   "title": "Russia-Ukraine Christmas truce begins after deadly missile and drone attacks",
-   "url": "https://www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece",
-   "publisher": "France 24 + The Hindu",
-   "section": "World",
-   "published": "2026-12-24T11:31:31Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Ukraine: Christmas ceasefire begins after deadly Russian attacks",
-     "url": "https://www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Russia-Ukraine Christmas truce begins after deadly missile and drone attacks",
-     "url": "https://www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece"
     }
    ]
   }
