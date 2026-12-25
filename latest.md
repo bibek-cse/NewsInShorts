@@ -4,6 +4,20 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## World Affairs
 
+### Russia and Ukraine accuse each other of truce violations
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03.html)
+
+The U.S.-brokered ceasefire took effect at 11:01 p.m. Russia's Defense Ministry accused Ukraine of breaking the truce. Ukraine accused Russia of using drones and artillery, PBS News reports. The ceasefire is the first of three planned pauses. The pauses are set for New Year's and Orthodox Christmas, The Hindu reports.
+
+Sources: [PBS News: Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire](https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire); [The Hindu: U.S.-brokered Christmas truce begins between Russia, Ukraine](https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece)
+
+### Trump weighs military action against Cuba
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html)
+
+Trump will decide in the next couple of weeks. He insists Cuba cannot hold offensive weapons. Trump mentioned speaking with Secretary Rubio. Cuban President Diaz-Canel warned of severe consequences.
+
+Sources: [The Hindu: Trump says weighing whether Cuba military action necessary: reports](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece); [CNA: Trump says weighing whether Cuba military action necessary: NBC](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626); [France 24: Trump says weighing whether Cuba military action necessary](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary)
+
 More headlines:
 
 - Trump says weighing whether Cuba military action necessary: reports ([NDTV](https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436), [France 24](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary), [CNA](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
@@ -14,6 +28,13 @@ More headlines:
 - Russia-Ukraine Christmas truce begins after deadly missile and drone attacks ([France 24](https://www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks), [The Hindu](https://www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece))
 
 ## AI & Technology
+
+### AI replies might reveal their deployment source.
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html)
+
+BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate. Agents must devise methods to recover hidden information from observations. On occupancy tasks, submissions found 46 of 48 hours with zero credit. Rejected answers can still reveal substantial hidden information.
+
+Sources: [arXiv: Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025)
 
 ### GPT-6.3 Astra outperforms Claude Fable 5.2
 24 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136.html)

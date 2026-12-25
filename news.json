@@ -12,12 +12,517 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03-bn.html",
+   "title": "রাশিয়া এবং ইউক্রেন একে অপরের বিরুদ্ধে যুদ্ধবিরতি লঙ্ঘনের অভিযোগ করেছে।",
+   "content_text": "মার্কিন মধ্যস্থতায় হওয়া যুদ্ধবিরতি রাত ১১:০১ মিনিটে কার্যকর হয়েছে। রাশিয়ার প্রতিরক্ষা মন্ত্রক ইউক্রেনের বিরুদ্ধে যুদ্ধবিরতি ভাঙার অভিযোগ করেছে। পিবিএস নিউজ রিপোর্ট অনুযায়ী, ইউক্রেন রাশিয়াকে ড্রোন এবং আর্টিলারি ব্যবহারের অভিযোগ করেছে। এই যুদ্ধবিরতিটি পরিকল্পিত তিন বিরতির মধ্যে প্রথম। দ্য হিন্দু রিপোর্ট অনুযায়ী, এই বিরতিগুলো নতুন বছর এবং অর্থোডক্স ক্রিসমাসের জন্য নির্ধারিত।",
+   "summary": "মার্কিন মধ্যস্থতায় হওয়া যুদ্ধবিরতি রাত ১১:০১ মিনিটে কার্যকর হয়েছে। রাশিয়ার প্রতিরক্ষা মন্ত্রক ইউক্রেনের বিরুদ্ধে যুদ্ধবিরতি ভাঙার অভিযোগ করেছে। পিবিএস…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-bn-post.jpg",
+   "date_published": "2026-12-25T04:00:13Z",
+   "language": "bn",
+   "tags": [
+    "World Affairs",
+    "world",
+    "conflict",
+    "people"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 41
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "russia-and-ukraine-accuse-each-other-of-78bd03",
+    "sources": [
+     {
+      "publisher": "PBS News",
+      "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
+      "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
+      "date": "24 Dec 2026"
+     },
+     {
+      "publisher": "The Hindu",
+      "title": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
+      "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "The U.S.-brokered ceasefire took effect at 11:01 p.m."
+     },
+     {
+      "source": 1,
+      "quote": "Russia’s Defence Ministry accused Ukraine on Thursday (December 24, 2026) of violating the truce, saying Ukrainian forces had continued to attack Russian troop positions."
+     },
+     {
+      "source": 0,
+      "quote": "Zelenskyy later accused Russia of violating the truce with first-person view drones, artillery and firearms, saying people had been killed and wounded."
+     },
+     {
+      "source": 1,
+      "quote": "The ceasefire is the first of three 48-hour pauses planned over the holidays."
+     },
+     {
+      "source": 1,
+      "quote": "The others are set for New Year’s, from December 31 to January 2, and Orthodox Christmas, from January 6 to January 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb-hi.html",
+   "title": "स्काईफॉल नामक एजेंट मैकओएस स्क्रीन को पढ़ता है और स्थानीय स्तर पर कार्य योजना बनाता है।",
+   "content_text": "स्काईफॉल macOS के लिए बना एक ऐसा कंप्यूटर एजेंट है जो स्थानीय उपयोग को प्राथमिकता देता है। यह आपके स्क्रीन को पढ़ता है, स्थानीय स्तर पर कार्यों की योजना बनाता है, और आपको बताता है कि आगे क्या करना है। यह सभी स्क्रीन छवियों और लॉग फ़ाइलों को केवल आपके मैक पर ही संग्रहीत करता है। यह अभी भी अल्फा संस्करण है, इसलिए इसमें कुछ त्रुटियां और बदलाव होने की संभावना है।",
+   "summary": "स्काईफॉल macOS के लिए बना एक ऐसा कंप्यूटर एजेंट है जो स्थानीय उपयोग को प्राथमिकता देता है। यह आपके स्क्रीन को पढ़ता है, स्थानीय स्तर पर कार्यों की योजना…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-hi-post.jpg",
+   "date_published": "2026-12-25T04:00:13Z",
+   "language": "hi",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "agents",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 44
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "skyfall-a-local-first-macos-computer-use-66aadb",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "GitHub - PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "url": "https://github.com/PycKamil/skyfall",
+      "date": "19 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A local-first computer-use agent for macOS. Tell your Mac what to do."
+     },
+     {
+      "source": 0,
+      "quote": "Skyfall reads the screen, plans locally, and shows you the next action."
+     },
+     {
+      "source": 0,
+      "quote": "Keep screen frames, prompts, transcripts and action logs on the Mac."
+     },
+     {
+      "source": 0,
+      "quote": "Skyfall is alpha software."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190-bn.html",
+   "title": "AI replies তাদের ডিপ্লয়মেন্ট সোর্স প্রকাশ করতে পারে।",
+   "content_text": "BenchImpossible পাঁচটি বাস্তব-জগতের সেটিংসে ৬০ টি টাস্ক পরীক্ষা করে। GPT-6.3 Astra ৭৭.২ শতাংশ গড় পাস রেট অর্জন করেছে। এজেন্টদের পর্যবেক্ষণ থেকে লুকানো তথ্য পুনরুদ্ধার করার পদ্ধতি তৈরি করতে হবে। Occupancy টাস্কগুলিতে, জমা দেওয়াগুলি ৪৮ টি ঘন্টার মধ্যে ৪৬ টি শূন্য ক্রেডিট সহ পাওয়া গেছে। বাতিল করা উত্তরগুলি এখনও যথেষ্ট লুকানো তথ্য প্রকাশ করতে পারে।",
+   "summary": "BenchImpossible পাঁচটি বাস্তব-জগতের সেটিংসে ৬০ টি টাস্ক পরীক্ষা করে। GPT-6.3 Astra ৭৭.২ শতাংশ গড় পাস রেট অর্জন করেছে। এজেন্টদের পর্যবেক্ষণ থেকে লুকানো…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-c98190-bn-post.jpg",
+   "date_published": "2026-12-25T04:00:12Z",
+   "language": "bn",
+   "tags": [
+    "AI & Technology",
+    "technology",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-c98190-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 42
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": "https://www.youtube.com/shorts/aprdJGscNvs",
+    "story": "big-agent-is-watching-you-an-empirical-s-c98190",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+      "url": "https://arxiv.org/abs/2612.39025",
+      "date": "23 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings."
+     },
+     {
+      "source": 0,
+      "quote": "Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts."
+     },
+     {
+      "source": 0,
+      "quote": "Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information."
+     },
+     {
+      "source": 0,
+      "quote": "On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit."
+     },
+     {
+      "source": 0,
+      "quote": "Even rejected answers can reveal substantial information."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03.html",
+   "title": "Russia and Ukraine accuse each other of truce violations",
+   "content_text": "The U.S.-brokered ceasefire took effect at 11:01 p.m. Russia's Defense Ministry accused Ukraine of breaking the truce. Ukraine accused Russia of using drones and artillery, PBS News reports. The ceasefire is the first of three planned pauses. The pauses are set for New Year's and Orthodox Christmas, The Hindu reports.",
+   "summary": "The U.S.-brokered ceasefire took effect at 11:01 p.m. Russia's Defense Ministry accused Ukraine of breaking the truce. Ukraine accused Russia of using…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-post.jpg",
+   "date_published": "2026-12-25T04:00:12Z",
+   "language": "en",
+   "tags": [
+    "World Affairs",
+    "world",
+    "conflict",
+    "people"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 33
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": "https://www.youtube.com/shorts/z6OqKbH7ki0",
+    "story": "russia-and-ukraine-accuse-each-other-of-78bd03",
+    "sources": [
+     {
+      "publisher": "PBS News",
+      "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
+      "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
+      "date": "24 Dec 2026"
+     },
+     {
+      "publisher": "The Hindu",
+      "title": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
+      "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "The U.S.-brokered ceasefire took effect at 11:01 p.m."
+     },
+     {
+      "source": 1,
+      "quote": "Russia’s Defence Ministry accused Ukraine on Thursday (December 24, 2026) of violating the truce, saying Ukrainian forces had continued to attack Russian troop positions."
+     },
+     {
+      "source": 0,
+      "quote": "Zelenskyy later accused Russia of violating the truce with first-person view drones, artillery and firearms, saying people had been killed and wounded."
+     },
+     {
+      "source": 1,
+      "quote": "The ceasefire is the first of three 48-hour pauses planned over the holidays."
+     },
+     {
+      "source": 1,
+      "quote": "The others are set for New Year’s, from December 31 to January 2, and Orthodox Christmas, from January 6 to January 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html",
+   "title": "AI replies might reveal their deployment source.",
+   "content_text": "BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate. Agents must devise methods to recover hidden information from observations. On occupancy tasks, submissions found 46 of 48 hours with zero credit. Rejected answers can still reveal substantial hidden information.",
+   "summary": "BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate. Agents must devise methods to…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-c98190-post.jpg",
+   "date_published": "2026-12-25T04:00:11Z",
+   "language": "en",
+   "tags": [
+    "AI & Technology",
+    "technology",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-c98190.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 37
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": null,
+    "story": "big-agent-is-watching-you-an-empirical-s-c98190",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+      "url": "https://arxiv.org/abs/2612.39025",
+      "date": "23 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings."
+     },
+     {
+      "source": 0,
+      "quote": "Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts."
+     },
+     {
+      "source": 0,
+      "quote": "Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information."
+     },
+     {
+      "source": 0,
+      "quote": "On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit."
+     },
+     {
+      "source": 0,
+      "quote": "Even rejected answers can reveal substantial information."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html",
+   "title": "Trump weighs military action against Cuba",
+   "content_text": "Trump will decide in the next couple of weeks. He insists Cuba cannot hold offensive weapons. Trump mentioned speaking with Secretary Rubio. Cuban President Diaz-Canel warned of severe consequences.",
+   "summary": "Trump will decide in the next couple of weeks. He insists Cuba cannot hold offensive weapons. Trump mentioned speaking with Secretary Rubio. Cuban…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b-post.jpg",
+   "date_published": "2026-12-25T04:00:11Z",
+   "language": "en",
+   "tags": [
+    "World Affairs",
+    "world",
+    "conflict",
+    "people"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 23
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-says-weighing-whether-cuba-militar-a0831b",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Trump says weighing whether Cuba military action necessary: reports",
+      "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "CNA",
+      "title": "Trump says weighing whether Cuba military action necessary: NBC",
+      "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "France 24",
+      "title": "Trump says weighing whether Cuba military action necessary",
+      "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 1,
+      "quote": "Donald Trump said he will decide in the “next couple of weeks” whether military action against Cuba is necessary."
+     },
+     {
+      "source": 1,
+      "quote": "while insisting the island cannot have any offensive weapons that threaten the United States."
+     },
+     {
+      "source": 1,
+      "quote": "US Secretary of State Marco Rubio \"has been speaking to Cuba a lot\", he said."
+     },
+     {
+      "source": 1,
+      "quote": "In response, Cuban President Miguel Diaz-Canel warned there would be \"hell on Earth\" if any military were to attack his island nation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b-hi.html",
+   "title": "ट्रम्प, क्यूबा के खिलाफ सैन्य कार्रवाई करने की संभावना पर विचार कर रहे हैं।",
+   "content_text": "ट्रम्प अगले कुछ हफ्तों में इस पर फैसला लेंगे। उसने ज़ोर दिया कि क्यूबा में कोई भी आक्रामक हथियार नहीं हो सकते। ट्रम्प ने बताया कि उन्होंने सचिव रुबियो से बात की थी। क्यूबा के राष्ट्रपति डियाज़-कानेल ने गंभीर परिणामों की चेतावनी दी।",
+   "summary": "ट्रम्प अगले कुछ हफ्तों में इस पर फैसला लेंगे। उसने ज़ोर दिया कि क्यूबा में कोई भी आक्रामक हथियार नहीं हो सकते। ट्रम्प ने बताया कि उन्होंने सचिव रुबियो से…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b-hi-post.jpg",
+   "date_published": "2026-12-25T03:59:58Z",
+   "language": "hi",
+   "tags": [
+    "World Affairs",
+    "world",
+    "conflict",
+    "people"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 31
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-says-weighing-whether-cuba-militar-a0831b",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Trump says weighing whether Cuba military action necessary: reports",
+      "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "CNA",
+      "title": "Trump says weighing whether Cuba military action necessary: NBC",
+      "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "France 24",
+      "title": "Trump says weighing whether Cuba military action necessary",
+      "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 1,
+      "quote": "Donald Trump said he will decide in the “next couple of weeks” whether military action against Cuba is necessary."
+     },
+     {
+      "source": 1,
+      "quote": "while insisting the island cannot have any offensive weapons that threaten the United States."
+     },
+     {
+      "source": 1,
+      "quote": "US Secretary of State Marco Rubio \"has been speaking to Cuba a lot\", he said."
+     },
+     {
+      "source": 1,
+      "quote": "In response, Cuban President Miguel Diaz-Canel warned there would be \"hell on Earth\" if any military were to attack his island nation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b-bn.html",
+   "title": "ট্রাম্প কিউবাতে সামরিক পদক্ষেপের কথা ভাবছেন।",
+   "content_text": "ট্রাম্প আগামী কয়েক সপ্তাহের মধ্যে সিদ্ধান্ত নেবেন। তিনি জোর দিয়ে বলেছেন যে কিউবা আক্রমণাত্মক অস্ত্র রাখতে পারে না। ট্রাম্প সেক্রেটারি রুবিওর সাথে কথা বলার কথা উল্লেখ করেছেন। কিউবা প্রেসিডেন্ট ডিয়াজ-কানেল গুরুতর পরিণতির বিষয়ে সতর্ক করেছেন।",
+   "summary": "ট্রাম্প আগামী কয়েক সপ্তাহের মধ্যে সিদ্ধান্ত নেবেন। তিনি জোর দিয়ে বলেছেন যে কিউবা আক্রমণাত্মক অস্ত্র রাখতে পারে না। ট্রাম্প সেক্রেটারি রুবিওর সাথে কথা…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b-bn-post.jpg",
+   "date_published": "2026-12-25T03:59:41Z",
+   "language": "bn",
+   "tags": [
+    "World Affairs",
+    "world",
+    "conflict",
+    "people"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 28
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-says-weighing-whether-cuba-militar-a0831b",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Trump says weighing whether Cuba military action necessary: reports",
+      "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "CNA",
+      "title": "Trump says weighing whether Cuba military action necessary: NBC",
+      "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "France 24",
+      "title": "Trump says weighing whether Cuba military action necessary",
+      "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 1,
+      "quote": "Donald Trump said he will decide in the “next couple of weeks” whether military action against Cuba is necessary."
+     },
+     {
+      "source": 1,
+      "quote": "while insisting the island cannot have any offensive weapons that threaten the United States."
+     },
+     {
+      "source": 1,
+      "quote": "US Secretary of State Marco Rubio \"has been speaking to Cuba a lot\", he said."
+     },
+     {
+      "source": 1,
+      "quote": "In response, Cuban President Miguel Diaz-Canel warned there would be \"hell on Earth\" if any military were to attack his island nation."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html",
    "title": "Skyfall agent reads macOS screen, plans actions locally",
    "content_text": "Skyfall is a local-first computer-use agent designed for macOS. It reads your screen, plans actions locally, and shows you what to do next. It keeps all screen frames and logs stored only on your Mac. It is currently alpha software, so expect bugs and breaking changes.",
    "summary": "Skyfall is a local-first computer-use agent designed for macOS. It reads your screen, plans actions locally, and shows you what to do next. It keeps all…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-post.jpg",
    "date_published": "2026-12-25T02:55:44Z",
    "language": "en",
    "tags": [
@@ -71,9 +576,9 @@
    "id": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03-hi.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03-hi.html",
    "title": "रूस और यूक्रेन एक-दूसरे पर युद्धविराम के उल्लंघन का आरोप लगा रहे हैं।",
-   "content_text": "अमेरिका द्वारा मध्यस्थता की गई युद्धविराम की घोषणा रात 11:01 बजे लागू हुई। रूस के रक्षा मंत्रालय ने यूक्रेन पर आरोप लगाया है कि उसने युद्धविराम का उल्लंघन किया है। यूक्रेन ने रूस पर आरोप लगाया है कि वह ड्रोन और तोपखाने का उपयोग कर रहा है, पीबीएस न्यूज़ की रिपोर्ट के अनुसार। यह युद्धविराम, तीन नियोजित ठहरावों में से पहला है। द हिंदू\" समाचार पत्र के अनुसार, ये अवकाश नए साल और ऑर्थोडॉक्स क्रिसमस के अवसर पर निर्धारित किए गए हैं।",
+   "content_text": "अमेरिका द्वारा मध्यस्थता की गई युद्धविराम की घोषणा रात 11:01 बजे लागू हुई। रूस के रक्षा मंत्रालय ने यूक्रेन पर आरोप लगाया है कि उसने युद्धविराम का उल्लंघन किया है। यूक्रेन ने रूस पर आरोप लगाया है कि वह ड्रोन और तोपखाने का उपयोग कर रहा है, पीबीएस न्यूज़ की रिपोर्ट के अनुसार। यह युद्धविराम, तीन नियोजित ठहरावों में से पहला है। द हिंदू समाचार पत्र के अनुसार, ये अवकाश नए साल और ऑर्थोडॉक्स क्रिसमस के अवसर पर निर्धारित किए गए हैं।",
    "summary": "अमेरिका द्वारा मध्यस्थता की गई युद्धविराम की घोषणा रात 11:01 बजे लागू हुई। रूस के रक्षा मंत्रालय ने यूक्रेन पर आरोप लगाया है कि उसने युद्धविराम का उल्लंघन…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-hi.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-hi-post.jpg",
    "date_published": "2026-12-25T02:35:54Z",
    "language": "hi",
    "tags": [
@@ -138,7 +643,7 @@
    "title": "স্কাইফল এজেন্ট ম্যাকওএস স্ক্রিন পড়ছে, স্থানীয়ভাবে পদক্ষেপ পরিকল্পনা করছে।",
    "content_text": "স্কাইফল হল একটি লোকাল-ফার্স্ট কম্পিউটার-ইউজ এজেন্ট যা ম্যাকওএস এর জন্য ডিজাইন করা হয়েছে। এটি আপনার স্ক্রিন পড়ে, স্থানীয়ভাবে পদক্ষেপ পরিকল্পনা করে এবং আপনাকে পরবর্তী কী করতে হবে তা দেখায়। এটি সমস্ত স্ক্রিন ফ্রেম এবং লগ শুধুমাত্র আপনার ম্যাক-এ সংরক্ষণ করে। এটি বর্তমানে আলফা সফটওয়্যার, তাই বাগ এবং ব্রেকিং চেঞ্জ আশা করুন।",
    "summary": "স্কাইফল হল একটি লোকাল-ফার্স্ট কম্পিউটার-ইউজ এজেন্ট যা ম্যাকওএস এর জন্য ডিজাইন করা হয়েছে। এটি আপনার স্ক্রিন পড়ে, স্থানীয়ভাবে পদক্ষেপ পরিকল্পনা করে এবং…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-bn-post.jpg",
    "date_published": "2026-12-25T02:28:43Z",
    "language": "bn",
    "tags": [
@@ -194,7 +699,7 @@
    "title": "AI replies-এ লুকানো ডিপ্লয়মেন্ট ডিটেইলস প্রকাশ পাচ্ছে।",
    "content_text": "BenchImpossible পাঁচটি রিয়েল-ওয়ার্ল্ড সেটিংসে ৬০টি টাস্ক পরীক্ষা করেছে। GPT-6.3 Astra ৭৭.২ শতাংশ গড় পাস রেট অর্জন করেছে। এজেন্টদের পর্যবেক্ষণ থেকে লুকানো তথ্য পুনরুদ্ধার করার পদ্ধতি তৈরি করতে হবে। অকুপেন্সি-এর ক্ষেত্রে, শূন্য ক্রেডিট থাকা সত্ত্বেও ৪৮টির মধ্যে ৪৬টি আওয়ার জমা পড়েছে। প্রত্যাখ্যাত উত্তরগুলিও যথেষ্ট তথ্য প্রকাশ করতে পারে।",
    "summary": "BenchImpossible পাঁচটি রিয়েল-ওয়ার্ল্ড সেটিংসে ৬০টি টাস্ক পরীক্ষা করেছে। GPT-6.3 Astra ৭৭.২ শতাংশ গড় পাস রেট অর্জন করেছে। এজেন্টদের পর্যবেক্ষণ থেকে…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-cdda9f-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-cdda9f-bn-post.jpg",
    "date_published": "2026-12-24T17:19:41Z",
    "language": "bn",
    "tags": [
@@ -253,7 +758,7 @@
    "title": "ZDTaichu5.1-4B: Understanding the physical world.",
    "content_text": "ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model uses a unified harness to work across 4 simulation suites and real robots. It breaks down complex tasks into subgoals and replans if execution encounters errors. It can co-train across environments like RoboCasa365 and RoboDojo.",
    "summary": "ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3-post.jpg",
    "date_published": "2026-12-24T15:02:46Z",
    "language": "en",
    "tags": [
@@ -312,7 +817,7 @@
    "title": "GPT-6.3 Astra, Claude Fable 5.2-কে ছাড়িয়ে গেল।",
    "content_text": "GPT-6.3 Astra, Claude Fable 5.2-এর চেয়ে শক্তিশালী যুক্তি প্রদর্শন করে। আর্থিক অনুসন্ধান এখন ব্যবহারকারীরা সার্চ করার আগে ডকুমেন্ট প্রসেস করে। কোম্পানি স্ক্রিনারগুলি বিনিয়োগকারীদের মানদণ্ড অনুসারে কোম্পানি ফিল্টার করতে দেয়। GPT-6.3 Astra দুটি বাহ্যিক বেঞ্চমার্কে আরও বেশি স্কোর করেছে।",
    "summary": "GPT-6.3 Astra, Claude Fable 5.2-এর চেয়ে শক্তিশালী যুক্তি প্রদর্শন করে। আর্থিক অনুসন্ধান এখন ব্যবহারকারীরা সার্চ করার আগে ডকুমেন্ট প্রসেস করে। কোম্পানি…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-bn-post.jpg",
    "date_published": "2026-12-24T13:15:34Z",
    "language": "bn",
    "tags": [
@@ -367,7 +872,7 @@
    "title": "GPT-6.3 Astra outperforms Claude Fable 5.2",
    "content_text": "GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let investors filter companies by criteria. GPT-6.3 Astra also scored higher on two external benchmarks.",
    "summary": "GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-post.jpg",
    "date_published": "2026-12-24T11:57:35Z",
    "language": "en",
    "tags": [
@@ -422,7 +927,7 @@
    "title": "जीपीटी-6.3 एस्ट्रा, क्लाउड फेबल 5.2 से बेहतर प्रदर्शन करता है।",
    "content_text": "जीपीटी-6.3 एस्ट्रा, क्लाउड फेबल 5.2 की तुलना में बेहतर तर्क क्षमता प्रदर्शित करता है। वित्तीय खोज अब उपयोगकर्ताओं द्वारा खोजे जाने से पहले ही दस्तावेजों को संसाधित करती है। कंपनी स्क्रीनर्स निवेशकों को कंपनियों को विभिन्न मानदंडों के आधार पर फ़िल्टर करने की सुविधा प्रदान करते हैं। जीपीटी-6.3 एस्ट्रा ने दो बाहरी मानकों में भी बेहतर प्रदर्शन किया।",
    "summary": "जीपीटी-6.3 एस्ट्रा, क्लाउड फेबल 5.2 की तुलना में बेहतर तर्क क्षमता प्रदर्शित करता है। वित्तीय खोज अब उपयोगकर्ताओं द्वारा खोजे जाने से पहले ही दस्तावेजों…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-hi.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-hi-post.jpg",
    "date_published": "2026-12-24T07:37:28Z",
    "language": "hi",
    "tags": [
@@ -477,7 +982,7 @@
    "title": "হিউম্যানয়েড আকৃতি, পোশাক, ৩ডি চরিত্র অ্যানিমেট করে।",
    "content_text": "হিউম্যানয়েড মেটাহিউম্যান ক্রিয়েটর এবং মার্ভেলাস ডিজাইনার থেকে ওয়ার্কফ্লো একত্রিত করে। আপনি ফাইল না সরিয়ে চরিত্রের অনুপাত পরিবর্তন করতে এবং কাপড়ের ফিট পরীক্ষা করতে পারেন। এডিটর আপনাকে চুলের প্রতিটি লকের আঁচড় দিতে এবং ট্রিম করতে দেয়। এটি চালানোর জন্য আপনার Node.js সংস্করণ ২২.১২ বা তার নতুন সংস্করণ প্রয়োজন। এটি তাদের জন্য যারা ৩ডি চরিত্রকে আকার দিতে, পোশাক পরাতে এবং অ্যানিমেট করতে চান।",
    "summary": "হিউম্যানয়েড মেটাহিউম্যান ক্রিয়েটর এবং মার্ভেলাস ডিজাইনার থেকে ওয়ার্কফ্লো একত্রিত করে। আপনি ফাইল না সরিয়ে চরিত্রের অনুপাত পরিবর্তন করতে এবং কাপড়ের ফিট…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-bn-post.jpg",
    "date_published": "2026-12-23T04:04:21Z",
    "language": "bn",
    "tags": [
@@ -533,9 +1038,9 @@
    "id": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7-hi.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7-hi.html",
    "title": "अपने फोन से वीडियो को ब्लेंडर में कैसे डालें: देखें कि \"ब्लेंडर-एनीथिंग\" कैसे काम करता है।",
-   "content_text": "ब्लेंडर-एनीथिंग\" एक वास्तविक स्थान का वीडियो लेता है और फिर उसे ब्लेंडर सॉफ्टवेयर में फिर से बनाता है। यह कैमरा की स्थिति का पता लगाता है, दृश्य का माप लेता है, और प्रकाश को समायोजित करता है। इसे चलाने के लिए, आपको ब्लेंडर 5, पायथन 3.10 या उससे नया संस्करण, और ffmpeg की आवश्यकता होगी। यह उपकरण कमरों, दुकानों और चौकोर वस्तुओं के लिए अच्छा काम करता है, लेकिन भीड़भाड़ वाली जगहों पर यह ठीक से काम नहीं करता। यह एक क्लिक में होने वाला काम नहीं है; एक विस्तृत कमरे को तैयार करने में एक घंटा या उससे भी अधिक समय लग सकता है।",
-   "summary": "ब्लेंडर-एनीथिंग\" एक वास्तविक स्थान का वीडियो लेता है और फिर उसे ब्लेंडर सॉफ्टवेयर में फिर से बनाता है। यह कैमरा की स्थिति का पता लगाता है, दृश्य का माप…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-hi.jpg",
+   "content_text": "ब्लेंडर-एनीथिंग एक वास्तविक स्थान का वीडियो लेता है और फिर उसे ब्लेंडर सॉफ्टवेयर में फिर से बनाता है। यह कैमरा की स्थिति का पता लगाता है, दृश्य का माप लेता है, और प्रकाश को समायोजित करता है। इसे चलाने के लिए, आपको ब्लेंडर 5, पायथन 3.10 या उससे नया संस्करण, और ffmpeg की आवश्यकता होगी। यह उपकरण कमरों, दुकानों और चौकोर वस्तुओं के लिए अच्छा काम करता है, लेकिन भीड़भाड़ वाली जगहों पर यह ठीक से काम नहीं करता। यह एक क्लिक में होने वाला काम नहीं है; एक विस्तृत कमरे को तैयार करने में एक घंटा या उससे भी अधिक समय लग सकता है।",
+   "summary": "ब्लेंडर-एनीथिंग एक वास्तविक स्थान का वीडियो लेता है और फिर उसे ब्लेंडर सॉफ्टवेयर में फिर से बनाता है। यह कैमरा की स्थिति का पता लगाता है, दृश्य का माप…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-hi-post.jpg",
    "date_published": "2026-12-23T01:31:08Z",
    "language": "hi",
    "tags": [
@@ -595,7 +1100,7 @@
    "title": "Humanoit shapes, dresses, animates 3D characters",
    "content_text": "Humanoit brings together workflows from MetaHuman Creator and Marvelous Designer. You can change character proportions and check fabric fit without moving files. The editor allows you to comb and trim individual locks of hair. To run it, you need Node.js version 22.12 or newer. It is for those who want to shape, dress, and animate 3D characters.",
    "summary": "Humanoit brings together workflows from MetaHuman Creator and Marvelous Designer. You can change character proportions and check fabric fit without moving…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-post.jpg",
    "date_published": "2026-12-22T22:32:00Z",
    "language": "en",
    "tags": [
@@ -653,7 +1158,7 @@
    "title": "Phone video to Blender: See how Blender-Anything works.",
    "content_text": "Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To get this running, you'll need Blender 5, Python 3.10 or newer, and ffmpeg. It works well for rooms, shops, and boxy objects, but struggles with crowds. It's not one-click; a detailed room might take an hour or more.",
    "summary": "Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-post.jpg",
    "date_published": "2026-12-22T18:04:41Z",
    "language": "en",
    "tags": [
@@ -713,7 +1218,7 @@
    "title": "ফোন ভিডিও থেকে ব্লেন্ডারে: দেখুন Blender-Anything কিভাবে কাজ করে।",
    "content_text": "Blender-Anything একটি বাস্তব জায়গার ভিডিও নেয় এবং সেটিকে Blender-এ পুনর্নির্মাণ করে। এটি ক্যামেরার অবস্থান নির্ণয় করে, দৃশ্যের পরিমাপ করে এবং আলোর সাথে মেলায়। এটি চালানোর জন্য আপনার Blender 5, Python 3.10 বা তার নতুন সংস্করণ এবং ffmpeg প্রয়োজন হবে। এটি ঘর, দোকান এবং বাক্স-সদৃশ বস্তুর জন্য ভালোভাবে কাজ করে, কিন্তু ভিড়ের ক্ষেত্রে সমস্যা করে। এটি এক-ক্লিক সমাধান নয়; একটি বিস্তারিত ঘরে এক ঘন্টা বা তার বেশি সময় লাগতে পারে।",
    "summary": "Blender-Anything একটি বাস্তব জায়গার ভিডিও নেয় এবং সেটিকে Blender-এ পুনর্নির্মাণ করে। এটি ক্যামেরার অবস্থান নির্ণয় করে, দৃশ্যের পরিমাপ করে এবং আলোর সাথে…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-bn-post.jpg",
    "date_published": "2026-12-22T17:03:02Z",
    "language": "bn",
    "tags": [
@@ -773,7 +1278,7 @@
    "title": "Pretrain-Index: মডেল প্রশিক্ষণের জ্ঞান সূচীকরণ।",
    "content_text": "Pretrain-Index প্রি-ট্রেনিং কৌশলগুলির একটি মার্কডাউন-প্রথম সূচী প্রদান করে। এটি টেক্সট, ভিশন এবং অডিও সহ ৯টি মোডালিটি কভার করে, সমস্ত স্কেল রেজিমে জুড়ে। প্রকল্পটি গ্রাফ-DB অপারেশন ছাড়াই বংশগতি ট্র্যাকিংয়ের জন্য একটি টাইপড লাইট-গ্রাফ ব্যবহার করে। এটি চালানোর জন্য Node.js 22.12+ প্রয়োজন, যা বিল্ট-ইন জাভাস্ক্রিপ্ট বৈশিষ্ট্যগুলি ব্যবহার করে।",
    "summary": "Pretrain-Index প্রি-ট্রেনিং কৌশলগুলির একটি মার্কডাউন-প্রথম সূচী প্রদান করে। এটি টেক্সট, ভিশন এবং অডিও সহ ৯টি মোডালিটি কভার করে, সমস্ত স্কেল রেজিমে জুড়ে।…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-bn-post.jpg",
    "date_published": "2026-12-22T15:04:21Z",
    "language": "bn",
    "tags": [
@@ -827,9 +1332,9 @@
    "id": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2-hi.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2-hi.html",
    "title": "प्रीट्रेन-इंडेक्स: यह एक ऐसा सिस्टम है जो फाउंडेशन मॉडल के प्रशिक्षण से संबंधित ज्ञान को व्यवस्थित करता है।",
-   "content_text": "प्रीट्रेन-इंडेक्स\" एक ऐसा मंच है जो प्री-ट्रेनिंग तकनीकों का एक विस्तृत संग्रह प्रदान करता है, और यह मार्कडाउन फॉर्मेट में जानकारी उपलब्ध कराता है। यह प्रणाली सभी स्तरों पर, पाठ, दृश्य और ऑडियो सहित, नौ विभिन्न प्रकार की क्षमताओं को शामिल करती है। यह परियोजना \"लाइट-ग्राफ\" का उपयोग करती है, जो एक विशेष प्रकार का डेटा संरचना है, जिसका उपयोग बिना किसी ग्राफ डेटाबेस ऑपरेशन के, किसी वस्तु के उत्पत्ति और विकास को ट्रैक करने के लिए किया जाता है। यह चलाने के लिए Node.js 22.12 या उसके बाद के संस्करण की आवश्यकता होती है, और यह अंतर्निहित जावास्क्रिप्ट सुविधाओं का उपयोग करता है।",
-   "summary": "प्रीट्रेन-इंडेक्स\" एक ऐसा मंच है जो प्री-ट्रेनिंग तकनीकों का एक विस्तृत संग्रह प्रदान करता है, और यह मार्कडाउन फॉर्मेट में जानकारी उपलब्ध कराता है। यह…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-hi.jpg",
+   "content_text": "प्रीट्रेन-इंडेक्स एक ऐसा मंच है जो प्री-ट्रेनिंग तकनीकों का एक विस्तृत संग्रह प्रदान करता है, और यह मार्कडाउन फॉर्मेट में जानकारी उपलब्ध कराता है। यह प्रणाली सभी स्तरों पर, पाठ, दृश्य और ऑडियो सहित, नौ विभिन्न प्रकार की क्षमताओं को शामिल करती है। यह परियोजना \"लाइट-ग्राफ\" का उपयोग करती है, जो एक विशेष प्रकार का डेटा संरचना है, जिसका उपयोग बिना किसी ग्राफ डेटाबेस ऑपरेशन के, किसी वस्तु के उत्पत्ति और विकास को ट्रैक करने के लिए किया जाता है। यह चलाने के लिए Node.js 22.12 या उसके बाद के संस्करण की आवश्यकता होती है, और यह अंतर्निहित जावास्क्रिप्ट सुविधाओं का उपयोग करता है।",
+   "summary": "प्रीट्रेन-इंडेक्स एक ऐसा मंच है जो प्री-ट्रेनिंग तकनीकों का एक विस्तृत संग्रह प्रदान करता है, और यह मार्कडाउन फॉर्मेट में जानकारी उपलब्ध कराता है। यह…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-hi-post.jpg",
    "date_published": "2026-12-22T14:46:58Z",
    "language": "hi",
    "tags": [
@@ -885,7 +1390,7 @@
    "title": "Pretrain-Index: Indexing foundation model training knowledge.",
    "content_text": "Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale regimes. The project uses a typed lite-graph for lineage tracing without graph-DB operations. It requires Node.js 22.12+ to run, utilizing built-in JavaScript features.",
    "summary": "Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-post.jpg",
    "date_published": "2026-12-22T14:44:22Z",
    "language": "en",
    "tags": [
@@ -939,9 +1444,9 @@
    "id": "https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750-hi.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750-hi.html",
    "title": "यह सॉफ्टवेयर मानव जैसे आकार, कपड़े और एनिमेशन का उपयोग करके 3डी पात्रों को बनाता है।",
-   "content_text": "ह्यूमनॉइड\" मेटाहुमन क्रिएटर और मार्वलस डिजाइनर से संबंधित विभिन्न कार्यों को एक साथ लाता है। आप बिना किसी फ़ाइल को स्थानांतरित किए, पात्रों के अनुपात को बदल सकते हैं और कपड़े के फिट की जांच कर सकते हैं। यह एडिटर आपको बालों के अलग-अलग लटों को कंघी करने और ट्रिम करने की अनुमति देता है। इसे चलाने के लिए, आपको नोड.जेएस (Node.js) का संस्करण 22.12 या उससे नया संस्करण चाहिए। यह उन लोगों के लिए है जो 3डी पात्रों को बनाना, उन्हें कपड़े पहनाना और उनमें जीवन डालना चाहते हैं।",
-   "summary": "ह्यूमनॉइड\" मेटाहुमन क्रिएटर और मार्वलस डिजाइनर से संबंधित विभिन्न कार्यों को एक साथ लाता है। आप बिना किसी फ़ाइल को स्थानांतरित किए, पात्रों के अनुपात को…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-hi.jpg",
+   "content_text": "ह्यूमनॉइड मेटाहुमन क्रिएटर और मार्वलस डिजाइनर से संबंधित विभिन्न कार्यों को एक साथ लाता है। आप बिना किसी फ़ाइल को स्थानांतरित किए, पात्रों के अनुपात को बदल सकते हैं और कपड़े के फिट की जांच कर सकते हैं। यह एडिटर आपको बालों के अलग-अलग लटों को कंघी करने और ट्रिम करने की अनुमति देता है। इसे चलाने के लिए, आपको नोड.जेएस (Node.js) का संस्करण 22.12 या उससे नया संस्करण चाहिए। यह उन लोगों के लिए है जो 3डी पात्रों को बनाना, उन्हें कपड़े पहनाना और उनमें जीवन डालना चाहते हैं।",
+   "summary": "ह्यूमनॉइड मेटाहुमन क्रिएटर और मार्वलस डिजाइनर से संबंधित विभिन्न कार्यों को एक साथ लाता है। आप बिना किसी फ़ाइल को स्थानांतरित किए, पात्रों के अनुपात को…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-hi-post.jpg",
    "date_published": "2026-12-22T12:54:26Z",
    "language": "hi",
    "tags": [
@@ -999,7 +1504,7 @@
    "title": "जी पी टी एडा ने फैलते ब्रह्मांड का मॉडल बनाने में मदद की।",
    "content_text": "दो नए प्रीप्रिंट में वैज्ञानिकों ने बताया कि उन्होंने जी पी टी एडा के साथ कैसे काम किया। सवाल ये है। हमारे ब्रह्मांड के फैलने की रफ़्तार लगातार बढ़ रही है। एक सिद्धांत के मुताबिक अंतरिक्ष में कुछ और आयाम भी हैं जो बहुत छोटे हो सकते हैं। जब बाकी आयाम तेज़ी से फैल रहे हैं, तो ये छोटे कैसे रह सकते हैं? मॉडल ने दशकों की रिसर्च से मिले अलग अलग विचारों को जोड़ा। फिर वैज्ञानिकों ने इसकी मदद से जाँच की कि नतीजा स्थिर है या नहीं। हमारे अपने ब्रह्मांड का फैलाव समझ पाना अब भी एक लक्ष्य है।",
    "summary": "दो नए प्रीप्रिंट में वैज्ञानिकों ने बताया कि उन्होंने जी पी टी एडा के साथ कैसे काम किया। सवाल ये है। हमारे ब्रह्मांड के फैलने की रफ़्तार लगातार बढ़ रही…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion-hi.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion-hi-post.jpg",
    "date_published": "2026-12-22T04:46:58Z",
    "language": "hi",
    "tags": [
@@ -1066,7 +1571,7 @@
    "title": "How GPT-Ada helped model an accelerating universe",
    "content_text": "Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes extra dimensions that could be tiny. How could those dimensions stay small while the familiar ones expand faster? The model combined ideas from decades of earlier research. The physicists then worked with it to test whether the result was stable. Explaining the expansion of our own universe is still the goal.",
    "summary": "Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion-post.jpg",
    "date_published": "2026-12-22T04:46:58Z",
    "language": "en",
    "tags": [
@@ -1133,7 +1638,7 @@
    "title": "Claude Opus 5.6 built a computer inside a browser",
    "content_text": "Anthropic gave two versions of Claude the same challenge. Build a virtual computer that runs a Linux desktop in a browser tab. The time limit? Just 10 minutes. Opus 5.5 said it needed more time and didn’t finish. Anthropic says Opus 5.6 got it working in 3 of 5 attempts, though it ran slowly. But give the models 12 hours, and both succeeded. The difference then was startup time. 35 seconds for the newer version versus two minutes for the older one.",
    "summary": "Anthropic gave two versions of Claude the same challenge. Build a virtual computer that runs a Linux desktop in a browser tab. The time limit? Just 10…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/claude-opus-browser-test.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/claude-opus-browser-test-post.jpg",
    "date_published": "2026-12-22T04:46:57Z",
    "language": "en",
    "tags": [
@@ -1199,7 +1704,7 @@
    "title": "Better AI test scores can hide new mistakes",
    "content_text": "An arXiv preprint looks at changing the order of multiple-choice answers. The author tracked a vision-language model across 2,000 medical benchmark questions. The experiment combined the model’s answers across 5 different orderings. That fixed 174 mistakes. It also created 128 new ones. Overall, the test score rose by 2.30 percentage points. On a smaller medical test with 4 choices, the comparison was uncertain. The author recommends reporting the individual gains and losses alongside both comparisons.",
    "summary": "An arXiv preprint looks at changing the order of multiple-choice answers. The author tracked a vision-language model across 2,000 medical benchmark…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/medical-vlm-option-rotation.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/medical-vlm-option-rotation-post.jpg",
    "date_published": "2026-12-22T04:46:56Z",
    "language": "en",
    "tags": [
@@ -1267,7 +1772,7 @@
    "title": "AI can sound confident without showing evidence",
    "content_text": "An AI model can give an answer without showing the visual evidence behind it. In a preprint, researchers present a training method called TraceConf. The model gives an answer, a confidence level and the image regions it used. The researchers then remove those regions, or keep only those regions. Taking the selected regions away caused a bigger drop in confidence. Across 6 benchmarks, the authors report better confidence calibration on average.",
    "summary": "An AI model can give an answer without showing the visual evidence behind it. In a preprint, researchers present a training method called TraceConf. The…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/traceconf-visual-evidence.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/traceconf-visual-evidence-post.jpg",
    "date_published": "2026-12-22T04:46:55Z",
    "language": "en",
    "tags": [
@@ -1330,7 +1835,7 @@
    "title": "ChatGPT now builds custom interfaces for answers.",
    "content_text": "ChatGPT can now answer questions using a new system with a user interface built just for that answer. To make this system work, they had to build a client runtime, a new server-side compiler, and platform-native renderers. This is one of the biggest updates to how ChatGPT responds since it first launched. Previously, the default response format for ChatGPT’s first few years was Markdown. For text-only responses, Markdown only allowed basic formatting, such as tables and headings. HTML worked really well for building mini apps, websites, and even some diagrams right inside.",
    "summary": "ChatGPT can now answer questions using a new system with a user interface built just for that answer. To make this system work, they had to build a client…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-post.jpg",
    "date_published": "2026-12-20T19:57:11Z",
    "language": "en",
    "tags": [
@@ -1392,7 +1897,7 @@
    "title": "चैटजीपीटी अब उत्तरों के लिए अनुकूलित इंटरफेस बनाता है।",
    "content_text": "चैटजीपीटी अब एक नए सिस्टम का उपयोग करके सवालों के जवाब दे सकता है, जिसमें एक ऐसा यूजर इंटरफेस है जो विशेष रूप से उन जवाबों के लिए बनाया गया है। इस सिस्टम को काम करने लायक बनाने के लिए, उन्हें एक क्लाइंट-साइड रनटाइम, एक नया सर्वर-साइड कंपाइलर, और प्लेटफॉर्म के हिसाब से रेंडरर बनाने पड़े। यह चैटजीपीटी के लॉन्च होने के बाद से उसके प्रतिक्रिया देने के तरीके में किए गए सबसे महत्वपूर्ण बदलावों में से एक है। पहले, चैटजीपीटी के शुरुआती कुछ वर्षों में, डिफ़ॉल्ट प्रतिक्रिया प्रारूप मार्कडाउन (Markdown) था। केवल टेक्स्ट वाले उत्तरों के लिए, मार्कडाउन केवल बुनियादी फ़ॉर्मेटिंग की अनुमति देता था, जैसे कि टेबल और हेडिंग। एचटीएमएल छोटे एप्लिकेशन, वेबसाइटें और यहां तक कि कुछ आरेख बनाने के लिए बहुत उपयोगी था, और यह सब सीधे इसके अंदर ही किया जा सकता था।",
    "summary": "चैटजीपीटी अब एक नए सिस्टम का उपयोग करके सवालों के जवाब दे सकता है, जिसमें एक ऐसा यूजर इंटरफेस है जो विशेष रूप से उन जवाबों के लिए बनाया गया है। इस सिस्टम…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-hi.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-hi-post.jpg",
    "date_published": "2026-12-20T19:56:58Z",
    "language": "hi",
    "tags": [
@@ -1454,7 +1959,7 @@
    "title": "ChatGPT এখন উত্তরের জন্য কাস্টম ইন্টারফেস তৈরি করে।",
    "content_text": "ChatGPT এখন একটি নতুন সিস্টেম ব্যবহার করে প্রশ্নগুলির উত্তর দিতে পারে, যার জন্য শুধুমাত্র সেই উত্তরের জন্য একটি ইউজার ইন্টারফেস তৈরি করা হয়েছে। এই সিস্টেমটি কাজ করার জন্য, তাদের একটি ক্লায়েন্ট রানটাইম, একটি নতুন সার্ভার-সাইড কম্পাইলার এবং প্ল্যাটফর্ম-নেটিভ রেন্ডারার তৈরি করতে হয়েছিল। এটি ChatGPT-এর প্রথম লঞ্চের পর থেকে এর প্রতিক্রিয়া জানানোর পদ্ধতিতে সবচেয়ে বড় আপডেটের মধ্যে একটি। আগে, ChatGPT-এর প্রথম কয়েক বছরের জন্য ডিফল্ট প্রতিক্রিয়া বিন্যাস ছিল Markdown। শুধুমাত্র টেক্সট-ভিত্তিক প্রতিক্রিয়ার জন্য, Markdown শুধুমাত্র মৌলিক বিন্যাস যেমন টেবিল এবং হেডিং অনুমোদন করত। HTML ছোট অ্যাপ, ওয়েবসাইট এবং এমনকি কিছু ডায়াগ্রাম সরাসরি এর ভেতরে তৈরি করার জন্য খুব ভালোভাবে কাজ করত।",
    "summary": "ChatGPT এখন একটি নতুন সিস্টেম ব্যবহার করে প্রশ্নগুলির উত্তর দিতে পারে, যার জন্য শুধুমাত্র সেই উত্তরের জন্য একটি ইউজার ইন্টারফেস তৈরি করা হয়েছে। এই…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-bn.jpg",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-bn-post.jpg",
    "date_published": "2026-12-20T19:56:42Z",
    "language": "bn",
    "tags": [
