@@ -105,6 +105,7 @@ def save(site, feed):
     from . import post
     for item in feed["shorts"]:
         refresh_slides(site, item)
+        item["hook"], item["text"] = script.unquote(item["hook"]), " ".join(script.unquote(x) for x in re.split(r"(?<=[.!?।]) ", item["text"]))
         item["added"] = min(item["added"], int(time.time()))          # nothing waits: older feeds held reels back until a peak hour
         if not (site / "media" / (item["id"] + "-post.jpg")).is_file():
             item.pop("post", None)

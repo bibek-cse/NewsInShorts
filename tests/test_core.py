@@ -543,3 +543,9 @@ def test_picture_post(tmp_path, monkeypatch):
     s = story_item(lang="bn", hook="নেতারা যুদ্ধবিরতিতে সম্মত")
     post.make(tmp_path, s)
     assert Image.open(tmp_path / "media/a-story-1-post.jpg").size == (1080, 1350) and s["post"] == 1
+
+
+def test_translation_quotes():
+    assert script.unquote('"पूरा वाक्य"') == "पूरा वाक्य"
+    assert script.unquote('स्काईफॉल" नामक एजेंट') == "स्काईफॉल नामक एजेंट"
+    assert script.unquote('"स्काईफॉल" नामक एजेंट') == '"स्काईफॉल" नामक एजेंट'

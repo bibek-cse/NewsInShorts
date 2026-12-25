@@ -56,14 +56,15 @@ STYLE = """*{box-sizing:border-box}body{margin:0;background:#0b0c0e;color:#f4f4f
 a{color:#ff8b89}header,main,footer{max-width:1120px;margin:auto;padding:16px clamp(16px,4vw,32px)}header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none}.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;margin-right:auto}.brand img{border-radius:8px}
 .story{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-video,.pic{width:100%;border-radius:20px;border:1px solid #ffffff2e;display:block;background:#111}video{aspect-ratio:9/16;max-height:86vh}
+video,.pic{width:100%;height:auto;border-radius:20px;border:1px solid #ffffff2e;display:block;background:#111}video{aspect-ratio:9/16;max-height:86vh}
 h1{font-size:clamp(27px,4.4vw,46px);line-height:1.14;margin:8px 0 14px;letter-spacing:-.5px}h2{font-size:21px;margin:30px 0 8px}
 .tag{display:inline-block;background:var(--c);color:#0c0d12;font-weight:800;font-size:13px;padding:4px 11px;border-radius:7px;text-decoration:none}
 .dim{color:#a9abb6;font-size:15px}blockquote{margin:10px 0;padding:2px 16px;border-left:3px solid var(--c);color:#d6d8e0}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.btn{background:#d32f38;color:#fff;padding:11px 18px;border-radius:11px;text-decoration:none;font-weight:700}.btn.alt{background:#24262d}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px;padding:0;list-style:none}.list img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #ffffff24}
 .list a{color:#fff;text-decoration:none;font-weight:700;line-height:1.35;display:block}.list a span{display:block;margin-top:8px}
-@media(max-width:760px){.story{grid-template-columns:1fr}video{max-height:78vh;width:auto;max-width:100%;margin:auto}.words{order:-1}}"""
+@media(max-width:760px){.story{grid-template-columns:1fr}video{max-height:78vh;width:auto;max-width:100%;margin:auto}}
+@media(max-width:480px){header{gap:14px;font-size:15px}.brand{font-size:17px}}"""
 COLOR = {"World": "#ffb020", "AI": "#a78bfa", "Trending": "#22c55e"}
 
 

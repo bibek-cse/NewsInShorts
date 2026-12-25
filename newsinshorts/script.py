@@ -184,8 +184,18 @@ def check(story, texts, name=None, pairs=False, shop=False):
 def translate(text, a="English (en)", b="Hindi (hi)"):
     """A model made only for translation (TranslateGemma). Small general models write broken Hindi."""
     A, B = a.split()[0], b.split()[0]
-    return llm(f"You are a professional {a} to {b} translator. Your goal is to accurately convey the meaning and nuances of the original {A} text while adhering to {B} grammar, vocabulary, and cultural sensitivities.\n"
-               f"Produce only the {B} translation, without any additional explanations or commentary. Please translate the following {A} text into {B}:\n\n\n{text}", os.environ["LLM_TRANSLATOR"], False).strip().strip('"“”').strip()
+    return unquote(llm(f"You are a professional {a} to {b} translator. Your goal is to accurately convey the meaning and nuances of the original {A} text while adhering to {B} grammar, vocabulary, and cultural sensitivities.\n"
+               f"Produce only the {B} translation, without any additional explanations or commentary. Please translate the following {A} text into {B}:\n\n\n{text}", os.environ["LLM_TRANSLATOR"], False))
+
+
+def unquote(s):
+    """Quotes around the whole answer go. Quotes around a name stay, and a lone quote mark goes."""
+    s = s.strip()
+    if len(s) > 1 and s[0] in '"“' and s[-1] in '"”' and not re.search('["“”]', s[1:-1]):
+        s = s[1:-1].strip()
+    if len(re.findall('["“”]', s)) % 2:
+        s = re.sub('["“”]', "", s)
+    return s
 
 
 def rest():
