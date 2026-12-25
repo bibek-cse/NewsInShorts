@@ -4,6 +4,20 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### England prop Sinckler returns to Prem for 2027/28.
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/sinckler-eligible-for-england-at-2027-wo-ae1718.html)
+
+Sinckler joined Saracens from French side Toulon. He has played 68 Tests for England. He won two Six Nations titles. Joe Shaw praised his set-piece quality.
+
+Sources: [Sky Sports: Sinckler eligible for England at 2027 World Cup after joining Saracens](https://www.skysports.com/rugby-union/news/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon); [The Guardian: ‘Unfinished business’: Kyle Sinckler to join Saracens from Toulon on one-year deal](https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union); [BBC News: Saracens sign England and Lions prop Sinckler](https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o?at_medium=RSS&at_campaign=rss)
+
+### US and China extend trade truce despite ongoing tensions
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/us-china-agree-to-extend-trade-truce-des-158333.html)
+
+US and China agreed to extend the trade truce. China confirmed the extension via its Ministry of Commerce. Both sides will maintain trade consultation mechanisms.
+
+Sources: [Taipei Times: US, China agree to extend trade truce, despite tensions](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061); [Euronews: US and China extend trade truce until July 2027 despite tensions over chip restrictions](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions); [BBC News: US and China agree to extend trade truce by six months](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss)
+
 ### Macron urges Iranian president to halt hostile actions
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/in-call-with-macron-iranian-president-re-8e591f.html)
 
@@ -41,6 +55,20 @@ More headlines:
 - Bethlehem celebrates Christmas with hopes for brighter post-war future ([The Hindu](https://www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece), [CNA](https://www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451))
 
 ## AI News
+
+### How does ChatGPT write its answers?
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-chatgpt-write-its-answers-26038b.html)
+
+First, text must be converted to numbers because algorithms process numbers, not text. A vocabulary is chosen, and unique integer indices are assigned to each vocabulary entry. Then, an embedding is associated with that integer index, preparing it for processing. GPTs are initially pre-trained to predict the next word from a large amount of data. These models are often fine-tuned afterward to follow instructions and act as assistants. The model is generally based on the transformer architecture, which processes relationships simultaneously.
+
+Sources: [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model)
+
+### Which AI model leads right now?
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/which-ai-model-leads-right-now-7820b6.html)
+
+For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost level. For building websites, GPT-6.3 Astra by OpenAI leads, ahead of Claude Opus 5.6. For long agent tasks, Claude Fable 5.2 by Anthropic leads, ahead of GPT-6.3 Astra. For making pictures, GPT-Image-2.5 Sunburst by OpenAI leads, ahead of GPT-Image-2.6 Sunburst. For making video, Muse Video 2 by Meta leads, but Dreamina Seedance 2.6 (720p) is almost level. These rankings change often, so test two models on your own task.
+
+Sources: [Arena: Arena Leaderboard Dataset (CC BY 4.0)](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
 
 ### AI replies might reveal their deployment source.
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html)
