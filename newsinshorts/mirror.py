@@ -13,7 +13,7 @@ from .music import credit
 
 HANDLE = "@ainewsinshorts"
 ASK = {"en": "Subscribe for daily Global + AI news in short videos:", "hi": "रोज़ दुनिया और AI की खबरों के लिए सब्सक्राइब करें:", "bn": "রোজ বিশ্ব ও AI-এর খবরের জন্য সাবস্ক্রাইব করুন:"}
-BATCH = 8                     # uploads per run; the API allows 100 a day and the schedule 21
+BATCH = 5                     # uploads per run; newsinshorts/slots.py allows five a day
 SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
 
@@ -46,7 +46,7 @@ def verify(api):
         raise RuntimeError("Sign in to " + HANDLE + " only")
 
 
-def metadata(s, privacy, signals=None):
+def metadata(s, privacy, signals=None, more=""):
     if privacy not in ("private", "public", "unlisted"):
         raise ValueError("Invalid visibility")
     lang = s["lang"]
@@ -58,7 +58,7 @@ def metadata(s, privacy, signals=None):
     lines = ["arXiv preprint · Results reported by the authors."] if s.get("preprint") else []
     if "medicine" in s.get("topics", []):
         lines.append("Research summary only. Consult a qualified clinician for medical decisions.")
-    lines += [s["hook"], "", s["text"], "", ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Read with sources: " + SITE.removesuffix("#") + "news/" + s["id"] + ".html", "Watch with the original source: " + SITE + s["id"],
+    lines += [s["hook"], "", s["text"], "", *([more] if more and lang == "en" else []), ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Read with sources: " + SITE.removesuffix("#") + "news/" + s["id"] + ".html", "Watch with the original source: " + SITE + s["id"],
               "For AI agents: " + SITE.removesuffix("#") + "llms.txt", "", "Sources", *sources, *credits, "",
               *([credit(s["music"])] if s.get("music") else []),
               "Original explainers. Sources on screen. Synthetic narration and AI-assisted summary.", "", hashtags(s)]
@@ -72,6 +72,18 @@ def metadata(s, privacy, signals=None):
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False,
                             containsSyntheticMedia=True),
                 paidProductPlacementDetails=dict(hasPaidProductPlacement=bool(s.get("paid"))))
+
+
+def weekly_link(now=None):
+    """One line that leads viewers of a Short to the latest long video, once that video is public."""
+    import httpx
+    try:
+        v = httpx.get(f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'bibek-cse/NewsInShorts')}/weekly/last.json", timeout=15).raise_for_status().json()
+        if re.fullmatch(r"[\w-]{11}", v["video"]) and 0 < v["at"] < (now or time.time()):
+            return f"This week's full video, Real or Fake?: https://youtu.be/{v['video']}"
+    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+        pass
+    return ""
 
 
 def on_channel(api):
@@ -113,8 +125,9 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             print(story["id"], "never arrived; it goes back in the queue")
             story["youtube"] = "queued"
             checkpoint(feed)
-    signals, slot = {}, None
+    signals, slot, more = {}, None, ""
     if automatic:
+        more = weekly_link()
         if not have:
             raise RuntimeError("No matching channel uploads. Check the sign-in before scheduling.")
         from .performance import choose, collect
@@ -126,7 +139,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             for n in range(BATCH):
                 pick, slot = choose(feed, performance.datetime.now(performance.IST), taken, signals, trends)
                 if not pick:
-                    print("Nothing more to upload now" if n else "No new reel is waiting, or the next 30 hours are full")
+                    print("Nothing more to upload now" if n else "No new reel is waiting, or the next hours are full")
                     return
                 taken.append(slot)
                 yield pick
@@ -150,7 +163,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             checkpoint(feed)
             continue
         try:
-            body = metadata(s, privacy, signals)
+            body = metadata(s, privacy, signals, more)
         except ValueError as exc:                   # one odd story must never stop the others from going up
             s["youtube"] = "held"
             if slot:

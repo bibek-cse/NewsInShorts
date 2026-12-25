@@ -1,0 +1,117 @@
+# The weekly video "Real or Fake?": a script is prepared every Saturday, Bibek records it on his phone,
+# and the finished 16:9 video goes to YouTube. See docs/WEEKLY.md.
+presenter: {name: Bibek, role: "Deepfake researcher", hello: "I'm Bibek, and I research how to detect deepfakes."}
+show: "Real or Fake?"
+cases: 3
+news: 3
+days: 8                 # how far back a fact check may go
+
+# Fact checkers with a public feed that automatic readers may use (BOOM and AFP refuse them). They are used only here, never for the daily Shorts.
+checks:
+  - {name: Newschecker, feed: "https://newschecker.in/feed/", hosts: [newschecker.in]}
+  - {name: Fact Crescendo, feed: "https://english.factcrescendo.com/feed/", hosts: [factcrescendo.com]}
+  - {name: Alt News, feed: "https://www.altnews.in/feed/", hosts: [altnews.in]}
+  - {name: Factly, feed: "https://factly.in/category/fake-news/feed/", hosts: [factly.in]}
+  - {name: Lead Stories, feed: "https://leadstories.com/atom.xml", hosts: [leadstories.com]}
+  - {name: Snopes, feed: "https://www.snopes.com/feed/", hosts: [snopes.com]}
+  - {name: Vishvas News, feed: "https://www.vishvasnews.com/english/feed/", hosts: [vishvasnews.com]}
+  - {name: NewsMeter, feed: "https://newsmeter.in/feed", hosts: [newsmeter.in]}
+  - {name: "FactCheck.org", feed: "https://www.factcheck.org/feed/", hosts: [factcheck.org]}
+  - {name: PolitiFact, feed: "https://www.politifact.com/rss/factchecks/", hosts: [politifact.com]}
+  - {name: Full Fact, feed: "https://fullfact.org/feed/", hosts: [fullfact.org]}
+  - {name: DFRLab, feed: "https://dfrlab.org/feed/", hosts: [dfrlab.org]}
+  - {name: FactCheckHub, feed: "https://factcheckhub.com/feed/", hosts: [factcheckhub.com]}
+
+# What only the presenter can add. Two of these are asked after each case, in turn.
+questions:
+  video:
+    - ["If this clip reached your phone, where would you pause it first, and why?", "mouth, eyes, hairline, a turn to the side"]
+    - ["What would a detector find easy here, and what would confuse it?", "WhatsApp compression, low light, a face seen from the side"]
+    - ["Do you trust this check? What else would you want to test?", "a better copy, a second tool, the original source"]
+  image:
+    - ["Which detail would you zoom into first, and why?", "hands, text, reflections, edges of the face"]
+    - ["Would this picture still fool a detector after a few forwards?", "compression, screenshots, cropping"]
+    - ["What should a normal person do in ten seconds before sharing it?", "search the picture, look for a second source"]
+  audio:
+    - ["What gives a cloned voice away to a trained ear?", "breathing, rhythm, flat emotion, background sound"]
+    - ["Why is a fake voice harder to check than a fake picture?", "short clips, phone quality, no visual clues"]
+
+# One lesson a week, in turn. Say it in your own words if you like.
+lessons:
+  - title: "Ask for a side view"
+    points: ["Turn the head fully to the side", "Pass a hand across the face", "Watch the jaw, ears and glasses"]
+    say:
+      - "Here is a check you can use on a live video call."
+      - "Many face-swap tools learn mostly from faces that look at the camera."
+      - "A full side view is harder, because half of the face is hidden."
+      - "So ask the person to turn their head all the way to the side, and to pass a hand across their face."
+      - "Watch the jaw line, the ears and the glasses for flicker or bending."
+      - "It is a clue, not proof. Newer tools handle side views better every year."
+    ask: ["Tell people what you have seen in your own work on side views.", "one example, in plain words"]
+    scenes: [smartphone, camera lens, computer code, city at night]
+  - title: "Why forwards hide the evidence"
+    points: ["Every forward compresses the video", "Fine traces disappear", "Find the earliest, sharpest copy"]
+    say:
+      - "Why do detectors fail on videos from messaging apps?"
+      - "Apps make a video smaller each time it is uploaded, and that is called compression."
+      - "Compression wipes out the fine traces that a detector looks for."
+      - "So a low fake score on a forwarded clip does not mean the clip is real."
+      - "Look for the earliest and sharpest copy you can find, and test that one."
+      - "And use more than one tool, because each tool has its own blind spots."
+    ask: ["What happens to detectors in your experiments when a video is compressed?", "a simple before and after"]
+    scenes: [smartphone, computer code, server room, city at night]
+  - title: "Search the picture, not the caption"
+    points: ["Take a clear screenshot", "Search the image", "Compare the date and the place"]
+    say:
+      - "The quickest check needs no special tool at all."
+      - "Pause the video on a clear moment and take a screenshot."
+      - "Put that picture into an image search, such as Google Lens."
+      - "If the same scene appears years earlier, or in another country, the caption is wrong."
+      - "This catches a very common trick: a real video with a false story."
+      - "No result does not prove that it is real. It only means you need another check."
+    ask: ["Tell people about a time when a picture surprised you.", "an old photo with a new caption"]
+    scenes: [smartphone, laptop typing, newspapers, city at night]
+  - title: "Protect your family from cloned voices"
+    points: ["Hang up", "Call back on a number you know", "Agree on a family password"]
+    say:
+      - "A cloned voice can be made from a short recording of a real person."
+      - "Scammers use that to pretend to be a son, a daughter or a boss in trouble."
+      - "They create panic, and then they ask for money or a code."
+      - "So hang up, and call the person back on the number you already have."
+      - "Agree on a secret family word today, one that you never post online."
+      - "A real relative will not mind waiting for one more minute."
+    ask: ["What would you tell your own parents about calls like this?", "one rule they can remember"]
+    scenes: [smartphone, city at night, computer code, laptop typing]
+  - title: "Content Credentials: a label for real media"
+    points: ["A signed record of where media came from", "Check it at contentcredentials.org/verify", "No label does not mean fake"]
+    say:
+      - "What if a photo could carry its own history?"
+      - "That is the idea behind Content Credentials, an open standard for signing media."
+      - "The camera or the editing app adds a signed record of who made the file and what was changed."
+      - "You can read that record on a public page, contentcredentials dot org slash verify."
+      - "But many apps remove this record when you upload a picture."
+      - "So a missing label does not mean that a picture is fake."
+    ask: ["What do you think of watermarks and signed media? Will they work?", "you research watermarking: one strength, one weakness"]
+    scenes: [laptop typing, computer code, server room, smartphone]
+  - title: "A detector gives a score, not a verdict"
+    points: ["A score is a guess, not proof", "New generators can slip past", "Look for a second kind of evidence"]
+    say:
+      - "You upload a video to a detector, and it says 80 percent fake. What does that mean?"
+      - "It means the video looks similar to the fakes that the tool was trained on."
+      - "A fake made with a newer method may look different, and slip through."
+      - "And a real video with heavy filters or bad light can be marked as fake."
+      - "So treat the score as one clue among several."
+      - "The strongest answer comes from the original source, not from a percentage."
+    ask: ["How do you decide whether to trust a detector?", "what it was trained on, how it was tested"]
+    scenes: [computer code, server room, laptop typing, supercomputer]
+  - title: "Watch the lips on B, M and P"
+    points: ["Slow the video down", "Lips must close on B, M and P", "Check the teeth and tongue"]
+    say:
+      - "Fake speech often breaks at the lips."
+      - "Say the letters B, M and P. Your lips have to close every time."
+      - "So slow the video down, and listen for those sounds."
+      - "If the mouth stays open on them, the words may have been added later."
+      - "Look at the teeth and the tongue as well, because they can blur or change shape."
+      - "Be careful: a slow connection can also put sound and picture out of step."
+    ask: ["Show people how you would check one sentence.", "say a short sentence and point out the sounds"]
+    scenes: [smartphone, laptop typing, computer code, city at night]

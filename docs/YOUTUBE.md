@@ -29,11 +29,11 @@ Only you can do these steps: they sign in to your Google account and grant acces
 
 ## Automatic schedule
 
-After every edition, up to eight waiting reels are uploaded, each with its own public time. YouTube releases them by itself. The rules are in `slots.next_release` and `performance.choose`:
+After every edition, waiting reels are uploaded, each with its own public time. YouTube releases them by itself. The rules are in `slots.next_release` and `performance.choose`:
 
 - Hindi and Bengali go out in North and East India's peak windows. English goes out in South India's, the UK's, the US East Coast's and a global window. The minute is random inside the window.
 - World news, and any story that several outlets report, takes the first free time (after 06:00 IST for Hindi and Bengali) instead of waiting for a peak.
-- At least 30 minutes between uploads, and at most 21 public Shorts per India day: seven stories in three languages. If views per video fall, lower `per_day` in `newsinshorts/slots.py`.
+- At most 5 public Shorts per India day, at least 2¼ hours apart, planned no more than 16 hours ahead. Every story still goes in the app. To change this, edit `PER_DAY` and `APART` in `newsinshorts/slots.py`.
 - YouTube also has its own daily upload limit for each channel, and it is lower for new channels. When it is reached, the waiting reels stay in the queue and the next run tries again. [Advanced features](https://support.google.com/youtube/answer/9891124) raise the limit.
 - "How it works" lessons, AI rankings and world news go first; repositories and papers go last, because the daily limit is small. After that, the language and section that went out least lately go first.
 - Only reels in the current full-screen style, with a verified source date within seven days, qualify. Older ones stay on the website. Run New shorts with **remake** to make them again; they then qualify too.
@@ -54,6 +54,8 @@ The feed only queues new entries while visibility is configured. Before uploadin
 Use a specific, verified headline that makes viewers want the explanation. Answer it immediately, show the source, then explain the consequence. Keep qualifiers and credit the source. Examples of question-led titles include this [BBC News Short](https://www.youtube.com/watch?v=pmuwkS9KCzE) and [Prashant Dhawan explainer](https://www.youtube.com/watch?v=DdiW06O41kU). The generated title uses the checked hook so metadata does not introduce a new claim.
 
 Videos credit the Diya presenter and say that the voice is AI. In this repository, narration text goes to Microsoft online speech: Emma Multilingual (English), Swara (Hindi) or Tanishaa (Bengali). To try another English voice, set NIS_VOICE in the workflow, for example `en-US-AndrewMultilingualNeural`. Set NIS_ONLINE_SPEECH to 0 in Actions variables to use only local speech. Forks default to offline. If a voice fails after a retry, the entire story uses local Kokoro for English or Hindi, or eSpeak NG for Bengali. The channel does not copy or clone the voice of a real presenter.
+
+The weekly long video is described in [WEEKLY.md](WEEKLY.md).
 
 ## Footage
 
