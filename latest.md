@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### South African sprinter Clarence Munyai dies at 28.
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/south-african-sprinter-clarence-munyai-w-f5d792.html)
+
+Munyai held South Africa's national 200 metres record. He set the record in 2018 in Pretoria, The Guardian reports. Munyai competed in the 2016 Rio Games, The Guardian reports. He later competed at the Tokyo 2020 Olympics, The Guardian reports. He left traditional athletics for Enhanced Games, The Guardian reports. His team lost gold at 2021 World Athletics Relays, The Guardian reports.
+
+Sources: [Hindustan Times: South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28](https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html); [The Guardian: Clarence Munyai, South Africa’s 200m record holder, dies aged 28](https://www.theguardian.com/sport/2026/dec/25/clarence-munyai-south-africa-200m-record-holder-dies-aged-28)
+
 ### Ukraine and Russia accuse each other of truce violations
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/ukraine-and-russia-accuse-each-other-of-c7d49a.html)
 

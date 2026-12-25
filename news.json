@@ -12,6 +12,74 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/south-african-sprinter-clarence-munyai-w-f5d792.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/south-african-sprinter-clarence-munyai-w-f5d792.html",
+   "title": "South African sprinter Clarence Munyai dies at 28.",
+   "content_text": "Munyai held South Africa's national 200 metres record. He set the record in 2018 in Pretoria, The Guardian reports. Munyai competed in the 2016 Rio Games, The Guardian reports. He later competed at the Tokyo 2020 Olympics, The Guardian reports. He left traditional athletics for Enhanced Games, The Guardian reports. His team lost gold at 2021 World Athletics Relays, The Guardian reports.",
+   "summary": "Munyai held South Africa's national 200 metres record. He set the record in 2018 in Pretoria, The Guardian reports. Munyai competed in the 2016 Rio Games,…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/south-african-sprinter-clarence-munyai-w-f5d792-post.jpg",
+   "date_published": "2026-12-25T22:35:59Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "sports"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/south-african-sprinter-clarence-munyai-w-f5d792.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 47
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "south-african-sprinter-clarence-munyai-w-f5d792",
+    "sources": [
+     {
+      "publisher": "Hindustan Times",
+      "title": "South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28",
+      "url": "https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html",
+      "date": "1 Dec 2026"
+     },
+     {
+      "publisher": "The Guardian",
+      "title": "Clarence Munyai, South Africa’s 200m record holder, dies aged 28",
+      "url": "https://www.theguardian.com/sport/2026/dec/25/clarence-munyai-south-africa-200m-record-holder-dies-aged-28",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Munyai held South Africa's national record in the 200 metres."
+     },
+     {
+      "source": 1,
+      "quote": "Munyai set the record in 2018, clocking 19.69 seconds in Pretoria, and won the 200m bronze medal at the 2022 African Championships in Mauritius."
+     },
+     {
+      "source": 1,
+      "quote": "Munyai made his Olympic debut at the 2016 Rio Games before representing South Africa at the Tokyo 2020 Olympics."
+     },
+     {
+      "source": 1,
+      "quote": "Munyai made his Olympic debut at the 2016 Rio Games before representing South Africa at the Tokyo 2020 Olympics."
+     },
+     {
+      "source": 1,
+      "quote": "He stepped away from traditional athletics this year to compete at the Enhanced ‌Games, which allows athletes to use medically supervised performance-enhancing substances."
+     },
+     {
+      "source": 1,
+      "quote": "Munyai was part of the South African team stripped of the 4x100m gold at the 2021 World Athletics relays after his teammate Thando Dlodlo tested positive for a banned substance."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/ukraine-and-russia-accuse-each-other-of-c7d49a.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/ukraine-and-russia-accuse-each-other-of-c7d49a.html",
    "title": "Ukraine and Russia accuse each other of truce violations",
@@ -2119,7 +2187,7 @@
    "_newsinshorts": {
     "section": "Trending",
     "preprint": false,
-    "youtube": null,
+    "youtube": "https://www.youtube.com/shorts/aBBN5Lxf7Aw",
     "story": "skyfall-a-local-first-macos-computer-use-66aadb",
     "sources": [
      {
