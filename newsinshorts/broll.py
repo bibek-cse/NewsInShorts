@@ -279,6 +279,17 @@ def download(clip, raw):
                 raise ValueError("stock clip too large")
 
 
+def keep(clip, raw):
+    """download(), with patience: the file host answers "busy" now and then."""
+    for wait in (3, 10, None):
+        try:
+            return download(clip, raw)
+        except httpx.HTTPStatusError as exc:
+            if wait is None or exc.response.status_code not in (429, 500, 502, 503, 504):
+                raise
+            time.sleep(wait)
+
+
 def cut(raw, at, out):
     """One silent, vertical, full-screen shot at 30 frames a second."""
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-protocol_whitelist", "file", "-ss", f"{at:.2f}", "-i", str(Path(raw).resolve()), "-t", str(SHOT), "-an", "-sn",
@@ -318,7 +329,7 @@ def footage(name, folder, k, seen, rng):
     for c in rng.sample(clips, len(clips)):
         out = Path(folder) / f"broll{k}.mp4"
         try:
-            download(dict(media=f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'bibek-cse/NewsInShorts')}/library/{c['id']}.mp4", provider="library"), out)
+            keep(dict(media=f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'bibek-cse/NewsInShorts')}/library/{c['id']}.mp4", provider="library"), out)
             seen.add(c["page"])
             return [dict(file=out.name, term=name, credit=c["credit"] + " / Wikimedia Commons", url=c["page"])]
         except (httpx.HTTPError, OSError, ValueError) as exc:

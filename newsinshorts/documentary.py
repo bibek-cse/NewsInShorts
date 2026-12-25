@@ -169,6 +169,8 @@ class Moving:
         s.last = img if img is not None else s.last
         if s.last is None:
             return None
+        if s.last.shape[:2] != (H, W):                # library clips are kept a little smaller
+            s.last = cv2.resize(s.last, (W, H), interpolation=cv2.INTER_CUBIC)
         f = push(s.last, 1 + .05 * t / max(dur, .1), .5, .5)
         return cv2.convertScaleAbs(f, alpha=s.gain) if abs(s.gain - 1) > .04 else f
 

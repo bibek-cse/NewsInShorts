@@ -31,6 +31,7 @@ SPORT = re.compile(r"\b(?:football|soccer|premier league|champions league|la lig
                    r"(?:australian|french|us) open|atp|wta|olympics?|paralympics?|asian games|commonwealth games|chess|grandmaster|fide|candidates tournament|gukesh|carlsen|"
                    r"formula (?:1|one)|f1|grand prix|motogp|nba|nfl|mlb|nhl|basketball|baseball|hockey|badminton|athletics|marathon|swimming|cycling|tour de france|rugby|golf|"
                    r"boxing|wrestling|kabaddi|world cup|world champion\w*|championships?|semi-?finals?|quarter-?finals?)\b", re.I)
+YOUTH = re.compile(r"\b(?:juniors?|youth|schools?|schoolboys?|schoolgirls?|cadets?|under-?\s?\d\d|u-?1\d)\b", re.I)      # children's competitions stay out
 # The countries the channel follows, by the names headlines use. They become filters in the app.
 COUNTRY = {"usa": r"U\.S\.|US|USA|United States|America\w*|Washington|White House|Trump|Pentagon", "japan": r"Japan\w*|Tokyo", "russia": r"Russia\w*|Moscow|Kremlin|Putin",
            "india": r"India\w*|New Delhi|Modi", "uk": r"UK|U\.K\.|Britain|British|United Kingdom|London", "france": r"France|French|Paris|Macron",
@@ -44,7 +45,7 @@ SOFT = re.compile(r"\b(?:celebrit\w+|recipes?|horoscope|fashion|"
                   r"how to watch|tv channel|live stream|fantasy|betting|odds|best photos|power rankings?|player ratings|watch:|podcast)\b|\blive\b.*(?:score|updates|blog)", re.I)
 WORLD = {
     "diplomacy": r"summit|talks|treaty|accord|diplomat\w*|foreign minist\w+|ambassador\w*|bilateral|united nations|security council|general assembly|g7|g20|brics|nato|asean|european union|eu",
-    "conflict": r"war|ceasefire|truce|troops|military|missile\w*|drone strikes?|airstrikes?|invasion|peace (?:talks|deal|plan)|hostages?|sanctions?",
+    "conflict": r"(?<!trade )war|ceasefire|(?<!trade )truce|troops|military|missile\w*|drone strikes?|airstrikes?|invasion|peace (?:talks|deal|plan)|hostages?|sanctions?",
     "climate": r"climate|emissions?|cop\d+|heatwave|floods?|drought|wildfires?|cyclone|hurricane|typhoon|earthquake|glacier",
     "health": r"who|pandemic|outbreak|vaccin\w+|cholera|measles|malaria|mpox|ebola|health emergency",
     "economy": r"trade|tariffs?|economy|economic|inflation|imf|world bank|gdp|exports?|imports?|debt",
@@ -70,6 +71,8 @@ def relevant(title, summary="", domain="AI"):
         return False
     lead = (summary or "")[:400]
     if domain == "World":
+        if YOUTH.search(title) and SPORT.search(title + " " + lead):
+            return False
         return not SOFT.search(title) and bool(SPORT.search(title) or SPORT.search(lead) or any(p.search(title) or p.search(lead) for p in WORLD.values()))
     if domain == "Trending":
         return bool(AI.search(title + " " + lead) or AGENT.search(title + " " + lead) or DEV.search(title + " " + lead))
@@ -127,6 +130,8 @@ def allowed(item):
             return False
     if lesson:
         return domain == "AI"
+    if domain != "Trending" and len({r.get("publisher") for r in refs}) > 1:      # several outlets agree that it is news
+        return not SOFT.search(refs[0].get("title") or "") and not SKIP.search(refs[0].get("title") or "")
     title = refs[0].get("title") or item.get("title") or ""
     lead = " ".join(filter(None, [item.get("hook", ""), item.get("summary", ""), item.get("text", "")] +
                     [x.get("t", "") for x in item.get("lines", [])[:3]]))

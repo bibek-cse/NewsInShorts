@@ -623,3 +623,8 @@ def test_owner_pictures_are_found_by_name(tmp_path):
     from newsinshorts import broll
     (tmp_path / "gukesh-2.jpg").write_bytes(b"x"); (tmp_path / "credits.txt").write_text("gukesh-2.jpg: Photo by A, CC BY 4.0")
     assert broll.own("Gukesh wins again", tmp_path)[0][1] == "Photo by A, CC BY 4.0" and not broll.own("Carlsen wins", tmp_path)
+
+
+def test_childrens_competitions_stay_out():
+    from newsinshorts import ai
+    assert not ai.relevant("India National Schools Chess Championship breaks record", "", "World") and ai.relevant("Schools reopen after floods in Pakistan", "", "World")

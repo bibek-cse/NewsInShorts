@@ -100,7 +100,8 @@ def read_article(url, domain=None):
     if not d:
         raise ValueError(f"No publication date found for {url}")
     title = (row and row["title"]) or (m and m.title) or ""
-    if not ai.relevant(title, text, owner["domain"]) or sources.sensitive(title + (" " + text[:600] if owner["domain"] != "World" and not owner.get("agency") else ""), owner["domain"] == "World" and ai.sport(title, text)):      # diplomats accuse each other in most World stories
+    fits = not ai.SOFT.search(title) if owner.get("agency") else ai.relevant(title, text, owner["domain"])      # press stories were matched by event already
+    if not fits or sources.sensitive(title + (" " + text[:600] if owner["domain"] != "World" and not owner.get("agency") else ""), owner["domain"] == "World" and ai.sport(title, text)):      # diplomats accuse each other in most World stories
         raise ValueError(f"The article did not pass the {owner['domain']} relevance check")
     return dict(publisher=owner["name"], outlet=False, title=title, url=final, date=d, text=text)
 

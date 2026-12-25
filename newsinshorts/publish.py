@@ -141,8 +141,8 @@ def ai_queue(feed, domain="AI"):
         outlets = len({i["publisher"] for i in c["items"]})
         if domain == "World":       # more outlets on the same event, and official bodies, rank higher
             preferred = 8 * outlets + 10 * any(not sources.agency(i["url"]) for i in c["items"]) + 6 * bool(set(found) & FOLLOWED)
-            if "sports" in found:       # about every third global story is sport
-                preferred += 16 if "sports" not in fields else -24
+            if "sports" in found:       # about every third global story is sport, and one that several outlets cover
+                preferred += (16 if "sports" not in fields else -24) - (14 if outlets < 2 else 0)
         else:                       # an event the press agrees on, a lab's own post, then a paper
             preferred = 8 * outlets + 8 if outlets > 1 else 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
             preferred += 8 * bool({"race", "chips", "around"} & set(found))
