@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Ukraine and Russia accuse each other of truce violations
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/ukraine-and-russia-accuse-each-other-of-c7d49a.html)
+
+The truce began late Wednesday after missile and drone attacks. Ukraine's General Staff reported over 100 Russian violations, RFI reports. Russia's Ministry of Defence cited 3,210 Ukrainian violations, RFI reports. The US is monitoring the truce through European Command, CBS News reports.
+
+Sources: [RFI: Ukraine and Russia accuse each other of violating Christmas truce](https://www.rfi.fr/en/international/20261225-ukraine-and-russia-accuse-each-other-of-violating-christmas-truce); [CBS News: Ukraine and Russia accuse each other of violating holiday truce](https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/)
+
 ### Sudan army clashes with RSF fighters crossing border
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/sudan-says-army-clashing-with-rsf-fighte-a79963.html)
 
