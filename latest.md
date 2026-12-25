@@ -6,12 +6,12 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 More headlines:
 
-- Trump says weighing whether Cuba military action necessary: reports ([NDTV](www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436), [France 24](www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary), [CNA](www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
-- US and China extend trade truce until July 2027 despite tensions over chip restrictions ([The Hindu](www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece), [NPR](www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce), [BBC News](www.bbc.co.uk/news/articles/cwr55m6j35r9o), [Euronews](www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions))
-- In call with Macron, Iranian president rejects cyberattack accusations ([CNA](www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476), [Al Jazeera](www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations))
-- Bethlehem celebrates Christmas with hopes for brighter post-war future ([The Hindu](www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece), [CNA](www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451))
-- Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire ([The Hindu](www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece), [PBS News](www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire))
-- Russia-Ukraine Christmas truce begins after deadly missile and drone attacks ([France 24](www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks), [The Hindu](www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece))
+- Trump says weighing whether Cuba military action necessary: reports ([NDTV](https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436), [France 24](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary), [CNA](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
+- US and China extend trade truce until July 2027 despite tensions over chip restrictions ([The Hindu](https://www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece), [NPR](https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce), [BBC News](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o), [Euronews](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions))
+- In call with Macron, Iranian president rejects cyberattack accusations ([CNA](https://www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476), [Al Jazeera](https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations))
+- Bethlehem celebrates Christmas with hopes for brighter post-war future ([The Hindu](https://www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece), [CNA](https://www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451))
+- Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire ([The Hindu](https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece), [PBS News](https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire))
+- Russia-Ukraine Christmas truce begins after deadly missile and drone attacks ([France 24](https://www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks), [The Hindu](https://www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece))
 
 ## AI & Technology
 
@@ -59,6 +59,9 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- Reveal Policies in Diffusion Language Models ([arXiv](https://arxiv.org/abs/2612.37904))
+- AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis ([arXiv](https://arxiv.org/abs/2612.38049))
+- GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction ([arXiv](https://arxiv.org/abs/2612.38240))
 - Coordinate-Free Hidden-State Diagnostics Measure In-Context Meaning Override ([arXiv](https://arxiv.org/abs/2612.37899))
 - Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding ([arXiv](https://arxiv.org/abs/2612.38014))
 - SkillCIR: Intent-Guided Skill Composition for Training-Free Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.38192))
@@ -68,9 +71,6 @@ More headlines:
 - Rethinking Abstraction in AI ([arXiv](https://arxiv.org/abs/2612.37879))
 - STODA: Structured Tiling via Orthogonal Design Adapters ([arXiv](https://arxiv.org/abs/2612.37934))
 - Learning Paired Image-Text Modes for Multimodal Dataset Distillation ([arXiv](https://arxiv.org/abs/2612.38161))
-- The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs ([arXiv](https://arxiv.org/abs/2612.37840))
-- Reparameterizing Hybrid Markov Logic Networks to handle Covariate-Shift in Representations ([arXiv](https://arxiv.org/abs/2612.37893))
-- NullGuard: Null-Space Embedding for Driftless Invisible Image Watermarking ([arXiv](https://arxiv.org/abs/2612.38113))
 
 ## Trending on GitHub
 
