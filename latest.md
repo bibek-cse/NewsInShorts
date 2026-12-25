@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Sudan army clashes with RSF fighters crossing border
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/sudan-says-army-clashing-with-rsf-fighte-a79963.html)
+
+Sudan's army says RSF fighters crossed from Ethiopia. The SAF said RSF attacked positions in Gadarif State. Sudan's army warned RSF was amassing in Ethiopia. Sudan's government accuses Ethiopia of supporting RSF. Ethiopia accuses Sudan of backing rebel groups.
+
+Sources: [Al Jazeera: Sudan says army clashing with RSF fighters who crossed border from Ethiopia](https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss); [The Straits Times: Sudan's military says RSF crossed border from Ethiopia and fighting continues](https://www.straitstimes.com/world/sudans-military-says-rsf-crossed-border-from-ethiopia-and-fighting-continues)
+
 ### China urges US to cease threats against Cuba
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417.html)
 
