@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### China urges US to cease threats against Cuba
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417.html)
+
+China stated the US should stop threats against Cuba. US President Trump weighed military operations in Cuba. Guo Jiakun called for an end to blockades and sanctions. Washington imposed sanctions and an oil blockade since January. US sanctions in November included Chinese companies. China called the sanctions illegal and accused Washington.
+
+Sources: [The Straits Times: China says US should ‘cease threats of force’ against Cuba](https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba); [France 24: China urges US to 'cease threats of force' against Cuba as Trump weighs military action](https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action); [Hindustan Times: ‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US](https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html)
+
 ### Chennai to host Total Chess World Championship Tour round
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html)
 
@@ -62,6 +69,13 @@ More headlines:
 - Bethlehem celebrates Christmas with hopes for brighter post-war future ([The Hindu](https://www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece), [CNA](https://www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451))
 
 ## AI News
+
+### How to ask AI better questions
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-to-ask-ai-better-questions-d28832.html)
+
+Prompt design involves making natural language requests for good responses. You can give the model clear instructions as a question or a task. Inputs can be a question, a task, an entity, or partial content. When providing partial content, the model can continue or complete it. You can also specify constraints, telling the model what not to do.
+
+Sources: [Google AI for Developers: Google AI Studio](https://aistudio.google.com/docs/prompting-strategies)
 
 ### How does ChatGPT write its answers?
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-chatgpt-write-its-answers-26038b.html)

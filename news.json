@@ -12,6 +12,218 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-to-ask-ai-better-questions-d28832.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-to-ask-ai-better-questions-d28832.html",
+   "title": "How to ask AI better questions",
+   "content_text": "Prompt design involves making natural language requests for good responses. You can give the model clear instructions as a question or a task. Inputs can be a question, a task, an entity, or partial content. When providing partial content, the model can continue or complete it. You can also specify constraints, telling the model what not to do.",
+   "summary": "Prompt design involves making natural language requests for good responses. You can give the model clear instructions as a question or a task. Inputs can…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-to-ask-ai-better-questions-d28832-post.jpg",
+   "date_published": "2026-12-25T09:25:24Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "learn",
+    "use"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-to-ask-ai-better-questions-d28832.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 32
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-to-ask-ai-better-questions-d28832",
+    "sources": [
+     {
+      "publisher": "Google AI for Developers",
+      "title": "Google AI Studio",
+      "url": "https://aistudio.google.com/docs/prompting-strategies",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "or natural language requests, that elicit accurate, high quality responses from a language model."
+     },
+     {
+      "source": 0,
+      "quote": "Instructions can be in the form of a question, step-by-step tasks,"
+     },
+     {
+      "source": 0,
+      "quote": "Inputs can be a question that the model answers (question input), a task the model performs (task input), an entity the model operates on (entity input),"
+     },
+     {
+      "source": 0,
+      "quote": "When you provide partial content, the model can provide the rest of the content or what it thinks is a continuation of that content as a response."
+     },
+     {
+      "source": 0,
+      "quote": "You can tell the model what to do and not to do."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417.html",
+   "title": "China urges US to cease threats against Cuba",
+   "content_text": "China stated the US should stop threats against Cuba. US President Trump weighed military operations in Cuba. Guo Jiakun called for an end to blockades and sanctions. Washington imposed sanctions and an oil blockade since January. US sanctions in November included Chinese companies. China called the sanctions illegal and accused Washington.",
+   "summary": "China stated the US should stop threats against Cuba. US President Trump weighed military operations in Cuba. Guo Jiakun called for an end to blockades…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-should-cease-threats-of-force-chin-9c4417-post.jpg",
+   "date_published": "2026-12-25T09:10:51Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "conflict",
+    "people",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-should-cease-threats-of-force-chin-9c4417.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 33
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-should-cease-threats-of-force-chin-9c4417",
+    "sources": [
+     {
+      "publisher": "The Straits Times",
+      "title": "China says US should ‘cease threats of force’ against Cuba",
+      "url": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "France 24",
+      "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
+      "url": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "Hindustan Times",
+      "title": "‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US",
+      "url": "https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "BEIJING – China said on Dec 25 the United States should cease all threats of force against Cuba and that it would “firmly support” the island in safeguarding its national sovereignty."
+     },
+     {
+      "source": 0,
+      "quote": "The comments came after US President Donald Trump said he would decide in the “next couple of weeks” whether launching military operations in Cuba was necessary."
+     },
+     {
+      "source": 1,
+      "quote": "as well as all forms of blockades and sanctions,\" foreign ministry spokesman Guo Jiakun told a regular briefing."
+     },
+     {
+      "source": 1,
+      "quote": "Washington has launched devastating new sanctions and an oil blockade against Cuba since January, crippling its economy and leading to widespread blackouts and shortages of necessities."
+     },
+     {
+      "source": 1,
+      "quote": "A new wave of US sanctions on Cuba in November included for the first time Chinese companies accused of supplying the island's military with electronics and other security equipment."
+     },
+     {
+      "source": 1,
+      "quote": "China at the time called the sanctions illegal and accused Washington of seeking to \"sabotage\" its relations with Havana."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417-hi.html",
+   "title": "चीन ने संयुक्त राज्य अमेरिका से क्यूबा के खिलाफ की जा रही धमकियों को रोकने का आग्रह किया है।",
+   "content_text": "चीन ने कहा कि अमेरिका को क्यूबा के खिलाफ किए जाने वाले धमकियों को बंद करना चाहिए। अमेरिकी राष्ट्रपति ट्रंप ने क्यूबा में सैन्य कार्रवाई की संभावना पर विचार किया। गुओ जियाकुन ने नाकाबंदी और प्रतिबंधों को समाप्त करने की अपील की। वाशिंगटन ने जनवरी से ही प्रतिबंध और तेल पर रोक लगा दी है। नवंबर में लगाए गए अमेरिकी प्रतिबंधों में चीनी कंपनियों को भी शामिल किया गया था। चीन ने इन प्रतिबंधों को गैरकानूनी बताया और वाशिंगटन पर आरोप लगाया।",
+   "summary": "चीन ने कहा कि अमेरिका को क्यूबा के खिलाफ किए जाने वाले धमकियों को बंद करना चाहिए। अमेरिकी राष्ट्रपति ट्रंप ने क्यूबा में सैन्य कार्रवाई की संभावना पर…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-should-cease-threats-of-force-chin-9c4417-hi-post.jpg",
+   "date_published": "2026-12-25T09:10:37Z",
+   "language": "hi",
+   "tags": [
+    "Global News",
+    "world",
+    "conflict",
+    "people",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-should-cease-threats-of-force-chin-9c4417-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 48
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-should-cease-threats-of-force-chin-9c4417",
+    "sources": [
+     {
+      "publisher": "The Straits Times",
+      "title": "China says US should ‘cease threats of force’ against Cuba",
+      "url": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "France 24",
+      "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
+      "url": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action",
+      "date": "25 Dec 2026"
+     },
+     {
+      "publisher": "Hindustan Times",
+      "title": "‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US",
+      "url": "https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "BEIJING – China said on Dec 25 the United States should cease all threats of force against Cuba and that it would “firmly support” the island in safeguarding its national sovereignty."
+     },
+     {
+      "source": 0,
+      "quote": "The comments came after US President Donald Trump said he would decide in the “next couple of weeks” whether launching military operations in Cuba was necessary."
+     },
+     {
+      "source": 1,
+      "quote": "as well as all forms of blockades and sanctions,\" foreign ministry spokesman Guo Jiakun told a regular briefing."
+     },
+     {
+      "source": 1,
+      "quote": "Washington has launched devastating new sanctions and an oil blockade against Cuba since January, crippling its economy and leading to widespread blackouts and shortages of necessities."
+     },
+     {
+      "source": 1,
+      "quote": "A new wave of US sanctions on Cuba in November included for the first time Chinese companies accused of supplying the island's military with electronics and other security equipment."
+     },
+     {
+      "source": 1,
+      "quote": "China at the time called the sanctions illegal and accused Washington of seeking to \"sabotage\" its relations with Havana."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html",
    "title": "Chennai to host Total Chess World Championship Tour round",
@@ -89,7 +301,7 @@
    "_newsinshorts": {
     "section": "World",
     "preprint": false,
-    "youtube": null,
+    "youtube": "https://www.youtube.com/shorts/_fjSoBJekY0",
     "story": "chennai-to-host-total-chess-world-champi-e889fc",
     "sources": [
      {
