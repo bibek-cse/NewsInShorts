@@ -62,18 +62,18 @@ Sources: [The Hindu: Trump says weighing whether Cuba military action necessary:
 
 More headlines:
 
+- FIDE and Freedom Holding Corp. sign memorandum outlining €14 million in support for chess in 2027 ([FIDE](https://www.fide.com/fide-and-freedom-holding-corp-sign-memorandum-outlining-e14-million-in-support-for-chess-in-2027/))
 - Timur Turlov and Enes Efendioğlu discuss World Rapid and Blitz Championships and the rise of Turkish chess ([FIDE](https://www.fide.com/timur-turlov-and-enes-efendioglu-discuss-world-rapid-and-blitz-championships-and-the-rise-of-turkish-chess/))
 - Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027 ([FIDE](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/))
 - FIDE Circuit 2026-27: Sindarov leads before the final competition of the year ([FIDE](https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/))
+- Finnish President says downed object was likely Russian cruise missile ([Hindustan Times](https://www.hindustantimes.com/world-news/finland-president-says-object-shot-down-by-finnish-air-force-was-likely-russian-cruise-missile-101798197385489.html), [The Straits Times](https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile), [Sky News](https://news.sky.com/story/highly-likely-object-shot-down-by-finlands-fighter-jets-was-russian-cruise-missile-president-says-13627377), [The Moscow Times](https://www.themoscowtimes.com/2026/12/25/finlands-president-says-object-shot-down-in-finland-was-russian-cruise-missile-a812617), [ABC News](https://abcnews.com/International/wireStory/finnish-president-downed-object-russian-cruise-missile-139178340), [CBS News](https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile), [The Hindu](https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece))
 - Trump Should "Cease Threats Of Force": China Backs Cuba Against US ([Hindustan Times](https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html), [France 24](https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action), [The Straits Times](https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba), [NDTV](https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473))
 - Trump says weighing whether Cuba military action necessary: reports ([The Straits Times](https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action), [CNA](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
-- US, China agree to extend trade truce, despite tensions ([BBC News](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o), [Euronews](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions), [Taipei Times](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061))
-- Sinckler eligible for England at 2027 World Cup after joining Saracens ([BBC News](https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o), [The Guardian](https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union), [Sky Sports](https://www.skysports.com/rugby-union/news/12040/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon))
-- Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation ([The Straits Times](https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news), [The Japan Times](https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill))
-- Pope Leo hopes 'peace of Christmas' will spread around the world ([France 24](https://www.france24.com/en/europe/20261225-pope-leo-prays-for-peace-as-world-celebrates-christmas), [RFI](https://www.rfi.fr/en/international/20261225-pope-hopes-peace-of-christmas-will-spread-around-the-world))
-- Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’ ([The Straits Times](https://www.straitstimes.com/world/trump-says-rubio-speaking-to-cuba-describes-country-as-in-a-very-weakened-state), [The Japan Times](https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state))
-- Ukraine and Russia trade blame over violations as Christmas truce begins ([The Straits Times](https://www.straitstimes.com/world/europe/ukraine-and-russia-trade-blame-over-violations-as-christmas-truce-begins), [CNA](https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511))
-- Jack Draper to miss Australian Open as he continues recovery from arm injury ([Sky Sports](https://www.skysports.com/tennis/news/12040/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed), [The Guardian](https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury))
+- Pope Leo laments ‘darkness of wars’ and warns of AI risks in Christmas message ([Hindustan Times](https://www.hindustantimes.com/world-news/pope-leos-christmas-message-world-must-wake-up-to-ai-risks-and-suffering-in-ukraine-gaza-101798198229795.html), [The Guardian](https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message))
+- Pope Leo makes appeal for human dignity amid wars, rise in AI ([The Hindu](https://www.thehindu.com/news/international/pope-leo-xiv-highlights-challenges-of-ai-in-christmas-appeal-for-human-dignity/article71856190.ece), [CBS News](https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai))
+- Three dead as Sudan army says RSF attacked from Ethiopia ([Al Jazeera](https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia), [RFI](https://www.rfi.fr/en/africa/20261225-three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia))
+- Vessel struck at Yemen's Ras Isa port, military sources say ([The Straits Times](https://www.straitstimes.com/world/middle-east/vessel-struck-at-yemens-ras-isa-port-military-sources-say), [The Hindu](https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece))
+- Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations ([ABC News](https://abcnews.com/International/wireStory/russian-attack-kills-2-moscow-kyiv-trade-accusations-139178234), [The Hindu](https://www.thehindu.com/news/international/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/article71856294.ece))
 
 ## AI News
 
@@ -149,6 +149,9 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- Design and Analysis of Nano Medical Foundation Models ([arXiv](https://arxiv.org/abs/2612.39824))
+- Scaling Laws of Machine Learning Conference Peer Review ([arXiv](https://arxiv.org/abs/2612.39915))
+- "Draw Me the Moon that Looks Like a Boat": Evaluating Visual Simile Canonicity in Text-to-Image Models ([arXiv](https://arxiv.org/abs/2612.39991))
 - Safe Automated Research ([arXiv](https://arxiv.org/abs/2612.39815))
 - MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference ([arXiv](https://arxiv.org/abs/2612.39913))
 - PlanSight: Grounded Question Answering on Construction Drawing Sets ([arXiv](https://arxiv.org/abs/2612.39969))
@@ -158,9 +161,6 @@ More headlines:
 - Reveal Policies in Diffusion Language Models ([arXiv](https://arxiv.org/abs/2612.37904))
 - AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis ([arXiv](https://arxiv.org/abs/2612.38049))
 - GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction ([arXiv](https://arxiv.org/abs/2612.38240))
-- Coordinate-Free Hidden-State Diagnostics Measure In-Context Meaning Override ([arXiv](https://arxiv.org/abs/2612.37899))
-- Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding ([arXiv](https://arxiv.org/abs/2612.38014))
-- SkillCIR: Intent-Guided Skill Composition for Training-Free Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.38192))
 
 ## Trending on GitHub
 
