@@ -1,0 +1,285 @@
+{
+ "id": "sinckler-eligible-for-england-at-2027-wo-269d73",
+ "domain": "World",
+ "title": "Sinckler eligible for England at 2027 World Cup after joining Saracens",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "Sinckler joins Saracens, eligible for England.",
+ "hook_lines": [
+  "Sinckler joins",
+  "Saracens, eligible",
+  "for England."
+ ],
+ "beats": [
+  {
+   "text": "Sinckler joins Saracens, eligible for England.",
+   "evidence": {
+    "source": 1,
+    "quote": "The England prop Kyle Sinckler will join Saracens from the French side Toulon on a one-year deal for the 2027-28 season, the English Prem club announced on Thursday.",
+    "also": {
+     "source": 2,
+     "quote": "Saracens have signed England and British and Irish Lions tight-head prop Kyle Sinckler from Toulon on a one-year deal for the 2027-2028 season."
+    }
+   },
+   "scenes": [
+    "stadium",
+    "London"
+   ],
+   "shot": {
+    "type": "page",
+    "file": "shots/head_1.png",
+    "y": 480,
+    "max_h": 470,
+    "highlights": [],
+    "full": "shots/full_1.jpg"
+   }
+  },
+  {
+   "text": "Sinckler joins Saracens from Toulon on a one-year deal.",
+   "evidence": {
+    "source": 1,
+    "quote": "The England prop Kyle Sinckler will join Saracens from the French side Toulon on a one-year deal for the 2027-28 season, the English Prem club announced on Thursday.",
+    "also": {
+     "source": 2,
+     "quote": "Saracens have signed England and British and Irish Lions tight-head prop Kyle Sinckler from Toulon on a one-year deal for the 2027-2028 season."
+    }
+   },
+   "scenes": [
+    "stadium",
+    "container ship",
+    "truck on a road"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_1.png",
+    "highlights": [
+     [
+      26,
+      873,
+      1024,
+      55
+     ],
+     [
+      26,
+      935,
+      1061,
+      55
+     ],
+     [
+      26,
+      997,
+      876,
+      55
+     ],
+     [
+      26,
+      1059,
+      525,
+      55
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_1.jpg"
+   }
+  },
+  {
+   "text": "He won two Six Nations titles during his career.",
+   "evidence": {
+    "source": 2,
+    "quote": "Sinckler has made 68 England appearances, winning two Six Nations titles,",
+    "also": {
+     "source": 1,
+     "quote": "has won two Six Nations titles and was a member of the squads that reached the 2019 Rugby World Cup final and finished third in 2023."
+    }
+   },
+   "scenes": [
+    "stadium"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_2.png",
+    "highlights": [
+     [
+      62,
+      940,
+      853,
+      49
+     ],
+     [
+      62,
+      997,
+      569,
+      49
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_2.jpg"
+   }
+  },
+  {
+   "text": "Joe Heyes, Will Stuart, and Asher Opoku-Fordjour compete.",
+   "evidence": {
+    "source": 1,
+    "quote": "where he will face competition from Joe Heyes, Will Stuart and Asher Opoku-Fordjour.",
+    "also": {
+     "source": 2,
+     "quote": "The move to Saracens makes him eligible for England selection for the 2027 World Cup, where he will face competition from Joe Heyes, Will Stuart and Asher Opoku-Fordjour."
+    }
+   },
+   "scenes": [
+    "stadium"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_3.png",
+    "highlights": [
+     [
+      239,
+      935,
+      832,
+      55
+     ],
+     [
+      26,
+      997,
+      962,
+      55
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_1.jpg"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "Sky Sports",
+   "title": "Sinckler eligible for England at 2027 World Cup after joining Saracens",
+   "url": "https://www.skysports.com/rugby-union/news/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon",
+   "date": "24 Dec 2026",
+   "outlet": false
+  },
+  {
+   "publisher": "The Guardian",
+   "title": "‘Unfinished business’: Kyle Sinckler to join Saracens from Toulon on one-year deal",
+   "url": "https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union",
+   "date": "24 Dec 2026",
+   "outlet": false
+  },
+  {
+   "publisher": "BBC News",
+   "title": "Saracens sign England and Lions prop Sinckler",
+   "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o?at_medium=RSS&at_campaign=rss",
+   "date": "24 Dec 2026",
+   "outlet": false
+  }
+ ],
+ "template": "cross",
+ "topics": [
+  "world",
+  "sports"
+ ],
+ "preprint": false,
+ "posts": [
+  {
+   "source": 0,
+   "file": "shots/head_0.png"
+  },
+  {
+   "source": 1,
+   "file": "shots/head_1.png"
+  },
+  {
+   "source": 2,
+   "file": "shots/head_2.png"
+  }
+ ],
+ "broll": [
+  {
+   "file": "broll0.mp4",
+   "term": "stadium",
+   "credit": "CramBetter.com, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm",
+   "beat": 0
+  },
+  {
+   "file": "broll1.jpg",
+   "term": "London",
+   "credit": "Diliff, CC BY 3.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006-2.jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll2.jpg",
+   "term": "stadium",
+   "credit": "Ambitious Creative Co. - Rick Ba, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Liverpool_football_stadium_(Unsplash).jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "container ship",
+   "credit": "Gordon Leggett, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:2021-11-19_Damaged_container_ship,_MV_ZIM_KINGSTON_-_IMO_9389693.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "stadium",
+   "credit": "[ https://www.flickr.com/photos/, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Melbourne_Cricket_Ground_Panorama.jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "empty meeting room",
+   "credit": "Breather breather, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Minimalist_meeting_room_(Unsplash).jpg",
+   "beat": 3
+  }
+ ],
+ "photos": [
+  {
+   "title": "stadium",
+   "url": "https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm",
+   "credit": "File footage: CramBetter.com, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "London",
+   "url": "https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006-2.jpg",
+   "credit": "File footage: Diliff, CC BY 3.0 / Wikimedia Commons"
+  },
+  {
+   "title": "stadium",
+   "url": "https://commons.wikimedia.org/wiki/File:Liverpool_football_stadium_(Unsplash).jpg",
+   "credit": "File footage: Ambitious Creative Co. - Rick Ba, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "container ship",
+   "url": "https://commons.wikimedia.org/wiki/File:2021-11-19_Damaged_container_ship,_MV_ZIM_KINGSTON_-_IMO_9389693.jpg",
+   "credit": "File footage: Gordon Leggett, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "stadium",
+   "url": "https://commons.wikimedia.org/wiki/File:Melbourne_Cricket_Ground_Panorama.jpg",
+   "credit": "File footage: [ https://www.flickr.com/photos/, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "empty meeting room",
+   "url": "https://commons.wikimedia.org/wiki/File:Minimalist_meeting_room_(Unsplash).jpg",
+   "credit": "File footage: Breather breather, CC0 / Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Harmful or Fatal",
+  "speed": 1,
+  "mood": "sport",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}

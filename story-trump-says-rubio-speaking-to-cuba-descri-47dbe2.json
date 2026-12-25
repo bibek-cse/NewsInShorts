@@ -1,0 +1,369 @@
+{
+ "id": "trump-says-rubio-speaking-to-cuba-descri-47dbe2",
+ "domain": "World",
+ "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "Trump says Rubio spoke to Cuba about weakened state.",
+ "hook_lines": [
+  "Trump says Rubio",
+  "spoke to Cuba",
+  "about weakened state."
+ ],
+ "beats": [
+  {
+   "text": "Trump says Rubio spoke to Cuba about weakened state.",
+   "evidence": {
+    "source": 0,
+    "quote": "U.S. Secretary of State Marco Rubio has been speaking to Cuba, U.S. President Donald Trump said on Thursday,",
+    "also": {
+     "source": 1,
+     "quote": "PALM BEACH, Florida, Dec 24 - US Secretary of State Marco Rubio has been speaking to Cuba, President Donald Trump said on Thursday,"
+    }
+   },
+   "scenes": [
+    "White House",
+    "Havana",
+    "city at night"
+   ],
+   "shot": {
+    "type": "page",
+    "file": "shots/head_0.png",
+    "y": 480,
+    "max_h": 470,
+    "highlights": [],
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "U.S. Secretary Rubio spoke with Cuba.",
+   "evidence": {
+    "source": 0,
+    "quote": "U.S. Secretary of State Marco Rubio has been speaking to Cuba, U.S. President Donald Trump said on Thursday,",
+    "also": {
+     "source": 1,
+     "quote": "PALM BEACH, Florida, Dec 24 - US Secretary of State Marco Rubio has been speaking to Cuba, President Donald Trump said on Thursday,"
+    }
+   },
+   "scenes": [
+    "Washington",
+    "White House",
+    "smartphone",
+    "laptop typing"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_1.png",
+    "highlights": [
+     [
+      36,
+      892,
+      910,
+      47
+     ],
+     [
+      36,
+      970,
+      985,
+      47
+     ],
+     [
+      36,
+      1048,
+      361,
+      47
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "The U.S. maintains an embargo on Cuba.",
+   "evidence": {
+    "source": 0,
+    "quote": "The U.S. has maintained an embargo on Cuba for more than 60 years and the Trump administration has been stepping up pressure on Havana after using the U.S. military in January to seize then-Venezuelan President Nicolas Maduro.",
+    "also": {
+     "source": 1,
+     "quote": "The US has maintained an embargo on Cuba for more than 60 years and the Trump administration has been stepping up pressure on Havana after using the US military in January to seize then-Venezuelan President Nicolas Maduro."
+    }
+   },
+   "scenes": [
+    "Washington",
+    "White House"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_2.png",
+    "highlights": [
+     [
+      36,
+      814,
+      1001,
+      47
+     ],
+     [
+      36,
+      892,
+      1035,
+      47
+     ],
+     [
+      36,
+      970,
+      980,
+      47
+     ],
+     [
+      36,
+      1048,
+      946,
+      47
+     ],
+     [
+      36,
+      1126,
+      790,
+      47
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Cuba updated defense plans for possible attacks.",
+   "evidence": {
+    "source": 0,
+    "quote": "Cuba has said it has updated its defense plans and stepped up military preparations for possible U.S. airstrikes or other attacks.",
+    "also": {
+     "source": 1,
+     "quote": "Cuba has said it has updated its defense plans and stepped up military preparations for possible US airstrikes or other attacks."
+    }
+   },
+   "scenes": [
+    "Havana"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_3.png",
+    "highlights": [
+     [
+      582,
+      853,
+      403,
+      47
+     ],
+     [
+      36,
+      931,
+      1022,
+      47
+     ],
+     [
+      36,
+      1009,
+      991,
+      47
+     ],
+     [
+      36,
+      1087,
+      159,
+      47
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "U.S. military trained near Guantanamo Bay.",
+   "evidence": {
+    "source": 0,
+    "quote": "The U.S. military has conducted a series of maritime and amphibious training exercises in the Caribbean, including near the U.S. naval base at Guantanamo Bay in Cuba.",
+    "also": {
+     "source": 1,
+     "quote": "The US military has conducted a series of maritime and amphibious training exercises in the Caribbean, including near the US naval base at Guantanamo Bay in Cuba."
+    }
+   },
+   "scenes": [
+    "Washington",
+    "White House",
+    "army tank",
+    "navy ship"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_4.png",
+    "highlights": [
+     [
+      36,
+      853,
+      855,
+      47
+     ],
+     [
+      36,
+      931,
+      1030,
+      47
+     ],
+     [
+      36,
+      1009,
+      978,
+      47
+     ],
+     [
+      36,
+      1087,
+      536,
+      47
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "The Japan Times",
+   "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
+   "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state/",
+   "date": "25 Dec 2026",
+   "outlet": false
+  },
+  {
+   "publisher": "The Straits Times",
+   "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state'",
+   "url": "https://www.straitstimes.com/world/trump-says-rubio-speaking-to-cuba-describes-country-as-in-a-very-weakened-state",
+   "date": "25 Dec 2026",
+   "outlet": false
+  }
+ ],
+ "template": "cross",
+ "topics": [
+  "world",
+  "people",
+  "usa"
+ ],
+ "preprint": false,
+ "posts": [
+  {
+   "source": 0,
+   "file": "shots/head_0.png"
+  },
+  {
+   "source": 1,
+   "file": "shots/head_1.png"
+  }
+ ],
+ "broll": [
+  {
+   "file": "broll0.jpg",
+   "term": "White House",
+   "credit": "G. Edward Johnson, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:2026-10-12_White_House_from_the_Washington_Monument_11-26-22.jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll1.jpg",
+   "term": "Havana",
+   "credit": "Linhao Zhang lintaho, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Havana,_Cuba_(Unsplash_oiHMpOha7QI).jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll2.jpg",
+   "term": "Washington",
+   "credit": "Diliff, CC BY 2.5 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:US_Capitol_dome_Jan_2006.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "White House",
+   "credit": "Harrison Keely, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_east_garden_of_the_White_House_in_Washington,_D.C._2.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "Washington",
+   "credit": "Noclip, Public domain / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "city traffic at night",
+   "credit": "Vanessa Bumbeers vansbumbeers, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Night_city_traffic_(Unsplash).jpg",
+   "beat": 3
+  },
+  {
+   "file": "broll6.jpg",
+   "term": "Washington",
+   "credit": "Jomar Thomas jmrthms, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Hill,_Washington,_United_States_(Unsplash).jpg",
+   "beat": 4
+  },
+  {
+   "file": "broll7.jpg",
+   "term": "army tank",
+   "credit": "Jakub Hałun, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Czech_Leopard_2A4_tank_043_during_NATO_Days_2026,_Ostrava,_20260919_0955_0619.jpg",
+   "beat": 4
+  }
+ ],
+ "photos": [
+  {
+   "title": "White House",
+   "url": "https://commons.wikimedia.org/wiki/File:2026-10-12_White_House_from_the_Washington_Monument_11-26-22.jpg",
+   "credit": "File footage: G. Edward Johnson, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "Havana",
+   "url": "https://commons.wikimedia.org/wiki/File:Havana,_Cuba_(Unsplash_oiHMpOha7QI).jpg",
+   "credit": "File footage: Linhao Zhang lintaho, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "Washington",
+   "url": "https://commons.wikimedia.org/wiki/File:US_Capitol_dome_Jan_2006.jpg",
+   "credit": "File footage: Diliff, CC BY 2.5 / Wikimedia Commons"
+  },
+  {
+   "title": "White House",
+   "url": "https://commons.wikimedia.org/wiki/File:The_east_garden_of_the_White_House_in_Washington,_D.C._2.jpg",
+   "credit": "File footage: Harrison Keely, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "Washington",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg",
+   "credit": "File footage: Noclip, Public domain / Wikimedia Commons"
+  },
+  {
+   "title": "city traffic at night",
+   "url": "https://commons.wikimedia.org/wiki/File:Night_city_traffic_(Unsplash).jpg",
+   "credit": "File footage: Vanessa Bumbeers vansbumbeers, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "Washington",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Hill,_Washington,_United_States_(Unsplash).jpg",
+   "credit": "File footage: Jomar Thomas jmrthms, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "army tank",
+   "url": "https://commons.wikimedia.org/wiki/File:Czech_Leopard_2A4_tank_043_during_NATO_Days_2026,_Ostrava,_20260919_0955_0619.jpg",
+   "credit": "File footage: Jakub Hałun, CC BY 4.0 / Wikimedia Commons"
+  }
+ ],
+ "music": null
+}

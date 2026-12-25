@@ -1,0 +1,402 @@
+{
+ "id": "chennai-to-host-total-chess-world-champi-3bcbdd",
+ "domain": "World",
+ "title": "Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "Chennai hosts Total Chess World Championship Tour inaugural round",
+ "hook_lines": [
+  "Chennai hosts Total",
+  "Chess World Championship",
+  "Tour inaugural round"
+ ],
+ "beats": [
+  {
+   "text": "Chennai hosts Total Chess World Championship Tour inaugural round",
+   "evidence": {
+    "source": 0,
+    "quote": "Chennai, India | 23 December 2026: The Total Chess World Championship Tour, a groundbreaking global chess property conceived by Norway Chess and sanctioned by the International Chess Federation (FIDE),"
+   },
+   "scenes": [
+    "chess board",
+    "city at night"
+   ],
+   "shot": {
+    "type": "page",
+    "file": "shots/head_0.png",
+    "y": 480,
+    "max_h": 470,
+    "highlights": [],
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "The Total Chess World Championship Tour is sanctioned by FIDE and conceived by Norway Chess.",
+   "evidence": {
+    "source": 0,
+    "quote": "Chennai, India | 23 December 2026: The Total Chess World Championship Tour, a groundbreaking global chess property conceived by Norway Chess and sanctioned by the International Chess Federation (FIDE),"
+   },
+   "scenes": [
+    "stadium",
+    "computer code",
+    "library"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_1.png",
+    "highlights": [
+     [
+      57,
+      802,
+      985,
+      49
+     ],
+     [
+      57,
+      885,
+      913,
+      49
+     ],
+     [
+      57,
+      968,
+      879,
+      49
+     ],
+     [
+      57,
+      1052,
+      889,
+      49
+     ],
+     [
+      57,
+      1135,
+      122,
+      49
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "The Sports Development Authority of Tamil Nadu signed a three-year agreement with Total Chess.",
+   "evidence": {
+    "source": 0,
+    "quote": "The Sports Development Authority of Tamil Nadu (SDAT) signs a landmark three-year agreement with Total Chess to host one round annually in Chennai as the Tour prepares to launch its inaugural season in March 2027"
+   },
+   "scenes": [
+    "chess board"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_2.png",
+    "highlights": [
+     [
+      57,
+      802,
+      894,
+      49
+     ],
+     [
+      57,
+      885,
+      933,
+      49
+     ],
+     [
+      57,
+      968,
+      967,
+      49
+     ],
+     [
+      57,
+      1052,
+      926,
+      49
+     ],
+     [
+      57,
+      1135,
+      221,
+      49
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Chennai, India, was named the host city for the first leg in March 2027.",
+   "evidence": {
+    "source": 0,
+    "quote": "has named Chennai, India, as the host city of the first leg of the inaugural season in March 2027."
+   },
+   "scenes": [
+    "stadium",
+    "New Delhi",
+    "city at night"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_3.png",
+    "highlights": [
+     [
+      190,
+      927,
+      871,
+      49
+     ],
+     [
+      57,
+      1010,
+      850,
+      49
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "The Tour tests players across three disciplines: Fast Classic, Rapid, and Blitz.",
+   "evidence": {
+    "source": 0,
+    "quote": "The Total Chess World Championship Tour introduces a new approach to deciding the ultimate World Champion across three formats: Fast Classic, Rapid and Blitz."
+   },
+   "scenes": [
+    "chess board",
+    "clockwork"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_4.png",
+    "highlights": [
+     [
+      57,
+      885,
+      1001,
+      49
+     ],
+     [
+      57,
+      968,
+      996,
+      49
+     ],
+     [
+      57,
+      1052,
+      926,
+      49
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "The 2027 season will feature four legs, with Chennai opening the Tour.",
+   "evidence": {
+    "source": 0,
+    "quote": "The 2027 season will be played over four legs: Chennai opens the Tour, and the fourth leg will be a grand finale that crowns the ultimate FIDE Combined World Champion."
+   },
+   "scenes": [
+    "stadium"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_5.png",
+    "highlights": [
+     [
+      408,
+      844,
+      580,
+      49
+     ],
+     [
+      57,
+      927,
+      962,
+      49
+     ],
+     [
+      57,
+      1010,
+      983,
+      49
+     ],
+     [
+      57,
+      1093,
+      499,
+      49
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "FIDE",
+   "title": "Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027",
+   "url": "https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/",
+   "date": "23 Dec 2026",
+   "outlet": false
+  }
+ ],
+ "template": "world",
+ "topics": [
+  "world",
+  "sports"
+ ],
+ "preprint": false,
+ "posts": [
+  {
+   "source": 0,
+   "file": "shots/head_0.png"
+  }
+ ],
+ "broll": [
+  {
+   "file": "broll0.jpg",
+   "term": "chess board",
+   "credit": "Michał Parzuchowski mparzuchowsk, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Chess_pieces_child_(Unsplash).jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll1.mp4",
+   "term": "city at night",
+   "credit": "Bert Brothers, CC BY 3.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm",
+   "beat": 0
+  },
+  {
+   "file": "broll2.mp4",
+   "term": "stadium",
+   "credit": "CramBetter.com, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm",
+   "beat": 1
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "computer code",
+   "credit": "Sai Kiran Anagani _imkiran, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "chess board",
+   "credit": "Andy Burgess, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Glass_chess_pieces,_king_and_queen.jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "stadium",
+   "credit": "Ambitious Creative Co. - Rick Ba, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Liverpool_football_stadium_(Unsplash).jpg",
+   "beat": 3
+  },
+  {
+   "file": "broll6.jpg",
+   "term": "New Delhi",
+   "credit": "John Hoey from Framingham, MA, U, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_(10521843713).jpg",
+   "beat": 3
+  },
+  {
+   "file": "broll7.jpg",
+   "term": "chess board",
+   "credit": "The People's Internet, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gold-Silver_Chess_Set.jpg",
+   "beat": 4
+  },
+  {
+   "file": "broll8.jpg",
+   "term": "clockwork",
+   "credit": "Catatine, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:St._Katharinen_Hal-Ammendorf_clockworks.jpg",
+   "beat": 4
+  },
+  {
+   "file": "broll9.jpg",
+   "term": "stadium",
+   "credit": "[ https://www.flickr.com/photos/, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Melbourne_Cricket_Ground_Panorama.jpg",
+   "beat": 5
+  }
+ ],
+ "photos": [
+  {
+   "title": "chess board",
+   "url": "https://commons.wikimedia.org/wiki/File:Chess_pieces_child_(Unsplash).jpg",
+   "credit": "File footage: Michał Parzuchowski mparzuchowsk, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "city at night",
+   "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm",
+   "credit": "File footage: Bert Brothers, CC BY 3.0 / Wikimedia Commons"
+  },
+  {
+   "title": "stadium",
+   "url": "https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm",
+   "credit": "File footage: CramBetter.com, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "computer code",
+   "url": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+   "credit": "File footage: Sai Kiran Anagani _imkiran, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "chess board",
+   "url": "https://commons.wikimedia.org/wiki/File:Glass_chess_pieces,_king_and_queen.jpg",
+   "credit": "File footage: Andy Burgess, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "stadium",
+   "url": "https://commons.wikimedia.org/wiki/File:Liverpool_football_stadium_(Unsplash).jpg",
+   "credit": "File footage: Ambitious Creative Co. - Rick Ba, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "New Delhi",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_(10521843713).jpg",
+   "credit": "File footage: John Hoey from Framingham, MA, U, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "chess board",
+   "url": "https://commons.wikimedia.org/wiki/File:Gold-Silver_Chess_Set.jpg",
+   "credit": "File footage: The People's Internet, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "clockwork",
+   "url": "https://commons.wikimedia.org/wiki/File:St._Katharinen_Hal-Ammendorf_clockworks.jpg",
+   "credit": "File footage: Catatine, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "stadium",
+   "url": "https://commons.wikimedia.org/wiki/File:Melbourne_Cricket_Ground_Panorama.jpg",
+   "credit": "File footage: [ https://www.flickr.com/photos/, CC BY 2.0 / Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Heroic Age",
+  "speed": 0.94,
+  "mood": "aura",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}

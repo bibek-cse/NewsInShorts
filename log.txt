@@ -1,0 +1,117 @@
+{'source': 'OpenAI', 'domain': 'AI', 'ok': True, 'items': 34, 'fresh': 9}
+{'source': 'Anthropic', 'domain': 'AI', 'ok': True, 'items': 15, 'fresh': 11}
+{'source': 'Anthropic', 'domain': 'AI', 'ok': True, 'items': 11, 'fresh': 3}
+{'source': 'Google DeepMind', 'domain': 'AI', 'ok': True, 'items': 27, 'fresh': 1}
+{'source': 'Google Research', 'domain': 'AI', 'ok': True, 'items': 20, 'fresh': 0}
+{'source': 'Hugging Face', 'domain': 'AI', 'ok': True, 'items': 6, 'fresh': 0}
+{'source': 'MIT News', 'domain': 'AI', 'ok': True, 'items': 29, 'fresh': 1}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 88, 'fresh': 88}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 60, 'fresh': 60}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 49, 'fresh': 49}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 94, 'fresh': 94}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 2, 'fresh': 2}
+{'source': 'BBC News', 'domain': 'AI', 'ok': True, 'items': 10, 'fresh': 5}
+{'source': 'The Guardian', 'domain': 'AI', 'ok': True, 'items': 13, 'fresh': 13}
+{'source': 'TechCrunch', 'domain': 'AI', 'ok': True, 'items': 18, 'fresh': 18}
+{'source': 'The Verge', 'domain': 'AI', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'Ars Technica', 'domain': 'AI', 'ok': True, 'items': 12, 'fresh': 4}
+{'source': 'IEEE Spectrum', 'domain': 'AI', 'ok': True, 'items': 26, 'fresh': 2}
+{'source': 'MIT Technology Review', 'domain': 'AI', 'ok': True, 'items': 7, 'fresh': 3}
+{'source': 'Wired', 'domain': 'AI', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'The Register', 'domain': 'AI', 'ok': True, 'items': 31, 'fresh': 0}
+{'source': 'The Decoder', 'domain': 'AI', 'ok': True, 'items': 9, 'fresh': 9}
+{'source': 'CNBC', 'domain': 'AI', 'ok': True, 'items': 18, 'fresh': 18}
+{'source': 'Euronews', 'domain': 'AI', 'ok': True, 'items': 22, 'fresh': 6}
+{'source': 'The Japan Times', 'domain': 'AI', 'ok': True, 'items': 3, 'fresh': 3}
+{'source': 'Taipei Times', 'domain': 'AI', 'ok': True, 'items': 2, 'fresh': 2}
+{'source': 'The Korea Herald', 'domain': 'AI', 'ok': True, 'items': 2, 'fresh': 2}
+{'source': 'The Straits Times', 'domain': 'AI', 'ok': True, 'items': 3, 'fresh': 3}
+{'source': 'NVIDIA', 'domain': 'AI', 'ok': True, 'items': 18, 'fresh': 0}
+{'source': 'WHO', 'domain': 'World', 'ok': True, 'items': 37, 'fresh': 0}
+{'source': 'BBC News', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 8}
+{'source': 'Al Jazeera', 'domain': 'World', 'ok': True, 'items': 15, 'fresh': 15}
+{'source': 'DW', 'domain': 'World', 'ok': True, 'items': 5, 'fresh': 5}
+{'source': 'NPR', 'domain': 'World', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'The Guardian', 'domain': 'World', 'ok': True, 'items': 19, 'fresh': 18}
+{'source': 'France 24', 'domain': 'World', 'ok': True, 'items': 14, 'fresh': 14}
+{'source': 'The Hindu', 'domain': 'World', 'ok': True, 'items': 21, 'fresh': 21}
+{'source': 'NDTV', 'domain': 'World', 'ok': True, 'items': 4, 'fresh': 4}
+{'source': 'CBS News', 'domain': 'World', 'ok': True, 'items': 14, 'fresh': 14}
+{'source': 'PBS News', 'domain': 'World', 'ok': True, 'items': 13, 'fresh': 13}
+{'source': 'Sky News', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 8}
+{'source': 'CNA', 'domain': 'World', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'Euronews', 'domain': 'World', 'ok': True, 'items': 17, 'fresh': 17}
+{'source': 'ABC News', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 8}
+{'source': 'The Japan Times', 'domain': 'World', 'ok': True, 'items': 15, 'fresh': 15}
+{'source': 'The Moscow Times', 'domain': 'World', 'ok': True, 'items': 16, 'fresh': 13}
+{'source': 'Hindustan Times', 'domain': 'World', 'ok': True, 'items': 16, 'fresh': 16}
+{'source': 'The Straits Times', 'domain': 'World', 'ok': True, 'items': 18, 'fresh': 18}
+{'source': 'The Korea Herald', 'domain': 'World', 'ok': True, 'items': 16, 'fresh': 16}
+{'source': 'Taipei Times', 'domain': 'World', 'ok': True, 'items': 5, 'fresh': 5}
+{'source': 'RFI', 'domain': 'World', 'ok': True, 'items': 17, 'fresh': 17}
+{'source': 'BBC News', 'domain': 'World', 'ok': True, 'items': 19, 'fresh': 13}
+{'source': 'Sky Sports', 'domain': 'World', 'ok': True, 'items': 12, 'fresh': 12}
+{'source': 'The Guardian', 'domain': 'World', 'ok': True, 'items': 24, 'fresh': 22}
+{'source': 'The Hindu', 'domain': 'World', 'ok': True, 'items': 13, 'fresh': 13}
+{'source': 'France 24', 'domain': 'World', 'ok': True, 'items': 18, 'fresh': 2}
+{'source': 'DW', 'domain': 'World', 'ok': True, 'items': 10, 'fresh': 1}
+{'source': 'ChessBase', 'domain': 'World', 'ok': True, 'items': 34, 'fresh': 13}
+{'source': 'FIDE', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 4}
+{'source': 'GitHub', 'domain': 'Trending', 'ok': True, 'items': 26, 'fresh': 26}
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+model: 36s for 7319 characters
+model: 24s for 5241 characters
+model: 12s for 2422 characters
+Footage: 10 shots for 6 beats: chess board (jpg), city at night (mp4), stadium (mp4), computer code (jpg), chess board (jpg), stadium (jpg), New Delhi (jpg), chess board (jpg), clockwork (jpg), stadium (jpg)
+[0;93m2026-12-25 05:56:02.353941221 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading the depth model (first run only)
+Added Global News short: Chennai hosts Total Chess World Championship Tour inaugural round
+Outlet skipped, NPR: ReadTimeout The read operation timed out
+model: 41s for 10006 characters
+model: 47s for 6347 characters
+model: 3s for 626 characters
+model: 5s for 1411 characters
+model: 17s for 8184 characters
+model: 15s for 10988 characters
+model: 33s for 5225 characters
+model: 18s for 8152 characters
+model: 17s for 10570 characters
+model: 35s for 7016 characters
+model: 18s for 8323 characters
+Traceback (most recent call last):
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/pipeline.py", line 256, in run
+    st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"), title=rq.get("title"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/script.py", line 565, in write
+    raise ValueError(why[0].upper() + why[1:])
+ValueError: The opening failed the fact check: "US legislation curbs China's access to advanced AI chips.": not supported by the page: Passage does not mention a 'package aimed at tightening restrictions on China’s access to advanced AI chips and semiconductor manufacturing ; one side is missing: The script does not mention the potential friction regarding US legislation curbing China's access to advanced AI chips, which is a key point of conflict mentioned in the sources.
+Skipped US, China agree to extend trade truce, despite tensions (ValueError: ValueError: The opening failed the fact check: "US legislation curbs China's access to advanced AI chips.": not supported by the page: Passage does not mention )
+model: 48s for 8879 characters
+model: 31s for 4438 characters
+model: 21s for 9534 characters
+model: 28s for 4548 characters
+model: 3s for 647 characters
+model: 6s for 1227 characters
+model: 9s for 2095 characters
+Footage: 6 shots for 4 beats: stadium (mp4), London (jpg), stadium (jpg), container ship (jpg), stadium (jpg), empty meeting room (jpg)
+Added Global News short: Sinckler joins Saracens, eligible for England.
+model: 41s for 7320 characters
+model: 28s for 5309 characters
+model: 14s for 2152 characters
+Footage: 9 shots for 5 beats: tennis court (jpg), Sydney (jpg), tennis court (jpg), laptop typing (jpg), tennis court (jpg), Washington (jpg), city traffic at night (jpg), airport (jpg), clockwork (jpg)
+Skipped Jack Draper to miss Australian Open as he continues recovery from arm injury (ValueError: the quote contains a 'not' that the sentence leaves out)
+model: 42s for 7619 characters
+model: 32s for 4842 characters
+model: 11s for 5238 characters
+model: 10s for 2125 characters
+Footage: 8 shots for 5 beats: White House (jpg), Havana (jpg), Washington (jpg), White House (jpg), Washington (jpg), city traffic at night (jpg), Washington (jpg), army tank (jpg)
+Added Global News short: Trump says Rubio spoke to Cuba about weakened state.
+## 3 new shorts
+
+- Added Global News short: Chennai hosts Total Chess World Championship Tour inaugural round
+- Skipped US, China agree to extend trade truce, despite tensions (ValueError: ValueError: The opening failed the fact check: "US legislation curbs China's access to advanced AI chips.": not supported by the page: Passage does not mention )
+- Added Global News short: Sinckler joins Saracens, eligible for England.
+- Skipped Jack Draper to miss Australian Open as he continues recovery from arm injury (ValueError: the quote contains a 'not' that the sentence leaves out)
+- Added Global News short: Trump says Rubio spoke to Cuba about weakened state.
+

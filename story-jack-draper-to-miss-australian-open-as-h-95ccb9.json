@@ -1,0 +1,323 @@
+{
+ "id": "jack-draper-to-miss-australian-open-as-h-95ccb9",
+ "domain": "World",
+ "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "Draper misses Australian Open due to arm injury",
+ "hook_lines": [
+  "Draper misses Australian Open",
+  "due to arm injury"
+ ],
+ "beats": [
+  {
+   "text": "Draper misses Australian Open due to arm injury",
+   "evidence": {
+    "source": 0,
+    "quote": "Draper has not competed since August, when he lost his opening match in Cincinnati.",
+    "also": {
+     "source": 1,
+     "quote": "The Brit, who has not played since a defeat at the Cincinnati Masters in August, had been included in the qualifying entry list for next month's major in Melbourne."
+    }
+   },
+   "scenes": [
+    "tennis court",
+    "Sydney"
+   ],
+   "shot": {
+    "type": "page",
+    "file": "shots/head_0.png",
+    "y": 480,
+    "max_h": 470,
+    "highlights": [],
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Draper has not competed since August.",
+   "evidence": {
+    "source": 0,
+    "quote": "Draper has not competed since August, when he lost his opening match in Cincinnati.",
+    "also": {
+     "source": 1,
+     "quote": "The Brit, who has not played since a defeat at the Cincinnati Masters in August, had been included in the qualifying entry list for next month's major in Melbourne."
+    }
+   },
+   "scenes": [
+    "tennis court",
+    "laptop typing",
+    "smartphone"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/head_0.png",
+    "highlights": [],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "He pulled out of the US Open in September, The Guardian reports.",
+   "evidence": {
+    "source": 0,
+    "quote": "He pulled out of the US Open in September due to a long-term issue with bone bruising in his left arm.",
+    "by": "The Guardian"
+   },
+   "scenes": [
+    "tennis court",
+    "Washington",
+    "desk with laptop"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_2.png",
+    "highlights": [
+     [
+      803,
+      904,
+      286,
+      55
+     ],
+     [
+      26,
+      966,
+      998,
+      55
+     ],
+     [
+      26,
+      1028,
+      822,
+      55
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "He plans to start his season in Europe.",
+   "evidence": {
+    "source": 0,
+    "quote": "“That said, we are going to keep working and building, and have decided that I will miss Australia and start my season around mid/late January in Europe,",
+    "also": {
+     "source": 1,
+     "quote": "\"That said, we are going to keep working and building and have decided that I will miss Australia and start my season around mid-late January in Europe and build up more gradually rather than going straight into a Slam."
+    }
+   },
+   "scenes": [
+    "tennis court",
+    "city traffic at night",
+    "airport"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_3.png",
+    "highlights": [
+     [
+      49,
+      873,
+      918,
+      55
+     ],
+     [
+      26,
+      935,
+      884,
+      55
+     ],
+     [
+      26,
+      997,
+      972,
+      55
+     ],
+     [
+      26,
+      1059,
+      398,
+      55
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "His comeback target is mid-to-late January, Sky Sports reports.",
+   "evidence": {
+    "source": 1,
+    "quote": "\"That said, we are going to keep working and building and have decided that I will miss Australia and start my season around mid-late January in Europe and build up more gradually rather than going straight into a Slam.",
+    "by": "Sky Sports"
+   },
+   "scenes": [
+    "tennis court",
+    "clockwork"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/head_1.png",
+    "highlights": [],
+    "tilt": -1,
+    "full": "shots/full_1.jpg"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "The Guardian",
+   "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+   "url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
+   "date": "24 Dec 2026",
+   "outlet": false
+  },
+  {
+   "publisher": "Sky Sports",
+   "title": "Draper to skip Australian Open as comeback delayed",
+   "url": "https://www.skysports.com/tennis/news/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed",
+   "date": "24 Dec 2026",
+   "outlet": false
+  }
+ ],
+ "template": "cross",
+ "topics": [
+  "world",
+  "sports"
+ ],
+ "preprint": false,
+ "posts": [
+  {
+   "source": 0,
+   "file": "shots/head_0.png"
+  },
+  {
+   "source": 1,
+   "file": "shots/head_1.png"
+  }
+ ],
+ "broll": [
+  {
+   "file": "broll0.jpg",
+   "term": "tennis court",
+   "credit": "Erwan Hesry erwanhesry, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Tennis_line_markings_(Unsplash).jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll1.jpg",
+   "term": "Sydney",
+   "credit": "Christian Mehlführer, User:Chmeh, CC BY 2.5 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:MC_Sydney_Opera_House.jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll2.jpg",
+   "term": "tennis court",
+   "credit": "Wil Seaman wilsea, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Courts_(Unsplash).jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "laptop typing",
+   "credit": "www.Pixel.la Free Stock Photos, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "tennis court",
+   "credit": "Chris Chondrogiannis cchondro, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gaithersburg_tennis_court_(Unsplash).jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "Washington",
+   "credit": "Jomar Thomas jmrthms, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Hill,_Washington,_United_States_(Unsplash).jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll6.jpg",
+   "term": "city traffic at night",
+   "credit": "Timur Venkov, CC BY 3.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:City_Traffic_(239845887).jpeg",
+   "beat": 3
+  },
+  {
+   "file": "broll7.jpg",
+   "term": "airport",
+   "credit": "रोहित साव27, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Airplane_at_airport_kochine_2.jpg",
+   "beat": 3
+  },
+  {
+   "file": "broll8.jpg",
+   "term": "clockwork",
+   "credit": "Stiller Beobachter from Ansbach, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Clockwork_-_Flickr_-_Stiller_Beobachter.jpg",
+   "beat": 4
+  }
+ ],
+ "photos": [
+  {
+   "title": "tennis court",
+   "url": "https://commons.wikimedia.org/wiki/File:Tennis_line_markings_(Unsplash).jpg",
+   "credit": "File footage: Erwan Hesry erwanhesry, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "Sydney",
+   "url": "https://commons.wikimedia.org/wiki/File:MC_Sydney_Opera_House.jpg",
+   "credit": "File footage: Christian Mehlführer, User:Chmeh, CC BY 2.5 / Wikimedia Commons"
+  },
+  {
+   "title": "tennis court",
+   "url": "https://commons.wikimedia.org/wiki/File:Courts_(Unsplash).jpg",
+   "credit": "File footage: Wil Seaman wilsea, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "laptop typing",
+   "url": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg",
+   "credit": "File footage: www.Pixel.la Free Stock Photos, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "tennis court",
+   "url": "https://commons.wikimedia.org/wiki/File:Gaithersburg_tennis_court_(Unsplash).jpg",
+   "credit": "File footage: Chris Chondrogiannis cchondro, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "Washington",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_Hill,_Washington,_United_States_(Unsplash).jpg",
+   "credit": "File footage: Jomar Thomas jmrthms, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "city traffic at night",
+   "url": "https://commons.wikimedia.org/wiki/File:City_Traffic_(239845887).jpeg",
+   "credit": "File footage: Timur Venkov, CC BY 3.0 / Wikimedia Commons"
+  },
+  {
+   "title": "airport",
+   "url": "https://commons.wikimedia.org/wiki/File:Airplane_at_airport_kochine_2.jpg",
+   "credit": "File footage: रोहित साव27, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "clockwork",
+   "url": "https://commons.wikimedia.org/wiki/File:Clockwork_-_Flickr_-_Stiller_Beobachter.jpg",
+   "credit": "File footage: Stiller Beobachter from Ansbach, CC BY 2.0 / Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Rocket",
+  "speed": 1,
+  "mood": "sport",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}
