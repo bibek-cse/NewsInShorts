@@ -135,14 +135,17 @@ def shoot(sid, story, setup=None):
                 if len(posts) < 2 and story.get("template") == "cross":        # the second outlet's post is still shown
                     try:
                         cam.open(s["url"])
-                        posts.append(dict(source=si, file=f"shots/{cam.headline(f'head_{si}')}"))
+                        shot = cam.headline(f"head_{si}")
+                        if getattr(cam, "found", True):
+                            posts.append(dict(source=si, file=f"shots/{shot}"))
                     except Exception as exc:
                         print("Second post not captured:", type(exc).__name__)
                 continue
             cam.open(s["url"])
             heads[si] = cam.headline(f"head_{si}")
             card = cam.post(f"post_{si}", s["url"]) if hasattr(cam, "post") else None
-            posts.append(dict(source=si, file=f"shots/{card or heads[si]}", **({"picture": True} if card else {})))
+            if card or getattr(cam, "found", True):
+                posts.append(dict(source=si, file=f"shots/{card or heads[si]}", **({"picture": True} if card else {})))
             fulls[si] = cam.full(f"full_{si}")
             if sources.source_for(s["url"]).get("images"):
                 pics += [dict(p, source=si) for p in cam.images(f"img_{si}", s["publisher"])]

@@ -141,7 +141,8 @@ class Camera:
         return j.name
 
     def headline(s, name):
-        b = s.page.evaluate("() => { const h = document.querySelector('h1.title') || [...document.querySelectorAll('h1')].find(h => h.getClientRects().length && h.innerText.trim().length > 8); if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
+        b = s.page.evaluate("() => { const h = document.querySelector('h1.title') || [...document.querySelectorAll('h1')].filter(h => h.getClientRects().length && h.innerText.trim().length > 8).sort((a, b) => b.innerText.length - a.innerText.length)[0]; if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
+        s.found = bool(b)                        # without a headline the picture is only the top of the page
         top, bottom = b or [0, 220]
         return s._shoot(name, top - 46, max(bottom + 40, top + 170), "headline")[0]
 

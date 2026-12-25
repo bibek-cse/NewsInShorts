@@ -594,7 +594,8 @@ scenes:
   - file: Liverpool_football_stadium_(Unsplash).jpg
     credit: Ambitious Creative Co. - Rick Ba, CC0
   clips:
-  - id: soccer-goal-1
+  - &id001
+    id: soccer-goal-1
     credit: Celsoazevedo, CC BY 4.0
     page: https://commons.wikimedia.org/wiki/File:Sidemen_Charity_Match_2025_-_Penalty_and_first_goal.webm
 - name: stadium
@@ -613,9 +614,7 @@ scenes:
   - file: Melbourne_Cricket_Ground_Panorama.jpg
     credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
   clips:
-  - id: stadium-0
-    credit: CramBetter.com, CC BY 4.0
-    page: https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm
+  - *id001
 - name: tennis court
   words:
   - tennis
@@ -1048,6 +1047,17 @@ scenes:
   - id: hong-kong-4
     credit: Bert Brothers, CC BY 3.0
     page: https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm
+- name: american football field
+  words:
+  - nfl
+  - super bowl
+  - touchdown
+  - quarterback
+  pictures: []
+  clips:
+  - id: stadium-0
+    credit: CramBetter.com, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm
 places:
 - name: Washington
   words:

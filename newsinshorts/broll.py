@@ -161,10 +161,10 @@ LITERAL = {"volcano", "dna strand", "wildfire smoke", "storm clouds", "lightning
            "nuclear power plant", "barbed wire", "army tank", "fighter jets", "military helicopter", "glacier", "ocean waves", "microscope", "dry cracked earth", "courthouse",
            "border fence", "stock exchange", "gold bars", "oil refinery", "oil pump", "snowy street", "desert dunes", "flood water", "fireworks", "drone", "robot dog", "mri scanner",
            "quantum chip", "refrigerator", "washing machine", "self-driving car", "chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court",
-           "hockey pitch", "runners", "cyclists", "swimming pool", "golf course"}
+           "hockey pitch", "runners", "cyclists", "swimming pool", "golf course", "american football field"}
 
 
-SPORT = {"chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court", "hockey pitch", "runners", "cyclists", "swimming pool", "golf course"}
+SPORT = {"chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court", "hockey pitch", "runners", "cyclists", "swimming pool", "golf course", "american football field"}
 
 
 def fitting(names, story, text):
