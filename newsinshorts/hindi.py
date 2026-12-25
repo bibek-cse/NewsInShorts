@@ -29,9 +29,13 @@ Return JSON only: {"verdicts": [{"id": 0, "same": true, "reason": "a few words"}
 
 %s"""
 
-UNITS = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12, "lakh": 1e5, "crore": 1e7, "हजार": 1e3, "लाख": 1e5, "करोड": 1e7, "अरब": 1e9, "खरब": 1e11, "मिलियन": 1e6, "बिलियन": 1e9}
+UNITS = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12, "lakh": 1e5, "crore": 1e7, "हजार": 1e3, "लाख": 1e5, "करोड": 1e7, "अरब": 1e9, "खरब": 1e11, "मिलियन": 1e6, "बिलियन": 1e9,
+         "হাজার": 1e3, "লাখ": 1e5, "লক্ষ": 1e5, "কোটি": 1e7, "মিলিয়ন": 1e6, "বিলিয়ন": 1e9, "ট্রিলিয়ন": 1e12}
 WORDS = {"दो": 2, "तीन": 3, "चार": 4, "पाच": 5, "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10}
-DIGITS = {0x966 + i: str(i) for i in range(10)}
+BENGALI = {"দুই": 2, "দুটি": 2, "তিন": 3, "চার": 4, "পাঁচ": 5, "ছয়": 6, "সাত": 7, "আট": 8, "নয়টি": 9, "দশ": 10}
+MONTHS = {"january", "february", "march", "april", "june", "july", "august", "september", "october", "november", "december",
+          "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+DIGITS = {0x9e6 + i: str(i) for i in range(10)} | {0x966 + i: str(i) for i in range(10)}
 
 
 def plain(s):
@@ -49,35 +53,57 @@ def values(s):
     return out
 
 
-def sound(en, hi):
-    """None if the Hindi line passes the mechanical checks, otherwise what is wrong."""
+def lost(en, back):
+    """Names in the English line that did not come back: "Total Chess" once returned as "Motel Chess"."""
+    from difflib import SequenceMatcher
+    words = re.findall(r"[a-z0-9]+", back.lower())
+    solid = "".join(words)                                           # ChatGPT may come back as Chat GPT
+    out = []
+    for m in re.finditer(r"(?<=[\w,;:'\"] )[\"']?([A-Z][A-Za-z]{3,})", en):      # a capital inside the sentence, so not its first word
+        name = m.group(1).lower()
+        if name in MONTHS or name in solid:
+            continue
+        if not any(SequenceMatcher(None, name, w).ratio() >= (.65 if w[0] == name[0] else .8) for w in words):
+            out.append(m.group(1))
+    return out
+
+
+def sound(en, hi, lang="hi"):
+    """None if the line passes the mechanical checks, otherwise what is wrong."""
     letters = re.findall(r"[^\W\d_]", hi)
-    if not letters or sum("\u0900" <= c <= "\u097f" for c in letters) < .5 * len(letters):
-        return "not in Hindi"
+    low, high, name, counts = ("\u0980", "\u09ff", "Bengali", BENGALI) if lang == "bn" else ("\u0900", "\u097f", "Hindi", WORDS)
+    if not letters or sum(low <= c <= high for c in letters) < .5 * len(letters):
+        return "not in " + name
     if re.search(r"[\u0900-\u09ff][A-Za-z]|[A-Za-z][\u0900-\u09ff]", hi):
         return "a word mixes two alphabets: write each name in one alphabet"
     a, b = values(en), values(hi)
     wa = {float(NUM[w]) for w in re.findall(r"[a-z]+", en.lower()) if w in NUM and NUM[w] > 1}
-    wb = {float(v) for k, v in WORDS.items() if re.search(rf"(?<!\S){k}(?![^\s,।.-])", plain(hi))}
+    end = "(?:টি|টা|জন)?" if lang == "bn" else ""
+    wb = {float(v) for k, v in counts.items() if re.search(rf"(?<!\S){plain(k) if lang == 'bn' else k}{end}(?![^\s,।.-])", plain(hi))}
     if not (a <= b | wb and b <= a | wa and wa <= b | wb):
         return "the numbers changed"
     return None
 
 
-def by_translator(en, ask, translate):
-    """Translate each line, translate it back, and compare the two English versions. Broken Hindi does not survive the way back."""
-    hi, bad = [re.sub(r"\s+", " ", translate(t)) for t in en], {}
+def by_translator(en, ask, translate, lang="hi"):
+    """Translate each line, translate it back, and compare the two English versions. A broken line does not survive the way back."""
+    code = "Bengali (bn)" if lang == "bn" else "Hindi (hi)"
+    again = AGAIN.replace("Hindi", "Bengali").replace("Devanagari", "Bengali script") if lang == "bn" else AGAIN
+    hi, bad = [re.sub(r"\s+", " ", translate(t, "English (en)", code)) for t in en], {}
     for attempt in range(2):
         todo = list(bad) if attempt else range(len(en))
         if attempt:                                          # only the refused lines, worded again by the writer
-            r = ask(AGAIN % "\n\n".join(f"ID {i}\nENGLISH: {en[i]}\nREFUSED: {hi[i]}\nWHY: {bad[i]}" for i in todo))
+            r = ask(again % "\n\n".join(f"ID {i}\nENGLISH: {en[i]}\nREFUSED: {hi[i]}\nWHY: {bad[i]}" for i in todo))
             for x in r["lines"]:
                 if int(x["id"]) in bad:
                     hi[int(x["id"])] = re.sub(r"\s+", " ", str(x["hindi"])).strip()
-        bad = {i: m for i in todo if (m := sound(en[i], hi[i]))}
+        bad = {i: m for i in todo if (m := sound(en[i], hi[i], lang))}
         left = [i for i in todo if i not in bad]
         if left:
-            back = {i: translate(hi[i], "Hindi (hi)", "English (en)") for i in left}
+            back = {i: translate(hi[i], code, "English (en)") for i in left}
+            bad |= {i: f"the name {', '.join(gone)} became something else; it now says: {back[i]}" for i in left if (gone := lost(en[i], back[i]))}
+            left = [i for i in left if i not in bad]
+        if left:
             v = {int(x["id"]): x for x in ask(SAME % "\n\n".join(f"ID {i}\nA: {en[i]}\nB: {back[i]}" for i in left))["verdicts"]}
             bad |= {i: f"it now says: {back[i]} ({v.get(i, {}).get('reason', 'no verdict')})" for i in left if v.get(i, {}).get("same") is not True}
         if not bad:

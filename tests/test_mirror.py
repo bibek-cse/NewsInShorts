@@ -100,3 +100,22 @@ def test_long_headline_and_odd_story_do_not_stop_uploads(tmp_path):
     feed = dict(shorts=[s, odd])                     # the odd one is reached first
     mirror.sync(tmp_path, api, "public", lambda f: None, MagicMock(), feed)
     assert odd["youtube"] == "held" and s["youtube"] == "abcdefghijk"
+
+
+def test_a_name_that_changed_in_bengali_is_refused():
+    from newsinshorts import hindi as H
+    en = "Chennai to host Total Chess World Championship Tour"
+    assert H.lost(en, "Chennai will host the Motel Chess World Championship Tour.") == ["Total"]
+    assert not H.lost(en, "Chennai will organise the Total Chess World Championship Tour.")
+    assert not H.lost("The writer uses ChatGPT, says Kjell Madland on Thursday", "Kel Madland says the author uses Chat GPT")
+    assert not H.lost("England prop Sinckler returns to French side", "England's prop Sinclair is going back to a France side")
+    st = dict(id="c", hook=en, beats=[dict(text=en)])
+    def tr(text, a, b):
+        return "চেন্নাই মোটেল দাবা ট্যুর আয়োজন করবে।" if b.startswith("Bengali") else ("Chennai will host the Motel Chess World Championship Tour" if "মোটেল" in text else "Chennai will host the Total Chess World Championship Tour")
+    ask = lambda fixed: lambda p: dict(lines=[dict(id=0, hindi=fixed)]) if "were refused" in p else dict(verdicts=[dict(id=0, same=True)])
+    with pytest.raises(ValueError, match="Total"):
+        bangla.edition(st, ask("চেন্নাই মোটেল দাবা ট্যুর আয়োজন করবে।"), tr)
+    good = "চেন্নাই টোটাল চেস ট্যুর আয়োজন করবে।"
+    assert bangla.edition(st, ask(good), tr)["hook"] == good
+    assert not H.sound("4 billion people, three cities", "৪০০ কোটি মানুষ, তিনটি শহর", "bn")
+    assert H.sound("13 people", "১২ জন মানুষ", "bn") == "the numbers changed"

@@ -218,7 +218,7 @@ def versions(sid, notes):
     if os.environ.get("NIS_BANGLA", "1") == "1" and os.environ.get("LLM_BASE_URL"):
         from . import bangla, render
         try:
-            bn = bangla.edition(out[0][0], script.llm)
+            bn = bangla.edition(out[0][0], script.llm, script.translate if os.environ.get("LLM_TRANSLATOR") else None)
             script.rest()
             path = d / "story-bn.json"
             path.write_text(json.dumps(bn, ensure_ascii=False), encoding="utf-8")
@@ -353,6 +353,10 @@ def remake(site, only=None, log=print):
                 else:
                     feed["shorts"].insert(feed["shorts"].index(next(x for x in feed["shorts"] if x["id"] == old)) + 1, item)
                 log(f"Made again: {new}")
+            made = {st["id"] if st["lang"] == "en" else f"{old}-{st['lang']}" for st, *_ in vs} | {old}
+            for x in feed["shorts"]:                    # a translation that is refused now must not go up in its old form
+                if x.get("pair") == old and x["id"] not in made and x["id"] != old and f"{old}-{x['lang']}" not in made and x.get("youtube") == "queued":
+                    x["youtube"] = "held"
             done += 1
             save(site, feed)
             put_online(site, log)
