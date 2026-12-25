@@ -83,7 +83,9 @@ def subscribe(lang):
             d.pieslice((bx - 22, by - 28, bx + 22, by + 20), 180, 360, fill=PAPER); d.rectangle((bx - 22, by - 5, bx + 22, by + 14), fill=PAPER)
             d.rounded_rectangle((bx - 30, by + 11, bx + 30, by + 19), 4, fill=PAPER); d.ellipse((bx - 8, by + 18, bx + 8, by + 32), fill=PAPER)
             g = Face(38, lang)
-            g.draw(d, (WIDE - g.getlength(why)) / 2, 176, why, PAPER)
+            wide = g.getlength(why)
+            d.rounded_rectangle(((WIDE - wide) / 2 - 24, 132, (WIDE + wide) / 2 + 24, 198), 20, fill=INK + (190,))      # readable on any picture
+            g.draw(d, (WIDE - wide) / 2, 177, why, PAPER)
         out.append(R.text_layer(paint, WIDE, 210, shadow=True))
     return out
 
