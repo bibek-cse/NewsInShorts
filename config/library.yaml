@@ -169,9 +169,6 @@ scenes:
   - file: Blue_Marble_Eastern_Hemisphere.jpg
     credit: NASA images by Reto Stöckli, bas, Public domain
   clips:
-  - id: earth-from-space-8
-    credit: NASA/Jeff Williams, Public domain
-    page: https://commons.wikimedia.org/wiki/File:The_Earth_4K_Extended_Edition.webm
   - id: earth-from-space-0
     credit: NASA, Public domain
     page: https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm
@@ -184,10 +181,6 @@ scenes:
     credit: Gordon Leggett, CC BY 4.0
   - file: Container_ship_exiting_Mombasa_port,_Kenya_01.jpg
     credit: Ian Kiptoo, CC BY 4.0
-  clips:
-  - id: container-ship-0
-    credit: Jonathan Fielding, CC BY 3.0
-    page: https://commons.wikimedia.org/wiki/File:Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.webm
 - name: container port
   words:
   - trade
@@ -437,9 +430,6 @@ scenes:
   - id: printing-press-1
     credit: Harrison Keely, CC BY 4.0
     page: https://commons.wikimedia.org/wiki/File:The_910_ton_printing_presses_at_the_Las_Vegas_Review-Journal_were_the_largest_in_the_world_when_installed_in_2000.webm
-  - id: printing-press-0
-    credit: Vanuatu Daily Post, CC BY 3.0
-    page: https://commons.wikimedia.org/wiki/File:Printing_the_Paper.webm
 - name: microphone
   words:
   - statement
@@ -623,9 +613,6 @@ scenes:
   - file: Melbourne_Cricket_Ground_Panorama.jpg
     credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
   clips:
-  - id: stadium-8
-    credit: Atlanta Falcons, CC BY 3.0
-    page: https://commons.wikimedia.org/wiki/File:New_Atlanta_Stadium_Time-Lapse-_May_2015.webm
   - id: stadium-0
     credit: CramBetter.com, CC BY 4.0
     page: https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm
@@ -918,9 +905,6 @@ scenes:
   - id: train-5
     credit: Ahunt, CC0
     page: https://commons.wikimedia.org/wiki/File:Stadler_FLIRT_train_C13_on_the_Trillium_Line.webm
-  - id: train-0
-    credit: Sillerkiil, CC0
-    page: https://commons.wikimedia.org/wiki/File:Aegviidu_rong_(train_in_Aegviidu).ogv
 - name: clockwork
   words:
   - clock
@@ -1061,9 +1045,6 @@ scenes:
   - file: Sai_Ge_Guang_Chang,_Shenzhen_Shi,_China_(Unsplash).jpg
     credit: Denys Nevozhai dnevozhai, CC0
   clips:
-  - id: tokyo-5
-    credit: RuinDig/Yuki Uchida, CC BY 4.0
-    page: https://commons.wikimedia.org/wiki/File:Tokyo-Metropolitan-Government-Office-South-Observation-Room-video---2022-09-25_003.webm
   - id: hong-kong-4
     credit: Bert Brothers, CC BY 3.0
     page: https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm
@@ -1270,9 +1251,6 @@ places:
   - file: Nanba,_Osaka,_Japan_(Unsplash).jpg
     credit: Redd Angelo reddangelo16, CC0
   clips:
-  - id: tokyo-5
-    credit: RuinDig/Yuki Uchida, CC BY 4.0
-    page: https://commons.wikimedia.org/wiki/File:Tokyo-Metropolitan-Government-Office-South-Observation-Room-video---2022-09-25_003.webm
   - id: tokyo-7
     credit: RuinDig/Yuki Uchida, CC BY 4.0
     page: https://commons.wikimedia.org/wiki/File:Tokyo-Skytree-video---2022-09-25_008.webm
@@ -1542,9 +1520,6 @@ places:
   - id: singapore-1
     credit: everyhk ., CC BY 3.0
     page: https://commons.wikimedia.org/wiki/File:Time-lapse_video_of_the_Merlion_statue,_Merlion_Park,_Singapore_-_20160614.webm
-  - id: singapore-7
-    credit: Richard Bradbury, CC BY 3.0
-    page: https://commons.wikimedia.org/wiki/File:Singapore_Skyline_-_Earth_Hour,_2011.webm
 - name: Manila
   words:
   - philippines
