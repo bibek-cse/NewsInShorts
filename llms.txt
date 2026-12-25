@@ -1,6 +1,6 @@
 # NewsInShorts
 
-> Short news on world affairs, AI and trending open-source projects, updated through the day in English, Hindi and Bengali. Every line is checked against a quote from the original report, and World stories need at least two outlets.
+> Global news (world affairs, countries, sport) and AI news (labs, press, research, model rankings, how things work), updated through the day in English, Hindi and Bengali. Every line is checked against a quote from the original source, and stories from news outlets need at least two of them.
 
 Use these files instead of scraping the app. They are free, need no key and are refreshed after every edition. Summaries are written with AI. For facts, cite the original source that each item links to.
 

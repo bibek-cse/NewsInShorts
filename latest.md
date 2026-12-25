@@ -2,7 +2,7 @@
 
 Short, sourced news. Each story links its original reports; cite those for facts.
 
-## World Affairs
+## Global News
 
 ### Macron urges Iranian president to halt hostile actions
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/in-call-with-macron-iranian-president-re-8e591f.html)
@@ -27,14 +27,20 @@ Sources: [The Hindu: Trump says weighing whether Cuba military action necessary:
 
 More headlines:
 
-- Trump says weighing whether Cuba military action necessary: reports ([NDTV](https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436), [France 24](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary), [CNA](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
-- US and China extend trade truce until July 2027 despite tensions over chip restrictions ([The Hindu](https://www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece), [NPR](https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce), [BBC News](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o), [Euronews](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions))
+- Timur Turlov and Enes Efendioğlu discuss World Rapid and Blitz Championships and the rise of Turkish chess ([FIDE](https://www.fide.com/timur-turlov-and-enes-efendioglu-discuss-world-rapid-and-blitz-championships-and-the-rise-of-turkish-chess/))
+- Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027 ([FIDE](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/))
+- Trump says weighing whether Cuba military action necessary: reports ([NDTV](https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436), [The Straits Times](https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action), [France 24](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary), [Hindustan Times](https://www.hindustantimes.com/world-news/trump-says-rubio-speaking-to-weakened-cuba-as-us-weighs-possible-military-action-what-we-know-so-far-101798164856339.html), [CNA](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
+- US, China agree to extend trade truce, despite tensions ([NPR](https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce), [BBC News](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o), [Euronews](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions), [Taipei Times](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061))
+- Ukraine and Russia trade blame over violations as Christmas truce begins ([The Straits Times](https://www.straitstimes.com/world/europe/ukraine-and-russia-trade-blame-over-violations-as-christmas-truce-begins), [CNA](https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511), [The Japan Times](https://www.japantimes.co.jp/news/2026/12/25/world/ukraine-russia-christmas-truce))
+- Sinckler eligible for England at 2027 World Cup after joining Saracens ([BBC News](https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o), [The Guardian](https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union), [Sky Sports](https://www.skysports.com/rugby-union/news/12040/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon))
+- Libya reopens Tripoli International Airport after 12 years of closure ([The Straits Times](https://www.straitstimes.com/world/middle-east/libyan-authorities-reopen-tripoli-international-airport-after-12-years-of-closure), [Al Jazeera](https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure))
+- Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation ([The Straits Times](https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news), [The Japan Times](https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill))
+- Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’ ([The Straits Times](https://www.straitstimes.com/world/trump-says-rubio-speaking-to-cuba-describes-country-as-in-a-very-weakened-state), [The Japan Times](https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state))
 - In call with Macron, Iranian president rejects cyberattack accusations ([CNA](https://www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476), [Al Jazeera](https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations))
+- Jack Draper to miss Australian Open as he continues recovery from arm injury ([Sky Sports](https://www.skysports.com/tennis/news/12040/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed), [The Guardian](https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury))
 - Bethlehem celebrates Christmas with hopes for brighter post-war future ([The Hindu](https://www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece), [CNA](https://www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451))
-- Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire ([The Hindu](https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece), [PBS News](https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire))
-- Russia-Ukraine Christmas truce begins after deadly missile and drone attacks ([France 24](https://www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks), [The Hindu](https://www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece))
 
-## AI & Technology
+## AI News
 
 ### AI replies might reveal their deployment source.
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html)
@@ -87,6 +93,9 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- What Language Model Agents Can Infer from the Weights of DNA and Protein Models ([arXiv](https://arxiv.org/abs/2612.39780))
+- Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4 ([arXiv](https://arxiv.org/abs/2612.39772))
+- Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space ([arXiv](https://arxiv.org/abs/2612.39846))
 - Reveal Policies in Diffusion Language Models ([arXiv](https://arxiv.org/abs/2612.37904))
 - AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis ([arXiv](https://arxiv.org/abs/2612.38049))
 - GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction ([arXiv](https://arxiv.org/abs/2612.38240))
@@ -96,9 +105,6 @@ More headlines:
 - From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models ([arXiv](https://arxiv.org/abs/2612.37882))
 - Higher-order Lie group solvers for protein backbone generative models ([arXiv](https://arxiv.org/abs/2612.37989))
 - LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models ([arXiv](https://arxiv.org/abs/2612.38176))
-- Rethinking Abstraction in AI ([arXiv](https://arxiv.org/abs/2612.37879))
-- STODA: Structured Tiling via Orthogonal Design Adapters ([arXiv](https://arxiv.org/abs/2612.37934))
-- Learning Paired Image-Text Modes for Multimodal Dataset Distillation ([arXiv](https://arxiv.org/abs/2612.38161))
 
 ## Trending on GitHub
 
@@ -136,3 +142,7 @@ Sources: [GitHub: blender-anything: Film a place on your phone, get it back in B
 Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale regimes. The project uses a typed lite-graph for lineage tracing without graph-DB operations. It requires Node.js 22.12+ to run, utilizing built-in JavaScript features.
 
 Sources: [GitHub: pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP](https://github.com/Sudhendra/pretrain-index)
+
+More headlines:
+
+- LokoSpace-AI-Desktop: LokoSpace AI Desktop | Forward Deployed Engineering (FDE), multi-agent collaboration, Agent Harness & AI plugin marketplace. Build and sell plugins with Claude Code, Codex and MC ([GitHub](https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop))

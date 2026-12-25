@@ -2,6 +2,34 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+   "url": "https://arxiv.org/abs/2612.39780",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
+   "url": "https://arxiv.org/abs/2612.39772",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+   "url": "https://arxiv.org/abs/2612.39846",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Timur Turlov and Enes Efendioğlu discuss World Rapid and Blitz Championships and the rise of Turkish chess",
+   "url": "https://www.fide.com/timur-turlov-and-enes-efendioglu-discuss-world-rapid-and-blitz-championships-and-the-rise-of-turkish-chess/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-24T20:30:03Z"
+  },
+  {
    "title": "Reveal Policies in Diffusion Language Models",
    "url": "https://arxiv.org/abs/2612.37904",
    "publisher": "arXiv",
@@ -142,6 +170,13 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
+   "title": "Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027",
+   "url": "https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-23T09:08:19Z"
+  },
+  {
    "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
    "url": "https://arxiv.org/abs/2612.35713",
    "publisher": "arXiv",
@@ -247,11 +282,11 @@
    "published": "2026-12-22T14:02:46Z"
   },
   {
-   "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
-   "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
-   "publisher": "MIT News",
-   "section": "AI",
-   "published": "2026-12-22T10:00:00Z"
+   "title": "LokoSpace-AI-Desktop: LokoSpace AI Desktop | Forward Deployed Engineering (FDE), multi-agent collaboration, Agent Harness & AI plugin marketplace. Build and sell plugins with Claude Code, Codex and MC",
+   "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+   "publisher": "GitHub",
+   "section": "Trending",
+   "published": "2026-12-22T09:24:35Z"
   },
   {
    "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
@@ -317,44 +352,9 @@
    "published": "2026-12-22T05:00:00Z"
   },
   {
-   "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
-   "url": "https://arxiv.org/abs/2612.31364",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "Is Human Mathematics Learnable Because It Is Compressible?",
-   "url": "https://arxiv.org/abs/2612.31380",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "Rethinking Multimodal (Mis)Alignment for Vision-Language Representation Learning",
-   "url": "https://arxiv.org/abs/2612.31376",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-   "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
-   "publisher": "Anthropic",
-   "section": "AI",
-   "published": "2026-12-22T00:00:00Z"
-  },
-  {
-   "title": "How we built Intelligent UI in ChatGPT",
-   "url": "https://openai.com/index/how-we-built-intelligent-ui",
-   "publisher": "OpenAI",
-   "section": "AI",
-   "published": "2026-12-18T08:00:00Z"
-  },
-  {
    "title": "Trump says weighing whether Cuba military action necessary: reports",
    "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
-   "publisher": "NDTV + France 24 + CNA + The Hindu",
+   "publisher": "NDTV + The Straits Times + France 24 + Hindustan Times + CNA + The Hindu",
    "section": "World",
    "published": "2026-12-25T03:09:57Z",
    "reports": [
@@ -364,9 +364,19 @@
      "url": "https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436"
     },
     {
+     "publisher": "The Straits Times",
+     "title": "Trump says weighing whether Cuba military action necessary: NBC",
+     "url": "https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action"
+    },
+    {
      "publisher": "France 24",
      "title": "Trump says weighing whether Cuba military action necessary",
      "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Trump says Rubio speaking to 'weakened' Cuba as US weighs possible military action: What we know so far",
+     "url": "https://www.hindustantimes.com/world-news/trump-says-rubio-speaking-to-weakened-cuba-as-us-weighs-possible-military-action-what-we-know-so-far-101798164856339.html"
     },
     {
      "publisher": "CNA",
@@ -381,17 +391,12 @@
    ]
   },
   {
-   "title": "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
-   "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
-   "publisher": "The Hindu + NPR + BBC News + Euronews",
+   "title": "US, China agree to extend trade truce, despite tensions",
+   "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061",
+   "publisher": "NPR + BBC News + Euronews + Taipei Times",
    "section": "World",
-   "published": "2026-12-24T14:39:24Z",
+   "published": "2026-12-25T00:00:00Z",
    "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "U.S., China agree to extend their trade truce for 6 months until July",
-     "url": "https://www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece"
-    },
     {
      "publisher": "NPR",
      "title": "U.S. and China agree to extend their trade truce for 6 months",
@@ -406,6 +411,135 @@
      "publisher": "Euronews",
      "title": "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
      "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions"
+    },
+    {
+     "publisher": "Taipei Times",
+     "title": "US, China agree to extend trade truce, despite tensions",
+     "url": "https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061"
+    }
+   ]
+  },
+  {
+   "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+   "url": "https://www.japantimes.co.jp/news/2026/12/25/world/ukraine-russia-christmas-truce",
+   "publisher": "The Straits Times + CNA + The Japan Times",
+   "section": "World",
+   "published": "2026-12-25T00:32:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+     "url": "https://www.straitstimes.com/world/europe/ukraine-and-russia-trade-blame-over-violations-as-christmas-truce-begins"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+     "url": "https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
+     "url": "https://www.japantimes.co.jp/news/2026/12/25/world/ukraine-russia-christmas-truce"
+    }
+   ]
+  },
+  {
+   "title": "Sinckler eligible for England at 2027 World Cup after joining Saracens",
+   "url": "https://www.skysports.com/rugby-union/news/12040/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon",
+   "publisher": "BBC News + The Guardian + Sky Sports",
+   "section": "World",
+   "published": "2026-12-24T17:25:00Z",
+   "reports": [
+    {
+     "publisher": "BBC News",
+     "title": "Saracens sign England and Lions prop Sinckler",
+     "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "‘Unfinished business’: Kyle Sinckler to join Saracens from Toulon on one-year deal",
+     "url": "https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union"
+    },
+    {
+     "publisher": "Sky Sports",
+     "title": "Sinckler eligible for England at 2027 World Cup after joining Saracens",
+     "url": "https://www.skysports.com/rugby-union/news/12040/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon"
+    }
+   ]
+  },
+  {
+   "title": "Libya reopens Tripoli International Airport after 12 years of closure",
+   "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-25T01:15:21Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://www.straitstimes.com/world/middle-east/libyan-authorities-reopen-tripoli-international-airport-after-12-years-of-closure"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Libya reopens Tripoli International Airport after 12 years of closure",
+     "url": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure"
+    }
+   ]
+  },
+  {
+   "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+   "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill",
+   "publisher": "The Straits Times + The Japan Times",
+   "section": "World",
+   "published": "2026-12-25T01:02:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
+     "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+     "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
+    }
+   ]
+  },
+  {
+   "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+   "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill",
+   "publisher": "The Straits Times + The Japan Times",
+   "section": "AI",
+   "published": "2026-12-25T01:02:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
+     "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+     "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
+    }
+   ]
+  },
+  {
+   "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
+   "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state",
+   "publisher": "The Straits Times + The Japan Times",
+   "section": "World",
+   "published": "2026-12-25T00:46:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state'",
+     "url": "https://www.straitstimes.com/world/trump-says-rubio-speaking-to-cuba-describes-country-as-in-a-very-weakened-state"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
+     "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state"
     }
    ]
   },
@@ -425,6 +559,25 @@
      "publisher": "Al Jazeera",
      "title": "In call with Macron, Iranian president rejects cyberattack accusations",
      "url": "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations"
+    }
+   ]
+  },
+  {
+   "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+   "url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
+   "publisher": "Sky Sports + The Guardian",
+   "section": "World",
+   "published": "2026-12-24T20:45:53Z",
+   "reports": [
+    {
+     "publisher": "Sky Sports",
+     "title": "Draper to skip Australian Open as comeback delayed",
+     "url": "https://www.skysports.com/tennis/news/12040/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
+     "url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury"
     }
    ]
   },
@@ -463,6 +616,44 @@
      "publisher": "PBS News",
      "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
      "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
+    }
+   ]
+  },
+  {
+   "title": "How England might reshuffle with Tribe 'in isolation' after illness",
+   "url": "https://www.bbc.co.uk/sport/cricket/articles/ck0eenxq137jo",
+   "publisher": "Sky Sports + BBC News",
+   "section": "World",
+   "published": "2026-12-24T13:26:21Z",
+   "reports": [
+    {
+     "publisher": "Sky Sports",
+     "title": "Tribe a doubt for England's Boxing Day Test against South Africa",
+     "url": "https://www.skysports.com/cricket/news/12040/13627272/south-africa-vs-england-cricket-asa-tribe-a-doubt-for-second-test-at-centurion-from-boxing-day-due-to-illness"
+    },
+    {
+     "publisher": "BBC News",
+     "title": "How England might reshuffle with Tribe 'in isolation' after illness",
+     "url": "https://www.bbc.co.uk/sport/cricket/articles/ck0eenxq137jo"
+    }
+   ]
+  },
+  {
+   "title": "Bangladesh: Hasina plans return despite death sentence",
+   "url": "https://www.france24.com/en/video/20261224-bangladesh-hasina-plans-return-despite-death-sentence",
+   "publisher": "ABC News + France 24",
+   "section": "World",
+   "published": "2026-12-24T11:37:09Z",
+   "reports": [
+    {
+     "publisher": "ABC News",
+     "title": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
+     "url": "https://abcnews.com/International/wireStory/bangladeshs-ousted-leader-hasina-plans-end-exile-india-139161482"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Bangladesh: Hasina plans return despite death sentence",
+     "url": "https://www.france24.com/en/video/20261224-bangladesh-hasina-plans-return-despite-death-sentence"
     }
    ]
   },

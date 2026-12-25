@@ -21,7 +21,7 @@
    "date_published": "2026-12-25T04:36:34Z",
    "language": "en",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "people"
    ],
@@ -89,7 +89,7 @@
    "date_published": "2026-12-25T04:36:23Z",
    "language": "hi",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "people"
    ],
@@ -157,7 +157,7 @@
    "date_published": "2026-12-25T04:36:07Z",
    "language": "bn",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "people"
    ],
@@ -225,7 +225,7 @@
    "date_published": "2026-12-25T04:00:13Z",
    "language": "bn",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "conflict",
     "people"
@@ -306,7 +306,7 @@
    "_newsinshorts": {
     "section": "Trending",
     "preprint": false,
-    "youtube": null,
+    "youtube": "https://www.youtube.com/shorts/2ieBtvIBj8U",
     "story": "skyfall-a-local-first-macos-computer-use-66aadb",
     "sources": [
      {
@@ -346,7 +346,7 @@
    "date_published": "2026-12-25T04:00:12Z",
    "language": "bn",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "technology",
     "papers",
     "research"
@@ -405,7 +405,7 @@
    "date_published": "2026-12-25T04:00:12Z",
    "language": "en",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "conflict",
     "people"
@@ -470,7 +470,7 @@
    "date_published": "2026-12-25T04:00:11Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "technology",
     "papers",
     "research"
@@ -529,7 +529,7 @@
    "date_published": "2026-12-25T04:00:11Z",
    "language": "en",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "conflict",
     "people"
@@ -600,7 +600,7 @@
    "date_published": "2026-12-25T03:59:58Z",
    "language": "hi",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "conflict",
     "people"
@@ -671,7 +671,7 @@
    "date_published": "2026-12-25T03:59:41Z",
    "language": "bn",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "conflict",
     "people"
@@ -798,7 +798,7 @@
    "date_published": "2026-12-25T02:35:54Z",
    "language": "hi",
    "tags": [
-    "World Affairs",
+    "Global News",
     "world",
     "conflict",
     "people"
@@ -919,7 +919,7 @@
    "date_published": "2026-12-24T17:19:41Z",
    "language": "bn",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "technology",
     "papers",
     "research"
@@ -1037,7 +1037,7 @@
    "date_published": "2026-12-24T13:15:34Z",
    "language": "bn",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology",
     "research"
@@ -1092,7 +1092,7 @@
    "date_published": "2026-12-24T11:57:35Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology",
     "research"
@@ -1147,7 +1147,7 @@
    "date_published": "2026-12-24T07:37:28Z",
    "language": "hi",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology",
     "research"
@@ -1724,7 +1724,7 @@
    "date_published": "2026-12-22T04:46:58Z",
    "language": "hi",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "science",
     "models",
     "research"
@@ -1791,7 +1791,7 @@
    "date_published": "2026-12-22T04:46:58Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "science",
     "models",
     "research"
@@ -1858,7 +1858,7 @@
    "date_published": "2026-12-22T04:46:57Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology"
    ],
@@ -1924,7 +1924,7 @@
    "date_published": "2026-12-22T04:46:56Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "medicine",
     "models",
     "papers",
@@ -1992,7 +1992,7 @@
    "date_published": "2026-12-22T04:46:55Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "papers",
     "research"
@@ -2055,7 +2055,7 @@
    "date_published": "2026-12-20T19:57:11Z",
    "language": "en",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology"
    ],
@@ -2117,7 +2117,7 @@
    "date_published": "2026-12-20T19:56:58Z",
    "language": "hi",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology"
    ],
@@ -2179,7 +2179,7 @@
    "date_published": "2026-12-20T19:56:42Z",
    "language": "bn",
    "tags": [
-    "AI & Technology",
+    "AI News",
     "models",
     "technology"
    ],
