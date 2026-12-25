@@ -7,7 +7,7 @@ Short, sourced news. Each story links its original reports; cite those for facts
 ### Chennai to host Total Chess World Championship Tour round
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html)
 
-The Sports Development Authority of Tamil Nadu signed a three-year agreement with Total Chess Total Chess World Championship Tour named Chennai, India, for its first leg in March 2027 The Tour introduces three formats: Fast Classic, Rapid, and Blitz The Tour's 2027 season will feature four legs, starting in Chennai Viswanathan Anand stated the Tour's start in Chennai is particularly special
+The Sports Development Authority of Tamil Nadu signed a three-year agreement with Total Chess. The Tour introduces a new approach across three formats: Fast Classic, Rapid, and Blitz. The Tour will feature four legs, with Chennai hosting the opening round. Norway Chess conceived the global chess property, sanctioned by FIDE.
 
 Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/)
 
