@@ -1,0 +1,110 @@
+# NewsInShorts: latest
+
+Short, sourced news. Each story links its original reports; cite those for facts.
+
+## World Affairs
+
+More headlines:
+
+- Trump says weighing whether Cuba military action necessary: reports ([NDTV](www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436), [France 24](www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary), [CNA](www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626), [The Hindu](www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece))
+- US and China extend trade truce until July 2027 despite tensions over chip restrictions ([The Hindu](www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece), [NPR](www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce), [BBC News](www.bbc.co.uk/news/articles/cwr55m6j35r9o), [Euronews](www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions))
+- In call with Macron, Iranian president rejects cyberattack accusations ([CNA](www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476), [Al Jazeera](www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations))
+- Bethlehem celebrates Christmas with hopes for brighter post-war future ([The Hindu](www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece), [CNA](www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451))
+- Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire ([The Hindu](www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece), [PBS News](www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire))
+- Russia-Ukraine Christmas truce begins after deadly missile and drone attacks ([France 24](www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks), [The Hindu](www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece))
+
+## AI & Technology
+
+### GPT-6.3 Astra outperforms Claude Fable 5.2
+24 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136.html)
+
+GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let investors filter companies by criteria. GPT-6.3 Astra also scored higher on two external benchmarks.
+
+Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](https://openai.com/index/chatgpt-financial-services-updates/)
+
+### How GPT-Ada helped model an accelerating universe
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/gpt-ada-cosmic-expansion.html)
+
+Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes extra dimensions that could be tiny. How could those dimensions stay small while the familiar ones expand faster? The model combined ideas from decades of earlier research. The physicists then worked with it to test whether the result was stable. Explaining the expansion of our own universe is still the goal.
+
+Sources: [OpenAI: GPT-Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/)
+
+### Claude Opus 5.6 built a computer inside a browser
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/claude-opus-browser-test.html)
+
+Anthropic gave two versions of Claude the same challenge. Build a virtual computer that runs a Linux desktop in a browser tab. The time limit? Just 10 minutes. Opus 5.5 said it needed more time and didn’t finish. Anthropic says Opus 5.6 got it working in 3 of 5 attempts, though it ran slowly. But give the models 12 hours, and both succeeded. The difference then was startup time. 35 seconds for the newer version versus two minutes for the older one.
+
+Sources: [Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+### Better AI test scores can hide new mistakes
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/medical-vlm-option-rotation.html)
+
+An arXiv preprint looks at changing the order of multiple-choice answers. The author tracked a vision-language model across 2,000 medical benchmark questions. The experiment combined the model’s answers across 5 different orderings. That fixed 174 mistakes. It also created 128 new ones. Overall, the test score rose by 2.30 percentage points. On a smaller medical test with 4 choices, the comparison was uncertain. The author recommends reporting the individual gains and losses alongside both comparisons.
+
+Sources: [arXiv: Which Answers does Option Rotation fix? Reference-dependent Gains after Medical VLM Fine-tuning](https://arxiv.org/abs/2612.29955)
+
+### AI can sound confident without showing evidence
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/traceconf-visual-evidence.html)
+
+An AI model can give an answer without showing the visual evidence behind it. In a preprint, researchers present a training method called TraceConf. The model gives an answer, a confidence level and the image regions it used. The researchers then remove those regions, or keep only those regions. Taking the selected regions away caused a bigger drop in confidence. Across 6 benchmarks, the authors report better confidence calibration on average.
+
+Sources: [arXiv: TraceConf: Visually Traceable and Calibrated Confidence in Multimodal Large Language Models](https://arxiv.org/abs/2612.30194)
+
+### ChatGPT now builds custom interfaces for answers.
+20 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e.html)
+
+ChatGPT can now answer questions using a new system with a user interface built just for that answer. To make this system work, they had to build a client runtime, a new server-side compiler, and platform-native renderers. This is one of the biggest updates to how ChatGPT responds since it first launched. Previously, the default response format for ChatGPT’s first few years was Markdown. For text-only responses, Markdown only allowed basic formatting, such as tables and headings. HTML worked really well for building mini apps, websites, and even some diagrams right inside.
+
+Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)
+
+More headlines:
+
+- Coordinate-Free Hidden-State Diagnostics Measure In-Context Meaning Override ([arXiv](https://arxiv.org/abs/2612.37899))
+- Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding ([arXiv](https://arxiv.org/abs/2612.38014))
+- SkillCIR: Intent-Guided Skill Composition for Training-Free Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.38192))
+- From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models ([arXiv](https://arxiv.org/abs/2612.37882))
+- Higher-order Lie group solvers for protein backbone generative models ([arXiv](https://arxiv.org/abs/2612.37989))
+- LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models ([arXiv](https://arxiv.org/abs/2612.38176))
+- Rethinking Abstraction in AI ([arXiv](https://arxiv.org/abs/2612.37879))
+- STODA: Structured Tiling via Orthogonal Design Adapters ([arXiv](https://arxiv.org/abs/2612.37934))
+- Learning Paired Image-Text Modes for Multimodal Dataset Distillation ([arXiv](https://arxiv.org/abs/2612.38161))
+- The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs ([arXiv](https://arxiv.org/abs/2612.37840))
+- Reparameterizing Hybrid Markov Logic Networks to handle Covariate-Shift in Representations ([arXiv](https://arxiv.org/abs/2612.37893))
+- NullGuard: Null-Space Embedding for Driftless Invisible Image Watermarking ([arXiv](https://arxiv.org/abs/2612.38113))
+
+## Trending on GitHub
+
+### Skyfall agent reads macOS screen, plans actions locally
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html)
+
+Skyfall is a local-first computer-use agent designed for macOS. It reads your screen, plans actions locally, and shows you what to do next. It keeps all screen frames and logs stored only on your Mac. It is currently alpha software, so expect bugs and breaking changes.
+
+Sources: [GitHub: GitHub - PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.](https://github.com/PycKamil/skyfall)
+
+### ZDTaichu5.1-4B: Understanding the physical world.
+24 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3.html)
+
+ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model uses a unified harness to work across 4 simulation suites and real robots. It breaks down complex tasks into subgoals and replans if execution encounters errors. It can co-train across environments like RoboCasa365 and RoboDojo.
+
+Sources: [GitHub: ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action](https://github.com/Taichu-AI/ZDTaichu5.1-4B)
+
+### Humanoit shapes, dresses, animates 3D characters
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750.html)
+
+Humanoit brings together workflows from MetaHuman Creator and Marvelous Designer. You can change character proportions and check fabric fit without moving files. The editor allows you to comb and trim individual locks of hair. To run it, you need Node.js version 22.12 or newer. It is for those who want to shape, dress, and animate 3D characters.
+
+Sources: [GitHub: humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.](https://github.com/azakhary/humanoit)
+
+### Phone video to Blender: See how Blender-Anything works.
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7.html)
+
+Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To get this running, you'll need Blender 5, Python 3.10 or newer, and ffmpeg. It works well for rooms, shops, and boxy objects, but struggles with crowds. It's not one-click; a detailed room might take an hour or more.
+
+Sources: [GitHub: blender-anything: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.](https://github.com/TiElixir/blender-anything)
+
+### Pretrain-Index: Indexing foundation model training knowledge.
+22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2.html)
+
+Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale regimes. The project uses a typed lite-graph for lineage tracing without graph-DB operations. It requires Node.js 22.12+ to run, utilizing built-in JavaScript features.
+
+Sources: [GitHub: pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP](https://github.com/Sudhendra/pretrain-index)

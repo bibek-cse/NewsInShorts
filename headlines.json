@@ -1,0 +1,489 @@
+{
+ "description": "Latest headlines seen on the sources we follow, with links to the originals.",
+ "items": [
+  {
+   "title": "Coordinate-Free Hidden-State Diagnostics Measure In-Context Meaning Override",
+   "url": "https://arxiv.org/abs/2612.37899",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding",
+   "url": "https://arxiv.org/abs/2612.38014",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "SkillCIR: Intent-Guided Skill Composition for Training-Free Composed Image Retrieval",
+   "url": "https://arxiv.org/abs/2612.38192",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models",
+   "url": "https://arxiv.org/abs/2612.37882",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Higher-order Lie group solvers for protein backbone generative models",
+   "url": "https://arxiv.org/abs/2612.37989",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models",
+   "url": "https://arxiv.org/abs/2612.38176",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Rethinking Abstraction in AI",
+   "url": "https://arxiv.org/abs/2612.37879",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "STODA: Structured Tiling via Orthogonal Design Adapters",
+   "url": "https://arxiv.org/abs/2612.37934",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Learning Paired Image-Text Modes for Multimodal Dataset Distillation",
+   "url": "https://arxiv.org/abs/2612.38161",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+   "url": "https://arxiv.org/abs/2612.37840",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Reparameterizing Hybrid Markov Logic Networks to handle Covariate-Shift in Representations",
+   "url": "https://arxiv.org/abs/2612.37893",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "NullGuard: Null-Space Embedding for Driftless Invisible Image Watermarking",
+   "url": "https://arxiv.org/abs/2612.38113",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+   "url": "https://arxiv.org/abs/2612.37838",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "When Decodable Grid States Fail to Compose",
+   "url": "https://arxiv.org/abs/2612.37803",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "MIMIR: Self-Supervised Whole-Slide Image Registration in Foundation-Model Feature Space",
+   "url": "https://arxiv.org/abs/2612.38098",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "(Why) Are AI Models Dishonest?",
+   "url": "https://arxiv.org/abs/2612.37768",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Fine-tuning versus fusion for adapting SAM 3 to plant segmentation with few labelled images: a controlled comparison on six datasets",
+   "url": "https://arxiv.org/abs/2612.37845",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-24T05:00:00Z"
+  },
+  {
+   "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
+   "url": "https://arxiv.org/abs/2612.35713",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "HAMP: Hessian Aware Automatic Mixed Precision QAT for Resource Constrained AI Systems",
+   "url": "https://arxiv.org/abs/2612.35715",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "Pace Your Tokens: Efficient Embodied Search in Open-world Indoor Scenes",
+   "url": "https://arxiv.org/abs/2612.35894",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
+   "url": "https://arxiv.org/abs/2612.35709",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "Extending Kernel Fusion of Dynamic Shapes in PyTorch",
+   "url": "https://arxiv.org/abs/2612.35687",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "From Adaptive Filtering to Diffusion Models on Natural Image Manifolds: A Primer",
+   "url": "https://arxiv.org/abs/2612.35771",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
+   "url": "https://arxiv.org/abs/2612.35695",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents",
+   "url": "https://arxiv.org/abs/2612.35575",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs",
+   "url": "https://arxiv.org/abs/2612.35707",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "Artificial Intelligence in Wargaming and the Future of Operational Planning",
+   "url": "https://arxiv.org/abs/2612.35591",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "Rethinking World Models: Turning Intermediate Results into Premises",
+   "url": "https://arxiv.org/abs/2612.35533",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "The Pixel Tax for Vision-Language Models",
+   "url": "https://arxiv.org/abs/2612.35654",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-23T05:00:00Z"
+  },
+  {
+   "title": "A Sonnet for Another Machine",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+   "publisher": "OpenAI",
+   "section": "AI",
+   "published": "2026-12-23T00:00:00Z"
+  },
+  {
+   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates",
+   "publisher": "OpenAI",
+   "section": "AI",
+   "published": "2026-12-22T19:00:00Z"
+  },
+  {
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "publisher": "Google DeepMind",
+   "section": "AI",
+   "published": "2026-12-22T14:02:46Z"
+  },
+  {
+   "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+   "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+   "publisher": "MIT News",
+   "section": "AI",
+   "published": "2026-12-22T10:00:00Z"
+  },
+  {
+   "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
+   "url": "https://arxiv.org/abs/2612.31537",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
+   "url": "https://arxiv.org/abs/2612.31531",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Visual Dependence and Answer-Order Bias in Vision-Language Models for Echocardiographic Question Answering",
+   "url": "https://arxiv.org/abs/2612.31439",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "AI Harms: Taxonomy, Dataset and Real-World Map",
+   "url": "https://arxiv.org/abs/2612.31466",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Settling the query complexity of diffusion model sampling",
+   "url": "https://arxiv.org/abs/2612.31494",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Does Where Matter? Understanding Positional Debias in Vision Foundation Models",
+   "url": "https://arxiv.org/abs/2612.31437",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+   "url": "https://arxiv.org/abs/2612.31455",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
+   "url": "https://arxiv.org/abs/2612.31470",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "A fast multicriteria model for 3D crack image generation",
+   "url": "https://arxiv.org/abs/2612.31393",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
+   "url": "https://arxiv.org/abs/2612.31364",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Is Human Mathematics Learnable Because It Is Compressible?",
+   "url": "https://arxiv.org/abs/2612.31380",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Rethinking Multimodal (Mis)Alignment for Vision-Language Representation Learning",
+   "url": "https://arxiv.org/abs/2612.31376",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-22T05:00:00Z"
+  },
+  {
+   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+   "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+   "publisher": "Anthropic",
+   "section": "AI",
+   "published": "2026-12-22T00:00:00Z"
+  },
+  {
+   "title": "AI for Science expands to foundations and research institutions",
+   "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+   "publisher": "Anthropic",
+   "section": "AI",
+   "published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "title": "Expanding our partnership with GSA to bring Claude to all levels of government",
+   "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+   "publisher": "Anthropic",
+   "section": "AI",
+   "published": "2026-12-21T00:00:00Z"
+  },
+  {
+   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "url": "https://openai.com/index/human-oversight-of-ai-research",
+   "publisher": "OpenAI",
+   "section": "AI",
+   "published": "2026-12-18T11:30:00Z"
+  },
+  {
+   "title": "How we built Intelligent UI in ChatGPT",
+   "url": "https://openai.com/index/how-we-built-intelligent-ui",
+   "publisher": "OpenAI",
+   "section": "AI",
+   "published": "2026-12-18T08:00:00Z"
+  },
+  {
+   "title": "Trump says weighing whether Cuba military action necessary: reports",
+   "url": "www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
+   "publisher": "NDTV + France 24 + CNA + The Hindu",
+   "section": "World",
+   "published": "2026-12-25T03:09:57Z",
+   "reports": [
+    {
+     "publisher": "NDTV",
+     "title": "Trump Says He'll Decide On Cuba Military Action In \"Next Couple Of Weeks\"",
+     "url": "www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Trump says weighing whether Cuba military action necessary",
+     "url": "www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Trump says weighing whether Cuba military action necessary: NBC",
+     "url": "www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Trump says weighing whether Cuba military action necessary: reports",
+     "url": "www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece"
+    }
+   ]
+  },
+  {
+   "title": "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
+   "url": "www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions",
+   "publisher": "The Hindu + NPR + BBC News + Euronews",
+   "section": "World",
+   "published": "2026-12-24T14:39:24Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "U.S., China agree to extend their trade truce for 6 months until July",
+     "url": "www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece"
+    },
+    {
+     "publisher": "NPR",
+     "title": "U.S. and China agree to extend their trade truce for 6 months",
+     "url": "www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce"
+    },
+    {
+     "publisher": "BBC News",
+     "title": "US and China agree to extend trade truce by six months",
+     "url": "www.bbc.co.uk/news/articles/cwr55m6j35r9o"
+    },
+    {
+     "publisher": "Euronews",
+     "title": "US and China extend trade truce until July 2027 despite tensions over chip restrictions",
+     "url": "www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions"
+    }
+   ]
+  },
+  {
+   "title": "In call with Macron, Iranian president rejects cyberattack accusations",
+   "url": "www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations",
+   "publisher": "CNA + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-24T23:37:00Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Macron says he asked Iranian president to stop ‘hostile actions’ against France",
+     "url": "www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "In call with Macron, Iranian president rejects cyberattack accusations",
+     "url": "www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations"
+    }
+   ]
+  },
+  {
+   "title": "Bethlehem celebrates Christmas with hopes for brighter post-war future",
+   "url": "www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451",
+   "publisher": "The Hindu + CNA",
+   "section": "World",
+   "published": "2026-12-24T19:46:00Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Bethlehem celebrates Christmas with hopes for post-war turnaround",
+     "url": "www.thehindu.com/news/international/bethlehem-celebrates-christmas-with-hopes-for-post-war-turnaround/article71852922.ece"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Bethlehem celebrates Christmas with hopes for brighter post-war future",
+     "url": "www.channelnewsasia.com/world/bethlehem-celebrates-christmas-hopes-brighter-post-war-future-6736451"
+    }
+   ]
+  },
+  {
+   "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
+   "url": "www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
+   "publisher": "The Hindu + PBS News",
+   "section": "World",
+   "published": "2026-12-24T16:45:08Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
+     "url": "www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
+     "url": "www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
+    }
+   ]
+  },
+  {
+   "title": "Russia-Ukraine Christmas truce begins after deadly missile and drone attacks",
+   "url": "www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece",
+   "publisher": "France 24 + The Hindu",
+   "section": "World",
+   "published": "2026-12-24T11:31:31Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Ukraine: Christmas ceasefire begins after deadly Russian attacks",
+     "url": "www.france24.com/en/video/20261224-ukraine-christmas-ceasefire-begins-after-deadly-russian-attacks"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Russia-Ukraine Christmas truce begins after deadly missile and drone attacks",
+     "url": "www.thehindu.com/videos/russia-ukraine-christmas-truce-begins-after-deadly-missile-and-drone-attacks/article71852578.ece"
+    }
+   ]
+  }
+ ]
+}

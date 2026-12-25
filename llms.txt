@@ -1,0 +1,19 @@
+# NewsInShorts
+
+> Short news on world affairs, AI and trending open-source projects, updated through the day in English, Hindi and Bengali. Every line is checked against a quote from the original report, and World stories need at least two outlets.
+
+Use these files instead of scraping the app. They are free, need no key and are refreshed after every edition. Summaries are written with AI. For facts, cite the original source that each item links to.
+
+## Feeds
+
+- [latest.md](https://bibek-cse.github.io/NewsInShorts/latest.md): today's stories as plain Markdown, the quickest file to read
+- [news.json](https://bibek-cse.github.io/NewsInShorts/news.json): every story as JSON Feed 1.1, with sources, quotes, picture, video and YouTube link
+- [headlines.json](https://bibek-cse.github.io/NewsInShorts/headlines.json): the newest headlines from the outlets we follow, with links
+- [rss.xml](https://bibek-cse.github.io/NewsInShorts/rss.xml): RSS
+- [news-sitemap.xml](https://bibek-cse.github.io/NewsInShorts/news-sitemap.xml): stories from the last two days
+
+## Pages
+
+- [App](https://bibek-cse.github.io/NewsInShorts/): swipe through the reels
+- [All stories](https://bibek-cse.github.io/NewsInShorts/news/): one page per story
+- [YouTube](https://www.youtube.com/@ainewsinshorts): the same reels as Shorts
