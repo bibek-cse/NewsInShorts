@@ -4,13 +4,15 @@
 
 Swipe through short explainers in three sections. Each reel links to its original sources.
 
-- **World affairs**: the WHO and major news agencies (BBC, Al Jazeera, DW, NPR, The Guardian, France 24). A story from news outlets needs at least two different outlets that report the same event.
+- **World affairs**: the WHO and major news agencies (BBC, Al Jazeera, DW, NPR, PBS News, The Guardian, France 24, The Hindu, NDTV and others). A story from news outlets needs at least two different outlets that report the same event.
 - **AI & technology**: labs, research blogs and new arXiv papers. Filter by OpenAI, Anthropic, models, papers, medicine, science, technology or research.
 - **Trending on GitHub**: new AI agents, models and developer tools from the last 14 days, picked by stars. Each reel is based on the project's README.
 
 [![Reel player showing the GPT-Ada explainer and the next four stories](docs/img/ai-feed.jpg)](https://bibek-cse.github.io/NewsInShorts/)
 
 ## Watch
+
+Tabs for World, AI & Tech and GitHub show every reel of that section. The grid button shows the same stories as picture posts. The reel keeps its own bordered 9:16 frame on phones, foldables, tablets, laptops and large screens, and no control covers the video.
 
 Swipe up for the next reel. Tap the picture to pause or play. Use **Source** to read the quoted passages and open the publisher’s page. **Save** remembers a story on your device. **Share** copies or shares a direct link. The MP4 button downloads a rendered video. Use the menu to change your preferred language.
 
@@ -22,10 +24,25 @@ On desktop, the arrow keys move between stories. Space or K toggles playback and
 2. **React.** When three or more outlets report the same world event within a few hours, an extra World reel starts at the next scan (at most three a day).
 3. **Write and check.** A free local model drafts a short script. Every line needs an exact quote from the source page. In World news, the reel needs at least two outlets, and a line that only one outlet supports names that outlet.
 4. **Film.** Each line gets backgrounds from a [library of about 190 free photographs](config/library.yaml) that were checked by eye: places for the countries it names, and scenes such as a container port or a server room. The camera moves through them in depth, like footage. Conflict stories must also pass a fairness check, so both sides are heard.
-5. **Produce.** Full-screen moving pictures, a natural AI voice, and the narration typed over the picture in time with the voice. Each piece of footage is credited on screen as *File footage*.
-6. **Publish.** The site gets the reel straight away. YouTube gets it as a scheduled public Short in the next peak window for that language, up to seven a day.
+5. **Produce.** A bordered, branded frame, the original report shown on screen as a source card, full-screen moving pictures, a natural AI voice, and the narration typed over the picture in time with the voice. Each piece of footage is credited on screen as *File footage*.
+6. **Publish.** The site gets the reel straight away. YouTube gets it as a scheduled public Short: world news at the first free time, other stories in the next peak window for that language, up to 21 a day.
+7. **Share.** Each story also gets a picture post (1080 × 1350) and its own [story page](https://bibek-cse.github.io/NewsInShorts/news/) with the video, text, quotes and links.
 
 Three to seven stories are planned each day at irregular hours, in English, Hindi and Bengali when the translation passes its own checks. If GitHub starts a timer late, the next run catches up. New research submissions carry a preprint label.
+
+## For AI agents and developers
+
+Free, no key, refreshed after every edition and scan. Start with [llms.txt](https://bibek-cse.github.io/NewsInShorts/llms.txt).
+
+| File | Content |
+|---|---|
+| [latest.md](https://bibek-cse.github.io/NewsInShorts/latest.md) | The newest stories and headlines as plain Markdown |
+| [news.json](https://bibek-cse.github.io/NewsInShorts/news.json) | Every story as JSON Feed 1.1 with sources, quotes, picture, video and YouTube link |
+| [headlines.json](https://bibek-cse.github.io/NewsInShorts/headlines.json) | Headlines and links from the outlets we follow |
+| [rss.xml](https://bibek-cse.github.io/NewsInShorts/rss.xml) | RSS |
+| [sitemap.xml](https://bibek-cse.github.io/NewsInShorts/sitemap.xml) | Pages, pictures and videos for search engines |
+
+`newsinshorts/pages.py` writes these files into `main`, so a bot commits there several times a day. Pull before you push.
 
 **Sharper footage (optional, free):** add a [Pexels API key](https://www.pexels.com/api/) as the repository secret `PEXELS_API_KEY`. Real moving HD clips from Pexels are then tried first. Without a key, the reviewed Wikimedia Commons photographs are used.
 

@@ -128,6 +128,20 @@ def breaking(found, past, now, outlets=3, hours=8, per_day=3, gap=2):
     return best
 
 
+def headlines(found, now, hours=24, most=20):
+    """World events that two or more outlets reported today, with links only. The feeds for AI agents list them."""
+    items = [i for s, rows, _ in found if s.get("agency") for i in rows if i["published"] and now - hours * 3600 < i["published"] < now + 300
+             and not re.search(ROUTINE, i["title"], re.I) and not re.search(sources.SENSITIVE, i["title"], re.I)]
+    out = []
+    for c in sources.cluster(items):
+        by = {i["publisher"]: i for i in sorted(c["items_all"], key=lambda i: i["published"])}      # the newest from each outlet
+        if len(by) >= 2:
+            first = max(by.values(), key=lambda i: i["published"])
+            out.append(dict(title=first["title"], published=int(first["published"]), domain="World",
+                            links=[dict(publisher=p, title=i["title"], url=ai.canonical(i["url"])) for p, i in by.items()]))
+    return sorted(out, key=lambda x: (-len(x["links"]), -x["published"]))[:most]
+
+
 def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     site = Path(site); site.mkdir(parents=True, exist_ok=True)
     f, now, stop = site / "wire.json", time.time(), time.time() + 60 * minutes
@@ -176,7 +190,7 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
         x["lines"] = unique_lines(x["lines"], x["title"])
         x["topics"] = ai.topics(x["title"], " ".join(l["t"] for l in x["lines"]), x["url"], x["domain"])
     items = [x for x in items if x["lines"]]
-    wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:], breaking=past)
+    wire = dict(updated=int(now), items=items[:KEEP], known=wire["known"][-4000:], breaking=past, world=headlines(found, now))
     live = {x["img"] for x in wire["items"]}
     live.update(x.get("background") for x in wire["items"])
     for p in site.glob("w-*_scene_*.jpg"):

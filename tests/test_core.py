@@ -519,7 +519,9 @@ def test_story_pages_and_feeds(tmp_path):
     import json, re, xml.dom.minidom as dom
     from newsinshorts import pages
     feed = dict(shorts=[story_item(), story_item(id="a-story-1-hi", lang="hi", hook="समझौता", youtube="queued"), story_item(id="later", pair="later", added=9e9)])
-    changed = pages.build(feed, {}, tmp_path, now=3000)
+    wire = dict(items=[], world=[dict(title="Truce holds", published=2000, domain="World", links=[dict(publisher="DW", title="Truce holds", url="https://dw.com/a"), dict(publisher="NPR", title="Truce", url="https://npr.org/b")])])
+    changed = pages.build(feed, wire, tmp_path, now=3000)
+    assert "[DW](https://dw.com/a), [NPR](https://npr.org/b)" in (tmp_path / "latest.md").read_text(encoding="utf-8")
     page = (tmp_path / "news/a-story-1.html").read_text(encoding="utf-8")
     ld = json.loads(re.search(r'ld\+json">(.*?)</script>', page, re.S).group(1))
     assert ld["@type"] == "NewsArticle" and ld["video"]["embedUrl"].endswith("abcdefghijk") and ld["headline"] == "Leaders agree a <truce>"
@@ -529,7 +531,7 @@ def test_story_pages_and_feeds(tmp_path):
         dom.parse(str(tmp_path / f))
     items = json.loads((tmp_path / "news.json").read_text(encoding="utf-8"))["items"]
     assert items[0]["_newsinshorts"]["sources"][0]["publisher"] == "PBS News" and items[1]["_newsinshorts"]["youtube"] is None
-    assert pages.build(feed, {}, tmp_path, now=3000) == []
+    assert pages.build(feed, wire, tmp_path, now=3000) == []
     assert pages.youtube(story_item(ytAt=5000), now=3000) is None          # private until its release time
 
 

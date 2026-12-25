@@ -166,15 +166,18 @@ def build(feed, wire, out, now=None):
         description="Short, sourced news for people and AI agents. content_text is our summary; _newsinshorts.sources links the original reports. Cite the original source for facts.",
         authors=[dict(name="NewsInShorts", url=CHANNEL)], items=items), ensure_ascii=False, indent=1) + "\n")
     heads = [dict(title=x["title"], url=x["url"], publisher=x["publisher"], section=x["domain"], published=iso(x["published"])) for x in sorted((wire or {}).get("items", []), key=lambda x: -x["published"]) if x["domain"] in NAMES]
+    for x in (wire or {}).get("world", []):
+        first = x["links"][-1]
+        heads.append(dict(title=x["title"], url=first["url"], publisher=" + ".join(l["publisher"] for l in x["links"]), section="World", published=iso(x["published"]), reports=x["links"]))
     put("headlines.json", json.dumps(dict(description="Latest headlines seen on the sources we follow, with links to the originals.", items=heads), ensure_ascii=False, indent=1) + "\n")
     md = ["# NewsInShorts: latest", "", "Short, sourced news. Each story links its original reports; cite those for facts.", ""]
     for d, n in NAMES.items():
         md += [f"## {n}", ""]
         for s in [s for s in shorts if s["domain"] == d and s["lang"] == "en"][:12]:
             md += [f"### {s['hook']}", f"{time.strftime('%-d %b %Y', time.gmtime(s['added']))} · [Story and video]({link(s)})", "", s["text"], "", "Sources: " + "; ".join(f"[{r['publisher']}: {r['title']}]({r['url']})" for r in s["sources"]), ""]
-        rows = [h for h in heads if h["section"] == d][:10]
+        rows = [h for h in heads if h["section"] == d][:12]
         if rows:
-            md += ["More headlines:", ""] + [f"- [{h['title']}]({h['url']}) ({h['publisher']})" for h in rows] + [""]
+            md += ["More headlines:", ""] + [f"- {h['title']} (" + ", ".join(f"[{l['publisher']}]({l['url']})" for l in h.get("reports", [h])) + ")" for h in rows] + [""]
     put("latest.md", "\n".join(md))
     put("llms.txt", f"""# NewsInShorts
 

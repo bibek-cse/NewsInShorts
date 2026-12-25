@@ -32,7 +32,8 @@ Only you can do these steps: they sign in to your Google account and grant acces
 After every edition, up to four waiting reels are uploaded, each with its own public time. YouTube releases them by itself. The rules are in `slots.next_release` and `performance.choose`:
 
 - Hindi and Bengali go out in North and East India's peak windows. English goes out in South India's, the UK's, the US East Coast's and a global window. The minute is random inside the window.
-- At least one hour between uploads, and at most seven public Shorts per India day.
+- World news takes the first free time (after 06:00 IST for Hindi and Bengali) instead of waiting for a peak.
+- At least 30 minutes between uploads, and at most 21 public Shorts per India day: seven stories in three languages. If views per video fall, lower `per_day` in `newsinshorts/slots.py`.
 - The language and section that went out least lately go first.
 - Only reels in the current full-screen style, with a verified source date within seven days, qualify. Older ones stay on the website. Run New shorts with **remake** to make them again; they then qualify too.
 
