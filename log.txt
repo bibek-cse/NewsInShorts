@@ -1,0 +1,195 @@
+{'source': 'OpenAI', 'domain': 'AI', 'ok': True, 'items': 34, 'fresh': 9}
+{'source': 'Anthropic', 'domain': 'AI', 'ok': True, 'items': 15, 'fresh': 11}
+{'source': 'Anthropic', 'domain': 'AI', 'ok': True, 'items': 11, 'fresh': 3}
+{'source': 'Google DeepMind', 'domain': 'AI', 'ok': True, 'items': 27, 'fresh': 1}
+{'source': 'Google Research', 'domain': 'AI', 'ok': True, 'items': 20, 'fresh': 0}
+{'source': 'Hugging Face', 'domain': 'AI', 'ok': True, 'items': 6, 'fresh': 0}
+{'source': 'MIT News', 'domain': 'AI', 'ok': True, 'items': 29, 'fresh': 1}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 0, 'fresh': 0}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 45, 'fresh': 45}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 0, 'fresh': 0}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 0, 'fresh': 0}
+{'source': 'arXiv', 'domain': 'AI', 'ok': True, 'items': 0, 'fresh': 0}
+{'source': 'BBC News', 'domain': 'AI', 'ok': True, 'items': 10, 'fresh': 5}
+{'source': 'The Guardian', 'domain': 'AI', 'ok': True, 'items': 13, 'fresh': 13}
+{'source': 'TechCrunch', 'domain': 'AI', 'ok': True, 'items': 18, 'fresh': 18}
+{'source': 'The Verge', 'domain': 'AI', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'Ars Technica', 'domain': 'AI', 'ok': True, 'items': 12, 'fresh': 4}
+{'source': 'IEEE Spectrum', 'domain': 'AI', 'ok': True, 'items': 26, 'fresh': 2}
+{'source': 'MIT Technology Review', 'domain': 'AI', 'ok': True, 'items': 7, 'fresh': 3}
+{'source': 'Wired', 'domain': 'AI', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'The Register', 'domain': 'AI', 'ok': True, 'items': 31, 'fresh': 0}
+{'source': 'The Decoder', 'domain': 'AI', 'ok': True, 'items': 9, 'fresh': 9}
+{'source': 'CNBC', 'domain': 'AI', 'ok': True, 'items': 18, 'fresh': 18}
+{'source': 'Euronews', 'domain': 'AI', 'ok': True, 'items': 22, 'fresh': 6}
+{'source': 'The Japan Times', 'domain': 'AI', 'ok': True, 'items': 3, 'fresh': 3}
+{'source': 'Taipei Times', 'domain': 'AI', 'ok': True, 'items': 2, 'fresh': 2}
+{'source': 'The Korea Herald', 'domain': 'AI', 'ok': True, 'items': 2, 'fresh': 2}
+{'source': 'The Straits Times', 'domain': 'AI', 'ok': True, 'items': 3, 'fresh': 3}
+{'source': 'NVIDIA', 'domain': 'AI', 'ok': True, 'items': 18, 'fresh': 0}
+{'source': 'WHO', 'domain': 'World', 'ok': True, 'items': 37, 'fresh': 0}
+{'source': 'BBC News', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 8}
+{'source': 'Al Jazeera', 'domain': 'World', 'ok': True, 'items': 14, 'fresh': 14}
+{'source': 'DW', 'domain': 'World', 'ok': True, 'items': 5, 'fresh': 5}
+{'source': 'NPR', 'domain': 'World', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'The Guardian', 'domain': 'World', 'ok': True, 'items': 19, 'fresh': 18}
+{'source': 'France 24', 'domain': 'World', 'ok': True, 'items': 14, 'fresh': 14}
+{'source': 'The Hindu', 'domain': 'World', 'ok': True, 'items': 22, 'fresh': 22}
+{'source': 'NDTV', 'domain': 'World', 'ok': True, 'items': 4, 'fresh': 4}
+{'source': 'CBS News', 'domain': 'World', 'ok': True, 'items': 14, 'fresh': 14}
+{'source': 'PBS News', 'domain': 'World', 'ok': True, 'items': 13, 'fresh': 13}
+{'source': 'Sky News', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 8}
+{'source': 'CNA', 'domain': 'World', 'ok': True, 'items': 7, 'fresh': 7}
+{'source': 'Euronews', 'domain': 'World', 'ok': True, 'items': 17, 'fresh': 17}
+{'source': 'ABC News', 'domain': 'World', 'ok': True, 'items': 8, 'fresh': 8}
+{'source': 'The Japan Times', 'domain': 'World', 'ok': True, 'items': 15, 'fresh': 15}
+{'source': 'The Moscow Times', 'domain': 'World', 'ok': True, 'items': 16, 'fresh': 13}
+{'source': 'Hindustan Times', 'domain': 'World', 'ok': True, 'items': 16, 'fresh': 16}
+{'source': 'The Straits Times', 'domain': 'World', 'ok': True, 'items': 19, 'fresh': 19}
+{'source': 'The Korea Herald', 'domain': 'World', 'ok': True, 'items': 16, 'fresh': 16}
+{'source': 'Taipei Times', 'domain': 'World', 'ok': True, 'items': 5, 'fresh': 5}
+{'source': 'RFI', 'domain': 'World', 'ok': True, 'items': 17, 'fresh': 17}
+{'source': 'BBC News', 'domain': 'World', 'ok': True, 'items': 19, 'fresh': 13}
+{'source': 'Sky Sports', 'domain': 'World', 'ok': True, 'items': 12, 'fresh': 12}
+{'source': 'The Guardian', 'domain': 'World', 'ok': True, 'items': 24, 'fresh': 22}
+{'source': 'The Hindu', 'domain': 'World', 'ok': True, 'items': 13, 'fresh': 13}
+{'source': 'France 24', 'domain': 'World', 'ok': True, 'items': 18, 'fresh': 2}
+{'source': 'DW', 'domain': 'World', 'ok': True, 'items': 10, 'fresh': 1}
+{'source': 'ChessBase', 'domain': 'World', 'ok': True, 'items': 35, 'fresh': 14}
+{'source': 'FIDE', 'domain': 'World', 'ok': True, 'items': 10, 'fresh': 6}
+{'source': 'GitHub', 'domain': 'Trending', 'ok': True, 'items': 26, 'fresh': 26}
+Shot list skipped, using key words: TypeError
+Footage: 7 shots for 7 beats: computer code (jpg), laptop typing (jpg), circuit board (jpg), server room (jpg), computer keyboard (jpg), computer code (jpg), city traffic at night (jpg)
+[0;93m2026-12-25 05:14:10.601770526 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading the depth model (first run only)
+model: 25s for 398 characters
+model: 25s for 453 characters
+model: 23s for 446 characters
+model: 26s for 449 characters
+model: 25s for 460 characters
+model: 27s for 462 characters
+model: 18s for 432 characters
+model: 14s for 409 characters
+model: 26s for 495 characters
+model: 22s for 446 characters
+model: 23s for 493 characters
+model: 29s for 487 characters
+model: 20s for 460 characters
+model: 66s for 1756 characters
+model: 20s for 947 characters
+Added AI News short: Which AI model leads right now?
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+model: 59s for 5084 characters
+model: 52s for 4420 characters
+model: 36s for 5312 characters
+model: 68s for 5281 characters
+model: 39s for 5466 characters
+model: 73s for 5161 characters
+model: 30s for 2402 characters
+Footage: 11 shots for 7 beats: computer code (jpg), processor chip (jpg), laptop typing (jpg), computer keyboard (jpg), circuit board (jpg), silicon wafer (jpg), computer code (jpg), supercomputer (jpg), laptop typing (jpg), desk with laptop (jpg), smartphone (jpg)
+model: 35s for 402 characters
+model: 22s for 464 characters
+model: 20s for 452 characters
+model: 19s for 449 characters
+model: 21s for 447 characters
+model: 21s for 454 characters
+model: 23s for 443 characters
+model: 13s for 402 characters
+model: 23s for 509 characters
+model: 19s for 493 characters
+model: 19s for 486 characters
+model: 20s for 473 characters
+model: 20s for 486 characters
+model: 23s for 520 characters
+model: 34s for 1943 characters
+model: 54s for 2570 characters
+model: 44s for 487 characters
+model: 19s for 471 characters
+model: 19s for 480 characters
+model: 19s for 455 characters
+model: 20s for 479 characters
+model: 22s for 471 characters
+model: 57s for 1905 characters
+Added AI News short: How does ChatGPT write its answers?
+model: 108s for 8187 characters
+model: 50s for 3743 characters
+model: 34s for 8708 characters
+model: 74s for 4829 characters
+model: 23s for 2057 characters
+Traceback (most recent call last):
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/pipeline.py", line 277, in run
+    store(sid, shoot(sid, story, setup))
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/pipeline.py", line 142, in shoot
+    heads[si] = cam.headline(f"head_{si}")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/capture.py", line 144, in headline
+    return s._shoot(name, top - 46, max(bottom + 40, top + 170), "headline")[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/capture.py", line 116, in _shoot
+    s.page.screenshot(path=str(f), full_page=True, animations="disabled",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 20506, in screenshot
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 1058, in screenshot
+    result = await self._channel.screenshot(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Page.screenshot: Expected options.clip.height to be greater than 0.
+Skipped Friend’s AI pendant is now $999 per month (ValueError: Error: Page.screenshot: Expected options.clip.height to be greater than 0.)
+Traceback (most recent call last):
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/pipeline.py", line 248, in run
+    arts = arts or (learn.read(rq["lesson"]) if kind == "learn" else read_all(rq["urls"], kind, rq["domain"]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/learn.py", line 76, in read
+    final, body = sources.fetch_again(url)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/sources.py", line 104, in fetch_again
+    return fetch(url)
+           ^^^^^^^^^^
+  File "/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/sources.py", line 80, in fetch
+    raise ValueError(f"Not an official source in sources.yaml: {url}")
+ValueError: Not an official source in sources.yaml: https://aistudio.google.com/docs/prompting-strategies
+Skipped How to ask AI better questions (ValueError: ValueError: Not an official source in sources.yaml: https://aistudio.google.com/docs/prompting-strategies)
+model: 90s for 6813 characters
+model: 98s for 6153 characters
+model: 7s for 643 characters
+model: 13s for 1295 characters
+model: 23s for 2141 characters
+Footage: 7 shots for 4 beats: White House (jpg), Beijing (jpg), White House (jpg), Beijing (jpg), Tiananmen (jpg), processor chip (jpg), desk with laptop (jpg)
+model: 41s for 418 characters
+model: 19s for 423 characters
+model: 17s for 416 characters
+model: 19s for 443 characters
+model: 19s for 478 characters
+model: 18s for 468 characters
+model: 18s for 438 characters
+model: 19s for 465 characters
+model: 44s for 1255 characters
+Added AI News short: Trump signs bill restricting China's AI chip access
+## 3 new shorts
+
+- No stories found on: arXiv
+- No stories found on: arXiv
+- No stories found on: arXiv
+- No stories found on: arXiv
+- Which AI model leads right now? Hindi skipped: the translation did not pass: not in Hindi; not in Hindi
+- Added AI News short: Which AI model leads right now?
+- Added AI News short: How does ChatGPT write its answers?
+- Skipped Friend’s AI pendant is now $999 per month (ValueError: Error: Page.screenshot: Expected options.clip.height to be greater than 0.)
+- Skipped How to ask AI better questions (ValueError: ValueError: Not an official source in sources.yaml: https://aistudio.google.com/docs/prompting-strategies)
+- Added AI News short: Trump signs bill restricting China's AI chip access
+

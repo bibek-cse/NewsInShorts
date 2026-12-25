@@ -1,0 +1,398 @@
+{
+ "id": "which-ai-model-leads-right-now-f0f07b",
+ "domain": "AI",
+ "title": "Which AI model is best at what",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "Which AI model leads right now?",
+ "hook_lines": [
+  "Which AI model",
+  "leads right now?"
+ ],
+ "beats": [
+  {
+   "text": "Which AI model leads right now?",
+   "evidence": {
+    "source": 0,
+    "quote": "Everyday chat, Arena snapshot of 24 Dec 2026: 1. GPT-6.3 Astra by OpenAI, 1548; 2. Gemini 4 Carbon by Google, 1539; 3. Gemini 4 Argon by Google, 1531."
+   },
+   "scenes": [
+    "computer code"
+   ]
+  },
+  {
+   "text": "For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost level.",
+   "evidence": {
+    "source": 0,
+    "quote": "Everyday chat, Arena snapshot of 24 Dec 2026: 1. GPT-6.3 Astra by OpenAI, 1548; 2. Gemini 4 Carbon by Google, 1539; 3. Gemini 4 Argon by Google, 1531."
+   },
+   "board": "text",
+   "scenes": []
+  },
+  {
+   "text": "For building websites, GPT-6.3 Astra by OpenAI leads, ahead of Claude Opus 5.6.",
+   "evidence": {
+    "source": 0,
+    "quote": "Building websites, Arena snapshot of 23 Dec 2026: 1. GPT-6.3 Astra by OpenAI, 1938; 2. Claude Opus 5.6 by Anthropic, 1853; 3. Claude Opus 5.5 by Anthropic, 1820."
+   },
+   "board": "webdev",
+   "scenes": []
+  },
+  {
+   "text": "For long agent tasks, Claude Fable 5.2 by Anthropic leads, ahead of GPT-6.3 Astra.",
+   "evidence": {
+    "source": 0,
+    "quote": "Agent tasks, Arena snapshot of 23 Dec 2026: 1. Claude Fable 5.2 by Anthropic, 1449; 2. GPT-6.3 Astra by OpenAI, 1395; 3. Claude Opus 5.5 by Anthropic, 1388."
+   },
+   "board": "agent_capability",
+   "scenes": []
+  },
+  {
+   "text": "For making pictures, GPT-Image-2.5 Sunburst by OpenAI leads, ahead of GPT-Image-2.6 Sunburst.",
+   "evidence": {
+    "source": 0,
+    "quote": "Making pictures, Arena snapshot of 16 Dec 2026: 1. GPT-Image-2.5 Sunburst by OpenAI, 1428; 2. GPT-Image-2.6 Sunburst by OpenAI, 1415; 3. GPT-Image-2.5 Flare by OpenAI, 1399."
+   },
+   "board": "text_to_image",
+   "scenes": []
+  },
+  {
+   "text": "For making video, Muse Video 2 by Meta leads, but Dreamina Seedance 2.6 (720p) is almost level.",
+   "evidence": {
+    "source": 0,
+    "quote": "Making video, Arena snapshot of 22 Dec 2026: 1. Muse Video 2 by Meta, 1612; 2. Dreamina Seedance 2.6 (720p) by ByteDance, 1583; 3. Gemini Omni 1.2 Flash by Google, 1539."
+   },
+   "board": "text_to_video",
+   "scenes": []
+  },
+  {
+   "text": "These rankings change often, so test two models on your own task.",
+   "evidence": {
+    "source": 0,
+    "quote": "Historical snapshots of the Arena leaderboard."
+   },
+   "scenes": []
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "Arena",
+   "title": "Arena Leaderboard Dataset (CC BY 4.0)",
+   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+   "date": "24 Dec 2026",
+   "outlet": false
+  }
+ ],
+ "template": "ranking",
+ "topics": [
+  "ranking",
+  "race",
+  "models"
+ ],
+ "preprint": false,
+ "boards": {
+  "text": {
+   "label": "Everyday chat",
+   "date": "24 Dec 2026",
+   "rows": [
+    {
+     "name": "GPT-6.3 Astra",
+     "maker": "OpenAI",
+     "score": 1548,
+     "low": 1537.6058749423662,
+     "high": 1557.4187022633853
+    },
+    {
+     "name": "Gemini 4 Carbon",
+     "maker": "Google",
+     "score": 1539,
+     "low": 1532.8392489456155,
+     "high": 1545.4571661285322
+    },
+    {
+     "name": "Gemini 4 Argon",
+     "maker": "Google",
+     "score": 1531,
+     "low": 1526.9394448975772,
+     "high": 1535.9804241275644
+    },
+    {
+     "name": "Gemini 4 Neon",
+     "maker": "Google",
+     "score": 1528,
+     "low": 1521.636247017905,
+     "high": 1534.1845576523826
+    },
+    {
+     "name": "Claude Fable 5.1",
+     "maker": "Anthropic",
+     "score": 1511,
+     "low": 1506.14116858931,
+     "high": 1516.0366811479632
+    }
+   ]
+  },
+  "webdev": {
+   "label": "Building websites",
+   "date": "23 Dec 2026",
+   "rows": [
+    {
+     "name": "GPT-6.3 Astra",
+     "maker": "OpenAI",
+     "score": 1938,
+     "low": 1920.2410759534314,
+     "high": 1956.553936101387
+    },
+    {
+     "name": "Claude Opus 5.6",
+     "maker": "Anthropic",
+     "score": 1853,
+     "low": 1832.2345583077054,
+     "high": 1873.5825314280246
+    },
+    {
+     "name": "Claude Opus 5.5",
+     "maker": "Anthropic",
+     "score": 1820,
+     "low": 1810.095349491257,
+     "high": 1828.9199622116107
+    },
+    {
+     "name": "Claude Fable 5.2",
+     "maker": "Anthropic",
+     "score": 1815,
+     "low": 1803.2704513103035,
+     "high": 1826.906571467176
+    },
+    {
+     "name": "Kimi K3.2 Flash",
+     "maker": "Moonshot AI",
+     "score": 1780,
+     "low": 1761.0693365462162,
+     "high": 1798.504359799415
+    }
+   ]
+  },
+  "agent_capability": {
+   "label": "Agent tasks",
+   "date": "23 Dec 2026",
+   "rows": [
+    {
+     "name": "Claude Fable 5.2",
+     "maker": "Anthropic",
+     "score": 1449,
+     "low": 1424.9358609001338,
+     "high": 1473.1226447459512
+    },
+    {
+     "name": "GPT-6.3 Astra",
+     "maker": "OpenAI",
+     "score": 1395,
+     "low": 1369.2325151883078,
+     "high": 1420.7888390907374
+    },
+    {
+     "name": "Claude Opus 5.5",
+     "maker": "Anthropic",
+     "score": 1388,
+     "low": 1359.6411259353006,
+     "high": 1415.6303050552904
+    },
+    {
+     "name": "Claude Opus 5.6",
+     "maker": "Anthropic",
+     "score": 1365,
+     "low": 1341.9816437410618,
+     "high": 1387.440809427033
+    },
+    {
+     "name": "Claude Sonnet 5.6",
+     "maker": "Anthropic",
+     "score": 1341,
+     "low": 1317.234458937123,
+     "high": 1364.5949149827086
+    }
+   ]
+  },
+  "text_to_image": {
+   "label": "Making pictures",
+   "date": "16 Dec 2026",
+   "rows": [
+    {
+     "name": "GPT-Image-2.5 Sunburst",
+     "maker": "OpenAI",
+     "score": 1428,
+     "low": 1424.2351471071033,
+     "high": 1432.6882481522032
+    },
+    {
+     "name": "GPT-Image-2.6 Sunburst",
+     "maker": "OpenAI",
+     "score": 1415,
+     "low": 1408.926386225642,
+     "high": 1421.8275484787835
+    },
+    {
+     "name": "GPT-Image-2.5 Flare",
+     "maker": "OpenAI",
+     "score": 1399,
+     "low": 1395.0909293517225,
+     "high": 1403.3700584506125
+    },
+    {
+     "name": "GPT-Image-2",
+     "maker": "OpenAI",
+     "score": 1380,
+     "low": 1376.7423678171847,
+     "high": 1383.8264101643529
+    },
+    {
+     "name": "MAI-Image-2.7",
+     "maker": "Microsoft",
+     "score": 1378,
+     "low": 1368.3277818816202,
+     "high": 1386.7586332946576
+    }
+   ]
+  },
+  "text_to_video": {
+   "label": "Making video",
+   "date": "22 Dec 2026",
+   "rows": [
+    {
+     "name": "Muse Video 2",
+     "maker": "Meta",
+     "score": 1612,
+     "low": 1588.3825438942372,
+     "high": 1635.0738318625304
+    },
+    {
+     "name": "Dreamina Seedance 2.6 (720p)",
+     "maker": "ByteDance",
+     "score": 1583,
+     "low": 1560.7258303216704,
+     "high": 1604.845596707035
+    },
+    {
+     "name": "Gemini Omni 1.2 Flash",
+     "maker": "Google",
+     "score": 1539,
+     "low": 1530.3273697024406,
+     "high": 1547.7714726178874
+    },
+    {
+     "name": "Gemini Omni 1.1 Flash",
+     "maker": "Google",
+     "score": 1513,
+     "low": 1497.8296993693066,
+     "high": 1528.4861673246314
+    },
+    {
+     "name": "Gemini Omni Flash",
+     "maker": "Google",
+     "score": 1511,
+     "low": 1503.0697134793504,
+     "high": 1519.16977878629
+    }
+   ]
+  }
+ },
+ "posts": [],
+ "broll": [
+  {
+   "file": "broll0.jpg",
+   "term": "computer code",
+   "credit": "Markus Spiske markusspiske, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll1.jpg",
+   "term": "laptop typing",
+   "credit": "Shixart1985, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Children%27s_learner_typing_on_the_laptop_keyboard_closeup.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll2.jpg",
+   "term": "circuit board",
+   "credit": "Rob Swystun from Winnipeg, Canad, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_board_(9354056039).jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "server room",
+   "credit": "OboeBlanket, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Legrand_S.A._server_rack.jpg",
+   "beat": 3
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "computer keyboard",
+   "credit": "Markus Petritz petritzdesigns, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg",
+   "beat": 4
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "computer code",
+   "credit": "Sai Kiran Anagani _imkiran, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+   "beat": 5
+  },
+  {
+   "file": "broll6.jpg",
+   "term": "city traffic at night",
+   "credit": "Vanessa Bumbeers vansbumbeers, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Night_city_traffic_(Unsplash).jpg",
+   "beat": 6
+  }
+ ],
+ "photos": [
+  {
+   "title": "computer code",
+   "url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+   "credit": "File footage: Markus Spiske markusspiske, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "laptop typing",
+   "url": "https://commons.wikimedia.org/wiki/File:Children%27s_learner_typing_on_the_laptop_keyboard_closeup.jpg",
+   "credit": "File footage: Shixart1985, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "circuit board",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_board_(9354056039).jpg",
+   "credit": "File footage: Rob Swystun from Winnipeg, Canad, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "server room",
+   "url": "https://commons.wikimedia.org/wiki/File:Legrand_S.A._server_rack.jpg",
+   "credit": "File footage: OboeBlanket, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "computer keyboard",
+   "url": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg",
+   "credit": "File footage: Markus Petritz petritzdesigns, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "computer code",
+   "url": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+   "credit": "File footage: Sai Kiran Anagani _imkiran, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "city traffic at night",
+   "url": "https://commons.wikimedia.org/wiki/File:Night_city_traffic_(Unsplash).jpg",
+   "credit": "File footage: Vanessa Bumbeers vansbumbeers, CC0 / Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Heroic Age",
+  "speed": 0.94,
+  "mood": "aura",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}

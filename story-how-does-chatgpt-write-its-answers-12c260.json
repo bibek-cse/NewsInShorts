@@ -1,0 +1,432 @@
+{
+ "id": "how-does-chatgpt-write-its-answers-12c260",
+ "domain": "AI",
+ "title": "Large language model",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "How does ChatGPT write its answers?",
+ "hook_lines": [
+  "How does",
+  "ChatGPT write",
+  "its answers?"
+ ],
+ "beats": [
+  {
+   "text": "How does ChatGPT write its answers?",
+   "evidence": {
+    "source": 0,
+    "quote": "A large language model (LLM) is a machine learning model—typically a neural network—trained on a vast amount of text for natural language processing tasks, especially language generation."
+   },
+   "scenes": [
+    "computer code",
+    "processor chip"
+   ],
+   "shot": {
+    "type": "page",
+    "file": "shots/head_0.png",
+    "y": 480,
+    "max_h": 470,
+    "highlights": [],
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "A large language model (LLM) is a machine learning model trained on much text for language tasks.",
+   "evidence": {
+    "source": 0,
+    "quote": "A large language model (LLM) is a machine learning model—typically a neural network—trained on a vast amount of text for natural language processing tasks, especially language generation."
+   },
+   "scenes": [
+    "laptop typing",
+    "computer keyboard"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_1.png",
+    "highlights": [
+     [
+      42,
+      643,
+      994,
+      44
+     ],
+     [
+      42,
+      711,
+      971,
+      44
+     ],
+     [
+      42,
+      780,
+      978,
+      44
+     ],
+     [
+      42,
+      849,
+      585,
+      44
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Text must first be converted to numbers because algorithms process numbers, not text.",
+   "evidence": {
+    "source": 0,
+    "quote": "As machine learning algorithms process numbers rather than text, the text must be converted to numbers."
+   },
+   "scenes": [
+    "circuit board",
+    "silicon wafer"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_2.png",
+    "highlights": [
+     [
+      42,
+      937,
+      1031,
+      44
+     ],
+     [
+      42,
+      1005,
+      904,
+      44
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "This conversion uses a vocabulary, assigning unique integer indices to each entry.",
+   "evidence": {
+    "source": 0,
+    "quote": "In the first step, a vocabulary is decided upon, then integer indices are arbitrarily but uniquely assigned to each vocabulary entry,"
+   },
+   "scenes": [
+    "computer code"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_3.png",
+    "highlights": [
+     [
+      957,
+      868,
+      104,
+      44
+     ],
+     [
+      42,
+      937,
+      962,
+      44
+     ],
+     [
+      42,
+      1005,
+      946,
+      44
+     ],
+     [
+      42,
+      1074,
+      314,
+      44
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Generative pre-trained transformers (GPTs) are trained to predict the next word.",
+   "evidence": {
+    "source": 0,
+    "quote": "Generative pre-trained transformers (GPTs) are a type of LLM that is pre-trained to predict the next word."
+   },
+   "scenes": [
+    "supercomputer",
+    "computer code"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_4.png",
+    "highlights": [
+     [
+      474,
+      902,
+      416,
+      44
+     ],
+     [
+      42,
+      971,
+      918,
+      44
+     ],
+     [
+      42,
+      1040,
+      583,
+      44
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "These GPTs are often fine-tuned afterward to follow instructions and act as assistants.",
+   "evidence": {
+    "source": 0,
+    "quote": "GPTs are then often fine-tuned to follow instructions and to behave as assistants."
+   },
+   "scenes": [
+    "laptop typing",
+    "desk with laptop"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_5.png",
+    "highlights": [
+     [
+      671,
+      902,
+      370,
+      44
+     ],
+     [
+      42,
+      971,
+      902,
+      44
+     ],
+     [
+      42,
+      1040,
+      197,
+      44
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "A software harness can give LLMs memory and access to tools like web search.",
+   "evidence": {
+    "source": 0,
+    "quote": "A software harness can provide LLMs with memory and access to tools such as web search."
+   },
+   "scenes": [
+    "smartphone"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_6.png",
+    "highlights": [
+     [
+      409,
+      902,
+      580,
+      44
+     ],
+     [
+      42,
+      971,
+      960,
+      44
+     ],
+     [
+      42,
+      1040,
+      136,
+      44
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "Wikipedia",
+   "title": "Large language model",
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "date": "",
+   "outlet": false
+  }
+ ],
+ "template": "learn",
+ "topics": [
+  "learn",
+  "ai"
+ ],
+ "preprint": false,
+ "posts": [
+  {
+   "source": 0,
+   "file": "shots/head_0.png"
+  }
+ ],
+ "broll": [
+  {
+   "file": "broll0.jpg",
+   "term": "computer code",
+   "credit": "Sai Kiran Anagani _imkiran, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll1.jpg",
+   "term": "processor chip",
+   "credit": "Ashley Pomeroy, CC BY 3.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Digital_Signal_Processor_9997.jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll2.jpg",
+   "term": "laptop typing",
+   "credit": "Shixart1985, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_with_long_nails_typing_on_a_laptop_keyboard.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "computer keyboard",
+   "credit": "Markus Petritz petritzdesigns, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "circuit board",
+   "credit": "Rob Swystun from Winnipeg, Canad, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_board_(9354056039).jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "silicon wafer",
+   "credit": "Steve Jurvetson from Menlo Park, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:A_Wafer_of_the_Latest_D-Wave_Quantum_Computers_(39188583425).jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll6.jpg",
+   "term": "computer code",
+   "credit": "Markus Spiske markusspiske, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+   "beat": 3
+  },
+  {
+   "file": "broll7.jpg",
+   "term": "supercomputer",
+   "credit": "U.S. Department of Energy from U, Public domain / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Sierra_Supercomputer_(48002385338).jpg",
+   "beat": 4
+  },
+  {
+   "file": "broll8.jpg",
+   "term": "laptop typing",
+   "credit": "Thomas Lefebvre imthebear, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Typing_on_a_mac_(Unsplash).jpg",
+   "beat": 5
+  },
+  {
+   "file": "broll9.jpg",
+   "term": "desk with laptop",
+   "credit": "Shixart1985, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Workspace_setup_with_a_computer_monitor_and_desk_lamp_in_an_office_environment.jpg",
+   "beat": 5
+  },
+  {
+   "file": "broll10.jpg",
+   "term": "smartphone",
+   "credit": "www.Pixel.la Free Stock Photos, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Man-person-smartphone-technology_(24029613340).jpg",
+   "beat": 6
+  }
+ ],
+ "photos": [
+  {
+   "title": "computer code",
+   "url": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+   "credit": "File footage: Sai Kiran Anagani _imkiran, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "processor chip",
+   "url": "https://commons.wikimedia.org/wiki/File:Digital_Signal_Processor_9997.jpg",
+   "credit": "File footage: Ashley Pomeroy, CC BY 3.0 / Wikimedia Commons"
+  },
+  {
+   "title": "laptop typing",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_with_long_nails_typing_on_a_laptop_keyboard.jpg",
+   "credit": "File footage: Shixart1985, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "computer keyboard",
+   "url": "https://commons.wikimedia.org/wiki/File:Backlit_laptop_keyboard_(Unsplash).jpg",
+   "credit": "File footage: Markus Petritz petritzdesigns, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "circuit board",
+   "url": "https://commons.wikimedia.org/wiki/File:Circuit_board_(9354056039).jpg",
+   "credit": "File footage: Rob Swystun from Winnipeg, Canad, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "silicon wafer",
+   "url": "https://commons.wikimedia.org/wiki/File:A_Wafer_of_the_Latest_D-Wave_Quantum_Computers_(39188583425).jpg",
+   "credit": "File footage: Steve Jurvetson from Menlo Park, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "computer code",
+   "url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+   "credit": "File footage: Markus Spiske markusspiske, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "supercomputer",
+   "url": "https://commons.wikimedia.org/wiki/File:Sierra_Supercomputer_(48002385338).jpg",
+   "credit": "File footage: U.S. Department of Energy from U, Public domain / Wikimedia Commons"
+  },
+  {
+   "title": "laptop typing",
+   "url": "https://commons.wikimedia.org/wiki/File:Typing_on_a_mac_(Unsplash).jpg",
+   "credit": "File footage: Thomas Lefebvre imthebear, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "desk with laptop",
+   "url": "https://commons.wikimedia.org/wiki/File:Workspace_setup_with_a_computer_monitor_and_desk_lamp_in_an_office_environment.jpg",
+   "credit": "File footage: Shixart1985, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "smartphone",
+   "url": "https://commons.wikimedia.org/wiki/File:Man-person-smartphone-technology_(24029613340).jpg",
+   "credit": "File footage: www.Pixel.la Free Stock Photos, CC0 / Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Digital Lemonade",
+  "speed": 1,
+  "mood": "curious",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}

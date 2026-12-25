@@ -1,0 +1,306 @@
+{
+ "id": "trump-to-sign-bill-restricting-china-s-a-9bcbda",
+ "domain": "AI",
+ "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+ "lang": "en",
+ "voice": "en-US-EmmaMultilingualNeural",
+ "speed": 1.0,
+ "hook": "Trump signs bill restricting China's AI chip access",
+ "hook_lines": [
+  "Trump signs bill",
+  "restricting China's AI",
+  "chip access"
+ ],
+ "beats": [
+  {
+   "text": "Trump signs bill restricting China's AI chip access",
+   "evidence": {
+    "source": 0,
+    "quote": "U.S. President Donald Trump said on Thursday he would sign legislation tightening restrictions on China’s access to advanced American AI chips,",
+    "also": {
+     "source": 1,
+     "quote": "Trump will sign a Bill that tightens US limits on China’s access to advanced AI chips."
+    }
+   },
+   "scenes": [
+    "White House",
+    "Beijing",
+    "computer code"
+   ],
+   "shot": {
+    "type": "page",
+    "file": "shots/head_0.png",
+    "y": 480,
+    "max_h": 470,
+    "highlights": [],
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Trump plans to sign a bill limiting China's chip access.",
+   "evidence": {
+    "source": 0,
+    "quote": "U.S. President Donald Trump said on Thursday he would sign legislation tightening restrictions on China’s access to advanced American AI chips,",
+    "also": {
+     "source": 1,
+     "quote": "Trump will sign a Bill that tightens US limits on China’s access to advanced AI chips."
+    }
+   },
+   "scenes": [
+    "White House",
+    "Beijing",
+    "smartphone",
+    "computer keyboard"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_1.png",
+    "highlights": [
+     [
+      36,
+      892,
+      1024,
+      47
+     ],
+     [
+      36,
+      970,
+      980,
+      47
+     ],
+     [
+      36,
+      1048,
+      957,
+      47
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "Scrutiny focuses on Nvidia's dealings with China.",
+   "evidence": {
+    "source": 0,
+    "quote": "The legislation strengthens U.S. export controls on advanced chips and chipmaking equipment amid heightened scrutiny of AI chip leader Nvidia’s dealings with China.",
+    "also": {
+     "source": 1,
+     "quote": "The legislation strengthens US export controls on advanced chips and chipmaking equipment amid heightened scrutiny of artificial intelligence chip leader Nvidia’s dealings with China."
+    }
+   },
+   "scenes": [
+    "Beijing",
+    "Tiananmen",
+    "processor chip",
+    "computer code"
+   ],
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_2.png",
+    "highlights": [
+     [
+      36,
+      853,
+      1040,
+      47
+     ],
+     [
+      36,
+      931,
+      1014,
+      47
+     ],
+     [
+      36,
+      1009,
+      926,
+      47
+     ],
+     [
+      36,
+      1087,
+      413,
+      47
+     ]
+    ],
+    "tilt": -1,
+    "full": "shots/full_0.jpg"
+   }
+  },
+  {
+   "text": "The legislation passed both chambers unanimously, The Straits Times reports.",
+   "evidence": {
+    "source": 1,
+    "quote": "It passed both chambers unanimously, showing strong bipartisan support to protect US AI leadership.",
+    "by": "The Straits Times"
+   },
+   "shot": {
+    "type": "page",
+    "max_h": 860,
+    "file": "shots/quote_3.png",
+    "highlights": [
+     [
+      1032,
+      864,
+      31,
+      62
+     ],
+     [
+      78,
+      930,
+      884,
+      62
+     ],
+     [
+      78,
+      994,
+      822,
+      62
+     ],
+     [
+      78,
+      1060,
+      218,
+      62
+     ]
+    ],
+    "tilt": 1,
+    "full": "shots/full_1.jpg"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "publisher": "The Japan Times",
+   "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+   "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill/",
+   "date": "25 Dec 2026",
+   "outlet": false
+  },
+  {
+   "publisher": "The Straits Times",
+   "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
+   "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news",
+   "date": "25 Dec 2026",
+   "outlet": false
+  }
+ ],
+ "template": "cross",
+ "topics": [
+  "technology",
+  "chips",
+  "around",
+  "usa",
+  "china"
+ ],
+ "preprint": false,
+ "posts": [
+  {
+   "source": 0,
+   "file": "shots/head_0.png"
+  },
+  {
+   "source": 1,
+   "file": "shots/head_1.png"
+  }
+ ],
+ "broll": [
+  {
+   "file": "broll0.jpg",
+   "term": "White House",
+   "credit": "G. Edward Johnson, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:2026-10-12_White_House_from_the_Washington_Monument_11-26-22.jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll1.jpg",
+   "term": "Beijing",
+   "credit": "Philip Nalangan, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Forbidden_City_Beijing_China4.jpg",
+   "beat": 0
+  },
+  {
+   "file": "broll2.jpg",
+   "term": "White House",
+   "credit": "Harrison Keely, CC BY 4.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_east_garden_of_the_White_House_in_Washington,_D.C._2.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll3.jpg",
+   "term": "Beijing",
+   "credit": "xiquinhosilva, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Golden_Water_River_at_the_Forbidden_City_02.jpg",
+   "beat": 1
+  },
+  {
+   "file": "broll4.jpg",
+   "term": "Tiananmen",
+   "credit": "Leiem, CC0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Tiananmen_190714_B.jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll5.jpg",
+   "term": "processor chip",
+   "credit": "Ashley Pomeroy, CC BY 3.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Digital_Signal_Processor_9997.jpg",
+   "beat": 2
+  },
+  {
+   "file": "broll6.jpg",
+   "term": "desk with laptop",
+   "credit": "Shixart1985, CC BY 2.0 / Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Laptop_and_small_plant_on_a_desk_in_a_modern_workspace_during_daylight_hours.jpg",
+   "beat": 3
+  }
+ ],
+ "photos": [
+  {
+   "title": "White House",
+   "url": "https://commons.wikimedia.org/wiki/File:2026-10-12_White_House_from_the_Washington_Monument_11-26-22.jpg",
+   "credit": "File footage: G. Edward Johnson, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "Beijing",
+   "url": "https://commons.wikimedia.org/wiki/File:Forbidden_City_Beijing_China4.jpg",
+   "credit": "File footage: Philip Nalangan, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "White House",
+   "url": "https://commons.wikimedia.org/wiki/File:The_east_garden_of_the_White_House_in_Washington,_D.C._2.jpg",
+   "credit": "File footage: Harrison Keely, CC BY 4.0 / Wikimedia Commons"
+  },
+  {
+   "title": "Beijing",
+   "url": "https://commons.wikimedia.org/wiki/File:Golden_Water_River_at_the_Forbidden_City_02.jpg",
+   "credit": "File footage: xiquinhosilva, CC BY 2.0 / Wikimedia Commons"
+  },
+  {
+   "title": "Tiananmen",
+   "url": "https://commons.wikimedia.org/wiki/File:Tiananmen_190714_B.jpg",
+   "credit": "File footage: Leiem, CC0 / Wikimedia Commons"
+  },
+  {
+   "title": "processor chip",
+   "url": "https://commons.wikimedia.org/wiki/File:Digital_Signal_Processor_9997.jpg",
+   "credit": "File footage: Ashley Pomeroy, CC BY 3.0 / Wikimedia Commons"
+  },
+  {
+   "title": "desk with laptop",
+   "url": "https://commons.wikimedia.org/wiki/File:Laptop_and_small_plant_on_a_desk_in_a_modern_workspace_during_daylight_hours.jpg",
+   "credit": "File footage: Shixart1985, CC BY 2.0 / Wikimedia Commons"
+  }
+ ],
+ "music": {
+  "title": "Black Vortex",
+  "speed": 0.88,
+  "mood": "danger",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "licence": "CC BY 4.0",
+  "link": "https://creativecommons.org/licenses/by/4.0/"
+ }
+}
