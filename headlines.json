@@ -9,6 +9,27 @@
    "published": "2026-12-25T13:55:50Z"
   },
   {
+   "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
+   "url": "https://arxiv.org/abs/2612.39837",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+   "url": "https://arxiv.org/abs/2612.39959",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Confidence Inflation from RL Post-Training in Video Language Models",
+   "url": "https://arxiv.org/abs/2612.40101",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
    "title": "Design and Analysis of Nano Medical Foundation Models",
    "url": "https://arxiv.org/abs/2612.39824",
    "publisher": "arXiv",
@@ -331,32 +352,11 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
-   "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
-   "url": "https://arxiv.org/abs/2612.31537",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
-   "url": "https://arxiv.org/abs/2612.31531",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "Visual Dependence and Answer-Order Bias in Vision-Language Models for Echocardiographic Question Answering",
-   "url": "https://arxiv.org/abs/2612.31439",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-22T05:00:00Z"
-  },
-  {
-   "title": "Finnish President says downed object was likely Russian cruise missile",
-   "url": "https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece",
-   "publisher": "Hindustan Times + The Straits Times + Sky News + The Moscow Times + ABC News + CBS News + The Hindu",
+   "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
+   "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile",
+   "publisher": "Hindustan Times + The Straits Times + Sky News + The Moscow Times + ABC News + CBS News + The Hindu + NDTV + PBS News",
    "section": "World",
-   "published": "2026-12-25T14:34:08Z",
+   "published": "2026-12-25T17:12:47Z",
    "reports": [
     {
      "publisher": "Hindustan Times",
@@ -392,6 +392,16 @@
      "publisher": "The Hindu",
      "title": "Finnish President says downed object was likely Russian cruise missile",
      "url": "https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Finland Says Object Shot Down By Fighter Jets Was Russian Cruise Missile",
+     "url": "https://www.ndtv.com/world-news/finland-says-object-shot-down-by-fighter-jets-was-russian-cruise-missile-12513048"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
+     "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile"
     }
    ]
   },
@@ -421,6 +431,30 @@
      "publisher": "NDTV",
      "title": "Trump Should \"Cease Threats Of Force\": China Backs Cuba Against US",
      "url": "https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473"
+    }
+   ]
+  },
+  {
+   "title": "Trump says he will sign bill curbing China's access to US AI chips",
+   "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips",
+   "publisher": "The Straits Times + The Japan Times + Euronews",
+   "section": "AI",
+   "published": "2026-12-25T15:56:09Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
+     "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
+     "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
+    },
+    {
+     "publisher": "Euronews",
+     "title": "Trump says he will sign bill curbing China's access to US AI chips",
+     "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips"
     }
    ]
   },
@@ -601,44 +635,6 @@
    ]
   },
   {
-   "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
-   "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill",
-   "publisher": "The Straits Times + The Japan Times",
-   "section": "AI",
-   "published": "2026-12-25T06:26:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
-     "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
-     "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
-    }
-   ]
-  },
-  {
-   "title": "Trump's Christmas Eve message included Iran, his watches and ‘Home Alone 2’",
-   "url": "https://www.hindustantimes.com/world-news/us-news/donald-trumps-christmas-eve-message-included-iran-his-watches-and-home-alone-2-101798173828983.html",
-   "publisher": "The Straits Times + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-25T05:03:06Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Iran, his watches and Home Alone 2: What Trump told kids and service members on Christmas Eve",
-     "url": "https://www.straitstimes.com/world/united-states/iran-his-watches-and-home-alone-2-what-trump-told-kids-and-service-members-on-christmas-eve"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Trump's Christmas Eve message included Iran, his watches and ‘Home Alone 2’",
-     "url": "https://www.hindustantimes.com/world-news/us-news/donald-trumps-christmas-eve-message-included-iran-his-watches-and-home-alone-2-101798173828983.html"
-    }
-   ]
-  },
-  {
    "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
    "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state",
    "publisher": "The Straits Times + The Japan Times",
@@ -692,25 +688,6 @@
      "publisher": "The Guardian",
      "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
      "url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury"
-    }
-   ]
-  },
-  {
-   "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
-   "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
-   "publisher": "The Hindu + PBS News",
-   "section": "World",
-   "published": "2026-12-24T16:45:08Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
-     "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
-     "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
     }
    ]
   }
