@@ -350,6 +350,8 @@ def prepare(story, folder, minutes=9):
     for i, b in enumerate(story["beats"]):
         mine = 0
         for name in b.get("scenes") or []:
+            if story["domain"] != "World" and name in ("stock exchange", "newspapers", "parliament chamber", "soldiers") and name not in by_words(b["text"]):
+                continue                         # a research line about a "best rate" is not about shares
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
             mine = find(usual.pop(0), i)

@@ -140,6 +140,21 @@ def numbers(s):
     return out | {str(NUM[w]) for w in re.findall(r"[a-z]+", s) if w in NUM and w not in SOFT}
 
 
+# What a headline says happened, and the words that must then stand in the reports. A phone call is not a meeting.
+ACTIONS = [(r"meets?|met|meeting", r"meets?|met|meetings?|summit|face-to-face|in person"), (r"signs?|signed", r"sign(?:s|ed|ing)?|signature"),
+           (r"kill(?:s|ed)|dies?|died|dead", r"kill\w*|die[sd]?|dead|deaths?|dying|fatal\w*|toll"), (r"arrest(?:s|ed)|detain(?:s|ed)", r"arrest\w*|detain\w*|detention|custody"),
+           (r"resigns?|resigned|quits?", r"resign\w*|quit\w*|step\w* down|stood down"), (r"bans?|banned", r"ban(?:s|ned|ning)?|prohibit\w*|outlaw\w*|block\w*"),
+           (r"invades?|invaded", r"inva\w+"), (r"sues?|sued", r"sue[sd]?|suing|lawsuits?|legal action"), (r"visits?|visited", r"visit\w*|trip|travel\w*|arriv\w*"),
+           (r"wins?|won", r"wins?|won|winner|winning|victory"), (r"attack(?:s|ed)", r"\w*attack\w*|str(?:ike|ikes|uck)|bomb\w*|raid\w*|assault\w*|shell\w*"),
+           (r"withdraws?|withdrew", r"withdr\w+|pull\w* out"), (r"fires?|fired|sacks?|sacked", r"fire[sd]?|firing|sack\w*|dismiss\w*|launch\w*|shot|shoot\w*")]
+
+
+def invented(hook, facts):
+    """The action a headline claims although no report uses such a word, or None."""
+    h, f = norm(hook), norm(facts)
+    return next((m[0] for said, seen in ACTIONS if (m := re.search(rf"\b(?:{said})\b", h)) and not re.search(rf"\b(?:{seen})\b", f)), None)
+
+
 def check(story, texts, name=None, pairs=False, shop=False):
     """Return a list of problems. Empty means every beat is backed by an exact quote from an official page."""
     bad = []
@@ -176,6 +191,9 @@ def check(story, texts, name=None, pairs=False, shop=False):
         bad.append((-1, f"opening: the first sentence must name {name} and say where it is or what it is"))
     if numbers(story["hook"]) - everything:
         bad.append((0, "the hook contains a number no source has"))
+    facts = " . ".join(story.get("titles", []) + [b["evidence"]["quote"] for b in story["beats"]] + [(b["evidence"].get("also") or {}).get("quote", "") for b in story["beats"]])
+    if facts.strip(" .") and (word := invented(story["hook"], facts)):
+        bad.append((0, f"the hook says '{word}' but the reports do not"))
     if len(story["hook"].split()) > 12:
         bad.append((0, "the hook is longer than 12 words"))
     return bad

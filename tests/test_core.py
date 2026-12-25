@@ -549,3 +549,10 @@ def test_translation_quotes():
     assert script.unquote('"पूरा वाक्य"') == "पूरा वाक्य"
     assert script.unquote('स्काईफॉल" नामक एजेंट') == "स्काईफॉल नामक एजेंट"
     assert script.unquote('"स्काईफॉल" नामक एजेंट') == '"स्काईफॉल" नामक एजेंट'
+
+
+def test_headline_cannot_invent_the_action():
+    call = "In call with Macron, Iranian president rejects cyberattack accusations"
+    assert script.invented("Macron meets Iranian president over cyberattack claims", call) == "meets"
+    assert script.invented("Iranian president rejects French cyberattack claims", call) is None
+    assert script.invented("Quake kills 12 in Peru", "Peru earthquake death toll rises to 12") is None
