@@ -108,7 +108,7 @@ def case(item, week, n, ask):
 def headlines(feed, now, n=3):
     """The week's AI stories that were already published and checked as Shorts."""
     out = []
-    for s in sorted(feed.get("shorts", []), key=lambda s: -s.get("added", 0)):
+    for s in sorted(feed.get("shorts", []), key=lambda s: (bool(s.get("preprint")), -s.get("added", 0))):      # papers only when labs and the press had less
         if s["lang"] == "en" and s["domain"] == "AI" and 0 < now - s.get("added", 0) < 7 * 86400 and not {"learn", "ranking"} & set(s.get("topics") or []) \
                 and sum(s["sources"][0]["publisher"] == x["sources"][0]["publisher"] for x in out) < 1 + (n > 3) and s["sources"][0]["url"] not in {x["sources"][0]["url"] for x in out}:
             out.append(s)
@@ -131,7 +131,7 @@ def assemble(week, number, cases, lesson, news, cfg):
                      cards=[say(x) for x in lesson["say"]] + [dict(ask=lesson["ask"][0], hint=lesson["ask"][1])]))
     if news:
         secs.append(dict(id="news", chip="AI THIS WEEK", title="AI news in one minute", story=f"weekly-{week}-news".lower(), cards=[
-            dict(say=f"{('First', 'Next', 'And')[min(i, 2)]}, from {s['sources'][0]['publisher']}. {script.sentence(s['hook'])} {' '.join(V.sentences(s['text'])[:2])}", item=i, line=s["hook"], source=dict(s["sources"][0])) for i, s in enumerate(news)]))
+            dict(say=f"{('First', 'Next', 'And')[min(i, 2)]}, {s['sources'][0]['publisher']} reports: {script.sentence(s['hook'])} {' '.join(V.sentences(s['text'])[:2])}", item=i, line=s["hook"], source=dict(s["sources"][0])) for i, s in enumerate(news)]))
     secs.append(dict(id="close", chip="YOUR TURN", title="Seen something suspicious?", cards=[
         say("Seen a video this week that you are not sure about? Write it in the comments, and I may check it next time."), say("Subscribe for a new check every week. And before you share: stop, look, and search.")]))
     return secs
@@ -140,6 +140,31 @@ def assemble(week, number, cases, lesson, news, cfg):
 def minutes(secs):
     cards = [c for s in secs for c in s["cards"]]
     return sum(len(c.get("say", "").split()) for c in cards) / WORDS_A_MINUTE + sum("ask" in c for c in cards) * ASK_SECONDS / 60
+
+
+def photograph(st, folder, log=print):
+    """The headline of the source page and the sentence behind each line. One that cannot be found is left out."""
+    from .capture import Camera
+    (folder / "shots").mkdir(parents=True, exist_ok=True)
+    src = st["sources"][0]
+    with Camera(folder / "shots") as cam:
+        cam.open(src["url"])
+        for strict in (True, False):                 # the article's own title first, otherwise the page's main heading
+            try:
+                shot = cam.headline("head_0", src["title"], strict)
+                if cam.found:
+                    st["posts"] = [dict(source=0, file=f"shots/{shot}")]
+                    break
+            except Exception as exc:
+                log(f"Headline: {type(exc).__name__} {str(exc)[:90]}")
+        for i, b in enumerate(st["beats"]):
+            try:
+                q = cam.quote(f"quote_{i}", b["evidence"]["quote"])
+                if q:
+                    b["shot"] = dict(file=f"shots/{q[0]}", highlights=q[1])
+            except Exception as exc:
+                log(f"Sentence {i}: {type(exc).__name__} {str(exc)[:90]}")
+    log(f"{src['publisher']}: {'headline, ' if st.get('posts') else ''}{sum('shot' in b for b in st['beats'])} of {len(st['beats'])} sentences photographed")
 
 
 def prepare(out, feed, ask=None, now=None, log=print):
@@ -177,7 +202,7 @@ def prepare(out, feed, ask=None, now=None, log=print):
         d.mkdir(parents=True, exist_ok=True)
         if st.get("kind") == "case":
             try:
-                pipeline.shoot(st["id"], st)
+                photograph(st, d, log)
             except Exception as exc:
                 log(f"Source page not photographed for {st['id']}: {type(exc).__name__} {str(exc)[:100]}")
         elif st is wire:

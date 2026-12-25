@@ -6,16 +6,17 @@ cases: 3
 news: 3
 days: 8                 # how far back a fact check may go
 
-# Fact checkers with a public feed. They are used only here, never for the daily Shorts.
+# Fact checkers with a public feed that automatic readers may use (BOOM and AFP refuse them). They are used only here, never for the daily Shorts.
 checks:
-  - {name: BOOM, feed: "https://www.boomlive.in/fact-check/feed", hosts: [boomlive.in]}
   - {name: Newschecker, feed: "https://newschecker.in/feed/", hosts: [newschecker.in]}
   - {name: Fact Crescendo, feed: "https://english.factcrescendo.com/feed/", hosts: [factcrescendo.com]}
   - {name: Alt News, feed: "https://www.altnews.in/feed/", hosts: [altnews.in]}
   - {name: Factly, feed: "https://factly.in/category/fake-news/feed/", hosts: [factly.in]}
   - {name: Lead Stories, feed: "https://leadstories.com/atom.xml", hosts: [leadstories.com]}
   - {name: Snopes, feed: "https://www.snopes.com/feed/", hosts: [snopes.com]}
-  - {name: NewsGuard Reality Check, feed: "https://www.newsguardrealitycheck.com/feed", hosts: [newsguardrealitycheck.com]}
+  - {name: Vishvas News, feed: "https://www.vishvasnews.com/english/feed/", hosts: [vishvasnews.com]}
+  - {name: NewsMeter, feed: "https://newsmeter.in/feed", hosts: [newsmeter.in]}
+  - {name: "FactCheck.org", feed: "https://www.factcheck.org/feed/", hosts: [factcheck.org]}
   - {name: PolitiFact, feed: "https://www.politifact.com/rss/factchecks/", hosts: [politifact.com]}
   - {name: Full Fact, feed: "https://fullfact.org/feed/", hosts: [fullfact.org]}
   - {name: DFRLab, feed: "https://dfrlab.org/feed/", hosts: [dfrlab.org]}
