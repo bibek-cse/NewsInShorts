@@ -9,6 +9,27 @@
    "published": "2026-12-25T13:55:50Z"
   },
   {
+   "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
+   "url": "https://arxiv.org/abs/2612.39856",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning",
+   "url": "https://arxiv.org/abs/2612.40043",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "EpiFine: Learning a Metric Relative Pose Regressor from Unlabeled Image Pairs with Epipolar-Guided Multi-Constraint Supervision",
+   "url": "https://arxiv.org/abs/2612.40170",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
    "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
    "url": "https://arxiv.org/abs/2612.39837",
    "publisher": "arXiv",
@@ -310,27 +331,6 @@
    "published": "2026-12-23T05:00:00Z"
   },
   {
-   "title": "Artificial Intelligence in Wargaming and the Future of Operational Planning",
-   "url": "https://arxiv.org/abs/2612.35591",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
-   "title": "Rethinking World Models: Turning Intermediate Results into Premises",
-   "url": "https://arxiv.org/abs/2612.35533",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
-   "title": "The Pixel Tax for Vision-Language Models",
-   "url": "https://arxiv.org/abs/2612.35654",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
    "title": "A Sonnet for Another Machine",
    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
    "publisher": "OpenAI",
@@ -352,26 +352,16 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
-   "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
-   "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile",
-   "publisher": "Hindustan Times + The Straits Times + Sky News + The Moscow Times + ABC News + CBS News + The Hindu + NDTV + PBS News",
+   "title": "Finland says object it shot down was likely to have been a Russian cruise missile",
+   "url": "https://www.channelnewsasia.com/world/finland-says-object-it-shot-down-was-likely-have-been-russian-cruise-missile-6736951",
+   "publisher": "Hindustan Times + The Moscow Times + ABC News + CBS News + The Hindu + NDTV + PBS News + CNA",
    "section": "World",
-   "published": "2026-12-25T17:12:47Z",
+   "published": "2026-12-25T21:36:20Z",
    "reports": [
     {
      "publisher": "Hindustan Times",
      "title": "Finland President says object shot down by air force was likely Russian cruise missile",
      "url": "https://www.hindustantimes.com/world-news/finland-president-says-object-shot-down-by-finnish-air-force-was-likely-russian-cruise-missile-101798197385489.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Finland says object it shot down was likely to have been a Russian cruise missile",
-     "url": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile"
-    },
-    {
-     "publisher": "Sky News",
-     "title": "'Highly likely' object shot down was Russian cruise missile, Finland's president says",
-     "url": "https://news.sky.com/story/highly-likely-object-shot-down-by-finlands-fighter-jets-was-russian-cruise-missile-president-says-13627377"
     },
     {
      "publisher": "The Moscow Times",
@@ -402,21 +392,69 @@
      "publisher": "PBS News",
      "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
      "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Finland says object it shot down was likely to have been a Russian cruise missile",
+     "url": "https://www.channelnewsasia.com/world/finland-says-object-it-shot-down-was-likely-have-been-russian-cruise-missile-6736951"
+    }
+   ]
+  },
+  {
+   "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+   "url": "https://www.hindustantimes.com/world-news/vessel-was-struck-at-yemen-s-ras-isa-port-yemeni-government-military-sources-say-101798229940164.html",
+   "publisher": "The Straits Times + The Hindu + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-25T20:18:59Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+     "url": "https://www.straitstimes.com/world/middle-east/vessel-struck-at-yemens-ras-isa-port-military-sources-say"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
+     "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+     "url": "https://www.hindustantimes.com/world-news/vessel-was-struck-at-yemen-s-ras-isa-port-yemeni-government-military-sources-say-101798229940164.html"
+    }
+   ]
+  },
+  {
+   "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of violating Christmas ceasefire",
+   "url": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire",
+   "publisher": "ABC News + The Hindu + PBS News",
+   "section": "World",
+   "published": "2026-12-25T18:53:46Z",
+   "reports": [
+    {
+     "publisher": "ABC News",
+     "title": "Russian attack kills 2 as Moscow, Kyiv trade accusations of truce violations",
+     "url": "https://abcnews.com/International/wireStory/russian-attack-kills-2-moscow-kyiv-trade-accusations-139178234"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations",
+     "url": "https://www.thehindu.com/news/international/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/article71856294.ece"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of violating Christmas ceasefire",
+     "url": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire"
     }
    ]
   },
   {
    "title": "Trump Should \"Cease Threats Of Force\": China Backs Cuba Against US",
    "url": "https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473",
-   "publisher": "Hindustan Times + France 24 + The Straits Times + NDTV",
+   "publisher": "France 24 + The Straits Times + NDTV",
    "section": "World",
    "published": "2026-12-25T08:31:48Z",
    "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US",
-     "url": "https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html"
-    },
     {
      "publisher": "France 24",
      "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
@@ -435,17 +473,107 @@
    ]
   },
   {
-   "title": "Trump says he will sign bill curbing China's access to US AI chips",
-   "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips",
-   "publisher": "The Straits Times + The Japan Times + Euronews",
-   "section": "AI",
-   "published": "2026-12-25T15:56:09Z",
+   "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+   "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
+   "publisher": "Hindustan Times + ABC News",
+   "section": "World",
+   "published": "2026-12-25T21:23:10Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
+     "url": "https://www.hindustantimes.com/world-news/us-news/trinidad-and-tobago-pulls-diplomats-from-cuba-amid-fears-of-a-us-military-intervention-101798228250326.html"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+     "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507"
+    }
+   ]
+  },
+  {
+   "title": "French superstar Wembanyama scores 41 to blast Spurs past Knicks in NBA Finals rematch",
+   "url": "https://www.france24.com/en/sport/20261225-french-superstar-wembanyama-scores-41-blast-spurs-past-knicks-christmas-nba-finals-rematch",
+   "publisher": "The Guardian + France 24",
+   "section": "World",
+   "published": "2026-12-25T20:29:56Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "Wembanyama pours in 41 as Spurs edge Knicks in Christmas Day NBA finals rematch",
+     "url": "https://www.theguardian.com/sport/2026/dec/25/nba-christmas-day-games-2026-scores-results-roundup"
+    },
+    {
+     "publisher": "France 24",
+     "title": "French superstar Wembanyama scores 41 to blast Spurs past Knicks in NBA Finals rematch",
+     "url": "https://www.france24.com/en/sport/20261225-french-superstar-wembanyama-scores-41-blast-spurs-past-knicks-christmas-nba-finals-rematch"
+    }
+   ]
+  },
+  {
+   "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
+   "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece",
+   "publisher": "The Straits Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-25T20:23:39Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
-     "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+     "title": "Kinshasa floods leave at least 115 dead",
+     "url": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead"
     },
+    {
+     "publisher": "The Hindu",
+     "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
+     "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece"
+    }
+   ]
+  },
+  {
+   "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
+   "url": "https://www.straitstimes.com/world/europe/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire",
+   "publisher": "Hindustan Times + The Straits Times",
+   "section": "World",
+   "published": "2026-12-25T19:35:26Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
+     "url": "https://www.hindustantimes.com/world-news/us-news/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire-101798221446590.html"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
+     "url": "https://www.straitstimes.com/world/europe/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire"
+    }
+   ]
+  },
+  {
+   "title": "South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28",
+   "url": "https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html",
+   "publisher": "The Guardian + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-25T18:32:25Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "Clarence Munyai, South Africa’s 200m record holder, dies aged 28",
+     "url": "https://www.theguardian.com/sport/2026/dec/25/clarence-munyai-south-africa-200m-record-holder-dies-aged-28"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28",
+     "url": "https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html"
+    }
+   ]
+  },
+  {
+   "title": "Trump says he will sign bill curbing China's access to US AI chips",
+   "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips",
+   "publisher": "The Japan Times + Euronews",
+   "section": "AI",
+   "published": "2026-12-25T15:56:09Z",
+   "reports": [
     {
      "publisher": "The Japan Times",
      "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
@@ -455,30 +583,6 @@
      "publisher": "Euronews",
      "title": "Trump says he will sign bill curbing China's access to US AI chips",
      "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips"
-    }
-   ]
-  },
-  {
-   "title": "Trump says weighing whether Cuba military action necessary: reports",
-   "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
-   "publisher": "The Straits Times + CNA + The Hindu",
-   "section": "World",
-   "published": "2026-12-25T03:09:57Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump says weighing whether Cuba military action necessary: NBC",
-     "url": "https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Trump says weighing whether Cuba military action necessary: NBC",
-     "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Trump says weighing whether Cuba military action necessary: reports",
-     "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece"
     }
    ]
   },
@@ -521,82 +625,6 @@
    ]
   },
   {
-   "title": "Three dead as Sudan army says RSF attacked from Ethiopia",
-   "url": "https://www.rfi.fr/en/africa/20261225-three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia",
-   "publisher": "Al Jazeera + RFI",
-   "section": "World",
-   "published": "2026-12-25T14:03:30Z",
-   "reports": [
-    {
-     "publisher": "Al Jazeera",
-     "title": "Sudan says army clashing with RSF fighters who crossed border from Ethiopia",
-     "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia"
-    },
-    {
-     "publisher": "RFI",
-     "title": "Three dead as Sudan army says RSF attacked from Ethiopia",
-     "url": "https://www.rfi.fr/en/africa/20261225-three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia"
-    }
-   ]
-  },
-  {
-   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-   "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-25T13:26:38Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-     "url": "https://www.straitstimes.com/world/middle-east/vessel-struck-at-yemens-ras-isa-port-military-sources-say"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-     "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece"
-    }
-   ]
-  },
-  {
-   "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations",
-   "url": "https://www.thehindu.com/news/international/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/article71856294.ece",
-   "publisher": "ABC News + The Hindu",
-   "section": "World",
-   "published": "2026-12-25T12:51:32Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Russian attack kills 2 as Moscow, Kyiv trade accusations of truce violations",
-     "url": "https://abcnews.com/International/wireStory/russian-attack-kills-2-moscow-kyiv-trade-accusations-139178234"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations",
-     "url": "https://www.thehindu.com/news/international/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/article71856294.ece"
-    }
-   ]
-  },
-  {
-   "title": "Ukraine and Russia accuse each other of violating Christmas truce",
-   "url": "https://www.rfi.fr/en/international/20261225-ukraine-and-russia-accuse-each-other-of-violating-christmas-truce",
-   "publisher": "CBS News + RFI",
-   "section": "World",
-   "published": "2026-12-25T11:43:30Z",
-   "reports": [
-    {
-     "publisher": "CBS News",
-     "title": "Ukraine and Russia accuse each other of violating holiday truce",
-     "url": "https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia"
-    },
-    {
-     "publisher": "RFI",
-     "title": "Ukraine and Russia accuse each other of violating Christmas truce",
-     "url": "https://www.rfi.fr/en/international/20261225-ukraine-and-russia-accuse-each-other-of-violating-christmas-truce"
-    }
-   ]
-  },
-  {
    "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
    "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
    "publisher": "The Korea Herald + NPR",
@@ -616,21 +644,21 @@
    ]
   },
   {
-   "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
-   "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill",
-   "publisher": "The Straits Times + The Japan Times",
+   "title": "Trump says weighing whether Cuba military action necessary: reports",
+   "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
+   "publisher": "CNA + The Hindu",
    "section": "World",
-   "published": "2026-12-25T06:26:00Z",
+   "published": "2026-12-25T03:09:57Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
-     "url": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+     "publisher": "CNA",
+     "title": "Trump says weighing whether Cuba military action necessary: NBC",
+     "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626"
     },
     {
-     "publisher": "The Japan Times",
-     "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
-     "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
+     "publisher": "The Hindu",
+     "title": "Trump says weighing whether Cuba military action necessary: reports",
+     "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece"
     }
    ]
   },
@@ -650,44 +678,6 @@
      "publisher": "The Japan Times",
      "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
      "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state"
-    }
-   ]
-  },
-  {
-   "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-   "url": "https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-24T21:19:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-     "url": "https://www.straitstimes.com/world/europe/ukraine-and-russia-trade-blame-over-violations-as-christmas-truce-begins"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Ukraine and Russia trade blame over violations as Christmas truce begins",
-     "url": "https://www.channelnewsasia.com/world/ukraine-and-russia-trade-blame-over-violations-christmas-truce-begins-6736511"
-    }
-   ]
-  },
-  {
-   "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
-   "url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury",
-   "publisher": "Sky Sports + The Guardian",
-   "section": "World",
-   "published": "2026-12-24T20:45:53Z",
-   "reports": [
-    {
-     "publisher": "Sky Sports",
-     "title": "Draper to skip Australian Open as comeback delayed",
-     "url": "https://www.skysports.com/tennis/news/12040/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Jack Draper to miss Australian Open as he continues recovery from arm injury",
-     "url": "https://www.theguardian.com/sport/2026/dec/24/tennis-jack-draper-misses-australian-open-arm-injury"
     }
    ]
   }
