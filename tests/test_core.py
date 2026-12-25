@@ -628,3 +628,11 @@ def test_owner_pictures_are_found_by_name(tmp_path):
 def test_childrens_competitions_stay_out():
     from newsinshorts import ai
     assert not ai.relevant("India National Schools Chess Championship breaks record", "", "World") and ai.relevant("Schools reopen after floods in Pakistan", "", "World")
+
+
+def test_a_plan_is_not_told_as_done():
+    from newsinshorts import hindi
+    plan = "Trump to sign bill restricting China's access to AI chips"
+    assert script.too_soon("Trump signs bill restricting China's AI chip access", plan) and not script.too_soon("Trump to sign bill on AI chips", plan)
+    assert not script.too_soon("US and China extend trade truce", "US and China agree to extend their trade truce")
+    assert hindi.sound("Nvidia deals", "जांच एनvidia कंपनी") and not hindi.sound("GPT is a model", "GPT एक मॉडल है")

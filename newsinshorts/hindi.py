@@ -54,6 +54,8 @@ def sound(en, hi):
     letters = re.findall(r"[^\W\d_]", hi)
     if not letters or sum("\u0900" <= c <= "\u097f" for c in letters) < .5 * len(letters):
         return "not in Hindi"
+    if re.search(r"[\u0900-\u09ff][A-Za-z]|[A-Za-z][\u0900-\u09ff]", hi):
+        return "a word mixes two alphabets: write each name in one alphabet"
     a, b = values(en), values(hi)
     wa = {float(NUM[w]) for w in re.findall(r"[a-z]+", en.lower()) if w in NUM and NUM[w] > 1}
     wb = {float(v) for k, v in WORDS.items() if re.search(rf"(?<!\S){k}(?![^\s,।.-])", plain(hi))}

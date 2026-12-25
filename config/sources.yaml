@@ -46,7 +46,7 @@ domains:
     - {name: Wikipedia, learn: true, hosts: [en.wikipedia.org]}
     - {name: Arena, learn: true, hosts: [huggingface.co]}
     - {name: Claude Docs, learn: true, hosts: [docs.claude.com, platform.claude.com]}
-    - {name: Google AI for Developers, learn: true, hosts: [ai.google.dev]}
+    - {name: Google AI for Developers, learn: true, hosts: [ai.google.dev, aistudio.google.com]}
     - {name: ASML, learn: true, hosts: [asml.com]}
     - {name: IBM, learn: true, hosts: [ibm.com]}
     - {name: US Department of Energy, learn: true, hosts: [energy.gov]}

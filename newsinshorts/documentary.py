@@ -418,6 +418,8 @@ class Documentary:
             except (FileNotFoundError, cv2.error, ValueError):
                 continue
             ink = cv2.cvtColor(page.page, cv2.COLOR_BGR2GRAY)
+            if np.median(ink) > 150 and (ink < 70).mean() > .2:      # a dark advert or banner lies over the page
+                continue
             if page.rects and ink.std() > 22 and (cv2.absdiff(ink, np.full_like(ink, int(np.median(ink)))) > 60).mean() > .03:     # not a blank capture
                 self.proof = (i, page)
                 break

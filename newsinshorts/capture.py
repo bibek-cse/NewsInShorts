@@ -113,6 +113,8 @@ class Camera:
         f = s.out / f"{name}.png"
         h = s.page.evaluate("document.documentElement.scrollHeight")
         top, bottom = max(0, top), min(h, bottom)
+        if bottom - top < 40:
+            raise ValueError("nothing to photograph there")
         s.page.screenshot(path=str(f), full_page=True, animations="disabled",
                           clip=dict(x=0, y=top, width=VW, height=bottom - top))
         s._record(f, kind, quote)

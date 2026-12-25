@@ -170,6 +170,17 @@ def invented(hook, facts):
     return next((m[0] for said, seen in ACTIONS if (m := re.search(rf"\b(?:{said})\b", h)) and not re.search(rf"\b(?:{seen})\b", f)), None)
 
 
+def too_soon(hook, facts):
+    """The verb a headline tells as done while the reports only speak of a plan: "signs a bill" for "to sign a bill"."""
+    h, f = norm(hook), norm(facts)
+    for m in re.finditer(r"\b(?:to|will|plans? to|set to|expected to|poised to|about to) ([a-z]{3,})\b", f):
+        v = m[1]
+        done = rf"\b(?:{v}s|{v}es|{v}d|{v}ed|{v[:-1]}ies|{v[:-1]}ied)\b"
+        if re.search(done, h) and not re.search(done, f):
+            return re.search(done, h)[0], v
+    return None
+
+
 def check(story, texts, name=None, pairs=False, shop=False):
     """Return a list of problems. Empty means every beat is backed by an exact quote from an official page."""
     bad = []
@@ -209,6 +220,8 @@ def check(story, texts, name=None, pairs=False, shop=False):
     facts = " . ".join(story.get("titles", []) + [b["evidence"]["quote"] for b in story["beats"]] + [(b["evidence"].get("also") or {}).get("quote", "") for b in story["beats"]])
     if facts.strip(" .") and (word := invented(story["hook"], facts)):
         bad.append((0, f"the hook says '{word}' but the reports do not"))
+    if facts.strip(" .") and (early := too_soon(story["hook"], facts)):
+        bad.append((0, f"the hook says '{early[0]}' as if it had happened, but the reports only say 'to {early[1]}'"))
     if len(story["hook"].split()) > 12:
         bad.append((0, "the hook is longer than 12 words"))
     return bad
