@@ -311,7 +311,7 @@ def remake(site, only=None, log=print):
                 tmp = dict(shorts=[], seen=[])
                 add(site, st, video, poster, tmp, when=(before or s)["added"])
                 item = tmp["shorts"][0]
-                for field in ("youtube", "ytAuto", "ytSamples", "ytAt"):
+                for field in ("youtube", "ytAuto", "ytSamples", "ytAt", "ytTry"):
                     item.pop(field, None)
                     if before and field in before:
                         item[field] = before[field]

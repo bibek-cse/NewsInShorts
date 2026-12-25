@@ -99,6 +99,11 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         if story.get("youtube") in ("queued", "sending") and story["id"] in have:
             story["youtube"] = "uploaded"
             checkpoint(feed)
+        elif automatic and have and story.get("youtube") == "sending" and time.time() - story.get("ytTry", 0) > 2 * 3600:
+            # A run stopped in the middle, and two hours later the channel still has no such video.
+            print(story["id"], "never arrived; it goes back in the queue")
+            story["youtube"] = "queued"
+            checkpoint(feed)
     signals, slot = {}, None
     if automatic:
         if not have:
@@ -144,7 +149,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
                                       body=body, media_body=media(str(path), mimetype="video/mp4", resumable=True),
                                       notifySubscribers=privacy == "public")
         # Persist before the first network write. An ambiguous response needs review.
-        s["youtube"] = "sending"
+        s["youtube"], s["ytTry"] = "sending", int(time.time())
         checkpoint(feed)
         result = request.execute(num_retries=3)
         st = result.get("status", {})
