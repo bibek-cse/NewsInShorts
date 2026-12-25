@@ -14,8 +14,14 @@ def registry():
     return yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
 
 
+@lru_cache(1)
+def weekly():
+    """The settings of the weekly video: presenter, fact checkers, lessons and questions."""
+    return yaml.safe_load((ROOT / "config" / "weekly.yaml").read_text(encoding="utf-8"))
+
+
 def all_sources():
-    return [dict(s, domain=d) for d, ss in registry()["domains"].items() for s in ss]
+    return [dict(s, domain=d) for d, ss in registry()["domains"].items() for s in ss] + [dict(s, domain="Check", agency=True, learn=True) for s in weekly()["checks"]]
 
 
 def polled():
@@ -27,6 +33,8 @@ def publishers():
     """Every outlet we follow and its hosts. The app shows only stories from these."""
     out = {}
     for s in all_sources():
+        if s["domain"] == "Check":                  # these belong to the weekly video only
+            continue
         rows = out.setdefault(s["name"], [])
         rows += [h for h in s["hosts"] if h not in rows]
     return out

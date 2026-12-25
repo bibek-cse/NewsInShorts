@@ -135,7 +135,7 @@ def test_private_crime_is_never_automated():
 def test_only_the_three_sections_are_polled():
     assert list(sources.registry()["groups"]) == ["AI", "World", "Trending"]
     for src in sources.all_sources():
-        assert src["domain"] in ("AI", "World", "Trending")
+        assert src["domain"] in ("AI", "World", "Trending") or src["domain"] == "Check" and src["learn"]        # fact checkers serve the weekly video only
         if src.get("api") != "github":
             assert src.get("learn") or src["name"] in {o["name"] for o in sources.owners(src.get("feed") or src["listing"])}
     assert sources.source_for("https://github.com/owner/repo")["name"] == "GitHub"

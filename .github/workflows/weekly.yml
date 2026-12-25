@@ -1,0 +1,52 @@
+name: Weekly script
+# Saturday morning in India: this week's checked fakes become a script, and an issue tells the presenter that it is ready.
+on:
+  schedule: [{cron: "17 1 * * 6"}]
+  workflow_dispatch:
+permissions: {contents: write, issues: write, actions: write}
+concurrency: {group: weekly}
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KOKORO_DIR: /home/runner/models
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
+      LLM_NO_THINK: ${{ !secrets.LLM_BASE_URL && '1' || '' }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
+      OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/weekly.yml/enable" || true
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg espeak-ng
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with: {path: "/home/runner/models", key: models-v2}
+      - name: Start the local writer
+        if: env.OWN_LLM != 'true'
+        run: |
+          sudo fallocate -l 10G /mnt/spare && sudo chmod 600 /mnt/spare && sudo mkswap -q /mnt/spare && sudo swapon /mnt/spare || true
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          OLLAMA_CONTEXT_LENGTH=8000 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
+          ollama pull "$LLM_MODEL" | tail -1
+          echo "LLM_SOURCE_CHARS=5000" >> "$GITHUB_ENV"
+      - name: Write the script
+        run: |
+          mkdir -p pack && curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/weekly/last.json" -o pack/last.json || rm -f pack/last.json
+          curl -fsS --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/feed.json" -o feed.json
+          python -m newsinshorts weekly prepare --pack pack --feed feed.json --note note.md
+      - name: Keep the pack and tell the presenter
+        run: |
+          bash .github/put_weekly.sh pack
+          gh label create weekly --color E62129 --description "Weekly video" 2>/dev/null || true
+          for n in $(gh issue list --label weekly --state open --json number --jq '.[].number'); do gh issue close "$n" -c "A new script is ready."; done
+          gh issue create --title "Your script is ready: $(python -c "import json; p=json.load(open('pack/current.json')); print(p['show'], '#%d' % p['number'], '(%s)' % p['week'])")" --label weekly --body-file note.md
