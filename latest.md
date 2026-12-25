@@ -4,10 +4,10 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
-### Chennai to host Total Chess World Championship Tour
+### Chennai to host Total Chess World Championship Tour round
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html)
 
-SDAT signed a three-year agreement with Total Chess for one annual round. The Tour tests players across Fast Classic, Rapid, and Blitz formats. Aadhav Arjuna stated the hosting is an opportunity to showcase Chennai. Kjell Madland noted Chennai was a natural choice due to its chess heritage.
+The Sports Development Authority of Tamil Nadu signed a three-year agreement with Total Chess Total Chess World Championship Tour named Chennai, India, for its first leg in March 2027 The Tour introduces three formats: Fast Classic, Rapid, and Blitz The Tour's 2027 season will feature four legs, starting in Chennai Viswanathan Anand stated the Tour's start in Chennai is particularly special
 
 Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/)
 
@@ -157,12 +157,12 @@ ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It acc
 
 Sources: [GitHub: ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action](https://github.com/Taichu-AI/ZDTaichu5.1-4B)
 
-### Humanoit shapes, dresses, animates 3D characters
+### Humanoit: Sculpt, dress, and animate 3D characters.
 22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750.html)
 
-Humanoit brings together workflows from MetaHuman Creator and Marvelous Designer. You can change character proportions and check fabric fit without moving files. The editor allows you to comb and trim individual locks of hair. To run it, you need Node.js version 22.12 or newer. It is for those who want to shape, dress, and animate 3D characters.
+Humanoit brings together workflows for 3D character creation in one editor. The local browser preview opens in desktop Chrome or Edge without Companion. You can choose where to save your projects within the application. To run it, you need Node.js version 22.12 or newer. It is for users looking to shape, dress, and animate characters in their browser.
 
-Sources: [GitHub: humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.](https://github.com/azakhary/humanoit)
+Sources: [GitHub: GitHub - azakhary/humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.](https://github.com/azakhary/humanoit)
 
 ### Phone video to Blender: See how Blender-Anything works.
 22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7.html)
