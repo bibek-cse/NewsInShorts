@@ -79,3 +79,24 @@ def test_titles_tags_and_hashtags_stay_true():
     assert "OpenAI" in b["tags"] and "AI news" in b["tags"] and len(",".join(b["tags"])) <= 500
     assert b["description"].splitlines()[-1] == "#Shorts #AINews #ChatGPT #OpenAI #NewsInShorts"
     assert mirror.title_of(dict(s, hook="OpenAI updates ChatGPT")) == "OpenAI updates ChatGPT"
+
+
+def test_long_headline_and_odd_story_do_not_stop_uploads(tmp_path):
+    long = "अमेरिका और चीन ने मौजूदा तनावों के बावजूद व्यापारिक समझौते में अस्थायी विराम को आगे बढ़ाने का फैसला किया है।"
+    src = [dict(publisher="BBC News", title="US and China extend truce", url="https://bbc.co.uk/a"),
+           dict(publisher="DW", title="US, China extend truce", url="https://dw.com/a")]
+    s = dict(id="b", hook=long, lang="hi", text="खबर।", group="World", domain="World", sources=src, youtube="queued")
+    title = mirror.metadata(s, "public")["snippet"]["title"]
+    assert len(title) <= 100 and title.split("…")[0] and long.startswith(title.split("…")[0]) and "…" in title
+    api = MagicMock()
+    api.channels().list().execute.return_value = dict(items=[dict(id="x", contentDetails=dict(relatedPlaylists=dict(uploads="u")))])
+    api.playlistItems().list().execute.return_value = dict(items=[])
+    api.playlistItems().list_next.return_value = None
+    api.videos().insert().execute.return_value = dict(id="abcdefghijk", status=dict(privacyStatus="public"))
+    (tmp_path / "media").mkdir()
+    for n in "ab":
+        (tmp_path / "media" / (n + ".mp4")).write_bytes(b"video")
+    odd = dict(s, id="a", hook="")
+    feed = dict(shorts=[s, odd])                     # the odd one is reached first
+    mirror.sync(tmp_path, api, "public", lambda f: None, MagicMock(), feed)
+    assert odd["youtube"] == "held" and s["youtube"] == "abcdefghijk"

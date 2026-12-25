@@ -80,8 +80,19 @@ def hashtags(s):
     return " ".join(tags[:4] + [{"hi": "#HindiShorts", "bn": "#BanglaShorts", "en": "#NewsInShorts"}[s["lang"]]])
 
 
+def fit(hook, size=90):
+    """YouTube refuses titles over 100 characters, and Hindi headlines can be long. Cut between words, never inside one."""
+    hook = " ".join((hook or "").split())
+    if len(hook) <= size:
+        return hook
+    head = re.split(r":\s", hook)[0]
+    if 12 <= len(head) <= size and len(head.split()) > 2:        # the part before a colon is a headline by itself
+        return head
+    return hook[:size].rsplit(" ", 1)[0].rstrip(" ,;:—-।.") + "…"
+
+
 def candidates(s):
-    hook = " ".join(s["hook"].split())
+    hook = fit(s["hook"])
     names = topics(s)
     subject = (s.get("place") or s["sources"][0]["publisher"]).split(" (")[0]
     key = next((k for k in names if k in TOPICS), subject)
@@ -101,7 +112,7 @@ def candidates(s):
 
 def title_of(s, weights=None):
     options = candidates(s)
-    hook = options[0]
+    hook = fit(s["hook"])
     names = topics(s)
     subject = (s.get("place") or s["sources"][0]["publisher"]).split(" (")[0]
     from .ytagent import title_score

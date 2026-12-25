@@ -149,7 +149,15 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             print(sid, "is already on the channel: https://youtube.com/shorts/" + have[sid])
             checkpoint(feed)
             continue
-        body = metadata(s, privacy, signals)
+        try:
+            body = metadata(s, privacy, signals)
+        except ValueError as exc:                   # one odd story must never stop the others from going up
+            s["youtube"] = "held"
+            if slot:
+                taken.remove(slot)                  # its time goes to the next reel
+            print("::warning::" + sid, "is held back from YouTube:", exc)
+            checkpoint(feed)
+            continue
         if slot and privacy == "public":
             body["status"].update(privacyStatus="private", publishAt=slot.astimezone(timezone.utc).isoformat().replace("+00:00","Z"))
         elif privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
