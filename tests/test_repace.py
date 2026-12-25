@@ -1,8 +1,11 @@
+import shutil
 import subprocess
 import numpy as np
+import pytest
 from newsinshorts import repace, voice as V
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
 def test_old_video_follows_the_new_words(tmp_path):
     import cv2
     src, dst = tmp_path / "a.mp4", tmp_path / "b.mp4"
