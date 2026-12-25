@@ -53,6 +53,18 @@ def test_mirror(tmp_path, interrupted):
     assert json.loads(feed.read_text())["shorts"][1]["youtube"] == ("sending" if interrupted else "vid")
 
 
+def test_daily_limit_puts_the_reel_back(tmp_path):
+    api = MagicMock()
+    api.channels().list().execute.return_value = {"items": [{"id": "target"}]}
+    api.videos().insert.return_value.execute.side_effect = RuntimeError("The user has exceeded the number of videos they may upload.")
+    (tmp_path / "media").mkdir()
+    (tmp_path / "media" / "a.mp4").write_bytes(b"video")
+    feed = dict(shorts=[dict(id="a", youtube="queued", hook="News today", lang="en", text="News.", domain="AI",
+                             sources=[dict(publisher="OpenAI", title="ChatGPT update", url="https://openai.com/news")])])
+    mirror.sync(tmp_path, api, "public", lambda f: None, MagicMock(), feed)
+    assert feed["shorts"][0]["youtube"] == "queued" and "ytTry" not in feed["shorts"][0]
+
+
 def test_default_voice_is_offline(monkeypatch):
     monkeypatch.delenv("NIS_ONLINE_SPEECH", raising=False)
     monkeypatch.setattr(voice, "broadcast", lambda text, v, *args: v)

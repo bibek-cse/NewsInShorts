@@ -90,6 +90,11 @@ def on_channel(api):
     return found
 
 
+def limited(exc):
+    text = str(exc)
+    return "uploadLimitExceeded" in text or "exceeded the number of videos" in text
+
+
 def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
     verify(api)
     print("Connected to", HANDLE)
@@ -151,7 +156,17 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         # Persist before the first network write. An ambiguous response needs review.
         s["youtube"], s["ytTry"] = "sending", int(time.time())
         checkpoint(feed)
-        result = request.execute(num_retries=3)
+        try:
+            result = request.execute(num_retries=3)
+        except Exception as exc:
+            if not limited(exc):
+                raise
+            # YouTube's own daily limit for the channel. Nothing was uploaded, so the reel waits for the next run.
+            s["youtube"] = "queued"
+            s.pop("ytTry", None)
+            checkpoint(feed)
+            print("::warning::YouTube's daily upload limit for this channel is reached. Waiting reels go up at a later run.")
+            return
         st = result.get("status", {})
         if slot:
             s["ytAt"] = int(slot.timestamp())
