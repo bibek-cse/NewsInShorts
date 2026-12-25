@@ -77,5 +77,5 @@ def test_titles_tags_and_hashtags_stay_true():
     b = mirror.metadata(s, "public")["snippet"]
     assert b["title"] == "ChatGPT — The new model builds an interface."
     assert "OpenAI" in b["tags"] and "AI news" in b["tags"] and len(",".join(b["tags"])) <= 500
-    assert b["description"].splitlines()[-1] == "#Shorts #ChatGPT #OpenAI #AI #NewsInShorts"
+    assert b["description"].splitlines()[-1] == "#Shorts #AINews #ChatGPT #OpenAI #NewsInShorts"
     assert mirror.title_of(dict(s, hook="OpenAI updates ChatGPT")) == "OpenAI updates ChatGPT"

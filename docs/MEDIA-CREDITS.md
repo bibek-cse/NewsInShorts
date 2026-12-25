@@ -28,3 +28,7 @@ The Durga Puja player uses three cropped lines from [Durga Puja in Kolkata](http
 `newsinshorts/ytagent` contains the hook scorer and title checker from [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill), © Jake Schincariol, under the MIT licence included in that folder.
 
 `newsinshorts/cinema` holds sound-effect synthesis ported from [cinematic-skill](https://github.com/Moh4696/cinematic-skill), © 2026 exploraX, under the MIT licence included in that folder. `newsinshorts/broll.py` follows the stock-footage search in [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) (MIT, © 2024 Harry). Stock clips come from [Pexels](https://www.pexels.com) or [Pixabay](https://pixabay.com) under their licences; each video credits the filmmaker.
+
+## Music
+
+The mood tracks in `assets/music` are by Kevin MacLeod (incompetech.com), licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). They are shortened, and some are slowed down. The title is credited on the last screen and in each description. The full list is in `config/music.yaml`.

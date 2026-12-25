@@ -13,6 +13,30 @@ TOPICS = {
     "machine learning": [], "computer vision": [], "medical AI": [],
 }
 LANG = {"en": "Explained", "hi": "हिंदी में", "bn": "বাংলায়"}
+# What people type into search for each kind of reel: (words for the tags, hashtag, title ending in each language, YouTube category)
+KIND = {
+    "learn": (["how it works", "explained", "learn AI", "technology explained", "science shorts"], "HowItWorks", {"en": "How It Works", "hi": "कैसे काम करता है", "bn": "কীভাবে কাজ করে"}, "27"),
+    "ranking": (["best AI model", "AI leaderboard", "AI comparison", "best AI for coding", "AI race"], "BestAI", {"en": "Best AI Models", "hi": "सबसे अच्छा AI", "bn": "সেরা AI"}, "28"),
+    "sports": (["sports news", "sports news today", "match result"], "SportsNews", {"en": "Sports News", "hi": "खेल समाचार", "bn": "খেলার খবর"}, "17"),
+    "World": (["world news", "world news today", "global news", "international news", "breaking news"], "WorldNews", {"en": "World News", "hi": "दुनिया की खबर", "bn": "বিশ্ব সংবাদ"}, "25"),
+    "AI": (["AI news", "AI news today", "artificial intelligence news", "AI race"], "AINews", {"en": "AI News", "hi": "AI न्यूज़", "bn": "AI খবর"}, "28"),
+    "Trending": (["GitHub trending", "open source AI", "AI tools", "new AI tool"], "OpenSource", {"en": "New AI Tool", "hi": "नया AI टूल", "bn": "নতুন AI টুল"}, "28"),
+}
+PLACE = {"usa": "USA", "japan": "Japan", "russia": "Russia", "india": "India", "uk": "UK", "france": "France", "china": "China", "taiwan": "Taiwan", "singapore": "Singapore", "korea": "South Korea"}
+GAMES = {"Chess": r"chess|gukesh|carlsen|grandmaster|fide", "Cricket": r"cricket|test match|odi|t20|ipl|wickets?", "Football": r"football|premier league|champions league|fifa|uefa|la liga|soccer",
+         "Tennis": r"tennis|wimbledon|grand slam|(?:australian|french|us) open", "Formula1": r"f1|formula (?:1|one)|grand prix", "Basketball": r"nba|basketball", "Hockey": r"hockey", "Olympics": r"olympics?"}
+
+
+def kind(s):
+    first = (s.get("topics") or [])[:2]
+    return next((k for k in ("learn", "ranking", "sports") if k in first), s.get("domain", "AI"))
+
+
+def games(s):
+    text = " ".join([s["hook"], s["sources"][0].get("title") or ""])
+    return [g for g, p in GAMES.items() if re.search(rf"\b(?:{p})\b", text, re.I)] if kind(s) == "sports" else []
+
+
 STOP = set("THE AND FOR NEW HOW WHY NOW THIS ARE ALL HAS CAN".split())
 
 
@@ -21,15 +45,15 @@ def topics(s):
     copy = " ".join([s["hook"], s.get("text", ""), s.get("place") or "", source.get("title") or "", source["publisher"]])
     hits = [k for k in TOPICS if re.search(r"(?<!\w)" + re.escape(k) + r"s?(?!\w)", copy, re.I)]
     for term in re.findall(r"\b(?:[A-Z]{2,}(?:-?\d+)?|[A-Z][a-z]+[A-Z][a-zA-Z0-9]*)\b", copy):
-        if term not in STOP and term not in hits and len(term) > 2:
+        if term not in STOP and term not in hits and len(term) > 2 and term not in source["publisher"].split():
             hits.append(term)
     return hits
 
 
 def keywords(s):
     names = topics(s)
-    label = {"AI": "AI news", "World": "world news", "Trending": "GitHub trending"}.get(s["domain"], "news")
-    words = [*names, label, *s.get("topics", []), s["sources"][0]["publisher"], s["domain"], s.get("group")]
+    places = [PLACE[t] for t in s.get("topics", []) if t in PLACE]
+    words = [*names[:6], *games(s), *KIND.get(kind(s), KIND["AI"])[0], *[p + " news" for p in places], *places, s["sources"][0]["publisher"]]
     words += [alias for k in names for alias in TOPICS.get(k, [])]
     if names:
         words.append(names[0] + " " + LANG[s["lang"]])
@@ -48,8 +72,8 @@ def keywords(s):
 
 def hashtags(s):
     tags = ["#Shorts"]
-    section = {"AI": "AI", "World": "WorldNews", "Trending": "OpenSource"}.get(s["domain"], s["domain"])
-    for term in [*topics(s), section, s["sources"][0]["publisher"]]:
+    known = [t for t in topics(s) if t in TOPICS]                # only names people search for, not every capital letter
+    for term in [KIND.get(kind(s), KIND["AI"])[1], *games(s), *known[:1], *[PLACE[t] for t in s.get("topics", []) if t in PLACE][:1], *known[1:]]:
         tag = "#" + re.sub(r"[^\w\u0900-\u09ff]", "", term)
         if 2 < len(tag) <= 30 and tag not in tags:
             tags.append(tag)
@@ -62,8 +86,11 @@ def candidates(s):
     subject = (s.get("place") or s["sources"][0]["publisher"]).split(" (")[0]
     key = next((k for k in names if k in TOPICS), subject)
     options = [hook, f"{subject}: {hook}", f"{key} — {hook}"]
-    if s.get("domain") == "World":          # "PBS News: ..." would read as that channel's own video
-        name = {"en": "World News", "hi": "दुनिया की खबर", "bn": "বিশ্ব সংবাদ"}[s["lang"]]
+    k = kind(s)
+    if k == "ranking" and s["lang"] == "en":     # people search for the month
+        return [f"Best AI Models Right Now ({' '.join((s['sources'][0].get('date') or '').split()[1:])}), by Skill"] * 3
+    if k != "AI" and k != "Trending" or len(s["sources"]) > 1:       # "PBS News: ..." would read as that channel's own video
+        name = KIND[k][2][s["lang"]] if not games(s) or s["lang"] != "en" else games(s)[0].replace("Formula1", "F1") + " News"
         long = f"{hook.rstrip(' .।')} | {name}"
         return [long if len(long) <= 95 else hook] * 3
     if s["lang"] == "en":
@@ -96,6 +123,8 @@ def fresh(s, when):
     from .ai import allowed
     if not allowed(s):
         return False
+    if kind(s) == "learn":                       # an explainer does not go stale; it waits for a free slot for a month
+        return when.timestamp() - s.get("added", 0) < 30 * 86400
     raw = s["sources"][0].get("date") or ""
     for fmt in ("%d %b %Y", "%Y-%m-%d", "%B %d, %Y", "%d %B %Y"):
         try:

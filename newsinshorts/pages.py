@@ -16,7 +16,7 @@ BASE = "https://bibek-cse.github.io/NewsInShorts/"
 MEDIA = "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/"
 CHANNEL = "https://www.youtube.com/@ainewsinshorts"
 KEY = "5b0f6d0c9f4e4d7f9a3c1e8b72d6a4f1"          # IndexNow: a public ownership check, not a secret
-NAMES = {"World": "World Affairs", "AI": "AI & Technology", "Trending": "Trending on GitHub"}
+NAMES = {"World": "Global News", "AI": "AI News", "Trending": "Trending on GitHub"}
 LANGS = {"en": "English", "hi": "हिन्दी", "bn": "বাংলা"}
 OG = {"en": "en_US", "hi": "hi_IN", "bn": "bn_IN"}
 esc = lambda x: html.escape(str(x or ""), quote=True)
@@ -44,7 +44,7 @@ def data(s):
              "duration": f"PT{int(s.get('duration') or 40)}S", "contentUrl": MEDIA + s["id"] + ".mp4", "inLanguage": s["lang"], "publisher": org}
     if y := youtube(s):
         video["embedUrl"] = y.replace("/shorts/", "/embed/")
-    art = {"@context": "https://schema.org", "@type": "Article" if s["domain"] == "Trending" else "NewsArticle", "headline": s["hook"][:110], "description": summary(s),
+    art = {"@context": "https://schema.org", "@type": "Article" if s["domain"] == "Trending" or s.get("topics", [""])[:1] == ["learn"] else "NewsArticle", "headline": s["hook"][:110], "description": summary(s),
            "articleBody": s["text"], "image": [image(s)], "datePublished": iso(s["added"]), "dateModified": iso(s["added"]), "inLanguage": s["lang"],
            "articleSection": NAMES[s["domain"]], "mainEntityOfPage": link(s), "author": org, "publisher": org, "isAccessibleForFree": True,
            "citation": [{"@type": "CreativeWork", "name": r["title"], "url": r["url"], "publisher": {"@type": "Organization", "name": r["publisher"]}} for r in s["sources"]],
@@ -141,7 +141,7 @@ def build(feed, wire, out, now=None):
     index = "<h1>All stories</h1>" + "".join(
         f'<section id="{d}"><h2>{esc(n)}</h2>' + "".join((f"<p class='dim'>{LANGS[l]}</p>" + cards(rows)) for l in LANGS if (rows := [s for s in shorts if s["domain"] == d and s["lang"] == l])) + "</section>"
         for d, n in NAMES.items())
-    put("news/index.html", shell("en", "All stories: world affairs, AI and trending GitHub projects | NewsInShorts", "Every NewsInShorts reel by section, in English, Hindi and Bengali, with its original sources.", BASE + "news/", index), BASE + "news/")
+    put("news/index.html", shell("en", "All stories: Global News and AI News | NewsInShorts", "Every NewsInShorts reel by section, in English, Hindi and Bengali, with its original sources.", BASE + "news/", index), BASE + "news/")
 
     def entry(s):
         fam = families[s.get("pair", s["id"])]
@@ -155,7 +155,7 @@ def build(feed, wire, out, now=None):
     recent = [s for s in shorts if now - s["added"] < 2 * 86400 and s["domain"] != "Trending"]
     put("news-sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {ns} xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(
         f"<url><loc>{link(s)}</loc><news:news><news:publication><news:name>NewsInShorts</news:name><news:language>{s['lang']}</news:language></news:publication><news:publication_date>{iso(s['added'])}</news:publication_date><news:title>{esc(s['hook'])}</news:title></news:news></url>" for s in recent) + "\n</urlset>\n")
-    put("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>NewsInShorts</title><link>{BASE}</link><description>World affairs, AI and trending open source, in short videos with their sources.</description><atom:link href="{BASE}rss.xml" rel="self" type="application/rss+xml"/>\n' + "\n".join(
+    put("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>NewsInShorts</title><link>{BASE}</link><description>Global news and AI news in short videos with their sources.</description><atom:link href="{BASE}rss.xml" rel="self" type="application/rss+xml"/>\n' + "\n".join(
         f"<item><title>{esc(s['hook'])}</title><link>{link(s)}</link><guid>{link(s)}</guid><pubDate>{rfc(s['added'])}</pubDate><category>{esc(NAMES[s['domain']])}</category><description>{esc(s['text'])}</description><media:content url=\"{esc(image(s))}\" medium=\"image\"/></item>" for s in shorts[:50]) + "\n</channel></rss>\n")
     # ---------- for agents ----------
     items = [dict(id=link(s), url=link(s), title=s["hook"], content_text=s["text"], summary=summary(s), image=image(s), date_published=iso(s["added"]), language=s["lang"],
@@ -182,7 +182,7 @@ def build(feed, wire, out, now=None):
     put("latest.md", "\n".join(md))
     put("llms.txt", f"""# NewsInShorts
 
-> Short news on world affairs, AI and trending open-source projects, updated through the day in English, Hindi and Bengali. Every line is checked against a quote from the original report, and World stories need at least two outlets.
+> Global news (world affairs, countries, sport) and AI news (labs, press, research, model rankings, how things work), updated through the day in English, Hindi and Bengali. Every line is checked against a quote from the original source, and stories from news outlets need at least two of them.
 
 Use these files instead of scraping the app. They are free, need no key and are refreshed after every edition. Summaries are written with AI. For facts, cite the original source that each item links to.
 

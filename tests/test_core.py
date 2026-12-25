@@ -572,3 +572,54 @@ def test_dramatic_pictures_need_the_word():
     assert broll.fitting(["volcano", "dna strand", "microphone"], story, story["title"] + " Diaz-Canel warned of severe consequences.") == ["microphone"]
     assert broll.fitting(["volcano"], story, "The volcano erupted at dawn.") == ["volcano"]
     assert broll.fitting(["newspapers", "stock exchange"], dict(domain="AI"), "The best rate rose.") == []
+
+
+def test_sport_countries_and_the_press():
+    from newsinshorts import ai
+    assert "sports" in ai.topics("Gukesh holds Sindarov to a draw in world championship game one", "", "", "World")
+    assert ai.relevant("India beat Australia by 5 wickets in third Test", "", "World") and not ai.relevant("Transfer gossip: who is next?", "football", "World")
+    assert "sports" not in ai.topics("Japan and US leaders discuss trade at summit", "", "", "World")
+    assert ai.countries("Macron urges Putin to extend truce") == ["russia", "france"]
+    found = ai.topics("TSMC to build second chip plant in Japan", "The Taiwanese firm", "https://www.japantimes.co.jp/x", "AI")
+    assert {"chips", "around", "japan"} <= set(found)
+    assert not sources.sensitive("18-year-old wins junior chess title", True) and sources.sensitive("18-year-old held after robbery")
+    bbc = "https://www.bbc.co.uk/news/articles/abc"
+    assert {o["domain"] for o in sources.owners(bbc)} == {"AI", "World"} and sources.source_for(bbc, "AI")["domain"] == "AI"
+    assert ai.allowed(dict(domain="AI", url=bbc, publisher="BBC News", title="OpenAI releases a new AI model", summary=""))
+
+
+def test_lessons_and_ranking(monkeypatch, tmp_path):
+    from newsinshorts import ai, learn, music, publish
+    ids = [x["id"] for rows in learn.series().values() for x in rows]
+    assert len(ids) == len(set(ids)) > 55 and all(sources.source_for(u, "AI")["learn"] or "openai" in u for rows in learn.series().values() for x in rows for u in x["urls"] if "help.openai.com" not in u)
+    first = learn.queue({})[0]
+    assert learn.queue(dict(learned={first["lesson"]: 9e9}))[0]["lesson"] != first["lesson"]
+    text = "Lead one.\n\n== History ==\n" + "old " * 60 + "\n\n== How it works ==\n" + "step " * 60
+    got = learn.sections(text, "how")
+    assert "Lead one" in got and "step" in got and "old" not in got
+    row = lambda n, m, s: dict(name=n, maker=m, score=s, low=s - 5, high=s + 5)
+    found = {k: (label, phrase, [row("A 2", "OpenAI", 1500), row("B 3", "Google", 1495 if k == "text" else 1400), row("C", "Meta", 1300)], "2026-12-24") for k, label, phrase in learn.SKILLS[:3]}
+    story, texts = learn.ranking_story(found, "which-ai-1", "en-US-EmmaMultilingualNeural")
+    assert script.check(story, texts) == [] and "almost level" in story["beats"][1]["text"] and "ahead of B 3" in story["beats"][2]["text"]
+    assert ai.allowed(story | {"text": ""}) and music.mood(story) == "aura"
+    learn.draw_board(story["boards"]["text"], tmp_path / "b.png")
+    assert learn.ranking_due({}, found) and not learn.ranking_due(dict(ranking=dict(at=9e8, leaders={k: "A 2" for k in found})), found, now=9e8 + 3 * 86400)
+    news = [dict(domain="AI", title="n", items=[dict(publisher="OpenAI", published=0)])]
+    monkeypatch.setattr(learn, "rankings", lambda *a: {})
+    mixed = publish.with_lessons(dict(shorts=[]), news)
+    assert mixed[0]["kind"] == "learn" and mixed[1] is news[0]
+
+
+def test_music_fits_the_story():
+    from newsinshorts import ROOT, music
+    pick = lambda hook, topics=(), domain="World": music.mood(dict(hook=hook, topics=list(topics), domain=domain, beats=[dict(text="")]))
+    assert pick("Hackers breach a bank", domain="AI") == "danger" and pick("Quake kills 12") == "sombre" and pick("Champions killed in crash", ["world", "sports"]) == "sombre"
+    assert pick("Gukesh wins the title", ["world", "sports"]) == "aura" and pick("Japan passes record budget") is None and pick("How a jet engine works", ["learn"], "AI") == "curious"
+    for tracks in music.library()["moods"].values():
+        assert all((ROOT / "assets/music" / (t["title"].replace(" ", "_") + ".ogg")).is_file() for t in tracks)
+
+
+def test_owner_pictures_are_found_by_name(tmp_path):
+    from newsinshorts import broll
+    (tmp_path / "gukesh-2.jpg").write_bytes(b"x"); (tmp_path / "credits.txt").write_text("gukesh-2.jpg: Photo by A, CC BY 4.0")
+    assert broll.own("Gukesh wins again", tmp_path)[0][1] == "Photo by A, CC BY 4.0" and not broll.own("Carlsen wins", tmp_path)

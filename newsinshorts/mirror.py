@@ -7,9 +7,12 @@ import subprocess
 import sys
 from datetime import timezone
 from .ai import allowed
-from .discovery import title_of, keywords, hashtags
+from .discovery import title_of, keywords, hashtags, kind, KIND
+
+from .music import credit
 
 HANDLE = "@ainewsinshorts"
+ASK = {"en": "Subscribe for daily Global + AI news in short videos:", "hi": "रोज़ दुनिया और AI की खबरों के लिए सब्सक्राइब करें:", "bn": "রোজ বিশ্ব ও AI-এর খবরের জন্য সাবস্ক্রাইব করুন:"}
 BATCH = 8                     # uploads per run; the API allows 100 a day and the schedule 21
 SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
@@ -55,14 +58,15 @@ def metadata(s, privacy, signals=None):
     lines = ["arXiv preprint · Results reported by the authors."] if s.get("preprint") else []
     if "medicine" in s.get("topics", []):
         lines.append("Research summary only. Consult a qualified clinician for medical decisions.")
-    lines += [s["text"], "", "Read with sources: " + SITE.removesuffix("#") + "news/" + s["id"] + ".html", "Watch with the original source: " + SITE + s["id"],
+    lines += [s["hook"], "", s["text"], "", ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Read with sources: " + SITE.removesuffix("#") + "news/" + s["id"] + ".html", "Watch with the original source: " + SITE + s["id"],
               "For AI agents: " + SITE.removesuffix("#") + "llms.txt", "", "Sources", *sources, *credits, "",
-              "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
+              *([credit(s["music"])] if s.get("music") else []),
+              "Original explainers. Sources on screen. Synthetic narration and AI-assisted summary.", "", hashtags(s)]
     description = "\n".join(lines).replace("<", "").replace(">", "")
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
     return dict(snippet=dict(title=title, description=description,
-                             categoryId="25" if s.get("domain") == "World" else "28",
+                             categoryId=KIND.get(kind(s), KIND["AI"])[3],
                              defaultLanguage=lang, defaultAudioLanguage=lang,
                              tags=keywords(s)),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False,

@@ -71,7 +71,7 @@ def choose(feed, now, taken, signals, trends=()):
                 - .8 * sum(x["domain"] == s["domain"] for x in recent) - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
                 - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
     for s in sorted(options, key=rank, reverse=True):
-        at = slots.next_release(s["lang"], used, now.timestamp(), soon=s["domain"] == "World")
+        at = slots.next_release(s["lang"], used, now.timestamp(), soon=s["domain"] == "World" or len(s["sources"]) > 1)
         if at:
             slot = now + timedelta(seconds=round(at - now.timestamp()))
             if slot.date().isoformat() < ends:
