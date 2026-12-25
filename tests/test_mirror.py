@@ -109,6 +109,7 @@ def test_a_name_that_changed_in_bengali_is_refused():
     assert not H.lost(en, "Chennai will organise the Total Chess World Championship Tour.")
     assert not H.lost("The writer uses ChatGPT, says Kjell Madland on Thursday", "Kel Madland says the author uses Chat GPT")
     assert not H.lost("England prop Sinckler returns to French side", "England's prop Sinclair is going back to a France side")
+    assert not H.lost("China's Guo Jiakun called for calm", "Guo Ziyakun called for calm")
     st = dict(id="c", hook=en, beats=[dict(text=en)])
     def tr(text, a, b):
         return "চেন্নাই মোটেল দাবা ট্যুর আয়োজন করবে।" if b.startswith("Bengali") else ("Chennai will host the Motel Chess World Championship Tour" if "মোটেল" in text else "Chennai will host the Total Chess World Championship Tour")

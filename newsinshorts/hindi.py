@@ -63,7 +63,7 @@ def lost(en, back):
         name = m.group(1).lower()
         if name in MONTHS or name in solid:
             continue
-        if not any(SequenceMatcher(None, name, w).ratio() >= (.65 if w[0] == name[0] else .8) for w in words):
+        if not any(SequenceMatcher(None, name, w).ratio() >= (.65 if w[0] == name[0] else .75) for w in words):
             out.append(m.group(1))
     return out
 

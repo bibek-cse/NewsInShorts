@@ -395,7 +395,7 @@ def judge(story, texts, ask, hook_only=False):
         if b["evidence"].get("also"):
             items.append((i, b["text"], b["evidence"]["also"]["quote"]))
     r = ask(JUDGE % "\n\n".join(f"ID {k}\nCLAIM: {c}\nPASSAGE: {p}" for k, (_, c, p) in enumerate(items)))
-    said = {int(v["id"]): v for v in r["verdicts"] if str(v.get("id", "")).isdigit()}
+    said = {int(v["id"]): v for v in r["verdicts"] if isinstance(v, dict) and str(v.get("id", "")).isdigit()}
     return [(0 if i == "hook" else i, ("hook: " if i == "hook" else "") + "not supported by the page: " + str(said.get(k, {}).get("reason", "no verdict"))[:140])
             for k, (i, _, _) in enumerate(items) if said.get(k, {}).get("supported") is not True]
 
