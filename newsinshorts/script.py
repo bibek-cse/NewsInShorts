@@ -234,6 +234,12 @@ def translate(text, a="English (en)", b="Hindi (hi)"):
                f"Produce only the {B} translation, without any additional explanations or commentary. Please translate the following {A} text into {B}:\n\n\n{text}", os.environ["LLM_TRANSLATOR"], False))
 
 
+def sentence(s):
+    """A whole sentence: it ends with a full stop, and a name said twice in a row is said once."""
+    s = re.sub(r"\b(\w+(?: \w+){1,3}) \1\b", r"\1", " ".join(s.split()))
+    return s if not s or re.search(r"[.!?…।][\"'”’)]*$", s) else s.rstrip(" ,;:-") + "."
+
+
 def unquote(s):
     """Quotes around the whole answer go. Quotes around a name stay, and a lone quote mark goes."""
     s = s.strip()
@@ -511,7 +517,7 @@ def reword(story, ask):
         try:
             for x in ask(REWORD % "\n".join(f"ID {i}: {b['text']}" for i, b in same.items()))["lines"]:
                 if int(x["id"]) in same and str(x["text"]).strip():
-                    same[int(x["id"])]["text"] = str(x["text"]).strip()
+                    same[int(x["id"])]["text"] = sentence(str(x["text"]))
         except (KeyError, TypeError, ValueError):
             continue
 
@@ -543,7 +549,7 @@ implications or reactions. Skip missing context instead of padding the story."""
         screen = raw.get("hook_lines") or []
         if not all(isinstance(x, str) for x in screen) or norm(" ".join(screen)) != norm(hook):
             screen = split_lines(hook)
-        beats = [dict(text=re.sub(r"\s*\[[\d., ]+\]", "", b["text"]).strip(), evidence=cited(b["cite"] if "cite" in b else dict(source=b.get("source", 0), quote=b["quote"]), lines)) for b in raw["beats"][:6]]
+        beats = [dict(text=sentence(re.sub(r"\s*\[[\d., ]+\]", "", b["text"])), evidence=cited(b["cite"] if "cite" in b else dict(source=b.get("source", 0), quote=b["quote"]), lines)) for b in raw["beats"][:6]]
         for b, x in zip(beats, raw["beats"]):
             if kind == "cross" and x.get("also"):
                 b["evidence"]["also"] = cited(x["also"], lines)

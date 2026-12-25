@@ -354,9 +354,9 @@ def remake(site, only=None, log=print):
                     feed["shorts"].insert(feed["shorts"].index(next(x for x in feed["shorts"] if x["id"] == old)) + 1, item)
                 log(f"Made again: {new}")
             made = {st["id"] if st["lang"] == "en" else f"{old}-{st['lang']}" for st, *_ in vs} | {old}
-            for x in feed["shorts"]:                    # a translation that is refused now must not go up in its old form
-                if x.get("pair") == old and x["id"] not in made and x["id"] != old and f"{old}-{x['lang']}" not in made and x.get("youtube") == "queued":
-                    x["youtube"] = "held"
+            # a translation that is refused now must not stay in its old form, unless people may already have watched it on YouTube
+            stale = {f"{old}-{lang}" for lang in ("hi", "bn")} - made
+            feed["shorts"] = [x for x in feed["shorts"] if x["id"] not in stale or x.get("youtube") not in (None, "queued", "held")]
             done += 1
             save(site, feed)
             put_online(site, log)

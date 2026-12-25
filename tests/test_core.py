@@ -636,3 +636,8 @@ def test_a_plan_is_not_told_as_done():
     assert script.too_soon("Trump signs bill restricting China's AI chip access", plan) and not script.too_soon("Trump to sign bill on AI chips", plan)
     assert not script.too_soon("US and China extend trade truce", "US and China agree to extend their trade truce")
     assert hindi.sound("Nvidia deals", "जांच एनvidia कंपनी") and not hindi.sound("GPT is a model", "GPT एक मॉडल है")
+
+
+def test_every_beat_is_a_whole_sentence():
+    assert script.sentence("The body signed with Total Chess Total Chess World Tour ") == "The body signed with Total Chess World Tour."
+    assert script.sentence("He had had 4.5 of it.") == "He had had 4.5 of it." and script.sentence('He said "yes."') == 'He said "yes."'
