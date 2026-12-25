@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Chennai to host Total Chess World Championship Tour
+25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html)
+
+SDAT signed a three-year agreement with Total Chess for one annual round. The Tour tests players across Fast Classic, Rapid, and Blitz formats. Aadhav Arjuna stated the hosting is an opportunity to showcase Chennai. Kjell Madland noted Chennai was a natural choice due to its chess heritage.
+
+Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/)
+
 ### England prop Sinckler returns to Prem for 2027/28.
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/sinckler-eligible-for-england-at-2027-wo-ae1718.html)
 
