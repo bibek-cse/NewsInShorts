@@ -628,8 +628,8 @@ def plan(story):
     t, audio, cuts = 0.12, [np.zeros(int(.12 * V.SR), np.float32)], []
     for i, b in enumerate(story["beats"]):
         pace, hold = V.beat_timing(i, len(story["beats"]))
-        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.34)
-        g = V.pause(b["text"], hold)
+        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.42)
+        g = V.pause(b["text"], hold, story["beats"][i + 1]["text"] if i + 1 < len(story["beats"]) else "")
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
         if i:
@@ -768,6 +768,12 @@ class Film:
             blend(f, credit_layer(credit), 0, 1460)
 
 
+MIX = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=18:release=150:makeup=2,"
+       "equalizer=f=3200:t=q:w=1.2:g=0.8,aformat=channel_layouts=stereo,asplit[v][k];"
+       "[2:a]volume=0.28,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"
+       "[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
+
+
 def render(story_path, out, progress=lambda p: None, stills=None):
     story_path, out = Path(story_path), Path(out)
     story = json.loads(story_path.read_text(encoding="utf-8"))
@@ -804,12 +810,8 @@ def render(story_path, out, progress=lambda p: None, stills=None):
         fx = np.pad(fx, (0, max(0, len(music) - len(fx))))[:len(music)]
         music = music + (fx[:, None] if music.ndim == 2 else fx) / .28      # the music bus is turned down to .28 in the mix
     sf.write(m, music, sound.SR)
-    mix = ("[1:a]aresample=48000,highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=18:release=150:makeup=2,"
-           "equalizer=f=3200:t=q:w=1.2:g=0.8,aformat=channel_layouts=stereo,asplit[v][k];"
-           "[2:a]volume=0.28,highpass=f=65,lowpass=f=5500[m];[m][k]sidechaincompress=threshold=0.025:ratio=4:attack=12:release=520[d];"
-           "[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                          "-r", str(FPS), "-i", "-", "-i", v, "-i", m, "-filter_complex", mix, "-map", "0:v", "-map", "[a]",
+                          "-r", str(FPS), "-i", "-", "-i", v, "-i", m, "-filter_complex", MIX, "-map", "0:v", "-map", "[a]",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                           "-movflags", "+faststart", "-t", f"{n / FPS:.3f}", tmp], stdin=subprocess.PIPE)
     for k in range(n):

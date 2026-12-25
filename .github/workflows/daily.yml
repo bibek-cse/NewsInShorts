@@ -12,6 +12,7 @@ on:
       groups: {description: "Sections to make: World, AI, Trending (empty = all three, in turn)", default: ""}
       approve_run: {description: "To publish held shorts you have watched: the number in that run's web address", default: ""}
       remake: {description: "Make published shorts again with the current voice, pacing and music: all, or ids separated by commas", default: ""}
+      repace: {description: "Give published shorts the current narration pace without rewriting them: all, or ids separated by commas", default: ""}
 
 permissions:
   contents: write      # updates the gh-pages branch
@@ -78,12 +79,16 @@ jobs:
           echo "LLM_SOURCE_CHARS=5000" >> "$GITHUB_ENV"
       - name: Get the current site
         run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git
+      - name: Give published shorts the current pace
+        if: ${{ inputs.repace }}
+        run: python -m newsinshorts repace --site public --only "$ONLY"
+        env: {ONLY: "${{ inputs.repace != 'all' && inputs.repace || '' }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}"}
       - name: Make published shorts again
         if: ${{ inputs.remake }}
         run: python -m newsinshorts remake --site public --only "$ONLY"
         env: {ONLY: "${{ inputs.remake != 'all' && inputs.remake || '' }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", COVERR_API_KEY: "${{ secrets.COVERR_API_KEY }}"}
       - name: Make the shorts
-        if: ${{ !inputs.approve_run && !inputs.remake }}
+        if: ${{ !inputs.approve_run && !inputs.remake && !inputs.repace }}
         run: python -m newsinshorts publish --site public --limit "${LIMIT:-1}" --groups "$GROUPS_ONLY"
         env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", COVERR_API_KEY: "${{ secrets.COVERR_API_KEY }}"}
       - name: Publish approved shorts
@@ -91,7 +96,7 @@ jobs:
         run: gh run download "$RUN" --name held-for-review --dir held && python -m newsinshorts approve --site public --held held
         env: {RUN: "${{ inputs.approve_run }}", GH_TOKEN: "${{ github.token }}"}
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.approve_run && !inputs.remake }}
+        if: ${{ !inputs.approve_run && !inputs.remake && !inputs.repace }}
         with: {name: held-for-review, path: held, if-no-files-found: ignore, retention-days: 14}
       - name: Put the site online
         run: bash .github/put_online.sh public

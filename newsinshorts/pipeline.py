@@ -130,19 +130,20 @@ def shoot(sid, story, setup=None):
     pics, heads, fulls, posts = [], {}, {}, []
     with Camera(root, setup) as cam:
         for si, s in enumerate(story["sources"]):
+            news = bool(s.get("outlet") or story.get("domain") == "World" or (sources.source_for(s["url"]) or {}).get("agency"))          # these pages show other articles too
             mine = [(i, b) for i, b in enumerate(story["beats"]) if b["evidence"]["source"] == si]
             if not mine and si and not s.get("outlet"):
                 if len(posts) < 2 and story.get("template") == "cross":        # the second outlet's post is still shown
                     try:
                         cam.open(s["url"])
-                        shot = cam.headline(f"head_{si}")
+                        shot = cam.headline(f"head_{si}", s.get("title", ""), news)
                         if getattr(cam, "found", True):
                             posts.append(dict(source=si, file=f"shots/{shot}"))
                     except Exception as exc:
                         print("Second post not captured:", type(exc).__name__)
                 continue
             cam.open(s["url"])
-            heads[si] = cam.headline(f"head_{si}")
+            heads[si] = cam.headline(f"head_{si}", s.get("title", ""), news)
             card = cam.post(f"post_{si}", s["url"]) if hasattr(cam, "post") else None
             if card or getattr(cam, "found", True):
                 posts.append(dict(source=si, file=f"shots/{card or heads[si]}", **({"picture": True} if card else {})))

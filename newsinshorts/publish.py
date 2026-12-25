@@ -6,6 +6,7 @@ from PIL import Image
 import json, os, re, shutil, subprocess, time
 from pathlib import Path
 from . import ROOT, ai, db, pipeline, script, sources
+from .repace import PACE
 
 KEEP = 100                    # newest shorts kept online (about 350 MB; GitHub Pages allows 1 GB)
 TEMPLATE = ROOT / "web" / "site"
@@ -34,7 +35,7 @@ def add(site, story, video, poster, feed, when=None):
     photo = next(iter(sorted(Path(video).parent.glob("broll*.jpg"))), None)
     mirror = {"youtube": "queued", "ytAuto": True} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
     # The app and the story pages show a reel as soon as it is made. YouTube releases it at its audience's peak (slots.next_release).
-    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), style=STYLE, group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), music=story.get("music"), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
+    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), pace=PACE, place=story.get("place"), style=STYLE, group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), music=story.get("music"), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
     try:

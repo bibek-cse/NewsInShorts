@@ -45,19 +45,21 @@ SECTION_ENDINGS = {
 }
 
 
+def closing(story, lang=None):
+    """The question at the end of a reel. It is the same for a story every time."""
+    lang = lang or story["lang"]
+    key = next((t for t in ("learn", "ranking", "sports") if t in (story.get("topics") or [])[:2]), story.get("domain"))
+    if key in SECTION_ENDINGS:
+        return SECTION_ENDINGS[key][lang][R.story_seed(story) % 3]
+    return ENDINGS[lang][0 if story.get("preprint") else 1 if "models" in story.get("topics", []) and "science" not in story["topics"] else 2]
+
+
 def timed(story):
     """Give the editorial question its own audio and no fabricated evidence."""
     work = copy.deepcopy(story)
-    lang = story["lang"]
-    key = next((t for t in ("learn", "ranking", "sports") if t in (story.get("topics") or [])[:2]), story.get("domain"))
-    endings = SECTION_ENDINGS.get(key, {"en": ENDINGS["en"], "hi": ENDINGS["hi"], "bn": ENDINGS["bn"]})
-    if key in SECTION_ENDINGS:
-        k = R.story_seed(story) % 3
-    else:
-        k = 0 if story.get("preprint") else 1 if "models" in story.get("topics", []) and "science" not in story["topics"] else 2
-    close = dict(text=endings[lang][k], question=True)
-    if lang == "hi" and story["beats"][0].get("caption_en"):
-        close["caption_en"] = endings["en"][k]
+    close = dict(text=closing(story), question=True)
+    if story["lang"] == "hi" and story["beats"][0].get("caption_en"):
+        close["caption_en"] = closing(story, "en")
     work["beats"].append(close)
     audio, cuts, total = R.plan(work)
     return work, audio, cuts, total

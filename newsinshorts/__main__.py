@@ -11,6 +11,7 @@ def main():
     a = s.add_parser("watch", help="scan every approved site once and save all new posts for the app"); a.add_argument("--site", default="wire"); a.add_argument("--minutes", type=float, default=12)
     a = s.add_parser("approve", help="publish shorts that were held for a person to check"); a.add_argument("--site", default="public"); a.add_argument("--held", default="held")
     a = s.add_parser("remake", help="make published shorts again with the current voice and music"); a.add_argument("--site", default="public"); a.add_argument("--only", default="")
+    a = s.add_parser("repace", help="give published reels the current narration pace; words and pictures stay the same"); a.add_argument("--site", default="public"); a.add_argument("--only", default="")
     a = s.add_parser("make", help="make one short from official links"); a.add_argument("urls", nargs="+"); a.add_argument("--voice"); a.add_argument("--lang", default="en")
     a = s.add_parser("render", help="render a story.json"); a.add_argument("story"); a.add_argument("out")
     o = p.parse_args()
@@ -35,6 +36,9 @@ def main():
     elif o.cmd == "remake":
         from . import publish
         publish.remake(o.site, [x for x in o.only.split(",") if x] or None)
+    elif o.cmd == "repace":
+        from . import repace
+        repace.run(o.site, [x for x in o.only.split(",") if x] or None)
     elif o.cmd == "daily":
         pipeline.daily(o.limit)
     elif o.cmd == "make":

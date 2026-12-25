@@ -64,6 +64,18 @@ def guard(route):
     return route.continue_() if ok and public_host(u.hostname) else route.abort()
 
 
+def same_heading(headings, title):
+    """[top, bottom] of the heading that says what the source title says, or None."""
+    words = lambda x: {w.removesuffix("s") for w in re.findall(r"\w{3,}", x.lower())}
+    want, best = words(title or ""), (.5, None)
+    for text, top, bottom, _ in headings:
+        have = words(text)
+        score = 2 * len(want & have) / max(1, len(want) + len(have))
+        if score >= best[0] and (best[1] is None or score > best[0]):
+            best = (score, [top, bottom])
+    return best[1]
+
+
 def credit_of(cap, publisher):
     m = re.search(r"credits?:\s*([^;\n]{3,60})", cap, re.I)
     return f"Image: {m.group(1).strip() if m else publisher}"
@@ -140,8 +152,13 @@ class Camera:
         s._record(j, "page")
         return j.name
 
-    def headline(s, name):
-        b = s.page.evaluate("() => { const h = document.querySelector('h1.title') || [...document.querySelectorAll('h1')].filter(h => h.getClientRects().length && h.innerText.trim().length > 8).sort((a, b) => b.innerText.length - a.innerText.length)[0]; if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
+    def headline(s, name, title="", strict=False):
+        """The headline as the page shows it. News pages load other articles below their own, so the heading must match
+        the title of the source. With strict, no match means no card: a wrong headline is worse than none."""
+        b = same_heading(s.page.evaluate("""() => [...document.querySelectorAll('h1,h2,h3')].filter(h => h.getClientRects().length && h.innerText.trim().length > 8).slice(0, 200)
+            .map(h => { const r = h.getBoundingClientRect(); return [h.innerText, r.top + scrollY, r.bottom + scrollY, h.tagName]; })"""), title)
+        if not b and not strict:
+            b = s.page.evaluate("() => { const h = document.querySelector('h1.title') || [...document.querySelectorAll('h1')].filter(h => h.getClientRects().length && h.innerText.trim().length > 8).sort((a, b) => b.innerText.length - a.innerText.length)[0]; if (!h) return null; const r = h.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }")
         s.found = bool(b)                        # without a headline the picture is only the top of the page
         top, bottom = b or [0, 220]
         return s._shoot(name, top - 46, max(bottom + 40, top + 170), "headline")[0]
