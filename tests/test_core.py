@@ -500,4 +500,44 @@ def test_bengali_and_hindi_lines_have_no_missing_letters():
 def test_world_titles_do_not_borrow_an_outlets_name():
     from newsinshorts.discovery import title_of
     s = dict(domain="World", lang="en", hook="Russia and Ukraine agree a truce", text="x", sources=[dict(publisher="PBS News", title="Truce", url="https://www.pbs.org/x")])
-    assert title_of(s) == "Russia and Ukraine agree a truce"
+    assert title_of(s) == "Russia and Ukraine agree a truce | World News"
+
+
+def story_item(**k):
+    return dict(dict(id="a-story-1", pair="a-story", lang="en", domain="World", hook="Leaders agree a <truce>", text="Leaders agreed a truce. It starts today. Two outlets confirm it.", added=1000,
+                     duration=33, topics=[], youtube="abcdefghijk", ytAt=2000, sources=[dict(publisher="PBS News", title="Truce & talks", url="https://www.pbs.org/x", date="25 Dec 2026")],
+                     proof=[dict(source=0, quote="They agreed.")]), **k)
+
+
+def test_app_accepts_every_outlet_we_follow():
+    import json, re
+    app = (__import__("newsinshorts").ROOT / "web/site/app.js").read_text(encoding="utf-8")
+    assert json.loads(re.search(r"let publishers = (\{.*?\});", app).group(1)) == sources.publishers()
+
+
+def test_story_pages_and_feeds(tmp_path):
+    import json, re, xml.dom.minidom as dom
+    from newsinshorts import pages
+    feed = dict(shorts=[story_item(), story_item(id="a-story-1-hi", lang="hi", hook="समझौता", youtube="queued"), story_item(id="later", pair="later", added=9e9)])
+    changed = pages.build(feed, {}, tmp_path, now=3000)
+    page = (tmp_path / "news/a-story-1.html").read_text(encoding="utf-8")
+    ld = json.loads(re.search(r'ld\+json">(.*?)</script>', page, re.S).group(1))
+    assert ld["@type"] == "NewsArticle" and ld["video"]["embedUrl"].endswith("abcdefghijk") and ld["headline"] == "Leaders agree a <truce>"
+    assert "<truce>" not in page.replace(json.dumps(ld["headline"])[1:-1], "") and 'hreflang="hi"' in page
+    assert not (tmp_path / "news/later.html").exists() and len(changed) == 3
+    for f in ("sitemap.xml", "news-sitemap.xml", "rss.xml"):
+        dom.parse(str(tmp_path / f))
+    items = json.loads((tmp_path / "news.json").read_text(encoding="utf-8"))["items"]
+    assert items[0]["_newsinshorts"]["sources"][0]["publisher"] == "PBS News" and items[1]["_newsinshorts"]["youtube"] is None
+    assert pages.build(feed, {}, tmp_path, now=3000) == []
+    assert pages.youtube(story_item(ytAt=5000), now=3000) is None          # private until its release time
+
+
+def test_picture_post(tmp_path, monkeypatch):
+    from PIL import Image
+    from newsinshorts import post
+    (tmp_path / "media").mkdir()
+    monkeypatch.setattr(post, "background", lambda *a: (None, None))
+    s = story_item(lang="bn", hook="নেতারা যুদ্ধবিরতিতে সম্মত")
+    post.make(tmp_path, s)
+    assert Image.open(tmp_path / "media/a-story-1-post.jpg").size == (1080, 1350) and s["post"] == 1

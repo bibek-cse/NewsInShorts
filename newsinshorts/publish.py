@@ -30,14 +30,17 @@ def add(site, story, video, poster, feed, when=None):
     duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                               "-of", "csv=p=0", str(site / "media" / f"{sid}.mp4")]))
     cv2.imwrite(str(site / "media" / f"{sid}.jpg"), cv2.resize(cv2.imread(str(poster)), (540, 960), interpolation=cv2.INTER_AREA), [1, 80])
+    from . import post
+    photo = next(iter(sorted(Path(video).parent.glob("broll*.jpg"))), None)
     mirror = {"youtube": "queued", "ytAuto": True} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
-    if when is None and os.environ.get("NIS_RELEASE_NOW") != "1":     # each language goes out at its own audience's peak
-        from . import slots
-        taken = [x["added"] for x in feed["shorts"] if x["lang"] == story["lang"] and x["added"] > time.time() - 3600]
-        when = slots.release(story["lang"], taken=taken)
+    # The app and the story pages show a reel as soon as it is made. YouTube releases it at its audience's peak (slots.next_release).
     feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), style=STYLE, group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
+    try:
+        post.make(site, feed["shorts"][0], cv2.imread(str(photo)) if photo else None)
+    except (OSError, ValueError, KeyError, cv2.error) as exc:
+        print("No picture post:", type(exc).__name__, str(exc)[:100])
 
 
 def load(site):
@@ -99,11 +102,21 @@ def save(site, feed):
     for n in ("Anton.ttf", "InterDisplay-Medium.otf", "InterDisplay-SemiBold.otf"):
         shutil.copy(ROOT / "assets" / "fonts" / n, site / "fonts" / n)
     (site / ".nojekyll").touch()
+    from . import post
     for item in feed["shorts"]:
         refresh_slides(site, item)
+        item["added"] = min(item["added"], int(time.time()))          # nothing waits: older feeds held reels back until a peak hour
+        if not (site / "media" / (item["id"] + "-post.jpg")).is_file():
+            item.pop("post", None)
+            if (site / "media" / (item["id"] + ".mp4")).is_file() and os.environ.get("NIS_POSTS", "1") == "1":
+                try:
+                    post.make(site, item)
+                except Exception as exc:                                # a missing picture must not stop an edition
+                    print("No picture post:", type(exc).__name__, str(exc)[:100])
+    feed["publishers"] = sources.publishers()                         # the app accepts exactly these
     live = {s["id"] for s in feed["shorts"]}
     for m in (site / "media").glob("*"):
-        if m.stem not in live:
+        if m.stem.removesuffix("-post") not in live:
             m.unlink()
     (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -137,7 +150,8 @@ def section_queue(feed, groups=None):
     wanted = [g for g in ("World", "AI", "Trending") if not groups or g in groups]
     queues = {g: ai_queue(feed, g) for g in wanted}
     history = [s["domain"] for s in feed["shorts"] if s.get("lang") == "en"][:6]
-    order = sorted(wanted, key=lambda g: history.count(g))       # the section seen least lately goes first
+    # The section seen least lately goes first. World counts half, so about every second story is world news.
+    order = sorted(wanted, key=lambda g: history.count(g) * (.5 if g == "World" else 1))
     out = []
     while any(queues.values()):
         for g in order:

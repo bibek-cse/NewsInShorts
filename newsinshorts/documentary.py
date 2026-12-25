@@ -1,13 +1,15 @@
 """Full-screen documentary style, used for every section.
 
 Moving topic footage fills the whole 9:16 picture. The narration types itself over it, word by word,
-in time with the voice: the word being spoken is yellow, the ones already said are white. The section,
-the outlet and the date stay on top, and once per reel the marked source page slides in as proof."""
+in time with the voice: the word being spoken is yellow, the ones already said are white. The headline
+sits on solid blocks. The original post slides in as a card (both outlets for World news), and later the
+marked quote. Everything stays inside one branded frame, so nothing is lost at the edge of any screen."""
 import re
 from functools import lru_cache
 from pathlib import Path
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw
 from . import depth, render as R
 from .footage import Clip
 from .modern import ACCENT, LABEL
@@ -19,6 +21,9 @@ BASE = 1500                        # text ends here: clear of the Shorts title a
 SPOKEN = (255, 214, 10)
 FADE = 7                           # frames of dissolve between shots
 PROOF = 3.4                        # seconds the source page is shown
+POST = 4.2                         # seconds the original posts are shown
+INSET, ROUND = 28, 46              # the frame: distance from the edge, corner radius
+INK, PAPER = (12, 13, 18), (250, 250, 252)
 
 
 @lru_cache(1)
@@ -29,6 +34,87 @@ def grade():
     v *= 1 - .56 * np.clip((y - 780) / 520, 0, 1) ** 1.2
     v *= 1 - .50 * np.clip((430 - y) / 430, 0, 1)
     return cv2.merge([(v * 255).astype(np.uint8)] * 3)
+
+
+@lru_cache(4)
+def border(domain):
+    """The frame, drawn once: ink outside, a thin line inside, and two corner strokes in the section colour.
+    Returned as (alpha, colour) strips, because only the edges change."""
+    k = 2
+    im = Image.new("RGBA", (W * k, H * k), INK + (255,))
+    d = ImageDraw.Draw(im)
+    box = (INSET * k, INSET * k, (W - INSET) * k - 1, (H - INSET) * k - 1)
+    d.rounded_rectangle(box, ROUND * k, fill=(0, 0, 0, 0), outline=(255, 255, 255, 92), width=3 * k)
+    c = ACCENT.get(domain, ACCENT["AI"]) + (255,)
+    x0, y0, x1, y1 = box
+    n, t = 150 * k, 8 * k
+    for cx, cy, a0, a1, h, v in ((x0, y0, 180, 270, (x0 + ROUND * k, y0, x0 + n, y0 + t), (x0, y0 + ROUND * k, x0 + t, y0 + n)),
+                                 (x1 - 2 * ROUND * k, y1 - 2 * ROUND * k, 0, 90, (x1 - n, y1 - t, x1 - ROUND * k, y1), (x1 - t, y1 - n, x1, y1 - ROUND * k))):
+        d.arc((cx, cy, cx + 2 * ROUND * k, cy + 2 * ROUND * k), a0, a1, fill=c, width=t)
+        d.rectangle(h, fill=c); d.rectangle(v, fill=c)
+    a = np.array(im.resize((W, H), Image.LANCZOS))
+    e = INSET + ROUND + 6
+    return [(ys, xs, a[ys, xs]) for ys, xs in ((slice(0, e), slice(0, W)), (slice(H - e, H), slice(0, W)),
+                                               (slice(e, H - e), slice(0, INSET + 12)), (slice(e, H - e), slice(W - INSET - 12, W)))]
+
+
+def framed(f, domain):
+    for ys, xs, layer in border(domain):
+        R.blend(f, layer, xs.start, ys.start)
+    return f
+
+
+class Post:
+    """The original post as a card: the outlet and its address, then the real page as captured."""
+    WIDE = 850
+
+    def __init__(s, root, post):
+        shot = cv2.imread(str(root / post["file"]))
+        if shot is None:
+            raise FileNotFoundError(post["file"])
+        g = cv2.cvtColor(shot, cv2.COLOR_BGR2GRAY)
+        if g.std() < 12:
+            raise ValueError("blank capture")
+        if not post.get("picture"):                       # cut empty rows above and below the headline
+            rows = np.flatnonzero((np.abs(g.astype(np.int16) - int(np.median(g))) > 40).mean(1) > .004)
+            if len(rows):
+                shot = shot[max(0, rows[0] - 26):rows[-1] + 30]
+        w = s.WIDE
+        shot = cv2.resize(shot, (w, round(shot.shape[0] * w / shot.shape[1])), interpolation=cv2.INTER_AREA if shot.shape[1] > w else cv2.INTER_CUBIC)[:470]
+        head = 96
+        im = Image.new("RGB", (w, head + shot.shape[0]), (255, 255, 255))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, w, head), fill=(241, 242, 246))
+        colour = ACCENT.get(post.get("domain"), ACCENT["AI"])
+        d.ellipse((24, 20, 80, 76), fill=colour)
+        d.text((52, 48), post["publisher"][:1].upper(), font=R.font("cap", 32), anchor="mm", fill=INK)
+        f, _ = R.fit_copy(post["publisher"], "cap", "en", 430, 1, 34)
+        d.text((98, 34), post["publisher"], font=f, anchor="lm", fill=(18, 19, 26))
+        d.text((98, 70), post["host"], font=R.font("text", 24), anchor="lm", fill=(96, 99, 112))
+        d.text((w - 26, 48), post.get("date", ""), font=R.font("label", 26), anchor="rm", fill=(96, 99, 112))
+        im.paste(Image.fromarray(cv2.cvtColor(shot, cv2.COLOR_BGR2RGB)), (0, head))
+        m = Image.new("L", im.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 26, fill=255)
+        im.putalpha(m)
+        pad = 60
+        a = np.zeros((im.height + 2 * pad, w + 2 * pad, 4), np.uint8)
+        a[pad:-pad, pad:-pad] = np.array(im)
+        shade = np.zeros(a.shape[:2], np.uint8)
+        shade[pad + 16:-pad + 16, pad:-pad] = np.array(m)
+        shade = cv2.GaussianBlur(shade, (0, 0), 20)
+        a[..., 3] = np.maximum(a[..., 3], (shade * .6).astype(np.uint8))       # soft shadow behind the card
+        s.art, s.h, s.pad = a, im.height, pad
+
+    def draw(s, f, t, y, tilt, scale=1.):
+        """Slide in from below, then drift. y is the top of the card."""
+        p = R.out_expo(max(0., t) / .6)
+        if p <= 0:
+            return
+        k = scale * (.94 + .06 * p + .006 * t)
+        h, w = s.art.shape[:2]
+        M = cv2.getRotationMatrix2D((w / 2, h / 2), tilt * (1 + .5 * (1 - p)), k)
+        art = cv2.warpAffine(s.art, M, (w, h), flags=cv2.INTER_LINEAR)
+        R.blend(f, art, (W - w) // 2, round(y - s.pad + 190 * (1 - p)), min(1., p * 1.3))
 
 
 class Moving:
@@ -133,12 +219,13 @@ def wrap(text, lang, width, rows, size):
 
 class Typed:
     """One phrase, laid out once. frame() shows it up to the letter being spoken."""
-    def __init__(s, group, lang, size, rows):
+    def __init__(s, group, lang, size, rows, block=False):
+        s.block = block                          # the headline: dark letters on solid paper blocks
         text = [w[0] for w in group]
         s.times = [(w[1], w[2]) for w in group]
         s.face, lines = wrap(" ".join(text), lang, WIDE, rows, size)
-        s.step = int(s.face.size * (1.17 if lang == "en" else 1.46))
-        s.base = int(s.face.size * (.97 if lang == "en" else 1.02))        # baseline inside a row; marks above and below stay in it
+        s.step = int(s.face.size * ((1.27 if block else 1.17) if lang == "en" else 1.5 if block else 1.46))
+        s.base = int(s.face.size * ((1.0 if block else .97) if lang == "en" else 1.02))        # baseline inside a row; marks above and below stay in it
         s.pad = 24
         s.h = len(lines) * s.step + 2 * s.pad
         s.places = []                            # (row, left, right) of every word
@@ -153,8 +240,9 @@ class Typed:
                     s.face.draw(d, s.pad, s.pad + r * s.step + s.base, line, fill)
             return go
         w = WIDE + 2 * s.pad
-        s.white = R.text_layer(paint((255, 255, 255)), w, s.h, shadow=True)
-        s.gold = R.text_layer(paint(SPOKEN), w, s.h, shadow=True)
+        s.white = R.text_layer(paint(INK if block else (255, 255, 255)), w, s.h, shadow=not block)
+        s.gold = s.white if block else R.text_layer(paint(SPOKEN), w, s.h, shadow=True)
+        s.ends = [max(x1 for r, _, x1 in s.places if r == row) for row in range(len(lines))]
 
     def draw(s, f, t, y, caret):
         now = max(0, sum(t >= a for a, _ in s.times) - 1)
@@ -163,6 +251,10 @@ class Typed:
         p = min(1., max(0., (t - a) / max(.06, min(.30, .75 * (b - a)))))       # the word types in, then holds
         row, x0, x1 = s.places[now]
         edge = x0 + (x1 - x0) * p
+        if s.block:
+            for r in range(row + 1):
+                y0 = y + s.pad + r * s.step
+                cv2.rectangle(f, (LEFT - 22, y0), (LEFT + int(s.ends[r] if r < row else edge) + 22, y0 + s.step), PAPER[::-1], -1)
         for r in range(row + 1):
             low = s.pad + int(.075 * s.step)                # rows split under the descenders
             top = 0 if r == 0 else low + r * s.step
@@ -177,23 +269,27 @@ class Typed:
         if p < 1 or (caret and int(t * 2.6) % 2 == 0):
             x = LEFT + int(edge) + 9
             cy = y + s.pad + row * s.step
-            cv2.rectangle(f, (x, cy + int(.18 * s.step)), (x + 6, cy + int(.90 * s.step)), SPOKEN[::-1], -1)
+            cv2.rectangle(f, (x, cy + int(.18 * s.step)), (x + 6, cy + int(.90 * s.step)), (INK if s.block else SPOKEN)[::-1], -1)
 
 
 def heading(story):
-    """Section chip, then the outlets and the date."""
+    """The brand line: logo and name on the left, the section on the right, the outlets and the date below."""
     domain, lang = story.get("domain", "AI"), story.get("lang", "en")
     text = LABEL.get(domain, LABEL["AI"]).get(lang) or LABEL["AI"]["en"]
-    f = R.font("cap", 36, lang)
+    f = R.font("cap", 30, lang)
     names = list(dict.fromkeys(s["publisher"] for s in story["sources"]))[:3]
     line = " · ".join([" + ".join(names)] + ([story["sources"][0]["date"]] if story["sources"][0].get("date") else []) + (["PREPRINT"] if story.get("preprint") else []))
-    g, _ = R.fit_copy(line, "label", "en", 720, 1, 32)
-    w = round(f.getlength(text)) + 52
+    wide = W - 2 * LEFT
+    g, _ = R.fit_copy(line, "label", "en", wide - 20, 1, 32)
     def paint(d):
-        d.rounded_rectangle((8, 8, 8 + w, 70), 12, fill=ACCENT.get(domain, ACCENT["AI"]))
-        d.text((8 + w / 2, 39), text, font=f, anchor="mm", fill=(12, 12, 16))
-        d.text((10, 88), line, font=g, anchor="lt", fill=(240, 242, 246))
-    return R.text_layer(paint, 780, 140, shadow=True)
+        d.text((90, 40), "NEWS IN SHORTS", font=R.font("cap", 36), anchor="lm", fill=PAPER)
+        w = max(f.getlength(text), 40) + 44
+        d.rounded_rectangle((wide - w + 8, 12, wide + 8, 68), 10, fill=ACCENT.get(domain, ACCENT["AI"]))
+        d.text((wide + 8 - w / 2, 40), text, font=f, anchor="mm", fill=INK)
+        d.text((10, 96), line, font=g, anchor="lt", fill=(240, 242, 246))
+    layer = R.text_layer(paint, wide + 16, 144, shadow=True)
+    R.blend_rgba(layer, R.logo_layer(64), 8, 8)
+    return layer
 
 
 @lru_cache(20)
@@ -216,14 +312,22 @@ class Documentary:
             work, self.audio, self.cuts, self.total = timed(dict(story, voice=R.V.offline(story["voice"])))
         self.beats = work["beats"]
         self._shots(story, root)
-        self.head, self.logo = heading(story), R.logo_layer(84)
+        self.head = heading(story)
+        self.posts = []
+        for p in (story.get("posts") or [])[:2]:
+            try:
+                src = story["sources"][p["source"]]
+                self.posts.append(Post(root, dict(p, publisher=src["publisher"], date=src.get("date", ""), domain=story.get("domain"),
+                                                  host=src["url"].split("/")[2].removeprefix("www."))))
+            except (FileNotFoundError, ValueError, KeyError, IndexError, cv2.error) as exc:
+                print("Source card skipped:", type(exc).__name__, str(exc)[:80])
         self.end = R.end_layer(story)
         self.text = []
         for i, b in enumerate(self.beats):
             lang = "en" if b.get("caption_en") else self.lang
             # The hook stays whole and large; other lines come in phrases of up to three rows.
             groups = [words(b)] if i == 0 and len(words(b)) <= 13 else R.chunk(words(b), max_words=9, max_chars=46)
-            self.text.append([Typed(g, lang, 112 if i == 0 else 82, 5 if i == 0 else 3) for g in groups if g])
+            self.text.append([Typed(g, lang, 104 if i == 0 else 82, 5 if i == 0 else 3, block=i == 0) for g in groups if g])
         self.cues = [(self.beats[0]["_start"] + .05, "impact")] + [(b["_start"], "whoosh") for b in self.beats[1:]]
         first = self.beats[0]
         self.cover = self.frame(int(max(first["_start"], first["_start"] + first["_dur"] - .25) * FPS))
@@ -257,7 +361,9 @@ class Documentary:
                 self.edit.append((start + (end - start) * j / n, start + (end - start) * (j + 1) / n, item))
         # Proof: the first line whose source page was captured properly.
         self.proof = None
-        for i, b in enumerate(self.beats[1:-1], 1):
+        for i, b in enumerate(self.beats[:-1]):
+            if i < 1 + bool(story.get("posts")):           # the posts have the first line to themselves
+                continue
             shot = b.get("shot") or {}
             if shot.get("type") != "page" or not shot.get("highlights"):
                 continue
@@ -297,7 +403,7 @@ class Documentary:
             f, _ = self.picture(self.cuts[-1] - .05)
             f = cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 7), (W, H)), alpha=.42)
             R.blend(f, self.end, 0, 0, R.ease((t - self.cuts[-1]) / .3))
-            return f
+            return framed(f, self.story.get("domain"))
         b = self.beats[i]
         f, credit = self.picture(t)
         elapsed = t - b["_start"]
@@ -307,9 +413,22 @@ class Documentary:
             page = self.proof[1].frame(max(0., elapsed), dur, background=f)
             k = R.ease(elapsed / .25) * R.ease((dur - elapsed) / .25)
             f = page if k >= 1 else cv2.addWeighted(f, 1 - k, page, k, 0)
+        posts = self.posts if i == 1 and elapsed < min(POST, b["_dur"]) else []
+        if posts:
+            f = cv2.convertScaleAbs(f, alpha=1 - .38 * R.ease(elapsed / .3))
         f = cv2.multiply(f, grade(), scale=1 / 255)
-        R.blend(f, self.head, LEFT - 8, 150)
-        R.blend(f, self.logo, W - 84 - 60, 150, .95)
+        if posts:
+            out = R.ease((min(POST, b["_dur"]) - elapsed) / .25)
+            clean = f.copy() if out < 1 else None
+            if len(posts) == 1:
+                posts[0].draw(f, elapsed, 720 - min(posts[0].h, 566) / 2, -1.2)
+            else:                                             # two outlets on the same event, one after the other
+                posts[0].draw(f, elapsed, 330, -2.0, .92)
+                posts[1].draw(f, elapsed - min(1.1, b["_dur"] / 3), min(330 + posts[0].h * .92 - 2, 1130 - posts[1].h * .92), 1.6, .92)
+            if clean is not None:
+                f = cv2.addWeighted(clean, 1 - out, f, out, 0)
+        self._progress(f, t)
+        R.blend(f, self.head, LEFT - 8, 118)
         groups = self.text[i]
         if groups:
             c = next((g for g in reversed(groups) if t >= g.times[0][0]), groups[0])
@@ -320,4 +439,17 @@ class Documentary:
                 c.draw(f, t, y, True)
         if credit:
             R.blend(f, file_label(credit), LEFT - 8, 1532)
-        return f
+        return framed(f, self.story.get("domain"))
+
+    def _progress(self, f, t):
+        """One bar per line of the story, filling as it is told."""
+        n, gap = len(self.beats), 10
+        w = (W - 2 * LEFT - gap * (n - 1)) / n
+        for k, b in enumerate(self.beats):
+            x = LEFT + k * (w + gap)
+            a, z = (0 if k == 0 else b["_start"]), b["_start"] + b["_dur"]
+            p = min(1., max(0., (t - a) / max(.1, z - a)))
+            roi = f[92:99, round(x):round(x + w)]
+            roi[:] = cv2.addWeighted(roi, .62, np.full_like(roi, 255), .38, 0)
+            if p > 0:
+                cv2.rectangle(f, (round(x), 92), (round(x + w * p), 98), PAPER[::-1], -1)

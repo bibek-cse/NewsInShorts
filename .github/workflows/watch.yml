@@ -6,7 +6,7 @@ on:
     paths: ['.github/workflows/watch.yml', 'config/sources.yaml', 'newsinshorts/ai.py', 'newsinshorts/watch.py', 'newsinshorts/sources.py']
   schedule: [{cron: "13,43 * * * *"}]      # every 30 minutes; GitHub may start it late
   workflow_dispatch:
-permissions: {contents: write, actions: write}
+permissions: {contents: write, actions: write, pages: write}
 concurrency: {group: scan}
 jobs:
   scan:
@@ -30,6 +30,10 @@ jobs:
       - name: Breaking news, start a World reel now
         if: steps.scan.outputs.breaking == 'true'
         run: gh workflow run daily.yml --repo "${{ github.repository }}" -f limit=1 -f groups=World
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - name: Refresh the headline feeds and story pages
+        continue-on-error: true
+        run: bash .github/put_pages.sh
         env: {GH_TOKEN: "${{ github.token }}"}
       - name: Keep the schedule alive
         if: always()

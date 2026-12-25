@@ -28,10 +28,11 @@ class TestDiscovery(unittest.TestCase):
         for n in range(40):
             at = next_release(("en", "hi", "bn")[n % 3], taken, now, rng=random.Random(n))
             if at:
-                self.assertTrue(now < at < now + 30 * 3600 and all(abs(at - x) >= 3600 for x in taken))
+                self.assertTrue(now < at < now + 30 * 3600 and all(abs(at - x) >= 1800 for x in taken))
                 taken.append(at)
         days = [time.strftime("%d", now_india(x)) for x in taken]
-        self.assertTrue(len(taken) >= 7 and max(days.count(d) for d in days) <= 7)
+        self.assertTrue(len(taken) >= 7 and max(days.count(d) for d in days) <= 21)
+        self.assertLess(next_release("en", [], now, soon=True), now + 3600)
         feed = dict(shorts=[dict(self.item, ytAuto=False), dict(self.item, paid=True)])
         self.assertIsNone(choose(feed,self.now,[],{})[0])
         feed["shorts"].append(self.item)

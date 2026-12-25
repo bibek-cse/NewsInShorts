@@ -143,6 +143,24 @@ class Camera:
         top, bottom = b or [0, 220]
         return s._shoot(name, top - 46, max(bottom + 40, top + 170), "headline")[0]
 
+    def post(s, name, url):
+        """The original post for the source card. GitHub draws a picture for every repository; other pages give their headline."""
+        m = re.match(r"https://github\.com/([\w.-]+)/([\w.-]+)", url)
+        if not m:
+            return None
+        src = f"https://opengraph.githubassets.com/newsinshorts/{m[1]}/{m[2]}"
+        try:
+            r = s.ctx.request.get(src, timeout=30000)
+            if not r.ok or not public_host(urlsplit(src).hostname):
+                return None
+            f = s.out / f"{name}.png"
+            f.write_bytes(r.body())
+            s._record(f, "post", src=src)
+            return f.name
+        except Exception as exc:
+            print("No repository card:", type(exc).__name__)
+            return None
+
     def quote(s, name, q):
         """Capture the paragraph holding the quote. Returns (file, highlight boxes in image pixels) or None."""
         from .script import norm

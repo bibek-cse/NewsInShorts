@@ -18,6 +18,15 @@ def all_sources():
     return [dict(s, domain=d) for d, ss in registry()["domains"].items() for s in ss]
 
 
+def publishers():
+    """Every outlet we follow and its hosts. The app shows only stories from these."""
+    out = {}
+    for s in all_sources():
+        rows = out.setdefault(s["name"], [])
+        rows += [h for h in s["hosts"] if h not in rows]
+    return out
+
+
 def group_of(domain):
     return domain if domain in ai.SECTIONS else None
 

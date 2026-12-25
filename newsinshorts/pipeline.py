@@ -126,14 +126,22 @@ def shoot(sid, story, setup=None):
     from .capture import Camera
     root = folder(sid) / "shots"
     root.mkdir(exist_ok=True)
-    pics, heads, fulls = [], {}, {}
+    pics, heads, fulls, posts = [], {}, {}, []
     with Camera(root, setup) as cam:
         for si, s in enumerate(story["sources"]):
             mine = [(i, b) for i, b in enumerate(story["beats"]) if b["evidence"]["source"] == si]
             if not mine and si and not s.get("outlet"):
+                if len(posts) < 2 and story.get("template") == "cross":        # the second outlet's post is still shown
+                    try:
+                        cam.open(s["url"])
+                        posts.append(dict(source=si, file=f"shots/{cam.headline(f'head_{si}')}"))
+                    except Exception as exc:
+                        print("Second post not captured:", type(exc).__name__)
                 continue
             cam.open(s["url"])
             heads[si] = cam.headline(f"head_{si}")
+            card = cam.post(f"post_{si}", s["url"]) if hasattr(cam, "post") else None
+            posts.append(dict(source=si, file=f"shots/{card or heads[si]}", **({"picture": True} if card else {})))
             fulls[si] = cam.full(f"full_{si}")
             if sources.source_for(s["url"]).get("images"):
                 pics += [dict(p, source=si) for p in cam.images(f"img_{si}", s["publisher"])]
@@ -142,6 +150,7 @@ def shoot(sid, story, setup=None):
             for i, b in mine:
                 b["_q"] = cam.quote(f"quote_{i}", b["evidence"]["quote"])
         cam.save_log()
+    story["posts"] = posts
     for i, b in enumerate(story["beats"]):
         q, si = b.pop("_q", None), b["evidence"]["source"]
         page = dict(type="page", max_h=860, file=f"shots/{q[0] if q else heads[si]}", highlights=q[1] if q else [], tilt=1 if i % 2 else -1)

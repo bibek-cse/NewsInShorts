@@ -79,15 +79,19 @@ def release(lang, after=None, taken=(), rng=None):
     return int(rng.uniform(a, b))
 
 
-def next_release(lang, taken=(), after=None, gap=3600, per_day=7, rng=None):
+def next_release(lang, taken=(), after=None, gap=1800, per_day=21, rng=None, soon=False):
     """The next free YouTube time for a language: a random minute inside its audience's next peak window, at least
-    an hour from every other upload, and at most seven public shorts per India day. None when the next 30 hours are full."""
+    half an hour from every other upload. 21 a day is seven stories in three languages, so every story goes public.
+    soon is for news: the first free time, except at night in India for Hindi and Bengali. None when the next 30 hours are full."""
     from datetime import datetime, timedelta, timezone
     from zoneinfo import ZoneInfo
     rng = rng or random.Random()
     now = time.time() if after is None else after
     first, last, spans = now + 25 * 60, now + 30 * 3600, []
-    for zone, (h1, m1, h2, m2) in WINDOWS.get(lang, WINDOWS["en"]):
+    if soon:
+        awake = lambda x: lang == "en" or now_india(x).tm_hour >= 6
+        spans = [(x, x + 1800) for x in range(int(first), int(last), 1800) if awake(x)]
+    for zone, (h1, m1, h2, m2) in [] if soon else WINDOWS.get(lang, WINDOWS["en"]):
         z = ZoneInfo(zone)
         today = datetime.fromtimestamp(now, timezone.utc).astimezone(z).date()
         for d in range(3):

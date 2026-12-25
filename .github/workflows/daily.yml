@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write      # updates the gh-pages branch
+  pages: write         # asks GitHub Pages to build after new story pages
   actions: write       # also reads held shorts from an earlier run; keeps the schedule switched on
 
 jobs:
@@ -111,6 +112,11 @@ jobs:
           pip install -q google-api-python-client google-auth-oauthlib cryptography
           git fetch -q origin yt-login && git show origin/yt-login:youtube-login.enc > .yt-login.enc || true
           python -m newsinshorts.mirror --auto
+      - name: Story pages, sitemaps and feeds for AI agents
+        if: always()
+        continue-on-error: true
+        run: bash .github/put_pages.sh
+        env: {GH_TOKEN: "${{ github.token }}"}
       - name: Keep the schedule alive
         if: always()
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"

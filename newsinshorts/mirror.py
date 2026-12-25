@@ -10,7 +10,7 @@ from .ai import allowed
 from .discovery import title_of, keywords, hashtags
 
 HANDLE = "@ainewsinshorts"
-BATCH = 4                     # uploads per run; the day holds at most seven public shorts
+BATCH = 8                     # uploads per run; the API allows 100 a day and the schedule 21
 SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
 
@@ -55,7 +55,8 @@ def metadata(s, privacy, signals=None):
     lines = ["arXiv preprint · Results reported by the authors."] if s.get("preprint") else []
     if "medicine" in s.get("topics", []):
         lines.append("Research summary only. Consult a qualified clinician for medical decisions.")
-    lines += [s["text"], "", "Watch with the original source: " + SITE + s["id"], "", "Sources", *sources, *credits, "",
+    lines += [s["text"], "", "Read with sources: " + SITE.removesuffix("#") + "news/" + s["id"] + ".html", "Watch with the original source: " + SITE + s["id"],
+              "For AI agents: " + SITE.removesuffix("#") + "llms.txt", "", "Sources", *sources, *credits, "",
               "Original explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by Diya · Synthetic narration and AI-assisted summary.", "", hashtags(s)]
     description = "\n".join(lines).replace("<", "").replace(">", "")
     if len(description.encode()) > 5000:

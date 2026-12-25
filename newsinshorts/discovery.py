@@ -63,7 +63,9 @@ def candidates(s):
     key = next((k for k in names if k in TOPICS), subject)
     options = [hook, f"{subject}: {hook}", f"{key} — {hook}"]
     if s.get("domain") == "World":          # "PBS News: ..." would read as that channel's own video
-        return [hook] * 3
+        name = {"en": "World News", "hi": "दुनिया की खबर", "bn": "বিশ্ব সংবাদ"}[s["lang"]]
+        long = f"{hook.rstrip(' .।')} | {name}"
+        return [long if len(long) <= 95 else hook] * 3
     if s["lang"] == "en":
         if {"ChatGPT", "Intelligent UI"} <= set(names) and "interface" in hook.lower():
             options[2] = "How ChatGPT Builds a Custom Interface for Each Answer"

@@ -7,6 +7,7 @@ const wireBase = repo + 'wire/';
 // The production Pages site serves main. Videos and the feed are published separately.
 const edition = repo + 'gh-pages/';
 const hosted = location.hostname==='bibek-cse.github.io' && location.pathname.startsWith('/NewsInShorts/');
+const site = 'https://bibek-cse.github.io/NewsInShorts/';
 let media = (hosted ? edition : '')+'media/';
 const paths = {
   home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
@@ -29,6 +30,7 @@ const paths = {
   menu:'M3 6h18M3 12h14M3 18h18', close:'M6 6l12 12M6 18 18 6',
   muted:'M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5',sound:'M2 9h4l6-5v16l-6-5H2ZM16 9q3 3 0 6M19 5q6 7 0 14',
   repo:'M6 3h11a1 1 0 0 1 1 1v14H7a2 2 0 0 0 0 4h11M6 3a2 2 0 0 0-2 2v14m3-5h7',
+  grid:'M4 3h6v8H4zM14 3h6v5h-6zM14 12h6v9h-6zM4 15h6v6H4z', reel:'M5 3h14v18H5zM10 8.5v7l5.5-3.5Z',
   play:'M6 4v16l14-8Z',full:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5'
 };
 const svg = name => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>';
@@ -42,10 +44,8 @@ const filters = {
   OpenAI:['OpenAI','spark'], Anthropic:['Anthropic','anthropic']
 };
 const langs = {en:'English',hi:'हिन्दी',bn:'বাংলা'};
-const publishers = {'OpenAI':['openai.com'],'Anthropic':['anthropic.com'],'Google DeepMind':['deepmind.google','blog.google'],
-  'Google Research':['research.google'],'Hugging Face':['huggingface.co'],'MIT News':['news.mit.edu'],'arXiv':['arxiv.org'],
-  'WHO':['who.int'],'BBC News':['bbc.co.uk','bbc.com','bbci.co.uk'],'Al Jazeera':['aljazeera.com'],
-  'DW':['dw.com'],'NPR':['npr.org'],'The Guardian':['theguardian.com'],'France 24':['france24.com'],'GitHub':['github.com']};
+// The feed carries the current list. This copy is the fallback, and a test keeps it equal to config/sources.yaml.
+let publishers = {"OpenAI": ["openai.com"], "Anthropic": ["anthropic.com"], "Google DeepMind": ["deepmind.google", "blog.google"], "Google Research": ["research.google"], "Hugging Face": ["huggingface.co"], "MIT News": ["news.mit.edu"], "arXiv": ["arxiv.org"], "WHO": ["who.int"], "BBC News": ["bbc.co.uk", "bbc.com", "bbci.co.uk"], "Al Jazeera": ["aljazeera.com"], "DW": ["dw.com"], "NPR": ["npr.org"], "The Guardian": ["theguardian.com"], "France 24": ["france24.com"], "The Hindu": ["thehindu.com"], "NDTV": ["ndtv.com", "feeds.feedburner.com"], "CBS News": ["cbsnews.com"], "PBS News": ["pbs.org"], "Sky News": ["sky.com", "skynews.com"], "CNA": ["channelnewsasia.com"], "Euronews": ["euronews.com"], "GitHub": ["github.com", "api.github.com"]};
 const sections = {World:'World affairs', AI:'AI news', Trending:'Trending on GitHub'};
 function trusted(ref) {
   try {
@@ -62,9 +62,11 @@ function write(key, value) {
 }
 let language = read('language','en'), auto = read('auto',true), saved = new Set(read('saved',[]));
 let muted = true, filter = 'all', list = [], library = [], active = -1, stopped = false, pending = false;
-let toastTimer, tick, lastTick, desired = location.hash.slice(1);
+let view = 'reels', toastTimer, tick, lastTick, desired = location.hash.slice(1);
 const current = () => list[active];
 const card = () => stream.children[active];
+const picture = s => s.post ? media+s.id+'-post.jpg' : s.poster;
+const page = s => s.brief ? site+'#'+s.id : site+'news/'+s.id+'.html';
 const clock = n => Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 const stamp = n => new Date(n*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const canonical = url => url.split(/[?#]/)[0].replace(/\/$/,'').replace(/(arxiv\.org\/abs\/\d+\.\d+)v\d+$/,'$1');
@@ -79,13 +81,13 @@ function normalize(data, brief) {
   for (const x of data || []) {
     const refs = brief ? [x] : x.sources;
     if (!sections[x.domain] || !/^[\w-]+$/.test(x.id) || x.paid || x.outlet || !refs?.length ||
-        !refs.every(r => !r.outlet && trusted(r)) || x.added > Date.now()/1000 || !title(x)) continue;
+        !refs.every(r => !r.outlet && trusted(r)) || !title(x)) continue;
     if (brief && (!x.lines?.length || !/^w-[a-z0-9]+\.webp$/.test(x.img) || !x.w || !x.h ||
         x.published < Date.now()/1000 - 7*86400)) continue;
     // The transition from the old archive only accepts AI-tagged stories or the original ChatGPT film.
     if (x.domain==='AI' && !x.topics?.length && !/chatgpt/i.test(refs[0].title)) continue;
     const lines = brief ? x.lines.slice(0,4) : [];
-    rows.push({...x,brief,refs,lines,topics:x.topics?.length ? x.topics : ['models','technology'],
+    rows.push({...x,added:Math.min(x.added,Date.now()/1000),brief,refs,lines,topics:x.topics?.length ? x.topics : ['models','technology'],
       pair:x.pair || x.id,publisher:refs[0].publisher,preprint:refs[0].publisher==='arXiv'||x.preprint,
       poster:brief ? wireBase+x.img : media+x.id+'.jpg',url:refs[0].url,
       seconds:brief ? lines.reduce((sum,l)=>sum+Math.max(5,l.t.split(/\s+/).length/2.7),4) : x.duration||0});
@@ -95,17 +97,24 @@ function normalize(data, brief) {
 function menu() {
   return Object.entries(filters).map(([key,[text,glyph]]) =>
     (key==='World'?'<h3>Sections</h3>':key==='models'?'<h3>AI topics</h3>':key==='OpenAI'?'<h3>AI labs</h3>':'')+
-    '<button data-filter="'+key+'">'+icon(glyph)+text+'</button>').join('');
+    '<button data-filter="'+key+'">'+icon(glyph)+text+'</button>'+
+    (key==='saved'?'<button data-action="posts">'+icon('grid')+'Picture posts</button>':'')).join('');
 }
 function highlight() {
   $$('[data-filter]').forEach(b => {
     b.classList.toggle('active',b.dataset.filter===filter);
     b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
   });
-  const other = !['all','saved','latest'].includes(filter);
-  $('#mobile').classList.toggle('filtered',other);
-  $('#selected').hidden = !other;
+  const tab = $('#tabs [data-filter="'+filter+'"]');
+  $('#selected').hidden = !!tab;
   $('#selected').textContent = filters[filter][0]+' ▾';
+  const chip = tab || $('#selected');
+  $('#tabs').scrollTo({left:chip.offsetLeft-($('#tabs').clientWidth-chip.offsetWidth)/2});
+  document.body.classList.toggle('posts',view==='posts');
+  $('#posts').hidden = view!=='posts';
+  $$('[data-action=posts]').forEach(b=>{
+    b.classList.toggle('on',view==='posts'); b.setAttribute('aria-pressed',String(view==='posts'));
+  });
   $('#lang').textContent = langs[language];
   $('#auto').setAttribute('aria-checked',String(auto));
 }
@@ -127,16 +136,30 @@ function markup(s) {
   const body = s.brief ? '<div class="reader"><small>'+esc(s.publisher)+' · '+(s.preprint?'Preprint':'Quick read')+'</small><div class="paper"><div></div></div><strong></strong></div>'
     : '<img class="wash" alt="" loading="lazy"><video playsinline preload="none" muted></video>';
   return '<article lang="'+esc(s.lang)+'" aria-label="'+esc(title(s))+'">'+
-    '<button class="screen" data-action="toggle" aria-label="Pause">'+body+'<i class="paused" hidden>'+svg('play')+'</i></button>'+
-    '<div class="top"><button data-action="mute" aria-label="Unmute">'+icon('muted')+'</button>'+
-    (document.fullscreenEnabled?'<button data-action="full" aria-label="Full screen">'+icon('full')+'</button>':'')+'</div>'+
-    '<div class="meta"><span>'+esc(s.publisher)+' · '+esc(category(s))+' · '+esc(langs[s.lang])+'</span><h1>'+esc(title(s))+'</h1></div>'+
-    '<div class="seek"><input aria-label="Seek reel" type="range" min="0" max="1000" value="0"><span>'+clock(s.seconds)+'</span></div></article>';
+    '<div class="frame"><button class="screen" data-action="toggle" aria-label="Pause">'+body+'<i class="paused" hidden>'+svg('play')+'</i></button></div>'+
+    '<div class="info"><div class="meta"><span>'+esc(s.publisher)+' · '+esc(category(s))+' · '+esc(langs[s.lang])+'</span><h1>'+esc(title(s))+'</h1></div>'+
+    '<div class="seek"><input aria-label="Seek reel" type="range" min="0" max="1000" value="0"><span>'+clock(s.seconds)+'</span></div></div></article>';
+}
+// Every story of the open tab as a picture post. A tap opens the post with its text, sources and reel.
+function posts() {
+  $('#posts').innerHTML = '<div class="posts-head"><h2>'+esc(filters[filter][0])+' · Posts</h2><button data-action="posts">'+icon('reel')+'Watch reels</button></div>'+
+    (list.length ? '<div class="grid">'+list.map((s,i)=>'<button class="post" data-post="'+i+'" lang="'+esc(s.lang)+'"><span class="cover'+(s.brief?' page':'')+'"><img loading="lazy" decoding="async" alt="" src="'+esc(picture(s))+'"></span>'+
+      '<span class="category">'+esc(category(s))+'</span><strong>'+esc(title(s))+'</strong><span class="by">'+esc(s.publisher)+' · '+stamp(s.published||s.added)+'</span></button>').join('')+'</div>'
+      : '<p class="muted">Nothing here yet.</p>');
+  $('#posts').scrollTop = 0;
+}
+function openPost(n) {
+  const s=list[n];
+  if (s.brief) {actions.posts(s.id);return}
+  sheet('Post','<img class="big" alt="'+esc(title(s))+'" src="'+esc(picture(s))+'"><button class="main" data-play="'+esc(s.id)+'">'+icon('play')+'Play the reel</button>'+
+    '<div class="pair"><a href="'+esc(page(s))+'">'+icon('book')+'Full story</a><button data-share="'+n+'">'+icon('share')+'Share</button></div><p>'+esc(s.text)+'</p>'+
+    s.refs.map(r=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'"><span><small>'+esc(r.publisher)+'</small>'+esc(r.title)+'</span>'+icon('external')+'</a>').join(''));
 }
 function display(keep) {
   halt(); active = -1; highlight(); list = makeList();
   stream.setAttribute('aria-busy','false');
   $('#tools').hidden = !list.length;
+  if (view==='posts') {posts();return}
   if (!list.length) {
     const isSaved = filter==='saved';
     stream.innerHTML = '<div class="empty">'+icon(isSaved?'bookmark':'clock')+'<h2>'+
@@ -152,7 +175,7 @@ function display(keep) {
   desired = '';
 }
 function queue() {
-  const rest = list.slice(active+1,active+5);
+  const rest = list.slice(active+1,active+41);
   $('#suggestions').innerHTML = rest.map((s,i) => '<button class="suggestion" data-index="'+(active+1+i)+'">'+
     '<span class="thumb"><img loading="lazy" alt="" src="'+esc(s.poster)+'"><small>'+ (s.brief?'Read':clock(s.seconds))+'</small></span>'+
     '<span><span class="category">'+esc(category(s))+'</span><strong>'+esc(title(s))+'</strong>'+
@@ -163,7 +186,7 @@ function queue() {
 }
 function controls() {
   $$('[data-action=mute]').forEach(b=>{
-    b.innerHTML=icon(muted?'muted':'sound'); b.setAttribute('aria-label',muted?'Unmute':'Mute');
+    b.querySelector('i').innerHTML=svg(muted?'muted':'sound'); b.setAttribute('aria-label',muted?'Unmute':'Mute');
   });
   if (!current()) return;
   const s=current(), b=$('[data-action=save]'), on=saved.has(s.pair);
@@ -195,7 +218,7 @@ function halt() {
 }
 function play() {
   const s=current();
-  if (!s || stopped || document.hidden || dialog.open) return;
+  if (!s || stopped || document.hidden || dialog.open || view==='posts') return;
   if (s.brief) {
     clearInterval(tick);
     if ((s.time||0)>=s.seconds) s.time=0;
@@ -286,7 +309,7 @@ function source() {
   let html='<h3>'+esc(title(s))+'</h3>';
   if (s.preprint) html+='<p>This is an arXiv preprint. Peer review has not been verified.</p>';
   if (!s.brief) {
-    html+='<p>'+esc(s.text)+'</p><p>Voice by Diya · Synthetic narration</p>';
+    html+='<p>'+esc(s.text)+'</p><p>Narrated by an AI voice</p>';
     for (const photo of s.photos||[]) {
       if (photo.credit) html+='<p>'+esc(photo.credit)+'</p>';
     }
@@ -320,14 +343,14 @@ $('#download').addEventListener('click',async e=>{
   } catch {notice('Download unavailable. Please try again.')}
   finally {link.removeAttribute('aria-busy')}
 });
-async function share() {
-  const url=location.href;
+async function share(s=current()) {
+  const url=page(s);
   try {
-    if (navigator.share) await navigator.share({title:title(current()),url});
-    else {await navigator.clipboard.writeText(url);notice('Reel link copied')}
+    if (navigator.share) await navigator.share({title:title(s),url});
+    else {await navigator.clipboard.writeText(url);notice('Story link copied')}
   } catch (e) {
     if (e.name!=='AbortError') {
-      sheet('Share this reel','<input class="url" aria-label="Reel link" readonly value="'+esc(url)+'">');
+      sheet('Share this reel','<input class="url" aria-label="Story link" readonly value="'+esc(url)+'">');
       $('.url').select();
     }
   }
@@ -362,19 +385,29 @@ const actions={
   prev(){go(active-1)},next(){go(active+1)},
   auto(){auto=!auto;write('auto',auto);highlight();if(dialog.open)actions.browse()},
   async full(){try{if(document.fullscreenElement) await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Full screen unavailable')}},
-  close(){dialog.close()},retry(){location.reload()},share,source
+  posts(id) {
+    const keep=current()?.pair;
+    view=id?'reels':view==='posts'?'reels':'posts';
+    if (id) desired=id;
+    if (dialog.open) dialog.close();
+    display(keep);
+  },
+  close(){dialog.close()},retry(){location.reload()},share(){share()},source
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if (!b) {if(e.target===dialog)dialog.close();return}
   const d=b.dataset;
   if (d.action) actions[d.action]();
+  else if (d.post) openPost(Number(d.post));
+  else if (d.play) actions.posts(d.play);
+  else if (d.share) share(list[d.share]);
   else if (d.index) go(Number(d.index));
   else if (d.filter) {filter=d.filter;dialog.close();display()}
   else if (d.language) {language=d.language;write('language',language);dialog.close();display(current()?.pair)}
 });
 document.addEventListener('keydown',e=>{
-  if (dialog.open || !current() || e.target.matches('input') || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (dialog.open || view==='posts' || !current() || e.target.matches('input') || e.altKey || e.metaKey || e.ctrlKey) return;
   const action={ArrowDown:'next',ArrowUp:'prev',k:'toggle',m:'mute',' ':'toggle'}[e.key];
   if (!action || (e.key===' ' && e.target.closest('button'))) return;
   e.preventDefault();actions[action]();
@@ -382,16 +415,21 @@ document.addEventListener('keydown',e=>{
 dialog.addEventListener('close',play);
 document.addEventListener('visibilitychange',()=>document.hidden?halt():play());
 window.addEventListener('resize',()=>{if(current())stream.scrollTop=active*stream.clientHeight});
-window.addEventListener('hashchange',()=>{desired=location.hash.slice(1);filter='all';display()});
+// A link can open a reel (#id) or a section (#World).
+function route() {
+  desired=location.hash.slice(1);
+  filter=Object.hasOwn(filters,desired)?desired:'all';
+}
+window.addEventListener('hashchange',()=>{route();view='reels';display()});
 async function getJSON(url) {
   const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(9500)});
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
 async function start() {
-  $('#menu').innerHTML=menu();highlight();
+  route();$('#menu').innerHTML=menu();highlight();
   $$('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
-  const briefs=getJSON(wireBase+'wire.json').then(f=>normalize(f.items,true)).catch(()=>[]);
+  const wire=getJSON(wireBase+'wire.json').catch(()=>({}));
   try {
     let f;
     if (hosted) f=await getJSON(edition+'feed.json');
@@ -399,14 +437,15 @@ async function start() {
       try {f=await getJSON('feed.json')}
       catch {media=edition+'media/';f=await getJSON(edition+'feed.json')}
     }
+    if (f.publishers) publishers=f.publishers;
     library=normalize(f.shorts,false);
   } catch {library=[]}
   const wait=!library.length || desired.startsWith('w-');
   if (!wait) display();
-  const more=await briefs;
+  const more=normalize((await wire).items,true);
   if (!more.length && !wait) return;
   library.push(...more);
-  if (wait || !current()) {display();return}
+  if (wait || view==='posts' || !current()) {display();return}
   // Append new briefs without interrupting a film that is already playing.
   const before=new Set(list.map(x=>canonical(x.url)));
   const extra=makeList().filter(x=>!before.has(canonical(x.url)));
