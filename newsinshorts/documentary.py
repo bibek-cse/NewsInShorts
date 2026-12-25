@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from . import depth, render as R
 from .footage import Clip
-from .modern import ACCENT, LABEL
+from .modern import ACCENT, label
 from .reel import Field, timed, words
 
 W, H, FPS = R.W, R.H, R.FPS
@@ -64,6 +64,44 @@ def framed(f, domain):
     return f
 
 
+ASK = {"en": ("Subscribe", "for daily Global + AI news"), "hi": ("Subscribe", "रोज़ दुनिया और AI की खबरें"), "bn": ("Subscribe", "রোজ বিশ্ব ও AI-এর খবর")}
+
+
+@lru_cache(4)
+def subscribe(lang):
+    """(button, button pressed) as layers: a red button with a bell, and one line that says what a subscriber gets."""
+    word, why = ASK.get(lang, ASK["en"])
+    out = []
+    for on in (False, True):
+        def paint(d):
+            f = R.font("cap", 52)
+            w = f.getlength(word if not on else "Subscribed") + 176
+            x = (WIDE - w) / 2
+            d.rounded_rectangle((x, 10, x + w, 118), 54, fill=(58, 60, 70) if on else (230, 33, 41))
+            d.text((x + 44, 64), "Subscribed" if on else word, font=f, anchor="lm", fill=PAPER)
+            bx, by = x + w - 70, 62                            # the bell
+            d.pieslice((bx - 22, by - 28, bx + 22, by + 20), 180, 360, fill=PAPER); d.rectangle((bx - 22, by - 5, bx + 22, by + 14), fill=PAPER)
+            d.rounded_rectangle((bx - 30, by + 11, bx + 30, by + 19), 4, fill=PAPER); d.ellipse((bx - 8, by + 18, bx + 8, by + 32), fill=PAPER)
+            g = Face(38, lang)
+            g.draw(d, (WIDE - g.getlength(why)) / 2, 176, why, PAPER)
+        out.append(R.text_layer(paint, WIDE, 210, shadow=True))
+    return out
+
+
+def invite(f, layers, t):
+    """Pops in, is pressed after a second and a half, and stays until the sources."""
+    if t < .35:
+        return
+    p = R.out_expo(min(1., (t - .35) / .5))
+    pressed = t > 1.9
+    k = (.8 + .2 * p) * (1 - .06 * np.exp(-((t - 1.9) / .09) ** 2))
+    art = layers[pressed]
+    h, w = art.shape[:2]
+    if abs(k - 1) > .004:
+        art = cv2.warpAffine(art, cv2.getRotationMatrix2D((w / 2, 64), 0, k), (w, h), flags=cv2.INTER_LINEAR)
+    R.blend(f, art, (W - w) // 2, 640, p)
+
+
 class Post:
     """The original post as a card: the outlet and its address, then the real page as captured."""
     WIDE = 850
@@ -80,7 +118,7 @@ class Post:
             if len(rows):
                 shot = shot[max(0, rows[0] - 26):rows[-1] + 30]
         w = s.WIDE
-        shot = cv2.resize(shot, (w, round(shot.shape[0] * w / shot.shape[1])), interpolation=cv2.INTER_AREA if shot.shape[1] > w else cv2.INTER_CUBIC)[:470]
+        shot = cv2.resize(shot, (w, round(shot.shape[0] * w / shot.shape[1])), interpolation=cv2.INTER_AREA if shot.shape[1] > w else cv2.INTER_CUBIC)[:660 if post.get("table") else 470]
         head = 96
         im = Image.new("RGB", (w, head + shot.shape[0]), (255, 255, 255))
         d = ImageDraw.Draw(im)
@@ -275,7 +313,7 @@ class Typed:
 def heading(story):
     """The brand line: logo and name on the left, the section on the right, the outlets and the date below."""
     domain, lang = story.get("domain", "AI"), story.get("lang", "en")
-    text = LABEL.get(domain, LABEL["AI"]).get(lang) or LABEL["AI"]["en"]
+    text = label(story)
     f = Face(30 if lang == "en" else 31, lang)              # labels such as "AI ও প্রযুক্তি" need both fonts
     names = list(dict.fromkeys(s["publisher"] for s in story["sources"]))[:3]
     line = " · ".join([" + ".join(names)] + ([story["sources"][0]["date"]] if story["sources"][0].get("date") else []) + (["PREPRINT"] if story.get("preprint") else []))
@@ -321,6 +359,12 @@ class Documentary:
                                                   host=src["url"].split("/")[2].removeprefix("www."))))
             except (FileNotFoundError, ValueError, KeyError, IndexError, cv2.error) as exc:
                 print("Source card skipped:", type(exc).__name__, str(exc)[:80])
+        self.tables = {}
+        for i, b in enumerate(self.beats):
+            if b.get("board") in (story.get("boards") or {}):
+                t = story["boards"][b["board"]]
+                self.tables[i] = Post(root, dict(file=f"shots/board_{b['board']}.png", picture=True, table=True, publisher="Arena", host="open leaderboard data", date=t["date"], domain=story.get("domain")))
+        self.ask = subscribe(self.lang)
         self.end = R.end_layer(story)
         self.text = []
         for i, b in enumerate(self.beats):
@@ -413,14 +457,18 @@ class Documentary:
             page = self.proof[1].frame(max(0., elapsed), dur, background=f)
             k = R.ease(elapsed / .25) * R.ease((dur - elapsed) / .25)
             f = page if k >= 1 else cv2.addWeighted(f, 1 - k, page, k, 0)
-        posts = self.posts if i == 1 and elapsed < min(POST, b["_dur"]) else []
+        table = self.tables.get(i)
+        hold = b["_dur"] if table else min(POST, b["_dur"])
+        posts = [table] if table else self.posts if i == 1 and elapsed < hold else []
         if posts:
             f = cv2.convertScaleAbs(f, alpha=1 - .38 * R.ease(elapsed / .3))
         f = cv2.multiply(f, grade(), scale=1 / 255)
         if posts:
-            out = R.ease((min(POST, b["_dur"]) - elapsed) / .25)
+            out = R.ease((hold - elapsed) / .25)
             clean = f.copy() if out < 1 else None
-            if len(posts) == 1:
+            if table:
+                table.draw(f, elapsed, 300, 0, 1.)
+            elif len(posts) == 1:
                 posts[0].draw(f, elapsed, 720 - min(posts[0].h, 566) / 2, -1.2)
             else:                                             # two outlets on the same event, one after the other
                 # Hindi and Bengali lines are taller, so the cards end higher.
@@ -441,6 +489,8 @@ class Documentary:
                 c.draw(f, t, y, True)
         if credit:
             R.blend(f, file_label(credit), LEFT - 8, 1532)
+        if i == len(self.beats) - 1:                         # the closing question: ask once, with the button in view
+            invite(f, self.ask, elapsed)
         return framed(f, self.story.get("domain"))
 
     def _progress(self, f, t):

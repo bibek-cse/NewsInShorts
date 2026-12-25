@@ -19,6 +19,19 @@ ENDINGS = {
 
 
 SECTION_ENDINGS = {
+    "sports": {
+        "en": ("Who are you backing next?", "Which match should we follow next?", "What was the turning point for you?"),
+        "hi": ("अगली बार आप किसके साथ हैं?", "अगला कौन सा मुक़ाबला देखें?", "आपके लिए सबसे अहम पल कौन सा था?"),
+        "bn": ("এরপর আপনি কার পক্ষে?", "এরপর কোন ম্যাচটা দেখব?", "আপনার কাছে মোড় ঘোরানো মুহূর্ত কোনটা?"),
+    },
+    "learn": {
+        "en": ("What should we explain next?", "Did you know how this works?", "Which machine should we open up next?"),
+        "hi": ("अगली बार क्या समझाएँ?", "क्या आपको पता था यह कैसे काम करता है?", "अगली बार किस मशीन को समझें?"),
+        "bn": ("পরের বার কী বোঝাব?", "এটা কীভাবে কাজ করে, আপনি কি জানতেন?", "পরের বার কোন যন্ত্রটা বোঝাব?"),
+    },
+    "ranking": {
+        "en": ("Which AI do you use most?",) * 3, "hi": ("आप कौन सा AI सबसे ज़्यादा इस्तेमाल करते हैं?",) * 3, "bn": ("আপনি কোন AI সবচেয়ে বেশি ব্যবহার করেন?",) * 3,
+    },
     "World": {
         "en": ("What should we follow next on this story?", "Which part of this should we explain next?", "Where should we look next?"),
         "hi": ("इस ख़बर में आगे हम किस पर नज़र रखें?", "इसका कौन सा हिस्सा अगली बार समझाएँ?", "आगे हम कहाँ देखें?"),
@@ -36,8 +49,9 @@ def timed(story):
     """Give the editorial question its own audio and no fabricated evidence."""
     work = copy.deepcopy(story)
     lang = story["lang"]
-    endings = SECTION_ENDINGS.get(story.get("domain"), {"en": ENDINGS["en"], "hi": ENDINGS["hi"], "bn": ENDINGS["bn"]})
-    if story.get("domain") in SECTION_ENDINGS:
+    key = next((t for t in ("learn", "ranking", "sports") if t in (story.get("topics") or [])[:2]), story.get("domain"))
+    endings = SECTION_ENDINGS.get(key, {"en": ENDINGS["en"], "hi": ENDINGS["hi"], "bn": ENDINGS["bn"]})
+    if key in SECTION_ENDINGS:
         k = R.story_seed(story) % 3
     else:
         k = 0 if story.get("preprint") else 1 if "models" in story.get("topics", []) and "science" not in story["topics"] else 2

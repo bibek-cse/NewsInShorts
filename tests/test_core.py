@@ -137,7 +137,7 @@ def test_only_the_three_sections_are_polled():
     for src in sources.all_sources():
         assert src["domain"] in ("AI", "World", "Trending")
         if src.get("api") != "github":
-            assert sources.source_for(src.get("feed") or src["listing"])["name"] == src["name"]
+            assert src.get("learn") or src["name"] in {o["name"] for o in sources.owners(src.get("feed") or src["listing"])}
     assert sources.source_for("https://github.com/owner/repo")["name"] == "GitHub"
     assert not sources.source_for("https://www.nasa.gov/")
 
@@ -386,7 +386,7 @@ def test_library_is_complete_and_free():
     scenes, places = broll.library()
     assert len(scenes) > 50 and len(places) > 45 and all(set(broll.USUAL[d]) <= set(scenes) for d in broll.USUAL)
     for x in [*scenes.values(), *places.values()]:
-        assert x["pictures"] and all(broll.FREE.match(p["credit"].rsplit(", ", 1)[1]) and p["file"] for p in x["pictures"])
+        assert (x["pictures"] or x["clips"]) and all(broll.FREE.match(p["credit"].rsplit(", ", 1)[1]) and p["file"] for p in x["pictures"])
     assert broll.FREE.match("CC0") and broll.FREE.match("CC BY 4.0") and not broll.FREE.match("CC BY-SA 4.0") and not broll.FREE.match("CC BY-NC 2.0")
 
 
@@ -561,7 +561,7 @@ def test_headline_cannot_invent_the_action():
 def test_world_headlines_for_agents():
     from newsinshorts import watch
     row = lambda pub, url: dict(domain="World", publisher=pub, title="US and China extend trade truce until July", summary="", url=url, published=9000)
-    found = [(dict(agency=True, name=p), [row(p, u)], None) for p, u in (("DW", "https://www.dw.com/a?x=1"), ("NPR", "https://www.npr.org/b"))]
+    found = [(dict(agency=True, name=p, domain="World"), [row(p, u)], None) for p, u in (("DW", "https://www.dw.com/a?x=1"), ("NPR", "https://www.npr.org/b"))]
     got = watch.headlines(found, 10000)
     assert [l["url"] for l in got[0]["links"]] == ["https://www.dw.com/a", "https://www.npr.org/b"]
 

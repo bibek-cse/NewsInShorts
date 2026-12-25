@@ -1,5 +1,6 @@
 # Reviewed background pictures from Wikimedia Commons (CC0, public domain or CC BY), checked by eye.
 # The writer picks scenes by name; places are matched to the countries a story names.
+# clips are real moving footage: six-second cuts kept on the "library" branch (tools/scout.py clips).
 # To add one: run tools/candidates.py, choose from the sheets, and add the file name and credit here.
 scenes:
 - name: computer code
@@ -167,6 +168,13 @@ scenes:
     credit: NASA images by Reto Stöckli, bas, Public domain
   - file: Blue_Marble_Eastern_Hemisphere.jpg
     credit: NASA images by Reto Stöckli, bas, Public domain
+  clips:
+  - id: earth-from-space-8
+    credit: NASA/Jeff Williams, Public domain
+    page: https://commons.wikimedia.org/wiki/File:The_Earth_4K_Extended_Edition.webm
+  - id: earth-from-space-0
+    credit: NASA, Public domain
+    page: https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm
 - name: container ship
   words:
   - exports
@@ -176,6 +184,10 @@ scenes:
     credit: Gordon Leggett, CC BY 4.0
   - file: Container_ship_exiting_Mombasa_port,_Kenya_01.jpg
     credit: Ian Kiptoo, CC BY 4.0
+  clips:
+  - id: container-ship-0
+    credit: Jonathan Fielding, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Container_Ship_Dashcam_Around_The_World_In_70_Days_Timelapse,_4k,_60fps.webm
 - name: container port
   words:
   - trade
@@ -187,6 +199,10 @@ scenes:
     credit: Igor Ovsyannykov igorovsyannykov, CC0
   - file: The_Docks_in_St._Peter_Port,_Guernsey_(Unsplash).jpg
     credit: Enrapture Media enrapture, CC0
+  clips:
+  - id: container-crane-2
+    credit: Work With Sounds / Sound recordi, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Container_reach_stacker,_Port_of_Rauma.webm
 - name: freight train
   words: []
   pictures:
@@ -226,6 +242,8 @@ scenes:
     credit: Igor Savin / Игорь Савин, Public domain
   - file: Solar_panels_near_Dukovany_Nuclear_Power_Station_near_Dukovany,_T%C5%99eb%C3%AD%C4%8D_District.jpg
     credit: Frettie, CC BY 3.0
+  - file: Solar_Panels_Sheldon_Lake_SP_Harris_Co_Texas_2024.jpg
+    credit: Larry D. Moore, CC BY 4.0
 - name: wind turbines
   words: []
   pictures:
@@ -235,6 +253,20 @@ scenes:
     credit: Denkrahm, CC BY 4.0
   - file: Power_County_Wind_Farm_002.jpg
     credit: ENERGY.GOV, Public domain
+  - file: Wind_turbines_at_sunrise_(Unsplash).jpg
+    credit: Karsten Würth (@inf1783) inf1783, CC0
+  - file: Wind_turbine_(Adair_Wind_Farm,_Iowa,_USA)_8_(48915520863).jpg
+    credit: James St. John, CC BY 2.0
+  clips:
+  - id: wind-turbine-0
+    credit: Tom Ackroyd, CC0
+    page: https://commons.wikimedia.org/wiki/File:Brooklyn_Wind_Turbine.webm
+  - id: wind-turbine-5
+    credit: Aliceinthealice, CC0
+    page: https://commons.wikimedia.org/wiki/File:Albany_Wind_Farm,_September_2026.webm
+  - id: wind-turbine-1
+    credit: Aliceinthealice, CC0
+    page: https://commons.wikimedia.org/wiki/File:Front_view_of_single_turbine_at_Albany_Wind_Farm,_September_2026.webm
 - name: power lines
   words:
   - electricity
@@ -328,6 +360,13 @@ scenes:
     credit: Christian Ferrer, CC BY 4.0
   - file: Ocean_waves_at_Karwia_beach_(Unsplash).jpg
     credit: Kamil Manka kamman, CC0
+  clips:
+  - id: ocean-waves-3
+    credit: Mostafameraji, CC0
+    page: https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv
+  - id: ocean-waves-8
+    credit: Mostafameraji, CC0
+    page: https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_03.ogv
 - name: river from above
   words: []
   pictures:
@@ -394,6 +433,13 @@ scenes:
   pictures:
   - file: Newspaper_20250330_120826.jpg
     credit: Ka23 13, CC BY 4.0
+  clips:
+  - id: printing-press-1
+    credit: Harrison Keely, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:The_910_ton_printing_presses_at_the_Las_Vegas_Review-Journal_were_the_largest_in_the_world_when_installed_in_2000.webm
+  - id: printing-press-0
+    credit: Vanuatu Daily Post, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Printing_the_Paper.webm
 - name: microphone
   words:
   - statement
@@ -448,6 +494,13 @@ scenes:
     credit: Official Navy Page from United S, Public domain
   - file: Flickr_-_Official_U.S._Navy_Imagery_-_Ship_in_port_for_Buffalo_Navy_Week..jpg
     credit: Official Navy Page from United S, Public domain
+  clips:
+  - id: aircraft-carrier-2
+    credit: U.S. Navy, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:USS_Ronald_Reagan_Carrier_Strike_Group_Joins_Japan_Maritime_Self-Defense_Force_During_Keen_Sword_21._ZLnTR7oJG4E.webm
+  - id: aircraft-carrier-1
+    credit: U.S. Navy, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:U.S._Navy_Three_Carrier_Formation_in_Western_Pacific_Ocean_PABlVzeldaM.webm
 - name: army tank
   words:
   - troops
@@ -483,6 +536,537 @@ scenes:
   pictures:
   - file: Subway_Train_Arrives_At_Metro_Station_in_Motion_(Unsplash).jpg
     credit: JESHOOTS.COM jeshoots, CC0
+- name: chess board
+  words:
+  - chess
+  - grandmaster
+  - grandmasters
+  - fide
+  - gukesh
+  - carlsen
+  - pragg
+  pictures:
+  - file: Gold-Silver_Chess_Set.jpg
+    credit: The People's Internet, CC0
+  - file: Chess_pieces_child_(Unsplash).jpg
+    credit: Michał Parzuchowski mparzuchowsk, CC0
+  - file: Vintage_chess_pieces_(Unsplash).jpg
+    credit: Lou Levit loulevit, CC0
+  - file: Glass_chess_pieces,_king_and_queen.jpg
+    credit: Andy Burgess, CC BY 2.0
+  - file: Modern_Fianchetto_Setup._Chess_game_Staunton_No._6.jpg
+    credit: Wilfredo Rodríguez (Wilfredor), CC0
+- name: cricket ground
+  words:
+  - cricket
+  - test match
+  - wicket
+  - wickets
+  - odi
+  - t20
+  - ipl
+  - ashes
+  - batsman
+  - bowler
+  pictures:
+  - file: Dubai_Stadium_2019.jpg
+    credit: Dave Morton, Public domain
+  - file: Himachal_Pradesh_Cricket_Association_Stadium.jpg
+    credit: Pranavg2010, CC0
+  - file: Sydney_Cricket_Ground,_during_the_2017-18_Ashes-2.jpg
+    credit: www.davidmolloyphotography.com, CC BY 2.0
+  - file: Melbourne_Cricket_Ground_Panorama.jpg
+    credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
+  - file: GandM_Flare_DXM_bat-Purist_156g_ball.jpg
+    credit: Marie-Lan Nguyen, CC BY 2.5
+  clips:
+  - id: cricket-4
+    credit: PattmanSport, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Nambour_v_Landsborough_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_7_Round_15.webm
+  - id: cricket-5
+    credit: PattmanSport, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:USC_v_Palmwoods_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_6_Semi_Final_(1).webm
+  - id: cricket-6
+    credit: PattmanSport, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Nambour_v_USC_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_3_Round_15.webm
+- name: football pitch
+  words:
+  - football
+  - soccer
+  - premier league
+  - champions league
+  - fifa
+  - uefa
+  - la liga
+  - goalkeeper
+  - striker
+  pictures:
+  - file: Liverpool_football_stadium_(Unsplash).jpg
+    credit: Ambitious Creative Co. - Rick Ba, CC0
+  clips:
+  - id: soccer-goal-1
+    credit: Celsoazevedo, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:Sidemen_Charity_Match_2025_-_Penalty_and_first_goal.webm
+- name: stadium
+  words:
+  - stadium
+  - world cup
+  - championship
+  - championships
+  - tournament
+  - olympics
+  - olympic
+  - league
+  pictures:
+  - file: Liverpool_football_stadium_(Unsplash).jpg
+    credit: Ambitious Creative Co. - Rick Ba, CC0
+  - file: Melbourne_Cricket_Ground_Panorama.jpg
+    credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
+  clips:
+  - id: stadium-8
+    credit: Atlanta Falcons, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:New_Atlanta_Stadium_Time-Lapse-_May_2015.webm
+  - id: stadium-0
+    credit: CramBetter.com, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm
+- name: tennis court
+  words:
+  - tennis
+  - grand slam
+  - wimbledon
+  - australian open
+  - french open
+  - atp
+  - wta
+  pictures:
+  - file: Courts_(Unsplash).jpg
+    credit: Wil Seaman wilsea, CC0
+  - file: Tennis_line_markings_(Unsplash).jpg
+    credit: Erwan Hesry erwanhesry, CC0
+  - file: Gaithersburg_tennis_court_(Unsplash).jpg
+    credit: Chris Chondrogiannis cchondro, CC0
+- name: basketball court
+  words:
+  - basketball
+  - nba
+  pictures:
+  - file: Basketball_going_into_a_basketball_hoop_with_sunset_in_background.jpg
+    credit: Shixart1985, CC BY 2.0
+  clips:
+  - id: basketball-game-5
+    credit: Benoît Prieur, CC0
+    page: https://commons.wikimedia.org/wiki/File:Ain_Star_Game_2019_-_ASVEL_-_%C3%89lan_sportif_chalonnais_-_5.webm
+  - id: basketball-game-4
+    credit: Benoît Prieur, CC0
+    page: https://commons.wikimedia.org/wiki/File:Ain_Star_Game_2019_-_ASVEL_-_%C3%89lan_sportif_chalonnais_-_4.webm
+- name: hockey pitch
+  words:
+  - hockey
+  pictures:
+  - file: Peak_to_Peak_Charter_School_soccer_field_and_running_track,_Lafayette,_Colorado,_USA_-_2025.jpg
+    credit: Mikepascoe, CC0
+  clips:
+  - id: hockey-7
+    credit: Shev123, CC0
+    page: https://commons.wikimedia.org/wiki/File:2012%E2%80%9313_Men%27s_FIH_Hockey_World_League_-_15.webm
+  - id: hockey-8
+    credit: Shev123, CC0
+    page: https://commons.wikimedia.org/wiki/File:2012%E2%80%9313_Men%27s_FIH_Hockey_World_League_-_16.webm
+- name: runners
+  words:
+  - marathon
+  - athletics
+  - runner
+  - runners
+  - sprint
+  pictures:
+  - file: KD_MARATHON_2026_-_Fadil_06.jpg
+    credit: Fadelski, CC BY 4.0
+  - file: Peak_to_Peak_Charter_School_soccer_field_and_running_track,_Lafayette,_Colorado,_USA_-_2025.jpg
+    credit: Mikepascoe, CC0
+  clips:
+  - id: marathon-1
+    credit: U.S. Army video by Sgt. Sarla Do, Public domain
+    page: https://commons.wikimedia.org/wiki/File:52nd_Annual_Berlin_Marathon_(1028332).webm
+- name: cyclists
+  words:
+  - cycling
+  - cyclist
+  - cyclists
+  - tour de france
+  pictures:
+  - file: KD_MARATHON_2026_-_Fadil_05.jpg
+    credit: Fadelski, CC BY 4.0
+  - file: KD_MARATHON_2026_-_Fadil_12.jpg
+    credit: Fadelski, CC BY 4.0
+- name: swimming pool
+  words:
+  - swimming
+  - swimmer
+  - swimmers
+  pictures:
+  - file: Swimming_laps_(Unsplash_rAyIvNqlwCY).jpg
+    credit: Artem Verbo artemverbo, CC0
+- name: golf course
+  words:
+  - golf
+  - golfer
+  pictures:
+  - file: C%C3%A9ly_golf_course_(Unsplash).jpg
+    credit: Viktor Kiryanov vki, CC0
+  - file: Two_bags_full_of_golf_clubs_(Unsplash).jpg
+    credit: Igor Ovsyannykov igorovsyannykov, CC0
+- name: silicon wafer
+  words:
+  - wafer
+  - wafers
+  - semiconductor
+  - semiconductors
+  - chip
+  - chips
+  - tsmc
+  - asml
+  - foundry
+  - chipmaker
+  - lithography
+  pictures:
+  - file: A_Wafer_of_the_Latest_D-Wave_Quantum_Computers_(39188583425).jpg
+    credit: Steve Jurvetson from Menlo Park, CC BY 2.0
+  - file: Full_wafer_of_Intel_quantum_computers.jpg
+    credit: Steve Jurvetson from Menlo Park, CC BY 2.0
+- name: clean room
+  words:
+  - clean room
+  - cleanroom
+  - chip factory
+  - chip plant
+  - fab
+  - fabs
+  pictures:
+  - file: Cleanroom_(9150586502).jpg
+    credit: UCL Mathematical and Physical Sc, CC BY 2.0
+  - file: Detector_testing_cleanroom.jpg
+    credit: Sbaletsk, CC BY 4.0
+- name: processor chip
+  words:
+  - processor
+  - processors
+  - cpu
+  - transistor
+  - transistors
+  pictures:
+  - file: Digital_Signal_Processor_9997.jpg
+    credit: Ashley Pomeroy, CC BY 3.0
+- name: graphics card
+  words:
+  - gpu
+  - gpus
+  - graphics card
+  - nvidia
+  - graphics
+  pictures:
+  - file: Sapphire-Radeon-HD-5570-Video-Card.jpg
+    credit: Evan-Amos, Public domain
+- name: supercomputer
+  words:
+  - supercomputer
+  - data centre
+  - data centres
+  - data centers
+  - compute
+  - gpus
+  - cluster
+  pictures:
+  - file: NCCS_Discover_Supercomputer_(GSFC_20151001_2015-17981_264-268).jpg
+    credit: NASA Goddard Space Flight Center, Public domain
+  - file: Sierra_Supercomputer_(48002385338).jpg
+    credit: U.S. Department of Energy from U, Public domain
+  - file: Kraken_Supercomputer_(3591770769).jpg
+    credit: Oak Ridge National Laboratory, CC BY 2.0
+- name: quantum chip
+  words:
+  - quantum
+  - qubit
+  - qubits
+  pictures:
+  - file: Quantum_Computing;_Ion_Trapping_(5941055642).jpg
+    credit: National Institute of Standards, Public domain
+- name: hard disk
+  words:
+  - hard disk
+  - hard drive
+  - storage
+  - disk
+  pictures:
+  - file: Hard_Disk_Head.jpg
+    credit: massmatt, CC BY 2.0
+  - file: Computer_hard_disk_drives_with_blue_neon_light_from_above.jpg
+    credit: Shixart1985, CC BY 2.0
+  - file: Hard_disk_drive_platter,_Samsung_MP0402H.jpg
+    credit: Mk2010, CC BY 4.0
+- name: robot arm
+  words:
+  - robot
+  - robots
+  - robotic
+  - robotics
+  - automation
+  pictures:
+  - file: Mecanum_Wheel_Robot_with_an_Arm.jpg
+    credit: Anani A. George, CC0
+  clips:
+  - id: robot-arm-1
+    credit: 'Authors of the study: Nathan J., CC BY 4.0'
+    page: https://commons.wikimedia.org/wiki/File:Robot_arm_R1_operation_of_the_autonomous_laboratory_for_the_accelerated_synthesis_of_novel_materials_(handling_powders_and_slurries_in_the_sample_preparation_station).webm
+  - id: robot-arm-2
+    credit: 'Authors of the study: Nathan J., CC BY 4.0'
+    page: https://commons.wikimedia.org/wiki/File:Robot_arm_R3_(UR5e)_retrieving_powder_samples_(post-annealing)_and_cooperating_with_an_Aeris_X-ray_diffractometer_for_their_characterization_(autonomous_lab).webm
+- name: robot dog
+  words:
+  - robot dog
+  - four-legged
+  - walking robot
+  pictures:
+  - file: Spot_Robot_Dog_Web_Summit_2025_(54919262503).jpg
+    credit: Web Summit, CC BY 4.0
+- name: drone
+  words:
+  - drone
+  - drones
+  - unmanned
+  pictures:
+  - file: White_drone_mid-flight_(Unsplash).jpg
+    credit: Jason Blackeye jeisblack, CC0
+  - file: Drone_(Unsplash).jpg
+    credit: Jason Blackeye jeisblack, CC0
+  - file: Drone_life_(Unsplash).jpg
+    credit: Jakob Owens jakobowens1, CC0
+- name: self-driving car
+  words:
+  - self-driving
+  - driverless
+  - autonomous vehicle
+  - autonomous car
+  - robotaxi
+  - robotaxis
+  - lidar
+  pictures:
+  - file: May_Mobility_Autonomous_Vehicle_(53782987340).jpg
+    credit: City of Detroit, Public domain
+- name: smartphone
+  words:
+  - smartphone
+  - smartphones
+  - phone
+  - phones
+  - touchscreen
+  - screen
+  pictures:
+  - file: Man-person-smartphone-technology_(24029613340).jpg
+    credit: www.Pixel.la Free Stock Photos, CC0
+  - file: Lenovo_Vibe_X2_smartphone_(15060938217).jpg
+    credit: Maurizio Pesce from Milan, Itali, CC BY 2.0
+- name: solar cells
+  words:
+  - solar cell
+  - solar cells
+  - photovoltaic
+  pictures:
+  - file: Perovskite_tin_solar_cell_(13893069777).jpg
+    credit: University of Oxford Press Offic, CC BY 2.0
+  - file: Solar_Panels_Sheldon_Lake_SP_Harris_Co_Texas_2024.jpg
+    credit: Larry D. Moore, CC BY 4.0
+- name: mri scanner
+  words:
+  - mri
+  - scanner
+  - magnetic resonance
+  pictures:
+  - file: CAT_scanner_(16253634266).jpg
+    credit: liz west from Boxborough, MA, US, CC BY 2.0
+- name: refrigerator
+  words:
+  - fridge
+  - refrigerator
+  - refrigerant
+  - freezer
+  pictures:
+  - file: Inside_domestic_refrigerator.JPG
+    credit: Cosoleto, Public domain
+- name: washing machine
+  words:
+  - washing machine
+  - laundry
+  pictures:
+  - file: Washing_machine_exhibit_in_HaHaHouse.jpg
+    credit: HaHaHouse, CC0
+  - file: Washing_machine_open.jpg
+    credit: Corn cheese, CC0
+- name: locomotive
+  words:
+  - locomotive
+  - train
+  - trains
+  - railway
+  - rail
+  pictures:
+  - file: Indian_Railways_Locomotive_WDG-4G_of_Roza_Diesel_Loco_Shed_(ROZD)_spotted_in_Alipurduar_Dist.,_West_Bengal,_India_05.jpg
+    credit: Kingshuk Mondal, CC BY 4.0
+  - file: Indian_locomotive_class_WCG1.jpg
+    credit: Mohit S, CC BY 2.0
+  clips:
+  - id: train-5
+    credit: Ahunt, CC0
+    page: https://commons.wikimedia.org/wiki/File:Stadler_FLIRT_train_C13_on_the_Trillium_Line.webm
+  - id: train-0
+    credit: Sillerkiil, CC0
+    page: https://commons.wikimedia.org/wiki/File:Aegviidu_rong_(train_in_Aegviidu).ogv
+- name: clockwork
+  words:
+  - clock
+  - clocks
+  - clockwork
+  - mechanism
+  pictures:
+  - file: Clockwork_-_Flickr_-_Stiller_Beobachter.jpg
+    credit: Stiller Beobachter from Ansbach, CC BY 2.0
+  - file: St._Katharinen_Hal-Ammendorf_clockworks.jpg
+    credit: Catatine, CC0
+- name: gears
+  words:
+  - gear
+  - gears
+  - cogs
+  - gearbox
+  pictures:
+  - file: Wheel_and_gears_of_bicycle_(Unsplash).jpg
+    credit: Wayne Bishop wayneb250, CC0
+  - file: Close_up_seven_speed_gear.jpg
+    credit: NonNerd, CC0
+  clips:
+  - id: gears-8
+    credit: Musicaloris, CC0
+    page: https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM
+- name: 3d printer
+  words:
+  - 3d printing
+  - 3d printer
+  - additive manufacturing
+  pictures:
+  - file: Prusa_i3_-_RepRap_3D_printer_printing.jpg
+    credit: John Abella, CC BY 2.0
+  - file: 3D_printer_farm_at_Hackerspace_Wroc%C5%82aw.jpg
+    credit: Majabojarska, CC BY 4.0
+  - file: Thing-O-Matic_3D_printer,_V%26A_Museum.jpg
+    credit: 14GTR, CC0
+  clips:
+  - id: 3d-printer-1
+    credit: technologynews2015, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Best_technology_First_test_-_Metal_3D_printer-2015-HD.webm
+- name: jet engine
+  words:
+  - jet engine
+  - turbine
+  - turbofan
+  - compressor
+  - aircraft engine
+  pictures:
+  - file: Rolls-Royce_Trent_1000_jet_engine.jpg
+    credit: Jorge Láscar, CC BY 2.0
+  - file: F100_F-15_engine.JPG
+    credit: Shelley Gill, Public domain
+  - file: Cutaway_centrifugal_compressor_jet_engine._Lone_Star_Flight_Museum_2002-7-AI-2-20A.jpg
+    credit: Bill Abbott, CC BY 4.0
+- name: car engine
+  words:
+  - engine
+  - combustion
+  - piston
+  - motor
+  pictures:
+  - file: Oil_on_a_car_engine_closeup.jpg
+    credit: Shixart1985, CC BY 2.0
+  - file: Engine_in_a_Cuban_automobile.jpg
+    credit: UnifiedFunctionality, CC BY 4.0
+- name: camera lens
+  words:
+  - camera
+  - cameras
+  - lens
+  - photograph
+  pictures:
+  - file: 1970s_fully_automated_Tokina_camera_lens_35_mm_F_2_8_for_Pentax_made_in_Japan.jpg
+    credit: R. Henrik Nilsson, CC BY 4.0
+  - file: Adapted_Lens_on_Mirrorless_Camera_(side_view).jpg
+    credit: Hallo3800, CC0
+- name: battery cells
+  words:
+  - battery
+  - batteries
+  - lithium
+  - electrode
+  - charging
+  pictures:
+  - file: 18650_and_21700_lithium_ion_battery_cell.jpg
+    credit: Sevenethics, CC0
+  - file: Battery_Cell.jpg
+    credit: SarKaLay, CC0
+- name: elevator
+  words:
+  - elevator
+  - elevators
+  - lift shaft
+  - counterweight
+  pictures:
+  - file: Lift_Shaft_-_Flickr_-_SpindlierHades.jpg
+    credit: Richard Kelly from Manchester, E, CC BY 2.0
+  clips:
+  - id: elevator-7
+    credit: Sebastian Wallroth, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:View_upwards_the_Fernsehturm_Berlin_elevator_shaft.webm
+  - id: elevator-6
+    credit: escalatorgeek881, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Newer_Otis_Traction_Elevator_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm
+- name: fireworks
+  words:
+  - fireworks
+  - new year
+  - celebration
+  - celebrations
+  pictures: []
+  clips:
+  - id: fireworks-1
+    credit: jdstillwater, CC0
+    page: https://commons.wikimedia.org/wiki/File:Fireworks-Hbg_2017.webmhd.webm
+  - id: fireworks-0
+    credit: Yoshi Canopus, CC0
+    page: https://commons.wikimedia.org/wiki/File:Kamakura_underwater_fireworks_2.webm
+- name: flood water
+  words:
+  - flood
+  - floods
+  - flooding
+  - flooded
+  pictures: []
+  clips:
+  - id: flood-2
+    credit: Grand Canyon NPS, Public domain
+    page: https://commons.wikimedia.org/wiki/File:Bright_Angel_Flash_Flood_(55504573056).webm
+- name: city at night
+  words:
+  - night
+  - skyline
+  - city
+  pictures:
+  - file: Sai_Ge_Guang_Chang,_Shenzhen_Shi,_China_(Unsplash).jpg
+    credit: Denys Nevozhai dnevozhai, CC0
+  clips:
+  - id: tokyo-5
+    credit: RuinDig/Yuki Uchida, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:Tokyo-Metropolitan-Government-Office-South-Observation-Room-video---2022-09-25_003.webm
+  - id: hong-kong-4
+    credit: Bert Brothers, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm
 places:
 - name: Washington
   words:
@@ -523,6 +1107,12 @@ places:
     credit: Jakub Hałun, CC BY 4.0
   - file: Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1041_0889.jpg
     credit: Jakub Hałun, CC BY 4.0
+  - file: Midtown_Manhattan_Skyline_in_Evening_(Unsplash_5omwAMDxmkU).jpg
+    credit: Michael Discenza mdisc, CC0
+  - file: Pink_and_purple_skyline_(Unsplash).jpg
+    credit: srikanta H. U srikanta, CC0
+  - file: Times_Square_never_shined_so_bright_(Unsplash).jpg
+    credit: Nicolai Berntsen nicolaiberntsen, CC0
 - name: United Nations
   words:
   - un
@@ -546,6 +1136,10 @@ places:
     credit: Diliff, CC BY 3.0
   - file: Big_Ben_Elizabeth_Tower_London_2023_01.jpg
     credit: Julian Herzog ( Website ), CC BY 4.0
+  - file: Big_Ben_in_the_sun.jpg
+    credit: John Dillenbeck, CC0
+  - file: Big_Ben_in_2025.15.jpg
+    credit: CAPTAIN RAJU, CC0
 - name: Paris
   words:
   - france
@@ -558,6 +1152,8 @@ places:
     credit: Wladyslaw Sojka, CC BY 3.0
   - file: Paris_-_Triumphbogen.jpg
     credit: Taxiarchos228, CC BY 3.0
+  - file: Tour_Eiffel_Wikimedia_Commons.jpg
+    credit: Benh LIEU SONG, Public domain
 - name: Berlin
   words:
   - germany
@@ -594,6 +1190,12 @@ places:
     credit: Vyacheslav Argenberg, CC BY 4.0
   - file: Iconic_view_of_Moscow_Kremlin,_Moscow,_Russia.jpg
     credit: Vyacheslav Argenberg, CC BY 4.0
+  - file: Moscow_Kremlin,_Borovitskaya_Tower,_Oct_2025_01.jpg
+    credit: Retired electrician, CC0
+  - file: Red_Square_-_Moscow_2024.jpg
+    credit: Юрий Д.К., CC BY 4.0
+  - file: Moscow_Kremlin,_views_from_Sofiyskaya_Embankment,_Nov_2025_04.jpg
+    credit: Retired electrician, CC0
 - name: Beijing
   words:
   - china
@@ -622,12 +1224,23 @@ places:
   pictures:
   - file: Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg
     credit: Ermell, CC0
+  - file: Huangpu_Park_20124-Shanghai_(32208802494).jpg
+    credit: xiquinhosilva, CC BY 2.0
+  - file: Shanghai_-_Lujiazui_view_from_the_Bund.jpg
+    credit: CHMunro, CC BY 4.0
 - name: Hong Kong
   words:
   - hong kong
   pictures:
   - file: Hong_Kong_City_(Unsplash).jpg
     credit: Annie Spratt anniespratt, CC0
+  clips:
+  - id: hong-kong-4
+    credit: Bert Brothers, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm
+  - id: hong-kong-0
+    credit: Bert Brothers, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Stanley_Hong_Kong_Drone_2020.webm
 - name: Taipei
   words:
   - taiwan
@@ -638,6 +1251,10 @@ places:
     credit: Balon Greyjoy, CC0
   - file: 101_Tower_(Taipei),_2005.jpg
     credit: Unknown author Unknown author, Public domain
+  - file: Taipei_skyline_at_dusk.jpg
+    credit: Debjyoti Bardhan, CC BY 2.0
+  - file: Taipei_skyline_2014.jpg
+    credit: Andrew Van Ova, CC BY 2.0
 - name: Tokyo
   words:
   - japan
@@ -648,6 +1265,20 @@ places:
     credit: David Kernan, CC BY 4.0
   - file: Tokyo_Tower,_Minato_City.jpg
     credit: David Kernan, CC BY 4.0
+  - file: Shibuya_Nights,_Japan_--_2017-05_(unsplash.com).jpg
+    credit: Andre Benz trapnation, CC0
+  - file: Nanba,_Osaka,_Japan_(Unsplash).jpg
+    credit: Redd Angelo reddangelo16, CC0
+  clips:
+  - id: tokyo-5
+    credit: RuinDig/Yuki Uchida, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:Tokyo-Metropolitan-Government-Office-South-Observation-Room-video---2022-09-25_003.webm
+  - id: tokyo-7
+    credit: RuinDig/Yuki Uchida, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:Tokyo-Skytree-video---2022-09-25_008.webm
+  - id: tokyo-3
+    credit: RuinDig/Yuki Uchida, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:Tokyo-Skytree-video---2022-09-25_006.webm
 - name: Seoul
   words:
   - south korea
@@ -676,6 +1307,10 @@ places:
   pictures:
   - file: Skyline_pic_Mumbai.jpg
     credit: webhishek, CC BY 2.0
+  - file: Mumbai,_gateway_of_india_04.jpg
+    credit: Sailko, CC BY 3.0
+  - file: Gateway_of_India_15Nov23.jpg
+    credit: Darshula, CC0
 - name: Kolkata
   words:
   - kolkata
@@ -897,6 +1532,19 @@ places:
     credit: DvTor8303, CC0
   - file: Singapore_city_skyline_(Zexsen).jpg
     credit: Zexsen Xie, CC BY 2.0
+  - file: Singapore_Skyline_(Unsplash).jpg
+    credit: Sven Scheuermeier sveninho, CC0
+  - file: Marina_Bay_skyline_sunset_(Unsplash).jpg
+    credit: Peter Nguyen peterng1618, CC0
+  - file: Merlion_(Unsplash).jpg
+    credit: Igor Ovsyannykov igorovsyannykov, CC0
+  clips:
+  - id: singapore-1
+    credit: everyhk ., CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Time-lapse_video_of_the_Merlion_statue,_Merlion_Park,_Singapore_-_20160614.webm
+  - id: singapore-7
+    credit: Richard Bradbury, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Singapore_Skyline_-_Earth_Hour,_2011.webm
 - name: Manila
   words:
   - philippines

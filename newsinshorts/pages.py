@@ -169,7 +169,7 @@ def build(feed, wire, out, now=None):
     heads = [dict(title=x["title"], url=x["url"], publisher=x["publisher"], section=x["domain"], published=iso(x["published"])) for x in sorted((wire or {}).get("items", []), key=lambda x: -x["published"]) if x["domain"] in NAMES]
     for x in (wire or {}).get("world", []):
         first = x["links"][-1]
-        heads.append(dict(title=x["title"], url=first["url"], publisher=" + ".join(l["publisher"] for l in x["links"]), section="World", published=iso(x["published"]), reports=x["links"]))
+        heads.append(dict(title=x["title"], url=first["url"], publisher=" + ".join(l["publisher"] for l in x["links"]), section=x.get("domain", "World"), published=iso(x["published"]), reports=x["links"]))
     put("headlines.json", json.dumps(dict(description="Latest headlines seen on the sources we follow, with links to the originals.", items=heads), ensure_ascii=False, indent=1) + "\n")
     md = ["# NewsInShorts: latest", "", "Short, sourced news. Each story links its original reports; cite those for facts.", ""]
     for d, n in NAMES.items():

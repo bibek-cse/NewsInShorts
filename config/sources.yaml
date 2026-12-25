@@ -1,9 +1,9 @@
 # Only these publishers are polled. newsinshorts/ai.py also checks the subject
-# of each item for its section. Three sections:
-#   AI        AI & Technology: labs, research blogs and new papers
-#   World     World Affairs: official bodies first; major news outlets (agency: true) are used
-#             only when at least two different outlets report the same event, and every
-#             sentence must be backed by two of them (see the CROSS prompt in script.py)
+# of each item for its section:
+#   World     Global News: world affairs, countries and sport. Official bodies first; news outlets
+#             (agency: true) are used only when at least two different outlets report the same event
+#   AI        AI News: labs, research blogs, new papers, and the technology press (agency: true, two outlets).
+#             learn: true marks reference pages for the "How it works" series (config/learn.yaml); they are not polled
 #   Trending  new GitHub repositories and AI agents gaining stars this fortnight
 max_age_days: 5
 groups:
@@ -24,6 +24,32 @@ domains:
     - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.CV", hosts: [arxiv.org]}
     - {name: arXiv, feed: "https://rss.arxiv.org/rss/cs.CL", hosts: [arxiv.org]}
     - {name: arXiv, feed: "https://rss.arxiv.org/rss/eess.IV", hosts: [arxiv.org]}
+    # Technology press and Asian papers, for the AI race, chips, and what each country works on
+    - {name: BBC News, feed: "https://feeds.bbci.co.uk/news/technology/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
+    - {name: The Guardian, feed: "https://www.theguardian.com/technology/artificialintelligenceai/rss", hosts: [theguardian.com], agency: true}
+    - {name: TechCrunch, feed: "https://techcrunch.com/category/artificial-intelligence/feed/", hosts: [techcrunch.com], agency: true}
+    - {name: The Verge, feed: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", hosts: [theverge.com], agency: true}
+    - {name: Ars Technica, feed: "https://arstechnica.com/ai/feed/", hosts: [arstechnica.com], agency: true}
+    - {name: IEEE Spectrum, feed: "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss", hosts: [spectrum.ieee.org], agency: true}
+    - {name: MIT Technology Review, feed: "https://www.technologyreview.com/topic/artificial-intelligence/feed", hosts: [technologyreview.com], agency: true}
+    - {name: Wired, feed: "https://www.wired.com/feed/tag/ai/latest/rss", hosts: [wired.com], agency: true}
+    - {name: The Register, feed: "https://www.theregister.com/software/ai_ml/headlines.atom", hosts: [theregister.com], agency: true}
+    - {name: The Decoder, feed: "https://the-decoder.com/feed/", hosts: [the-decoder.com], agency: true}
+    - {name: CNBC, feed: "https://www.cnbc.com/id/19854910/device/rss/rss.html", hosts: [cnbc.com], agency: true}
+    - {name: Euronews, feed: "https://www.euronews.com/rss?level=vertical&name=next", hosts: [euronews.com], agency: true}
+    - {name: The Japan Times, feed: "https://www.japantimes.co.jp/feed/", hosts: [japantimes.co.jp], agency: true}
+    - {name: Taipei Times, feed: "https://www.taipeitimes.com/xml/index.rss", hosts: [taipeitimes.com], agency: true}
+    - {name: The Korea Herald, feed: "https://www.koreaherald.com/rss/newsAll", hosts: [koreaherald.com], agency: true}
+    - {name: The Straits Times, feed: "https://www.straitstimes.com/news/world/rss.xml", hosts: [straitstimes.com], agency: true}
+    - {name: NVIDIA, feed: "https://blogs.nvidia.com/feed/", hosts: [nvidia.com]}
+    # Reference pages, used only by the series in config/learn.yaml and by the model ranking
+    - {name: Wikipedia, learn: true, hosts: [en.wikipedia.org]}
+    - {name: Arena, learn: true, hosts: [huggingface.co]}
+    - {name: Claude Docs, learn: true, hosts: [docs.claude.com, platform.claude.com]}
+    - {name: Google AI for Developers, learn: true, hosts: [ai.google.dev]}
+    - {name: ASML, learn: true, hosts: [asml.com]}
+    - {name: IBM, learn: true, hosts: [ibm.com]}
+    - {name: US Department of Energy, learn: true, hosts: [energy.gov]}
   World:
     - {name: WHO, feed: "https://www.who.int/rss-feeds/news-english.xml", hosts: [who.int]}
     - {name: BBC News, feed: "https://feeds.bbci.co.uk/news/world/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
@@ -39,6 +65,23 @@ domains:
     - {name: Sky News, feed: "https://feeds.skynews.com/feeds/rss/world.xml", hosts: [sky.com, skynews.com], agency: true}
     - {name: CNA, feed: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311", hosts: [channelnewsasia.com], agency: true}
     - {name: Euronews, feed: "https://www.euronews.com/rss?level=theme&name=news", hosts: [euronews.com], agency: true}
+    - {name: ABC News, feed: "https://abcnews.go.com/abcnews/internationalheadlines", hosts: [abcnews.go.com, abcnews.com], agency: true}
+    - {name: The Japan Times, feed: "https://www.japantimes.co.jp/feed/", hosts: [japantimes.co.jp], agency: true}
+    - {name: The Moscow Times, feed: "https://www.themoscowtimes.com/rss/news", hosts: [themoscowtimes.com], agency: true}
+    - {name: Hindustan Times, feed: "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml", hosts: [hindustantimes.com], agency: true}
+    - {name: The Straits Times, feed: "https://www.straitstimes.com/news/world/rss.xml", hosts: [straitstimes.com], agency: true}
+    - {name: The Korea Herald, feed: "https://www.koreaherald.com/rss/newsAll", hosts: [koreaherald.com], agency: true}
+    - {name: Taipei Times, feed: "https://www.taipeitimes.com/xml/index.rss", hosts: [taipeitimes.com], agency: true}
+    - {name: RFI, feed: "https://www.rfi.fr/en/rss", hosts: [rfi.fr], agency: true}
+    # Sport
+    - {name: BBC News, feed: "https://feeds.bbci.co.uk/sport/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
+    - {name: Sky Sports, feed: "https://www.skysports.com/rss/12040", hosts: [skysports.com], agency: true}
+    - {name: The Guardian, feed: "https://www.theguardian.com/uk/sport/rss", hosts: [theguardian.com], agency: true}
+    - {name: The Hindu, feed: "https://www.thehindu.com/sport/feeder/default.rss", hosts: [thehindu.com], agency: true}
+    - {name: France 24, feed: "https://www.france24.com/en/sport/rss", hosts: [france24.com], agency: true}
+    - {name: DW, feed: "https://rss.dw.com/rdf/rss-en-sports", hosts: [dw.com], agency: true}
+    - {name: ChessBase, feed: "https://en.chessbase.com/feed", hosts: [chessbase.com], agency: true}
+    - {name: FIDE, feed: "https://www.fide.com/feed/", hosts: [fide.com]}
   Trending:
     # New repositories created in the last 14 days, ranked by stars. The repository page (its README) is the source.
     - {name: GitHub, api: github, min_stars: 300, max_age_days: 14, hosts: [github.com, api.github.com]}

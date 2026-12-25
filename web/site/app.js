@@ -30,23 +30,33 @@ const paths = {
   menu:'M3 6h18M3 12h14M3 18h18', close:'M6 6l12 12M6 18 18 6',
   muted:'M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5',sound:'M2 9h4l6-5v16l-6-5H2ZM16 9q3 3 0 6M19 5q6 7 0 14',
   repo:'M6 3h11a1 1 0 0 1 1 1v14H7a2 2 0 0 0 0 4h11M6 3a2 2 0 0 0-2 2v14m3-5h7',
+  trophy:'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3q0 5 4 6M17 5h4q0 5-4 6M12 15v4m-4 2h8', flag:'M5 22V3h13l-3 5 3 5H5', bank:'M3 9l9-6 9 6ZM5 9v9m5-9v9m4-9v9m5-9v9M3 21h18',
+  cloud:'M7 19a5 5 0 1 1 1-9.9 6 6 0 0 1 11.5 2A4 4 0 0 1 18 19Z', pin:'M12 22q7-8 7-13a7 7 0 1 0-14 0q0 5 7 13M12 12a3 3 0 1 0 0-6 3 3 0 1 0 0 6',
+  bulb:'M9 18h6m-5 3h4M12 3a6 6 0 0 0-3 11v4h6v-4a6 6 0 0 0-3-11Z', bars:'M4 21V11m6 10V3m6 18v-8m5 8H2',
   grid:'M4 3h6v8H4zM14 3h6v5h-6zM14 12h6v9h-6zM4 15h6v6H4z', reel:'M5 3h14v18H5zM10 8.5v7l5.5-3.5Z',
   play:'M6 4v16l14-8Z',full:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5'
 };
 const svg = name => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>';
 const icon = name => '<i>'+svg(name)+'</i>';
 const esc = val => String(val ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Two parts: Global News and AI News. Everything else is a topic inside one of them.
 const filters = {
   all:['For you','home'], latest:['Latest','clock'], saved:['Saved','bookmark'],
-  World:['World affairs','globe'], AI:['AI & Technology','chip'], Trending:['Trending on GitHub','repo'],
-  models:['AI models','model'], papers:['New papers','paper'], medicine:['AI in medicine','medicine'],
-  science:['AI in science','lab'], technology:['Technology','chip'], research:['Research','research'],
-  OpenAI:['OpenAI','spark'], Anthropic:['Anthropic','anthropic']
+  World:['Global News','globe'], AI:['AI News','chip'],
+  sports:['Sports','trophy'], conflict:['Conflict & peace','flag'], economy:['Economy & trade','bank'], climate:['Climate','cloud'],
+  usa:['USA','pin'], japan:['Japan','pin'], russia:['Russia','pin'], india:['India','pin'], uk:['UK','pin'], france:['France','pin'],
+  learn:['How it works','bulb'], race:['AI race','trophy'], ranking:['Best AI models','bars'], chips:['Chips & Taiwan','chip'], around:['AI by country','globe'],
+  use:['Using AI well','spark'], papers:['New papers','paper'], medicine:['AI in medicine','medicine'], Trending:['GitHub projects','repo']
 };
+const parts = {
+  World:['World','sports','usa','india','japan','russia','uk','france','conflict','economy','climate'],
+  AI:['AI','learn','race','ranking','chips','around','use','papers','medicine','Trending']
+};
+const partOf = key => Object.keys(parts).find(p=>parts[p].includes(key));
 const langs = {en:'English',hi:'हिन्दी',bn:'বাংলা'};
 // The feed carries the current list. This copy is the fallback, and a test keeps it equal to config/sources.yaml.
-let publishers = {"OpenAI": ["openai.com"], "Anthropic": ["anthropic.com"], "Google DeepMind": ["deepmind.google", "blog.google"], "Google Research": ["research.google"], "Hugging Face": ["huggingface.co"], "MIT News": ["news.mit.edu"], "arXiv": ["arxiv.org"], "WHO": ["who.int"], "BBC News": ["bbc.co.uk", "bbc.com", "bbci.co.uk"], "Al Jazeera": ["aljazeera.com"], "DW": ["dw.com"], "NPR": ["npr.org"], "The Guardian": ["theguardian.com"], "France 24": ["france24.com"], "The Hindu": ["thehindu.com"], "NDTV": ["ndtv.com", "feeds.feedburner.com"], "CBS News": ["cbsnews.com"], "PBS News": ["pbs.org"], "Sky News": ["sky.com", "skynews.com"], "CNA": ["channelnewsasia.com"], "Euronews": ["euronews.com"], "GitHub": ["github.com", "api.github.com"]};
-const sections = {World:'World affairs', AI:'AI news', Trending:'Trending on GitHub'};
+let publishers = {"OpenAI": ["openai.com"], "Anthropic": ["anthropic.com"], "Google DeepMind": ["deepmind.google", "blog.google"], "Google Research": ["research.google"], "Hugging Face": ["huggingface.co"], "MIT News": ["news.mit.edu"], "arXiv": ["arxiv.org"], "BBC News": ["bbc.co.uk", "bbc.com", "bbci.co.uk"], "The Guardian": ["theguardian.com"], "TechCrunch": ["techcrunch.com"], "The Verge": ["theverge.com"], "Ars Technica": ["arstechnica.com"], "IEEE Spectrum": ["spectrum.ieee.org"], "MIT Technology Review": ["technologyreview.com"], "Wired": ["wired.com"], "The Register": ["theregister.com"], "The Decoder": ["the-decoder.com"], "CNBC": ["cnbc.com"], "Euronews": ["euronews.com"], "The Japan Times": ["japantimes.co.jp"], "Taipei Times": ["taipeitimes.com"], "The Korea Herald": ["koreaherald.com"], "The Straits Times": ["straitstimes.com"], "NVIDIA": ["nvidia.com"], "Wikipedia": ["en.wikipedia.org"], "Arena": ["huggingface.co"], "Claude Docs": ["docs.claude.com", "platform.claude.com"], "Google AI for Developers": ["ai.google.dev"], "ASML": ["asml.com"], "IBM": ["ibm.com"], "US Department of Energy": ["energy.gov"], "WHO": ["who.int"], "Al Jazeera": ["aljazeera.com"], "DW": ["dw.com"], "NPR": ["npr.org"], "France 24": ["france24.com"], "The Hindu": ["thehindu.com"], "NDTV": ["ndtv.com", "feeds.feedburner.com"], "CBS News": ["cbsnews.com"], "PBS News": ["pbs.org"], "Sky News": ["sky.com", "skynews.com"], "CNA": ["channelnewsasia.com"], "ABC News": ["abcnews.go.com", "abcnews.com"], "The Moscow Times": ["themoscowtimes.com"], "Hindustan Times": ["hindustantimes.com"], "RFI": ["rfi.fr"], "Sky Sports": ["skysports.com"], "ChessBase": ["chessbase.com"], "FIDE": ["fide.com"], "GitHub": ["github.com", "api.github.com"]};
+const sections = {World:'Global News', AI:'AI News', Trending:'GitHub project'};
 function trusted(ref) {
   try {
     const u = new URL(ref.url);
@@ -71,7 +81,9 @@ const clock = n => Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 const stamp = n => new Date(n*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const canonical = url => url.split(/[?#]/)[0].replace(/\/$/,'').replace(/(arxiv\.org\/abs\/\d+\.\d+)v\d+$/,'$1');
 const title = s => s.hook || s.title;
-const category = s => s.preprint ? 'Preprint' : s.domain==='AI' ? (filters[s.topics[0]]?.[0] || 'AI news') : sections[s.domain];
+const badge = ['ranking','learn','sports','chips','race','usa','india','japan','russia','uk','france','medicine'];
+const category = s => s.preprint ? 'Preprint' : s.domain==='Trending' ? sections.Trending : (filters[badge.find(k=>s.topics.includes(k))]?.[0] || sections[s.domain]);
+const inside = (s,key) => key===s.domain || key==='AI' && s.domain==='Trending' || s.topics.includes(key) && (partOf(key)==='World') === (s.domain==='World');
 function notice(text) {
   $('#toast').textContent = text; $('#toast').className = 'show';
   clearTimeout(toastTimer); toastTimer = setTimeout(()=>$('#toast').className='',2200);
@@ -95,21 +107,24 @@ function normalize(data, brief) {
   return rows;
 }
 function menu() {
-  return Object.entries(filters).map(([key,[text,glyph]]) =>
-    (key==='World'?'<h3>Sections</h3>':key==='models'?'<h3>AI topics</h3>':key==='OpenAI'?'<h3>AI labs</h3>':'')+
-    '<button data-filter="'+key+'">'+icon(glyph)+text+'</button>'+
-    (key==='saved'?'<button data-action="posts">'+icon('grid')+'Picture posts</button>':'')).join('');
+  // A topic shows up once it has a story.
+  const row = key => '<button data-filter="'+key+'">'+icon(filters[key][1])+filters[key][0]+'</button>';
+  const topics = p => parts[p].filter((k,i)=>!i || k===filter || library.some(s=>inside(s,k))).map(row).join('');
+  return ['all','latest','saved'].map(row).join('')+'<button data-action="posts">'+icon('grid')+'Picture posts</button>'+
+    '<h3>Global</h3>'+topics('World')+'<h3>Artificial intelligence</h3>'+topics('AI');
 }
 function highlight() {
   $$('[data-filter]').forEach(b => {
     b.classList.toggle('active',b.dataset.filter===filter);
     b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
   });
-  const tab = $('#tabs [data-filter="'+filter+'"]');
-  $('#selected').hidden = !!tab;
-  $('#selected').textContent = filters[filter][0]+' ▾';
-  const chip = tab || $('#selected');
-  $('#tabs').scrollTo({left:chip.offsetLeft-($('#tabs').clientWidth-chip.offsetWidth)/2});
+  // Phones: the part on top, its topics as chips below.
+  const part = partOf(filter), chips = part ? parts[part].filter((k,i)=>!i || k===filter || library.some(s=>inside(s,k))) : [];
+  $$('#tabs [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===(part||filter)));
+  $('#chips').innerHTML = chips.length>1 ? chips.map((k,i)=>'<button data-filter="'+k+'" class="'+(k===filter?'active':'')+'">'+(i?filters[k][0]:'All')+'</button>').join('') : '';
+  document.documentElement.classList.toggle('chips',chips.length>1);
+  const on = $('#chips .active');
+  if (on) $('#chips').scrollLeft = on.offsetLeft-($('#chips').clientWidth-on.offsetWidth)/2;
   document.body.classList.toggle('posts',view==='posts');
   $('#posts').hidden = view!=='posts';
   $$('[data-action=posts]').forEach(b=>{
@@ -123,7 +138,7 @@ function makeList() {
   const rank = s => s.id===desired ? 5 : s.brief ? 0 : s.lang===language ? 3 : s.lang==='en' ? 2 : 1;
   for (const s of library) {
     if (filter==='saved' ? !saved.has(s.pair) :
-        !['all','latest',s.publisher,s.domain].includes(filter) && !s.topics.includes(filter)) continue;
+        !['all','latest'].includes(filter) && !inside(s,filter)) continue;
     const key = canonical(s.url);
     const old = picks.get(key);
     if (!old || rank(s)>rank(old)) picks.set(key,s);
@@ -156,7 +171,7 @@ function openPost(n) {
     s.refs.map(r=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'"><span><small>'+esc(r.publisher)+'</small>'+esc(r.title)+'</span>'+icon('external')+'</a>').join(''));
 }
 function display(keep) {
-  halt(); active = -1; highlight(); list = makeList();
+  halt(); active = -1; $('#menu').innerHTML=menu(); highlight(); list = makeList();
   stream.setAttribute('aria-busy','false');
   $('#tools').hidden = !list.length;
   if (view==='posts') {posts();return}
@@ -309,7 +324,7 @@ function source() {
   let html='<h3>'+esc(title(s))+'</h3>';
   if (s.preprint) html+='<p>This is an arXiv preprint. Peer review has not been verified.</p>';
   if (!s.brief) {
-    html+='<p>'+esc(s.text)+'</p><p>Narrated by an AI voice</p>';
+    html+='<p>'+esc(s.text)+'</p><p>Narrated by an AI voice'+(s.music?'<br>Music: “'+esc(s.music.title)+'” by '+esc(s.music.artist)+', '+esc(s.music.licence):'')+'</p>';
     for (const photo of s.photos||[]) {
       if (photo.credit) html+='<p>'+esc(photo.credit)+'</p>';
     }

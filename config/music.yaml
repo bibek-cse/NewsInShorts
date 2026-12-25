@@ -1,0 +1,38 @@
+# Instrumentals for reels with a strong mood. Everything else keeps the original uplifting score from sound.py.
+# All tracks: Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0. Editing and monetised use are
+# allowed with credit, which goes into every description. Sounds from the YouTube Shorts library cannot be
+# used here: YouTube licenses them only inside its own app, and a copy would be claimed.
+# speed below 1 gives the "slowed" sound. Files are in assets/music, about 78 seconds each.
+artist: Kevin MacLeod (incompetech.com)
+licence: CC BY 4.0
+link: https://creativecommons.org/licenses/by/4.0/
+moods:
+  danger:            # cyber attacks, threats, weapons
+    - {title: Dark Fog, speed: 0.92}
+    - {title: Volatile Reaction, speed: 0.86}
+    - {title: Cyborg Ninja, speed: 0.84}
+    - {title: Black Vortex, speed: 0.88}
+    - {title: Darkling, speed: 0.92}
+  aura:              # champions, records, the AI race
+    - {title: Crossing the Chasm, speed: 0.90}
+    - {title: Clash Defiant, speed: 0.88}
+    - {title: Hitman, speed: 0.86}
+    - {title: Movement Proposition, speed: 0.90}
+    - {title: Heroic Age, speed: 0.94}
+  sport:
+    - {title: Motivator, speed: 1}
+    - {title: Raving Energy, speed: 0.94}
+    - {title: Rocket, speed: 1}
+    - {title: Harmful or Fatal, speed: 1}
+  curious:           # how things work
+    - {title: Investigations, speed: 1}
+    - {title: Cipher, speed: 1}
+    - {title: Deep Haze, speed: 0.94}
+    - {title: Voxel Revolution, speed: 1}
+    - {title: Digital Lemonade, speed: 1}
+    - {title: Sneaky Snitch, speed: 1}
+    - {title: Dance of the Sugar Plum Fairy, speed: 0.90}
+  sombre:            # deaths and disasters: quiet, never exciting
+    - {title: Relent, speed: 1}
+    - {title: Gymnopedie No 1, speed: 1}
+    - {title: Heartbreaking, speed: 1}

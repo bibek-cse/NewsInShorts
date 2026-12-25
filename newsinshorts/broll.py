@@ -1,8 +1,8 @@
 """Topic footage for the full-screen background.
 
-The pictures come from config/library.yaml: about 190 free Wikimedia Commons photographs that a person
-looked at, sorted into scenes ("container port") and places ("Beijing"). The renderer moves a camera
-through them. The countries a line names pick the places; the writer model picks the other scenes from
+The pictures come from config/library.yaml: about 285 free Wikimedia Commons photographs that a person
+looked at, sorted into scenes ("container port") and places ("Beijing"), and real moving clips for many of
+them. The renderer moves a camera through the photographs. The countries a line names pick the places; the writer model picks the other scenes from
 the list, so a reel never shows a picture nobody has seen. They are general views, credited on screen as
 "File footage", and never presented as the event itself.
 
@@ -31,7 +31,7 @@ USUAL = {"AI": ["server room", "computer code", "circuit board", "laptop typing"
          "Trending": ["computer code", "laptop typing", "desk with laptop", "computer keyboard", "server room", "circuit board"],
          "World": ["earth from space", "newspapers", "empty meeting room", "city traffic at night", "parliament chamber", "airport"]}
 HOSTS = {"pexels": ("videos.pexels.com", "player.vimeo.com"), "pixabay": ("cdn.pixabay.com",),
-         "commons": ("wikimedia.org",), "coverr": ("coverr.co",)}
+         "commons": ("wikimedia.org",), "coverr": ("coverr.co",), "library": ("raw.githubusercontent.com",)}
 UA = {"User-Agent": "NewsInShorts/1.0 (+https://github.com/bibek-cse/NewsInShorts)"}
 # Titles that suggest a real event, a person speaking or something made up are skipped.
 EVENT = re.compile(r"protest|riot|war\b|attack|bomb|military|soldier|army|police|funeral|election|rally|interview|speech|"
@@ -159,7 +159,12 @@ STORY: %s
 # erupting volcano behind "severe consequences".
 LITERAL = {"volcano", "dna strand", "wildfire smoke", "storm clouds", "lightning", "rocket launch", "space telescope and nebula", "starry sky", "pills", "hospital ward",
            "nuclear power plant", "barbed wire", "army tank", "fighter jets", "military helicopter", "glacier", "ocean waves", "microscope", "dry cracked earth", "courthouse",
-           "border fence", "stock exchange", "gold bars", "oil refinery", "oil pump", "snowy street", "desert dunes"}
+           "border fence", "stock exchange", "gold bars", "oil refinery", "oil pump", "snowy street", "desert dunes", "flood water", "fireworks", "drone", "robot dog", "mri scanner",
+           "quantum chip", "refrigerator", "washing machine", "self-driving car", "chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court",
+           "hockey pitch", "runners", "cyclists", "swimming pool", "golf course"}
+
+
+SPORT = {"chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court", "hockey pitch", "runners", "cyclists", "swimming pool", "golf course"}
 
 
 def fitting(names, story, text):
@@ -178,8 +183,12 @@ def scenes(story, ask=None):
     except Exception as exc:
         print("Shot list skipped, using key words:", type(exc).__name__)
     main = places((story.get("title") or "") + " " + story["beats"][0]["text"])
+    from . import ai
+    game = [n for n in by_words((story.get("title") or "") + " " + story["beats"][0]["text"]) if n in SPORT] if ai.sport(story.get("title") or "") else []
     for i, b in enumerate(story["beats"]):
         mine = places(b["text"]) or (main if i == 0 else [])
+        if game:                                 # sport: the ground first, then at most one place; "ICC" is cricket here, not the court
+            mine = [game[i % len(game)]] + [n for n in mine if n != "The Hague"][:1]
         b["scenes"] = list(dict.fromkeys(mine[:2] + (fitting(picks.get(i) or [], story, " ".join([story.get("title") or story.get("hook", ""), b["text"]])) or by_words(b["text"]))))[:4]
     return story
 
@@ -280,7 +289,7 @@ def cut(raw, at, out):
 def picture(name, folder, k, seen, rng):
     """One reviewed photograph of a library scene or place that this reel has not used yet."""
     entry = library()[0].get(name) or library()[1].get(name)
-    for x in rng.sample(entry["pictures"], len(entry["pictures"])) if entry else []:
+    for x in rng.sample(entry["pictures"], len(entry["pictures"])) if entry and entry.get("pictures") else []:
         page = "https://commons.wikimedia.org/wiki/File:" + x["file"]
         if page in seen:
             continue
@@ -300,6 +309,48 @@ def picture(name, folder, k, seen, rng):
             finally:
                 raw.unlink(missing_ok=True)
     return []
+
+
+def footage(name, folder, k, seen, rng):
+    """One reviewed moving clip of a library scene or place. The cuts are kept on the "library" branch of the repository."""
+    entry = library()[0].get(name) or library()[1].get(name) or {}
+    clips = [c for c in entry.get("clips", []) if c["page"] not in seen]
+    for c in rng.sample(clips, len(clips)):
+        out = Path(folder) / f"broll{k}.mp4"
+        try:
+            download(dict(media=f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'bibek-cse/NewsInShorts')}/library/{c['id']}.mp4", provider="library"), out)
+            seen.add(c["page"])
+            return [dict(file=out.name, term=name, credit=c["credit"] + " / Wikimedia Commons", url=c["page"])]
+        except (httpx.HTTPError, OSError, ValueError) as exc:
+            out.unlink(missing_ok=True)
+            print(f"Clip not read: {c['id']} ({type(exc).__name__} {str(exc)[:80]})")
+    return []
+
+
+def own(text, root=ROOT / "my-media"):
+    """Files the channel owner put in my-media whose name the text mentions: gukesh.jpg, virat-kohli-2.mp4."""
+    credits = {}
+    if (root / "credits.txt").is_file():
+        credits = dict([x.strip() for x in l.split(":", 1)] for l in (root / "credits.txt").read_text(encoding="utf-8").splitlines() if ":" in l)
+    out = []
+    for f in sorted(root.glob("*")) if root.is_dir() else []:
+        name = re.sub(r"[-_ ]*\d*$", "", f.stem).replace("-", " ").replace("_", " ").strip()
+        if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".mp4") and len(name) > 2 and re.search(rf"\b{re.escape(name)}\b", text, re.I):
+            out.append((f, credits.get(f.name, "NewsInShorts")))
+    return out
+
+
+def use_own(f, credit, folder, k):
+    """Bring one of those files into the reel."""
+    if f.suffix.lower() == ".mp4":
+        parts = best_parts(f, most=1) or [0.]
+        cut(f, parts[0], Path(folder) / f"broll{k}.mp4")
+        return [dict(file=f"broll{k}.mp4", term=f.stem, credit=credit, url="", own=True)]
+    img = cv2.imread(str(f))
+    if img is None:
+        return []
+    cv2.imwrite(str(Path(folder) / f"broll{k}.jpg"), img, [1, 93])
+    return [dict(file=f"broll{k}.jpg", term=f.stem, credit=credit, url="", own=True)]
 
 
 def _fetch(term, providers, folder, k, seen, most):
@@ -354,14 +405,22 @@ def prepare(story, folder, minutes=9):
         try:
             if moving and name in library()[0]:
                 new = _fetch(name, moving, folder, len(got), seen, 1)
-            new = new or picture(name, folder, len(got), seen, rng)
+            new = new or footage(name, folder, len(got), seen, rng) or picture(name, folder, len(got), seen, rng)
         except Exception as exc:                 # footage must never stop an edition
             print(f"Footage skipped for {name!r}: {type(exc).__name__} {str(exc)[:90]}")
         got.extend(dict(n, beat=beat) for n in new)
         return len(new)
 
+    used = set()
     for i, b in enumerate(story["beats"]):
         mine = 0
+        for f, credit in own((story.get("title", "") + " " if i == 0 else "") + b["text"]):       # the owner's pictures come first
+            if f not in used and mine < 2:
+                try:
+                    new = use_own(f, credit, folder, len(got))
+                except (OSError, cv2.error, subprocess.SubprocessError) as exc:
+                    print("Own file not used:", f.name, type(exc).__name__); continue
+                used.add(f); mine += len(new); got.extend(dict(n, beat=i) for n in new)
         for name in b.get("scenes") or []:
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
@@ -371,5 +430,5 @@ def prepare(story, folder, minutes=9):
     print(f"Footage: {len(got)} shots for {len(story['beats'])} beats: " + ", ".join(f"{c['term']} ({c['file'][-3:]})" for c in got))
     story["broll"] = got
     for c in got:
-        if c["url"] not in {p["url"] for p in story.setdefault("photos", [])}:
+        if c["url"] and c["url"] not in {p["url"] for p in story.setdefault("photos", [])}:
             story["photos"].append(dict(title=c["term"], url=c["url"], credit="File footage: " + c["credit"]))

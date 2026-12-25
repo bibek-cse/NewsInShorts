@@ -20,41 +20,41 @@ def store(sid, story):
     tmp.replace(f)
 
 
-KINDS = {"AI": {"ai"}, "World": {"world", "cross"}, "Trending": {"trending"}}
+KINDS = {"AI": {"ai", "cross", "learn", "ranking"}, "World": {"world", "cross"}, "Trending": {"trending"}}
 
 
 def kind_for(domain, urls):
-    """World Affairs from news outlets only: every sentence must be backed by two different outlets."""
-    if domain == "World":
-        return "cross" if all(sources.agency(u) for u in urls) else "world"
-    return {"AI": "ai", "Trending": "trending"}[domain]
+    """A story from news outlets only needs two different outlets, in Global News and in AI News."""
+    if domain != "Trending" and all(sources.agency(u) for u in urls):
+        return "cross"
+    return {"AI": "ai", "World": "world", "Trending": "trending"}[domain]
 
 
 def create(urls, title=None, domain=None, lang="en", voice_id=None, kind=None, **extra):
     urls = list(dict.fromkeys(urls))[:4]
-    owners = [sources.source_for(u) for u in urls]
-    if not urls or not all(owners):
+    domain = domain or (sources.source_for(urls[0]) or {}).get("domain") if urls else None
+    if not urls or not all(sources.owners(u) for u in urls):
         raise ValueError("Every link must belong to an official source listed in config/sources.yaml")
-    domain = domain or owners[0]["domain"]
-    if domain not in KINDS or any(o["domain"] != domain for o in owners):
+    owners = [sources.source_for(u, domain) for u in urls]
+    if domain not in KINDS or not all(owners):
         raise ValueError("Every link must belong to one section: AI, World or Trending")
     kind = kind or kind_for(domain, urls)
     if kind not in KINDS[domain]:
         raise ValueError(f"{kind} is not a format for {domain}")
     if kind == "cross" and len({o["name"] for o in owners}) < 2:
-        raise ValueError("A World story from news outlets needs two different outlets")
+        raise ValueError("A story from news outlets needs two different outlets")
     voice_id = voice_id or ("hi-IN-SwaraNeural" if lang == "hi" else os.environ.get("NIS_VOICE") or "en-US-EmmaMultilingualNeural")
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"
     sid = f"{slug}-{uuid.uuid4().hex[:6]}"
     folder(sid).mkdir(parents=True)
-    (folder(sid) / "request.json").write_text(json.dumps(dict(urls=urls, lang=lang, voice=voice_id, domain=domain, kind=kind, **extra)))
+    (folder(sid) / "request.json").write_text(json.dumps(dict(urls=urls, lang=lang, voice=voice_id, domain=domain, kind=kind, title=title, **extra)))
     db.new_short(sid, domain, title or urls[0], urls)
     return sid
 
 
-def read_article(url):
+def read_article(url, domain=None):
     import trafilatura
     final, body = sources.fetch_again(url)
     text = trafilatura.extract(body, include_comments=False, include_tables=False, favor_precision=False) or ""
@@ -94,25 +94,25 @@ def read_article(url):
     if not d and row:
         t = time.gmtime(row["published"])
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"
-    owner = sources.source_for(final)
+    owner = sources.source_for(final, domain) or sources.source_for(final)
     if not d and owner["name"] == "GitHub":
         d = time.strftime("%-d %b %Y", time.gmtime())      # the README as read today
     if not d:
         raise ValueError(f"No publication date found for {url}")
     title = (row and row["title"]) or (m and m.title) or ""
-    if not ai.relevant(title, text, owner["domain"]) or re.search(sources.SENSITIVE, title + (" " + text[:600] if owner["domain"] != "World" else ""), re.I):      # diplomats accuse each other in most World stories
+    if not ai.relevant(title, text, owner["domain"]) or sources.sensitive(title + (" " + text[:600] if owner["domain"] != "World" and not owner.get("agency") else ""), owner["domain"] == "World" and ai.sport(title, text)):      # diplomats accuse each other in most World stories
         raise ValueError(f"The article did not pass the {owner['domain']} relevance check")
     return dict(publisher=owner["name"], outlet=False, title=title, url=final, date=d, text=text)
 
 
-def read_all(urls, kind):
+def read_all(urls, kind, domain=None):
     """Every page of the story. A World story survives one outlet being down, as long as two others were read."""
     if kind != "cross":
-        return [read_article(u) for u in urls]
+        return [read_article(u, domain) for u in urls]
     out, why = [], []
     for u in urls:
         try:
-            out.append(read_article(u))
+            out.append(read_article(u, domain))
         except Exception as exc:
             why.append(f"{sources.source_for(u)['name']}: {type(exc).__name__} {str(exc)[:80]}")
             print("Outlet skipped,", why[-1])
@@ -218,22 +218,41 @@ def problems(sid, story=None):
     return out
 
 
+def ranking(sid, voice_id):
+    """The model ranking: data in, story out, with its tables drawn. The rest is the ordinary render."""
+    from . import learn
+    found = learn.rankings()
+    story, texts = learn.ranking_story(found, sid, voice_id)
+    d = folder(sid)
+    (d / "texts.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
+    (d / "shots").mkdir(exist_ok=True)
+    for k, b in story["boards"].items():
+        learn.draw_board(b, d / "shots" / f"board_{k}.png")
+    store(sid, story)
+    return story
+
+
 def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
     d = folder(sid)
     step = lambda s, p: db.update(sid, status="working", stage=s, progress=p, error=None)
     try:
-        if from_stage == "read":
+        if from_stage == "read" and json.loads((d / "request.json").read_text()).get("kind") == "ranking":
+            step("Reading the open ranking", .1)
+            ranking(sid, json.loads((d / "request.json").read_text())["voice"])
+            script.rest()
+        elif from_stage == "read":
             rq = json.loads((d / "request.json").read_text())
             step("Reading official pages", .05)
             kind = rq.get("kind") or kind_for(rq["domain"], rq["urls"])
-            arts = arts or read_all(rq["urls"], kind)
+            from . import learn
+            arts = arts or (learn.read(rq["lesson"]) if kind == "learn" else read_all(rq["urls"], kind, rq["domain"]))
             (d / "texts.json").write_text(json.dumps([a["text"] for a in arts], ensure_ascii=False), encoding="utf-8")
             step("Writing and fact checking", .15)
             if rq["domain"] not in KINDS or kind not in KINDS[rq["domain"]]:
                 raise ValueError("Archived formats are read only")
             from . import broll
             if ask or os.environ.get("LLM_BASE_URL"):
-                st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"))
+                st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"), title=rq.get("title"))
                 shots = dict(title=arts[0]["title"], beats=[dict(text=st["hook"])] + [dict(text=b["text"]) for b in st["beats"]])
                 broll.scenes(shots, ask or script.llm)       # which library scenes run behind each line
                 script.rest()
@@ -243,7 +262,7 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                 hook = dict(text=st["hook"], evidence=st["beats"][0]["evidence"])
                 story = dict(id=sid, domain=rq["domain"], title=arts[0]["title"], lang=rq["lang"], voice=rq["voice"], speed=1.0, hook=st["hook"],
                              hook_lines=st["hook_lines"], beats=[hook] + st["beats"], sources=[{k: a[k] for k in ("publisher", "title", "url", "date", "outlet") if k in a} for a in arts], template=kind)
-                story["topics"] = ai.topics(arts[0]["title"], arts[0]["text"], arts[0]["url"], rq["domain"])
+                story["topics"] = ["learn", learn.find(rq["lesson"])["series"]] if kind == "learn" else ai.topics(arts[0]["title"], arts[0]["text"], arts[0]["url"], rq["domain"])
                 story["preprint"] = arts[0]["publisher"] == "arXiv"
                 if not ai.allowed(story | {"text": " ".join(b["text"] for b in story["beats"])}):
                     raise ValueError(f"Story did not pass the {rq['domain']} topic check")
@@ -256,11 +275,13 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
                 store(sid, story)
                 step("Photographing sources", .3)
                 store(sid, shoot(sid, story, setup))
-        from .render import render
+        from .render import render, story_seed
         from . import broll
         story = load(sid)
         step("Finding footage", .38)
         broll.prepare(story, d)                  # full-screen topic footage for every line
+        from . import music
+        story["music"] = music.choose(story, story_seed(story))
         store(sid, story)
         step("Rendering", .45)
         last = [0]

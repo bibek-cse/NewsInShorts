@@ -17,9 +17,19 @@ TOP = 1000                         # the picture; the panel below holds the capt
 CUT = 2.4                          # seconds between picture changes
 SPOKEN = (255, 214, 10)            # the word being spoken
 ACCENT = {"AI": (139, 92, 246), "World": (255, 176, 32), "Trending": (34, 197, 94)}
-LABEL = {"AI": {"en": "AI & TECHNOLOGY", "hi": "AI और टेक", "bn": "AI ও প্রযুক্তি"},
-         "World": {"en": "WORLD AFFAIRS", "hi": "दुनिया", "bn": "বিশ্ব"},
-         "Trending": {"en": "TRENDING ON GITHUB", "hi": "GitHub पर ट्रेंडिंग", "bn": "GitHub-এ ট্রেন্ডিং"}}
+LABEL = {"AI": {"en": "AI NEWS", "hi": "AI न्यूज़", "bn": "AI খবর"},
+         "World": {"en": "GLOBAL NEWS", "hi": "दुनिया", "bn": "বিশ্ব"},
+         "Trending": {"en": "TRENDING ON GITHUB", "hi": "GitHub पर ट्रेंडिंग", "bn": "GitHub-এ ট্রেন্ডিং"},
+         "learn": {"en": "HOW IT WORKS", "hi": "कैसे काम करता है", "bn": "কীভাবে কাজ করে"},
+         "ranking": {"en": "BEST AI NOW", "hi": "सबसे अच्छा AI", "bn": "সেরা AI"},
+         "sports": {"en": "SPORTS", "hi": "खेल", "bn": "খেলা"}}
+
+
+def label(story):
+    """The tag on the picture: the series or sport when there is one, otherwise the part of the app."""
+    key = next((t for t in ("learn", "ranking", "sports") if t in (story.get("topics") or [])[:2]), story.get("domain", "AI"))
+    names = LABEL.get(key, LABEL["AI"])
+    return names.get(story.get("lang", "en")) or names["en"]
 
 
 @lru_cache(4)

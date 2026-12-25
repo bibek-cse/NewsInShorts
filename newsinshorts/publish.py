@@ -23,7 +23,7 @@ def web_copy(src, dst):
 def add(site, story, video, poster, feed, when=None):
     import cv2
     if not ai.allowed(story | {"text": " ".join(b["text"] for b in story["beats"])}):
-        raise ValueError("Only sourced AI, World and Trending stories can be published")
+        raise ValueError("Only sourced Global and AI stories can be published")
     sid = story["id"]
     (site / "media").mkdir(parents=True, exist_ok=True)
     web_copy(video, site / "media" / f"{sid}.mp4")
@@ -34,7 +34,7 @@ def add(site, story, video, poster, feed, when=None):
     photo = next(iter(sorted(Path(video).parent.glob("broll*.jpg"))), None)
     mirror = {"youtube": "queued", "ytAuto": True} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
     # The app and the story pages show a reel as soon as it is made. YouTube releases it at its audience's peak (slots.next_release).
-    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), style=STYLE, group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
+    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), place=story.get("place"), style=STYLE, group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), music=story.get("music"), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
     try:
@@ -138,21 +138,47 @@ def ai_queue(feed, domain="AI"):
         found = ai.topics(item["title"], item["summary"], item["url"], domain)
         topic = found[min(1, len(found) - 1)]
         lab = item["publisher"]
+        outlets = len({i["publisher"] for i in c["items"]})
         if domain == "World":       # more outlets on the same event, and official bodies, rank higher
-            preferred = 8 * len({i["publisher"] for i in c["items"]}) + 10 * any(not sources.agency(i["url"]) for i in c["items"])
-        else:
-            preferred = 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
+            preferred = 8 * outlets + 10 * any(not sources.agency(i["url"]) for i in c["items"]) + 6 * bool(set(found) & FOLLOWED)
+            if "sports" in found:       # about every third global story is sport
+                preferred += 16 if "sports" not in fields else -24
+        else:                       # an event the press agrees on, a lab's own post, then a paper
+            preferred = 8 * outlets + 8 if outlets > 1 else 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
+            preferred += 8 * bool({"race", "chips", "around"} & set(found))
         return c["score"] + preferred - 19 * recent.count(lab) * (domain != "Trending") - 11 * fields.count(topic)
     return sorted(choices, key=rank, reverse=True)
 
 
+FOLLOWED = {"usa", "japan", "russia", "india", "uk", "france"}
+
+
+def with_lessons(feed, news):
+    """AI News alternates news and "How it works". An event several outlets report right now goes first, and the model ranking when it is due."""
+    from . import learn
+    told = [s for s in feed["shorts"] if s.get("lang") == "en" and s["domain"] == "AI"]
+    hot = [c for c in news if len({i["publisher"] for i in c["items"]}) >= 3 and time.time() - max(i["published"] for i in c["items"]) < 10 * 3600][:1]
+    news, lessons = [c for c in news if c not in hot], learn.queue(feed)
+    first = lessons if not told or told[0].get("topics", [""])[0] != "learn" else news
+    second = news if first is lessons else lessons
+    out = list(hot)
+    if learn.ranking_due(feed, found := learn.rankings()) and len(found) >= 3:
+        out.append(dict(domain="AI", kind="ranking", title="Which AI model leads right now", score=60, publishers=["Arena"], leaders={k: v[2][0]["name"] for k, v in found.items()},
+                        items=[dict(url=learn.PAGE, title="Which AI model leads right now", summary="", publisher="Arena", domain="AI", published=time.time())]))
+    for k in range(max(len(first), len(second))):
+        out += first[k:k + 1] + second[k:k + 1]
+    return out
+
+
 def section_queue(feed, groups=None):
-    """Interleave the sections: World Affairs, AI & Technology, Trending, then round again."""
+    """Interleave Global News, AI News and a trending repository, then round again."""
     wanted = [g for g in ("World", "AI", "Trending") if not groups or g in groups]
     queues = {g: ai_queue(feed, g) for g in wanted}
+    if "AI" in queues:
+        queues["AI"] = with_lessons(feed, queues["AI"])
     history = [s["domain"] for s in feed["shorts"] if s.get("lang") == "en"][:6]
-    # The section seen least lately goes first. World counts half, so about every second story is world news.
-    order = sorted(wanted, key=lambda g: history.count(g) * (.5 if g == "World" else 1))
+    # The section seen least lately goes first. Global and AI News share the day; about one story in six is a repository.
+    order = sorted(wanted, key=lambda g: history.count(g) * {"World": .5, "AI": .6, "Trending": 2.5}[g])
     out = []
     while any(queues.values()):
         for g in order:
@@ -162,9 +188,9 @@ def section_queue(feed, groups=None):
 
 
 def urls_for(c):
-    """One page per explainer, except World stories from news outlets, which need two different outlets."""
+    """One page per explainer, except stories from news outlets, which need two different outlets."""
     first = c["items"][0]
-    if c["domain"] != "World" or not sources.agency(first["url"]):
+    if c["domain"] == "Trending" or c.get("kind") or not sources.agency(first["url"]):
         return [first["url"]]
     official = [i for i in c["items"] if not sources.agency(i["url"])]
     if official:
@@ -259,7 +285,7 @@ def run(site, limit=3, log=print, groups=None):
         # One primary source per explainer so a similar paper cannot supply
         # a result, metric or comparison about a different model.
         try:
-            sid = pipeline.create(urls_for(c), item["title"], c["domain"], voice_id=os.getenv("NIS_VOICE"))
+            sid = pipeline.create(urls_for(c), item["title"], c["domain"], voice_id=os.getenv("NIS_VOICE"), kind=c.get("kind"), **({"lesson": c["lesson"]} if c.get("lesson") else {}))
             pipeline.run(sid)
             row = db.shorts(sid)[0]
             if row["status"] != "review":
@@ -269,7 +295,12 @@ def run(site, limit=3, log=print, groups=None):
             vs = versions(sid, notes)
             for v in reversed(vs):
                 add(site, *v, feed)
-            feed["seen"] += [i["url"] for i in (c.get("items_all") or [item])] if c["domain"] == "World" else [item["url"]]
+            if c.get("kind") == "learn":
+                feed.setdefault("learned", {})[c["lesson"]] = int(time.time())
+            elif c.get("kind") == "ranking":
+                feed["ranking"] = dict(at=int(time.time()), leaders=c["leaders"])
+            else:
+                feed["seen"] += [i["url"] for i in (c.get("items_all") or [item])] if len(urls_for(c)) > 1 or c["domain"] == "World" else [item["url"]]
             feed["editions"] = [t for t in feed.get("editions", []) if t > time.time() - 3 * 86400] + [int(time.time())]
         except Exception as exc:
             notes.append(f"Skipped {item['title'][:80]} ({type(exc).__name__}: {str(exc)[:160]})")

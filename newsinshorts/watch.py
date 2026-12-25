@@ -111,33 +111,39 @@ def shoot(cam, s, i, lines, folder):
     return dict(img=f.with_suffix(".webp").name, w=VW, h=round(bottom - top), head=round(h1[1] - top), lines=[dict(t=t, b=box(b)) for t, b in rows])
 
 
-def breaking(found, past, now, outlets=3, hours=8, per_day=3, gap=2):
-    """A World event that at least three outlets reported in the last few hours and that has not been called before.
+def events(found, now, hours, extra=None):
+    """(section, cluster) for what the outlets of Global News and of AI News reported in the last hours."""
+    out = []
+    for domain in ("World", "AI"):
+        items = [i for s, rows, _ in found if s.get("agency") and s.get("domain", "World") == domain for i in rows
+                 if i["published"] and now - hours * 3600 < i["published"] < now + 300 and not re.search(ROUTINE, i["title"], re.I) and not (extra and extra(i))]
+        out += [(domain, c) for c in sources.cluster(items)]
+    return out
+
+
+def breaking(found, past, now, outlets=3, hours=8, per_day=4, gap=2):
+    """An event that at least three outlets reported in the last few hours and that has not been called before.
     past holds earlier calls: {"at": time, "urls": [...]}. The caller starts an extra edition for it."""
     if sum(now - p["at"] < 86400 for p in past) >= per_day or any(now - p["at"] < gap * 3600 for p in past):
         return None
-    items = [i for s, rows, _ in found if s.get("agency") for i in rows
-             if i["published"] and now - hours * 3600 < i["published"] < now + 300 and not re.search(ROUTINE, i["title"], re.I)]
     called = {u for p in past for u in p["urls"]}
     best = None
-    for c in sources.cluster(items):
+    for domain, c in events(found, now, hours):
         n = len({i["publisher"] for i in c["items_all"]})
         urls = [ai.canonical(i["url"]) for i in c["items_all"]]
         if n >= outlets and not called & set(urls) and (best is None or n > best["outlets"]):
-            best = dict(at=int(now), title=c["title"], outlets=n, urls=urls)
+            best = dict(at=int(now), title=c["title"], outlets=n, urls=urls, group=domain)
     return best
 
 
 def headlines(found, now, hours=24, most=20):
-    """World events that two or more outlets reported today, with links only. The feeds for AI agents list them."""
-    items = [i for s, rows, _ in found if s.get("agency") for i in rows if i["published"] and now - hours * 3600 < i["published"] < now + 300
-             and not re.search(ROUTINE, i["title"], re.I) and not re.search(sources.SENSITIVE, i["title"], re.I)]
+    """Events that two or more outlets reported today, with links only. The feeds for AI agents list them."""
     out = []
-    for c in sources.cluster(items):
+    for domain, c in events(found, now, hours, lambda i: sources.sensitive(i["title"], ai.sport(i["title"], i.get("summary", "")))):
         by = {i["publisher"]: i for i in sorted(c["items_all"], key=lambda i: i["published"])}      # the newest from each outlet
         if len(by) >= 2:
             first = max(by.values(), key=lambda i: i["published"])
-            out.append(dict(title=first["title"], published=int(first["published"]), domain="World",
+            out.append(dict(title=first["title"], published=int(first["published"]), domain=domain,
                             links=[dict(publisher=p, title=i["title"], url="https://" + ai.canonical(i["url"])) for p, i in by.items()]))
     return sorted(out, key=lambda x: (-len(x["links"]), -x["published"]))[:most]
 
@@ -149,7 +155,7 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
     known = set(wire["known"]) | {key(x["url"]) for x in wire["items"]}
     if found is None:
         with ThreadPoolExecutor(8) as pool:
-            found = list(pool.map(look, sources.all_sources()))
+            found = list(pool.map(look, sources.polled()))
     for s, items, why in found:
         log(f"{s['name']}: {why or str(len(items)) + ' posts'}")
     past = [p for p in wire.get("breaking", []) if now - p["at"] < 3 * 86400]
@@ -158,7 +164,7 @@ def scan(site, minutes=12, camera=None, found=None, read=page_lines, log=print):
         log(f"Breaking: {hot['title']} ({hot['outlets']} outlets)")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-                out.write("breaking=true\n")
+                out.write(f"breaking=true\ngroup={hot['group']}\n")
     todo, made = pick(found, known, now), []
     log(f"{len(todo)} new posts in this batch")
     if todo:

@@ -8,10 +8,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 from . import render as R
 from .documentary import INK, PAPER, ROUND, Face, wrap
-from .modern import ACCENT, LABEL
+from .modern import ACCENT, label
 
 W, H, INSET, LEFT = 1080, 1350, 28, 76
-VERSION = 2                        # raise it to draw every post again at the next edition
+VERSION = 3                        # raise it to draw every post again at the next edition
 
 
 def facts(text, most=3):
@@ -59,7 +59,7 @@ def draw(item, photo=None):
     logo = Image.fromarray(R.logo_layer(70))
     im.paste(logo, (LEFT, 78), logo)
     d.text((LEFT + 90, 113), "NEWS IN SHORTS", font=R.font("cap", 40), anchor="lm", fill=PAPER)
-    text = LABEL.get(domain, LABEL["AI"]).get(lang) or LABEL["AI"]["en"]
+    text = label(item)
     c = Face(32, lang)
     w = c.getlength(text) + 48
     d.rounded_rectangle((W - LEFT - w, 82, W - LEFT, 144), 11, fill=accent)

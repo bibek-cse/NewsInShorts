@@ -27,9 +27,9 @@ jobs:
       - name: Put the new posts online
         run: bash .github/put_online.sh wire wire
         env: {GH_TOKEN: "${{ github.token }}"}
-      - name: Breaking news, start a World reel now
+      - name: Breaking news, start a reel now
         if: steps.scan.outputs.breaking == 'true'
-        run: gh workflow run daily.yml --repo "${{ github.repository }}" -f limit=1 -f groups=World
+        run: gh workflow run daily.yml --repo "${{ github.repository }}" -f limit=1 -f groups="${{ steps.scan.outputs.group }}"
         env: {GH_TOKEN: "${{ github.token }}"}
       - name: Refresh the headline feeds and story pages
         continue-on-error: true

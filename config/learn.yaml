@@ -1,0 +1,69 @@
+# The "How it works" series in AI News. Each reel explains one thing from the pages named here, with every line
+# checked against them like any other story. focus: headings of the page that hold the explanation.
+# The oldest unused entry of the least used series comes next. Add lines freely.
+ai:
+  - {id: llm, title: "How does ChatGPT write its answers?", pages: [Large_language_model], focus: "training|token|architecture|inference|how"}
+  - {id: transformer, title: "How the transformer powers modern AI", pages: ["Transformer_(deep_learning)"], focus: "attention|architecture|overview|encoder|decoder"}
+  - {id: neural-net, title: "How does a neural network learn?", pages: ["Neural_network_(machine_learning)"], focus: "learning|training|model|neurons|organization"}
+  - {id: diffusion, title: "How AI turns noise into pictures", pages: [Diffusion_model], focus: "denoising|training|sampling|text-to-image|architecture"}
+  - {id: hallucination, title: "Why do AI chatbots make things up?", pages: ["Hallucination_(artificial_intelligence)"], focus: "cause|mitigation|origin|natural language"}
+  - {id: rag, title: "How AI looks things up before it answers", pages: [Retrieval-augmented_generation], focus: "process|key stages|retrieval|improvements|overview"}
+  - {id: agents, title: "What makes an AI agent different from a chatbot?", pages: [AI_agent], focus: "overview|architecture|application|autonomous|components"}
+  - {id: rlhf, title: "How people teach AI to behave", pages: [Reinforcement_learning_from_human_feedback], focus: "background|collecting|training|limitations"}
+  - {id: deepfake, title: "How deepfakes are made, and how they are caught", pages: [Deepfake], focus: "techniques|detection|creation|authentication"}
+  - {id: vision, title: "How does AI see a picture?", pages: [Computer_vision], focus: "recognition|system methods|typical tasks|definition"}
+  - {id: speech, title: "How AI voices are made", pages: [Speech_synthesis], focus: "deep learning|synthesizer|overview|concatenat"}
+  - {id: self-driving, title: "How does a self-driving car see the road?", pages: [Self-driving_car], focus: "technology|sensors|perception|software|path planning"}
+  - {id: humanoid, title: "How humanoid robots keep their balance", pages: [Humanoid_robot], focus: "sensors|actuators|planning|control|bipedal"}
+  - {id: animation-ai, title: "How computers bring animation to life", pages: [Computer_animation], focus: "explanation|modeling|keyframe|motion capture|rendering|artificial"}
+use:
+  - {id: prompt, title: "How to ask AI better questions", pages: ["https://ai.google.dev/gemini-api/docs/prompting-strategies"]}
+  - {id: prompt-claude, title: "Before you write a prompt, do this first", pages: ["https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"]}
+  - {id: prompt-openai, title: "Simple habits for better ChatGPT prompts", pages: ["https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api"]}
+  - {id: prompting, title: "Prompt tricks that change an AI's answer", pages: [Prompt_engineering], focus: "chain-of-thought|few-shot|in-context|text-to-text|context engineering"}
+chips:
+  - {id: chip-making, title: "How is an AI chip made?", pages: ["https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"]}
+  - {id: fab, title: "Inside a chip factory: from sand to processor", pages: [Semiconductor_device_fabrication], focus: "wafer|processing|front-end|cleanroom|steps"}
+  - {id: tsmc, title: "Why the world depends on Taiwan's chip maker", pages: [TSMC], focus: "market|technologies|facilities|business|operations"}
+  - {id: taiwan, title: "How Taiwan became the chip island", pages: [Semiconductor_industry_in_Taiwan], focus: "history|industry|economic|companies|overview"}
+  - {id: euv, title: "The light that draws the smallest chips", pages: [Extreme_ultraviolet_lithography], focus: "light source|tool|masks|unique|history"}
+  - {id: gpu, title: "Why does AI run on graphics cards?", pages: [Graphics_processing_unit], focus: "computational|general-purpose|stream processing|artificial|ai"}
+  - {id: npu, title: "What does the AI chip in your phone do?", pages: [Neural_processing_unit], focus: "use|consumer|datacenter|programming|techniques"}
+  - {id: data-center, title: "What happens inside an AI data centre?", pages: [Data_center], focus: "cooling|power|energy|infrastructure|artificial|design"}
+computers:
+  - {id: computer, title: "How does a computer actually work?", pages: [Computer], focus: "control unit|central processing|memory|input|stored program"}
+  - {id: cpu, title: "What a processor does billions of times a second", pages: [Central_processing_unit], focus: "operation|fetch|decode|execute|clock"}
+  - {id: ram, title: "Why your computer needs RAM", pages: [Random-access_memory], focus: "memory cell|types|hierarchy|addressing|other uses"}
+  - {id: ssd, title: "How an SSD keeps your files without power", pages: [Solid-state_drive], focus: "architecture|controller|memory|comparison"}
+  - {id: internet, title: "How does the internet reach your phone?", pages: [Internet], focus: "infrastructure|protocol|routing|access"}
+  - {id: sea-cable, title: "The cables under the sea that carry the internet", pages: [Submarine_communications_cable], focus: "modern|repair|bandwidth|optical|importance"}
+  - {id: search, title: "How a search engine finds your answer", pages: [Search_engine], focus: "approach|crawling|indexing|searching|how"}
+  - {id: encryption, title: "How a secret stays secret online", pages: [Public-key_cryptography], focus: "description|application|security|digital signature"}
+  - {id: qr, title: "How does a QR code hold a message?", pages: [QR_code], focus: "design|storage|error correction|encoding"}
+  - {id: gps, title: "How your phone knows where you are", pages: [Global_Positioning_System], focus: "fundamentals|structure|concept|how|segment"}
+  - {id: 5g, title: "What makes 5G faster?", pages: [5G], focus: "technology|frequen|overview|speed|latency"}
+  - {id: quantum, title: "What can a quantum computer do differently?", pages: [Quantum_computing], focus: "quantum information|qubit|engineering|challenges|algorithms"}
+  - {id: touchscreen, title: "How does a touchscreen feel your finger?", pages: [Touchscreen], focus: "technologies|capacitive|resistive|construction"}
+machines:
+  - {id: jet, title: "How does a jet engine work?", pages: [Jet_engine], focus: "general physical|operation|uses|turbine|how|principle"}
+  - {id: motor, title: "How an electric motor turns power into motion", pages: [Electric_motor], focus: "components|principle|operation|rotor|stator"}
+  - {id: wind, title: "How do wind turbines work?", pages: ["https://www.energy.gov/eere/wind/how-do-wind-turbines-work"]}
+  - {id: nuclear, title: "How does a nuclear reactor work?", pages: ["https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work"]}
+  - {id: fridge, title: "How does a fridge make things cold?", pages: [Refrigerator], focus: "general technical|vapor|cycle|how|technologies"}
+  - {id: elevator, title: "What stops an elevator from falling?", pages: [Elevator], focus: "safety|hoist|traction|counterweight|cable"}
+  - {id: 3d-print, title: "How a 3D printer builds an object", pages: [3D_printing], focus: "general principles|modeling|printing|process"}
+  - {id: mri, title: "How an MRI scanner looks inside you", pages: [Magnetic_resonance_imaging], focus: "mechanism|construction|physics|how"}
+  - {id: maglev, title: "How a train floats at 600 km an hour", pages: [Maglev], focus: "overview|technology|levitation|propulsion"}
+  - {id: rocket, title: "How does a rocket engine push in empty space?", pages: [Rocket_engine], focus: "principle|operation|nozzle|thrust"}
+  - {id: solar, title: "How does a solar cell turn light into electricity?", pages: [Solar_cell], focus: "theory|operation|working|efficiency"}
+  - {id: battery, title: "What happens inside your phone's battery?", pages: [Lithium-ion_battery], focus: "design|electrochemistry|discharging|charging"}
+  - {id: microwave, title: "How a microwave oven heats food", pages: [Microwave_oven], focus: "principles|heating|design|operation"}
+  - {id: robot-arm, title: "How do factory robots know where to move?", pages: [Industrial_robot], focus: "robot programming|types|technical|defining|movement"}
+  - {id: chess-engine, title: "How does a chess engine choose its move?", pages: [Chess_engine], focus: "increasing strength|interface|thinking|tournaments|how|types"}
+  - {id: hawk-eye, title: "How Hawk-Eye tracks a ball", pages: [Hawk-Eye], focus: "method|operation|technology|cricket"}
+  - {id: var, title: "How VAR checks a football decision", pages: [Video_assistant_referee], focus: "procedure|process|reviewable|check"}
+countries:
+  - {id: ai-china, title: "How China is building its AI industry", pages: [Artificial_intelligence_industry_in_China], focus: "history|policy|chips|companies|goals"}
+  - {id: ai-india, title: "What India is doing with AI", pages: [Artificial_intelligence_in_India], focus: "mission|government|initiative|startup|language"}
+  - {id: ai-rules, title: "Who makes the rules for AI?", pages: [Regulation_of_artificial_intelligence], focus: "global|european|united states|china|india"}
+  - {id: anime, title: "How Japan makes anime", pages: [Anime], focus: "production|industry|technique|animation"}

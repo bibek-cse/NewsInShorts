@@ -599,6 +599,8 @@ def end_layer(story):
         dr.text((124, 1520), f"Voice by {V.narrator(lang)} (AI voice)", font=font("text", 37), fill=PAPER)
         dr.text((64, 1574), "Original explainers. Sources on screen.", font=font("text", 38), fill=PAPER)
         dr.text((64, 1630), "Subscribe to News In Shorts", font=font("cap", 40), fill=(255, 141, 130))
+        if m := story.get("music"):
+            dr.text((64, 1700), f"Music: {m['title']}, {m['artist'].split(' (')[0]} ({m['licence']})", font=font("text", 27), fill=(170, 175, 188))
         cited = list(dict.fromkeys(b["evidence"]["source"] for b in story["beats"]))
         order = cited + [i for i in range(len(story["sources"])) if i not in cited]
         for j, idx in enumerate(order[:4]):
@@ -789,7 +791,13 @@ def render(story_path, out, progress=lambda p: None, stills=None):
     work = out.with_suffix("")
     v, m, tmp = f"{work}.voice.wav", f"{work}.music.wav", f"{work}.part.mp4"
     V.save(v, film.audio)
-    music = sound.score(film.total, film.cuts, seed=film.seed, mood=film.kind)
+    try:
+        from . import music as M
+        music = M.bed(story["music"], film.total) if story.get("music") else None
+    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as exc:
+        print("Track not used:", type(exc).__name__); music = None
+    if music is None:
+        music = sound.score(film.total, film.cuts, seed=film.seed, mood=film.kind)
     if getattr(film, "cues", None):                 # whooshes on cuts and pops on captions (cinematic-skill)
         from .cinema import track
         fx = track(film.cues, film.total, film.seed)
