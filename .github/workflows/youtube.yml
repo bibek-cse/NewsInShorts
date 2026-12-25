@@ -31,7 +31,7 @@ jobs:
           [ "$HAS" = true ] || { echo "::error::Connect the channel first: see docs/YOUTUBE.md (one-time setup, step 1 and 2)"; exit 1; }
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q google-api-python-client google-auth-oauthlib cryptography PyYAML
+      - run: pip install -q -r requirements.txt google-api-python-client google-auth-oauthlib cryptography
       - name: Get the YouTube sign-in
         run: git fetch -q origin yt-login && git show origin/yt-login:youtube-login.enc > .yt-login.enc || true
       - name: Get the current site
