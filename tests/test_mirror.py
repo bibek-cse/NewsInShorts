@@ -112,7 +112,7 @@ def test_a_name_that_changed_in_bengali_is_refused():
     st = dict(id="c", hook=en, beats=[dict(text=en)])
     def tr(text, a, b):
         return "চেন্নাই মোটেল দাবা ট্যুর আয়োজন করবে।" if b.startswith("Bengali") else ("Chennai will host the Motel Chess World Championship Tour" if "মোটেল" in text else "Chennai will host the Total Chess World Championship Tour")
-    ask = lambda fixed: lambda p: dict(lines=[dict(id=0, hindi=fixed)]) if "were refused" in p else dict(verdicts=[dict(id=0, same=True)])
+    ask = lambda fixed: lambda p: dict(lines=[dict(id=0, bengali=fixed)]) if "were refused" in p else dict(verdicts=[dict(id=0, same=True)])
     with pytest.raises(ValueError, match="Total"):
         bangla.edition(st, ask("চেন্নাই মোটেল দাবা ট্যুর আয়োজন করবে।"), tr)
     good = "চেন্নাই টোটাল চেস ট্যুর আয়োজন করবে।"

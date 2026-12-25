@@ -88,15 +88,16 @@ def sound(en, hi, lang="hi"):
 def by_translator(en, ask, translate, lang="hi"):
     """Translate each line, translate it back, and compare the two English versions. A broken line does not survive the way back."""
     code = "Bengali (bn)" if lang == "bn" else "Hindi (hi)"
-    again = AGAIN.replace("Hindi", "Bengali").replace("Devanagari", "Bengali script") if lang == "bn" else AGAIN
+    again = AGAIN.replace("Hindi", "Bengali").replace("hindi", "bengali").replace("Devanagari", "Bengali script") if lang == "bn" else AGAIN
     hi, bad = [re.sub(r"\s+", " ", translate(t, "English (en)", code)) for t in en], {}
     for attempt in range(2):
         todo = list(bad) if attempt else range(len(en))
         if attempt:                                          # only the refused lines, worded again by the writer
             r = ask(again % "\n\n".join(f"ID {i}\nENGLISH: {en[i]}\nREFUSED: {hi[i]}\nWHY: {bad[i]}" for i in todo))
             for x in r["lines"]:
-                if int(x["id"]) in bad:
-                    hi[int(x["id"])] = re.sub(r"\s+", " ", str(x["hindi"])).strip()
+                new = next((v for k, v in x.items() if k != "id" and isinstance(v, str) and v.strip()), "")     # "hindi", "bengali" or "text"
+                if new and int(x["id"]) in bad:
+                    hi[int(x["id"])] = re.sub(r"\s+", " ", new).strip()
         bad = {i: m for i in todo if (m := sound(en[i], hi[i], lang))}
         left = [i for i in todo if i not in bad]
         if left:
