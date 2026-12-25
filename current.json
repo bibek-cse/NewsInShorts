@@ -1,0 +1,298 @@
+{
+ "week": "2026-W52",
+ "number": 1,
+ "made": 1798210088,
+ "presenter": {
+  "name": "Bibek",
+  "role": "Deepfake researcher",
+  "hello": "I'm Bibek, and I research how to detect deepfakes."
+ },
+ "show": "Real or Fake?",
+ "minutes": 9.0,
+ "sections": [
+  {
+   "id": "open",
+   "chip": "THIS WEEK",
+   "title": "Real or Fake?",
+   "list": [
+    "Viral video claiming border crossing is AI-generated",
+    "AI-made image falsely claimed Eastwood's 96th birthday",
+    "Viral video claiming Pathan's comments is manipulated"
+   ],
+   "cards": [
+    {
+     "say": "Three viral posts. Millions of phones. Were they real, or fake?"
+    },
+    {
+     "say": "I'm Bibek, and I research how to detect deepfakes. This is Real or Fake, on News In Shorts."
+    },
+    {
+     "say": "We look at what was shared, how it was checked, and what you can do yourself."
+    },
+    {
+     "say": "And stay to the end for one check you can use today: ask for a side view."
+    }
+   ]
+  },
+  {
+   "id": "case-1",
+   "chip": "CASE 1",
+   "title": "Viral video claiming border crossing is AI-generated.",
+   "verdict": "AI-GENERATED",
+   "source": {
+    "publisher": "Fact Crescendo",
+    "title": "Sheikh Hasina Crossed The Bangladesh Border? No, The Video Is AI-Generated.",
+    "url": "https://english.factcrescendo.com/2026/12/25/ai-generated-video-shared-as-sheikh-hasina-returning-to-bangladesh/",
+    "date": "25 Dec 2026"
+   },
+   "story": "weekly-2026-w52-case-1",
+   "cards": [
+    {
+     "say": "Case one. Viral video claiming border crossing is AI-generated."
+    },
+    {
+     "say": "A viral video claimed to show Sheikh Hasina escorted by army vehicles crossing the Bangladesh Border.",
+     "beat": 0,
+     "quote": "The video shows Sheikh Hasina escorted by army vehicles while her vehicle crossed the Bangladesh Border."
+    },
+    {
+     "say": "Fact Crescendo investigated the content and determined the claim was false.",
+     "beat": 1,
+     "quote": "However, upon investigation, we found that the claim was false."
+    },
+    {
+     "say": "Investigators noticed distorted border signs and unnatural-looking soldiers in the video.",
+     "beat": 2,
+     "quote": "The border signs were distorted‌; the text “Indian Army” written on Sheikh Hasina’s vehicle was distorted; the soldiers sitting in an escort vehicle seemed unnatural."
+    },
+    {
+     "say": "AI-detection tools analyzed the video, suggesting it was AI-generated content.",
+     "beat": 3,
+     "quote": "These tools suggested that the viral video is AI-generated."
+    },
+    {
+     "say": "The video does not actually show Sheikh Hasina being safely sent to Bangladesh.",
+     "beat": 4,
+     "quote": "The viral video doesn’t show Sheikh Hasina being safely sent to Bangladesh."
+    },
+    {
+     "say": "Sheikh Hasina and her party leaders plan to be back in Bangladesh from December 25 to December 28, 2026.",
+     "beat": 5,
+     "quote": "Moreover, according to the latest reports, Sheikh Hasina and her Awami League party leaders and workers are scheduled to return to Bangladesh between 25 and 28 December, 2026."
+    },
+    {
+     "ask": "What would a detector find easy here, and what would confuse it?",
+     "hint": "WhatsApp compression, low light, a face seen from the side"
+    },
+    {
+     "ask": "Do you trust this check? What else would you want to test?",
+     "hint": "a better copy, a second tool, the original source"
+    }
+   ]
+  },
+  {
+   "id": "case-2",
+   "chip": "CASE 2",
+   "title": "AI-made image falsely claimed Eastwood's 96th birthday.",
+   "verdict": "AI-GENERATED",
+   "source": {
+    "publisher": "Lead Stories",
+    "title": "Image Is NOT Real Photo of Clint Eastwood Celebrating 96th Birthday with De Niro, Pacino, Hopkins, Nicholson and Ford -- Online Detectors Say It Was Made with AI",
+    "url": "https://leadstories.com/hoax-alert/2026/12/fact-check-image-is-not-real-photo-of-clint-eastwood-celebrating-96th-birthday.html",
+    "date": "24 Dec 2026"
+   },
+   "story": "weekly-2026-w52-case-2",
+   "cards": [
+    {
+     "say": "Case two. AI-made image falsely claimed Eastwood's 96th birthday."
+    },
+    {
+     "say": "A viral image claimed Clint Eastwood was celebrating his 96th birthday with several famous actors.",
+     "beat": 0,
+     "quote": "One Extraordinary Lesson.Clint Eastwood just turned 96.And look at the company he keeps in the pantheon of enduring screen legends:Robert De Niro.Al Pacino.Anthony Hopkins.Jack Nicholson.Harrison Ford.Different personalities."
+    },
+    {
+     "say": "Fact-checkers determined that the image was not true, as stated by Lead Stories.",
+     "beat": 1,
+     "quote": "No, that's not true: The image contained an invisible watermark linking its origin to OpenAI. Lead Stories didn't find any instances of established newsrooms republishing this image."
+    },
+    {
+     "say": "The SynthID detector found an invisible watermark indicating OpenAI tools were used to create it.",
+     "beat": 2,
+     "quote": "The SynthID detector also found an invisible embedded watermark indicating that the image was generated or edited with OpenAI tools:"
+    },
+    {
+     "say": "FauxLens stated the image was 99% likely to be AI-generated, possibly from OpenAI.",
+     "beat": 3,
+     "quote": "FauxLens said that the image was 99% likely to be AI-generated and most likely originated from OpenAI tools:"
+    },
+    {
+     "say": "Reverse image searches did not show any established media outlets republishing the questioned image.",
+     "beat": 4,
+     "quote": "When Lead Stories performed a reverse image search on Google, the results didn't show any established media outlets republishing the image in question."
+    },
+    {
+     "say": "Lead Stories' Google News search for related keywords returned no results.",
+     "beat": 5,
+     "quote": "When Lead Stories searched for the keywords \"Clint Eastwood 96th birthday De Niro Pacino Hopkins Nicholson Ford\" on Google News, that returned no results (archived here):"
+    },
+    {
+     "ask": "Which detail would you zoom into first, and why?",
+     "hint": "hands, text, reflections, edges of the face"
+    },
+    {
+     "ask": "Would this picture still fool a detector after a few forwards?",
+     "hint": "compression, screenshots, cropping"
+    }
+   ]
+  },
+  {
+   "id": "case-3",
+   "chip": "CASE 3",
+   "title": "Viral video claiming Pathan's comments is manipulated.",
+   "verdict": "MANIPULATED",
+   "source": {
+    "publisher": "Newschecker",
+    "title": "Viral Clip Showing Irfan Pathan Criticising IPL, Praising PSL Is Manipulated",
+    "url": "https://newschecker.in/fact-check/viral-clip-showing-irfan-pathan-criticising-ipl-praising-psl-is-manipulated",
+    "date": "22 Dec 2026"
+   },
+   "story": "weekly-2026-w52-case-3",
+   "cards": [
+    {
+     "say": "Case three. Viral video claiming Pathan's comments is manipulated."
+    },
+    {
+     "say": "A viral video claimed former cricketer Irfan Pathan criticized IPL and praised PSL players.",
+     "beat": 0,
+     "quote": "A viral video purportedly shows former Indian cricketer Irfan Pathan criticising the Indian Premier League (IPL),"
+    },
+    {
+     "say": "Newschecker concluded that the viral video had been manipulated to falsely attribute remarks.",
+     "beat": 1,
+     "quote": "Hence, we could conclude that the viral video has been manipulated to falsely attribute critical remarks about the IPL and praise for the PSL to former Indian cricketer Irfan Pathan."
+    },
+    {
+     "say": "Visual inconsistencies were noticed, like a smudged area around his lower jaw, suggesting AI manipulation.",
+     "beat": 2,
+     "quote": "His audio delivery appeared forced, while the area around his lower jaw appeared smudged, raising suspicions of AI manipulation."
+    },
+    {
+     "say": "Hive Moderation indicated a high probability that the content was AI-generated or a deepfake.",
+     "beat": 3,
+     "quote": "🔹 We further analysed the viral video using Hive Moderation, which indicated a high probability of the content being AI-generated or deepfake."
+    },
+    {
+     "say": "DetectVideoAI flagged the video as likely manipulated, scoring it at 68% probability.",
+     "beat": 4,
+     "quote": "🔹 We also checked the video using DetectVideoAI, which flagged it as likely manipulated, with a probability score of 68%."
+    },
+    {
+     "say": "A reverse image search linked keyframes to his official YouTube channel from November 15, 2025.",
+     "beat": 5,
+     "quote": "🔹 A reverse image search of keyframes from the viral video led us to a video uploaded on Irfan Pathan’s official YouTube channel on November 15, 2025."
+    },
+    {
+     "ask": "Do you trust this check? What else would you want to test?",
+     "hint": "a better copy, a second tool, the original source"
+    },
+    {
+     "ask": "If this clip reached your phone, where would you pause it first, and why?",
+     "hint": "mouth, eyes, hairline, a turn to the side"
+    }
+   ]
+  },
+  {
+   "id": "lesson",
+   "chip": "TRY THIS",
+   "title": "Ask for a side view",
+   "points": [
+    "Turn the head fully to the side",
+    "Pass a hand across the face",
+    "Watch the jaw, ears and glasses"
+   ],
+   "story": "weekly-2026-w52-lesson",
+   "cards": [
+    {
+     "say": "Here is a check you can use on a live video call."
+    },
+    {
+     "say": "Many face-swap tools learn mostly from faces that look at the camera."
+    },
+    {
+     "say": "A full side view is harder, because half of the face is hidden."
+    },
+    {
+     "say": "So ask the person to turn their head all the way to the side, and to pass a hand across their face."
+    },
+    {
+     "say": "Watch the jaw line, the ears and the glasses for flicker or bending."
+    },
+    {
+     "say": "It is a clue, not proof. Newer tools handle side views better every year."
+    },
+    {
+     "ask": "Tell people what you have seen in your own work on side views.",
+     "hint": "one example, in plain words"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "chip": "AI THIS WEEK",
+   "title": "AI news in one minute",
+   "story": "weekly-2026-w52-news",
+   "cards": [
+    {
+     "say": "First, OpenAI reports: GPT-6.3 Astra outperforms Claude Fable 5.2. GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them.",
+     "item": 0,
+     "line": "GPT-6.3 Astra outperforms Claude Fable 5.2",
+     "source": {
+      "publisher": "OpenAI",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "date": "22 Dec 2026",
+      "outlet": false
+     }
+    },
+    {
+     "say": "Next, Anthropic reports: Claude Opus 5.6 built a computer inside a browser. Anthropic gave two versions of Claude the same challenge. Build a virtual computer that runs a Linux desktop in a browser tab.",
+     "item": 1,
+     "line": "Claude Opus 5.6 built a computer inside a browser",
+     "source": {
+      "publisher": "Anthropic",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date": "21 Dec 2026",
+      "outlet": false
+     }
+    },
+    {
+     "say": "And, arXiv reports: AI replies might reveal their deployment source. BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate.",
+     "item": 2,
+     "line": "AI replies might reveal their deployment source.",
+     "source": {
+      "publisher": "arXiv",
+      "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+      "url": "https://arxiv.org/abs/2612.39025",
+      "date": "23 Dec 2026",
+      "outlet": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "chip": "YOUR TURN",
+   "title": "Seen something suspicious?",
+   "cards": [
+    {
+     "say": "Seen a video this week that you are not sure about? Write it in the comments, and I may check it next time."
+    },
+    {
+     "say": "Subscribe for a new check every week. And before you share: stop, look, and search."
+    }
+   ]
+  }
+ ]
+}

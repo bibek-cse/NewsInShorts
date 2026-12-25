@@ -1,0 +1,59 @@
+Newschecker: 10 checks
+Fact Crescendo: 10 checks
+Alt News: 10 checks
+Factly: 10 checks
+Lead Stories: 15 checks
+Snopes: 20 checks
+Vishvas News: 10 checks
+NewsMeter: not read, HTTPStatusError Client error '403 Forbidden' for url 'https://newsmeter.in/feed'
+For more inform
+FactCheck.org: not read, HTTPStatusError Client error '403 Forbidden' for url 'https://www.factcheck.org/feed/'
+For more 
+PolitiFact: 20 checks
+Full Fact: 10 checks
+DFRLab: 10 checks
+FactCheckHub: 10 checks
+5 checked fakes this week
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+model: 54s for 3555 characters
+model: 6s for 514 characters
+model: 46s for 5372 characters
+model: 18s for 2459 characters
+Case 1: Fact Crescendo: Sheikh Hasina Crossed The Bangladesh Border? No, The Video Is AI-Generated.
+model: 56s for 4476 characters
+model: 56s for 5834 characters
+model: 18s for 2550 characters
+Case 2: Lead Stories: Fact Check: Image Is NOT Real Photo of Clint Eastwood Celebrating 96th Birthday with De Niro, Pacino, Hopkins, Nicholson and Ford -- Online Detectors Say It Was Made with AI
+model: 60s for 4930 characters
+model: 56s for 5900 characters
+model: 29s for 2497 characters
+Case 3: Newschecker: Viral Clip Showing Irfan Pathan Criticising IPL, Praising PSL Is Manipulated
+Shot list skipped, using key words: TypeError
+Headline: ValueError nothing to photograph there
+Headline: ValueError nothing to photograph there
+Fact Crescendo: 6 of 6 sentences photographed
+Footage: 9 shots for 6 beats: Dhaka (jpg), border fence (jpg), circuit board (jpg), border fence (jpg), computer code (jpg), processor chip (jpg), Dhaka (jpg), empty meeting room (jpg), laptop typing (jpg)
+Lead Stories: headline, 5 of 6 sentences photographed
+Footage: 11 shots for 6 beats: smartphone (jpg), city at night (mp4), microphone (jpg), computer code (jpg), circuit board (jpg), processor chip (jpg), computer code (jpg), laptop typing (jpg), desk with laptop (jpg), library (jpg), computer keyboard (jpg)
+Newschecker: headline, 6 of 6 sentences photographed
+Footage: 12 shots for 6 beats: cricket ground (mp4), microphone (jpg), cricket ground (mp4), computer code (jpg), cricket ground (mp4), computer keyboard (jpg), cricket ground (jpg), supercomputer (jpg), cricket ground (jpg), graphics card (jpg), cricket ground (jpg), smartphone (jpg)
+Footage: 7 shots for 6 beats: smartphone (jpg), camera lens (jpg), computer code (jpg), city at night (mp4), smartphone (jpg), camera lens (jpg), city traffic at night (jpg)
+Footage: 5 shots for 3 beats: empty meeting room (jpg), desk with laptop (jpg), computer code (jpg), earth from space (mp4), circuit board (jpg)
+2026-W52: 3 cases, about 9.0 minutes
+/home/runner/work/NewsInShorts/NewsInShorts/newsinshorts/wide.py:78: RuntimeWarning: Mean of empty slice
+  roi[:] = np.minimum(roi, np.array([96, 228, 255], np.uint8)) if roi.mean() > 110 else roi
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Source card skipped: error OpenCV(4.14.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1193: error: (-215:
+Source card skipped: error OpenCV(4.14.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1193: error: (-215:
+Source card skipped: error OpenCV(4.14.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1193: error: (-215:
+Source card skipped: error OpenCV(4.14.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1193: error: (-215:
+Source card skipped: error OpenCV(4.14.0) /io/opencv/modules/imgcodecs/src/loadsave.cpp:1193: error: (-215:
+Drawing 0%
+Drawing 19%
+Drawing 39%
+Drawing 58%
+Drawing 78%
+Drawing 98%
+Viral video claiming border crossing is AI-generated | Real or Fake? #1 · 5:00
