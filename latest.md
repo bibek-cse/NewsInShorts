@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Boko Haram attack kills 56 Chadian soldiers
+26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77.html)
+
+The attack happened in the Lake Chad region. Boko Haram stormed a military patrol. More than 200 Boko Haram fighters died. Three of the wounded soldiers are critically hurt.
+
+Sources: [The Hindu: Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead](https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece); [CBS News: Boko Haram attack kills 56 Chadian soldiers, army says](https://www.cbsnews.com/news/boko-haram-attack-chad/); [RFI: France condemns Boko Haram's deadly attack on soldiers in Chad](https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad)
+
 ### Trump aims to curb China's US chip access
 26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html)
 
@@ -80,13 +87,6 @@ Sources: [Taipei Times: US, China agree to extend trade truce, despite tensions]
 Macron urged Tehran to stop hostile actions against France. Iran's president rejected the French cyberattack claims. France blamed the IRGC for October supermarket hacks. These hacks raised temperatures in freezers. At least 11 other European nations saw similar incidents. Macron committed to continuing Middle East negotiations.
 
 Sources: [Al Jazeera: In call with Macron, Iranian president rejects cyberattack accusations](https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss); [CNA: Macron says he asked Iranian president to stop ‘hostile actions’ against France](https://www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476)
-
-### Russia and Ukraine accuse each other of truce violations
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03.html)
-
-The U.S.-brokered ceasefire took effect at 11:01 p.m. Russia's Defense Ministry accused Ukraine of breaking the truce. Ukraine accused Russia of using drones and artillery, PBS News reports. The ceasefire is the first of three planned pauses. The pauses are set for New Year's and Orthodox Christmas, The Hindu reports.
-
-Sources: [PBS News: Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire](https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire); [The Hindu: U.S.-brokered Christmas truce begins between Russia, Ukraine](https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece)
 
 More headlines:
 

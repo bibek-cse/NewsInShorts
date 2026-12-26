@@ -12,6 +12,138 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77.html",
+   "title": "Boko Haram attack kills 56 Chadian soldiers",
+   "content_text": "The attack happened in the Lake Chad region. Boko Haram stormed a military patrol. More than 200 Boko Haram fighters died. Three of the wounded soldiers are critically hurt.",
+   "summary": "The attack happened in the Lake Chad region. Boko Haram stormed a military patrol. More than 200 Boko Haram fighters died. Three of the wounded soldiers…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/attack-by-boko-haram-killed-56-chadian-s-fe7b77-post.jpg",
+   "date_published": "2026-12-26T23:56:28Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "conflict"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/attack-by-boko-haram-killed-56-chadian-s-fe7b77.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 26
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "attack-by-boko-haram-killed-56-chadian-s-fe7b77",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+      "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "CBS News",
+      "title": "Boko Haram attack kills 56 Chadian soldiers, army says",
+      "url": "https://www.cbsnews.com/news/boko-haram-attack-chad/",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "RFI",
+      "title": "France condemns Boko Haram's deadly attack on soldiers in Chad",
+      "url": "https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad",
+      "date": "26 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "The attack happened on Thursday (December 24,"
+     },
+     {
+      "source": 1,
+      "quote": "The attack happened on Thursday in the Lake Chad region when the armed group stormed a military patrol in one of the deadliest attacks against the military of the central African country."
+     },
+     {
+      "source": 0,
+      "quote": "He said more than 200 Boko Haram fighters were killed in the clash, including four senior officers, and dozens were wounded."
+     },
+     {
+      "source": 0,
+      "quote": "Three of the 145 Chadian soldiers are critically hurt, according to the Army."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77-hi.html",
+   "title": "बोको हरम के हमले में 56 चाडियन सैनिक मारे गए।",
+   "content_text": "यह हमला लेक चाड क्षेत्र में हुआ। बोको हराम के आतंकवादियों ने एक सैन्य गश्ती दल पर हमला कर दिया। 200 से अधिक बोको हराम के लड़ाकों की मौत हो गई। घायल हुए तीन सैनिकों की हालत गंभीर है।",
+   "summary": "यह हमला लेक चाड क्षेत्र में हुआ। बोको हराम के आतंकवादियों ने एक सैन्य गश्ती दल पर हमला कर दिया। 200 से अधिक बोको हराम के लड़ाकों की मौत हो गई। घायल हुए…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/attack-by-boko-haram-killed-56-chadian-s-fe7b77-hi-post.jpg",
+   "date_published": "2026-12-26T23:56:21Z",
+   "language": "hi",
+   "tags": [
+    "Global News",
+    "world",
+    "conflict"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/attack-by-boko-haram-killed-56-chadian-s-fe7b77-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 32
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "attack-by-boko-haram-killed-56-chadian-s-fe7b77",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+      "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "CBS News",
+      "title": "Boko Haram attack kills 56 Chadian soldiers, army says",
+      "url": "https://www.cbsnews.com/news/boko-haram-attack-chad/",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "RFI",
+      "title": "France condemns Boko Haram's deadly attack on soldiers in Chad",
+      "url": "https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad",
+      "date": "26 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "The attack happened on Thursday (December 24,"
+     },
+     {
+      "source": 1,
+      "quote": "The attack happened on Thursday in the Lake Chad region when the armed group stormed a military patrol in one of the deadliest attacks against the military of the central African country."
+     },
+     {
+      "source": 0,
+      "quote": "He said more than 200 Boko Haram fighters were killed in the clash, including four senior officers, and dozens were wounded."
+     },
+     {
+      "source": 0,
+      "quote": "Three of the 145 Chadian soldiers are critically hurt, according to the Army."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html",
    "title": "Trump aims to curb China's US chip access",
