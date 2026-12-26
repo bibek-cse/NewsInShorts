@@ -352,6 +352,40 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
+   "title": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
+   "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends",
+   "publisher": "Hindustan Times + The Straits Times + CNA + The Hindu + France 24",
+   "section": "World",
+   "published": "2026-12-26T06:05:34Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.hindustantimes.com/world-news/us-news/russian-missiles-target-kyiv-after-christmas-truce-ends-101798239118870.html"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
+     "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends"
+    }
+   ]
+  },
+  {
    "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
    "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile",
    "publisher": "The Moscow Times + ABC News + CBS News + The Hindu + PBS News",
@@ -386,79 +420,31 @@
    ]
   },
   {
-   "title": "Russian missiles target Kyiv after Christmas truce ends",
-   "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece",
-   "publisher": "Hindustan Times + The Straits Times + CNA + The Hindu",
+   "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+   "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece",
+   "publisher": "The Straits Times + The Japan Times + CNA + The Hindu",
    "section": "World",
-   "published": "2026-12-26T01:05:48Z",
+   "published": "2026-12-26T05:15:53Z",
    "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.hindustantimes.com/world-news/us-news/russian-missiles-target-kyiv-after-christmas-truce-ends-101798239118870.html"
-    },
     {
      "publisher": "The Straits Times",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
-    }
-   ]
-  },
-  {
-   "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
-   "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece",
-   "publisher": "Hindustan Times + The Japan Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-26T01:39:32Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
-     "url": "https://www.hindustantimes.com/world-news/us-news/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile-101798235623280.html"
+     "title": "US warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.straitstimes.com/world/united-states/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount"
     },
     {
      "publisher": "The Japan Times",
-     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
-     "url": "https://www.japantimes.co.jp/news/2026/12/26/world/finland-russian-plane-violation"
+     "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike"
+    },
+    {
+     "publisher": "CNA",
+     "title": "US warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.channelnewsasia.com/world/us-warship-spotted-cuba-tension-6737286"
     },
     {
      "publisher": "The Hindu",
-     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
-     "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece"
-    }
-   ]
-  },
-  {
-   "title": "Trinidad and Tobago recalls its diplomats from Cuba",
-   "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba",
-   "publisher": "Hindustan Times + ABC News + CBS News",
-   "section": "World",
-   "published": "2026-12-25T23:17:09Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
-     "url": "https://www.hindustantimes.com/world-news/us-news/trinidad-and-tobago-pulls-diplomats-from-cuba-amid-fears-of-a-us-military-intervention-101798228250326.html"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-     "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Trinidad and Tobago recalls its diplomats from Cuba",
-     "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba"
+     "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece"
     }
    ]
   },
@@ -487,30 +473,6 @@
    ]
   },
   {
-   "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
-   "url": "https://www.hindustantimes.com/world-news/vessel-was-struck-at-yemen-s-ras-isa-port-yemeni-government-military-sources-say-101798229940164.html",
-   "publisher": "The Straits Times + The Hindu + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-25T20:18:59Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
-     "url": "https://www.straitstimes.com/world/middle-east/vessel-struck-at-yemens-ras-isa-port-military-sources-say"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-     "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
-     "url": "https://www.hindustantimes.com/world-news/vessel-was-struck-at-yemen-s-ras-isa-port-yemeni-government-military-sources-say-101798229940164.html"
-    }
-   ]
-  },
-  {
    "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of violating Christmas ceasefire",
    "url": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire",
    "publisher": "ABC News + The Hindu + PBS News",
@@ -535,45 +497,154 @@
    ]
   },
   {
-   "title": "Trump Should \"Cease Threats Of Force\": China Backs Cuba Against US",
-   "url": "https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473",
-   "publisher": "France 24 + The Straits Times + NDTV",
+   "title": "'It felt like the backyard' - LeBron and Bronny make father-son history",
+   "url": "https://www.bbc.co.uk/sport/basketball/articles/c98rrj3zy816o",
+   "publisher": "Sky Sports + BBC News",
    "section": "World",
-   "published": "2026-12-25T08:31:48Z",
+   "published": "2026-12-26T08:53:15Z",
    "reports": [
     {
-     "publisher": "France 24",
-     "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
-     "url": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action"
+     "publisher": "Sky Sports",
+     "title": "History! LeBron and Bronny James become first father-son duo to face each other in NBA",
+     "url": "https://www.skysports.com/watch/video/13627451/philadelphia-76ers-los-angeles-lakers-nba-highlights"
     },
     {
-     "publisher": "The Straits Times",
-     "title": "China says US should ‘cease threats of force’ against Cuba",
-     "url": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "Trump Should \"Cease Threats Of Force\": China Backs Cuba Against US",
-     "url": "https://www.ndtv.com/world-news/china-backs-cuba-against-us-says-trump-should-cease-threats-of-force-12511473"
+     "publisher": "BBC News",
+     "title": "'It felt like the backyard' - LeBron and Bronny make father-son history",
+     "url": "https://www.bbc.co.uk/sport/basketball/articles/c98rrj3zy816o"
     }
    ]
   },
   {
-   "title": "U.S. warship spotted off Cuba as fears of military strike mount",
-   "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike",
-   "publisher": "The Straits Times + The Japan Times",
+   "title": "El Nino-linked landslides kill at least 17 in Ecuador",
+   "url": "https://www.france24.com/en/americas/20261226-el-nino-linked-landslides-kill-at-least-17-in-ecuador",
+   "publisher": "Al Jazeera + France 24",
    "section": "World",
-   "published": "2026-12-26T01:43:00Z",
+   "published": "2026-12-26T08:25:23Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "At least 17 dead in Ecuador after El Nino-linked floods and landslides",
+     "url": "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides"
+    },
+    {
+     "publisher": "France 24",
+     "title": "El Nino-linked landslides kill at least 17 in Ecuador",
+     "url": "https://www.france24.com/en/americas/20261226-el-nino-linked-landslides-kill-at-least-17-in-ecuador"
+    }
+   ]
+  },
+  {
+   "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+   "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+   "publisher": "France 24 + The Guardian",
+   "section": "World",
+   "published": "2026-12-26T07:15:27Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Boko Haram attack kills more than 50 Chadian soldiers",
+     "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+     "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
+    }
+   ]
+  },
+  {
+   "title": "S. Korea to begin work on nuclear-powered submarine, seeks US fuel",
+   "url": "https://www.koreaherald.com/article/10980565",
+   "publisher": "The Japan Times + The Korea Herald",
+   "section": "World",
+   "published": "2026-12-26T06:56:08Z",
+   "reports": [
+    {
+     "publisher": "The Japan Times",
+     "title": "South Korea to begin work on nuclear-powered submarine, seeking U.S. fuel",
+     "url": "https://www.japantimes.co.jp/news/2026/12/26/asia-pacific/south-korea-work-nuclear-submarine"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "S. Korea to begin work on nuclear-powered submarine, seeks US fuel",
+     "url": "https://www.koreaherald.com/article/10980565"
+    }
+   ]
+  },
+  {
+   "title": "Retirement home fire kills 14, injures eight in Brazil",
+   "url": "https://www.thehindu.com/news/international/brazil-retirement-home-fire-deaths-injury-december-26-2026/article71858440.ece",
+   "publisher": "The Guardian + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T06:27:19Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "At least 14 die in retirement home fire in Brazil",
+     "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Retirement home fire kills 14, injures eight in Brazil",
+     "url": "https://www.thehindu.com/news/international/brazil-retirement-home-fire-deaths-injury-december-26-2026/article71858440.ece"
+    }
+   ]
+  },
+  {
+   "title": "US warship spotted near Cuba as military tensions escalate",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions",
+   "publisher": "NDTV + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-26T05:16:38Z",
+   "reports": [
+    {
+     "publisher": "NDTV",
+     "title": "US Warship With Helicopters On It Seen Near Cuba Amid Military Attack Fears",
+     "url": "https://www.ndtv.com/world-news/us-warship-with-helicopters-on-it-seen-off-cuba-amid-military-attack-fears-12513556"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "US warship spotted near Cuba as military tensions escalate",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions"
+    }
+   ]
+  },
+  {
+   "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-26T03:26:31Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "US warship spotted off Cuba as fears of military strike mount",
-     "url": "https://www.straitstimes.com/world/united-states/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount"
+     "title": "Kyiv hit by missiles after Christmas ceasefire, one person killed",
+     "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire"
     },
     {
+     "publisher": "Al Jazeera",
+     "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends"
+    }
+   ]
+  },
+  {
+   "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+   "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece",
+   "publisher": "The Japan Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T02:33:22Z",
+   "reports": [
+    {
      "publisher": "The Japan Times",
-     "title": "U.S. warship spotted off Cuba as fears of military strike mount",
-     "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike"
+     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+     "url": "https://www.japantimes.co.jp/news/2026/12/26/world/finland-russian-plane-violation"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+     "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece"
     }
    ]
   },
@@ -582,7 +653,7 @@
    "url": "https://www.thehindu.com/news/international/stampede-at-christmas-charity-event-in-nigeria/article71858325.ece",
    "publisher": "Hindustan Times + The Hindu",
    "section": "World",
-   "published": "2026-12-26T01:34:34Z",
+   "published": "2026-12-26T02:29:53Z",
    "reports": [
     {
      "publisher": "Hindustan Times",
@@ -597,7 +668,7 @@
    ]
   },
   {
-   "title": "NFL: Allen heroics help Bills end Broncos record on Christmas Day",
+   "title": "Allen heroics help Bills end Broncos record on Christmas Day",
    "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore",
    "publisher": "The Guardian + Sky Sports",
    "section": "World",
@@ -605,32 +676,32 @@
    "reports": [
     {
      "publisher": "The Guardian",
-     "title": "NFL Christmas round-up: Allen’s late TD pass lifts Bills past Broncos as Bears clinch playoff berth",
+     "title": "NFL Christmas roundup: Allen lifts Bills past Denver as Bears clinch playoff spot and Seahawks top Rams",
      "url": "https://www.theguardian.com/sport/2026/dec/25/nfl-christmas-day-games-2026-scores-results-roundup"
     },
     {
      "publisher": "Sky Sports",
-     "title": "NFL: Allen heroics help Bills end Broncos record on Christmas Day",
+     "title": "Allen heroics help Bills end Broncos record on Christmas Day",
      "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore"
     }
    ]
   },
   {
-   "title": "French superstar Wembanyama scores 41 to blast Spurs past Knicks in NBA Finals rematch",
-   "url": "https://www.france24.com/en/sport/20261225-french-superstar-wembanyama-scores-41-blast-spurs-past-knicks-christmas-nba-finals-rematch",
-   "publisher": "The Guardian + France 24",
+   "title": "Trinidad and Tobago recalls its diplomats from Cuba",
+   "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba",
+   "publisher": "ABC News + CBS News",
    "section": "World",
-   "published": "2026-12-25T20:29:56Z",
+   "published": "2026-12-25T23:17:09Z",
    "reports": [
     {
-     "publisher": "The Guardian",
-     "title": "Wembanyama scores 41 as Spurs edge Knicks and LeBron beats Lakers on LA return",
-     "url": "https://www.theguardian.com/sport/2026/dec/25/nba-christmas-day-games-2026-scores-results-roundup"
+     "publisher": "ABC News",
+     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+     "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507"
     },
     {
-     "publisher": "France 24",
-     "title": "French superstar Wembanyama scores 41 to blast Spurs past Knicks in NBA Finals rematch",
-     "url": "https://www.france24.com/en/sport/20261225-french-superstar-wembanyama-scores-41-blast-spurs-past-knicks-christmas-nba-finals-rematch"
+     "publisher": "CBS News",
+     "title": "Trinidad and Tobago recalls its diplomats from Cuba",
+     "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba"
     }
    ]
   },
@@ -654,63 +725,6 @@
    ]
   },
   {
-   "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
-   "url": "https://www.straitstimes.com/world/europe/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire",
-   "publisher": "Hindustan Times + The Straits Times",
-   "section": "World",
-   "published": "2026-12-25T19:35:26Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
-     "url": "https://www.hindustantimes.com/world-news/us-news/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire-101798221446590.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
-     "url": "https://www.straitstimes.com/world/europe/us-military-says-no-major-long-range-attacks-reported-during-ukraine-ceasefire"
-    }
-   ]
-  },
-  {
-   "title": "South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28",
-   "url": "https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html",
-   "publisher": "The Guardian + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-25T18:32:25Z",
-   "reports": [
-    {
-     "publisher": "The Guardian",
-     "title": "Clarence Munyai, South Africa’s 200m record holder, dies aged 28",
-     "url": "https://www.theguardian.com/sport/2026/dec/25/clarence-munyai-south-africa-200m-record-holder-dies-aged-28"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28",
-     "url": "https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html"
-    }
-   ]
-  },
-  {
-   "title": "Trump says he will sign bill curbing China's access to US AI chips",
-   "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips",
-   "publisher": "The Japan Times + Euronews",
-   "section": "AI",
-   "published": "2026-12-25T15:56:09Z",
-   "reports": [
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump to sign bill restricting China’s access to AI chips as Beijing threatens retaliation",
-     "url": "https://www.japantimes.co.jp/business/2026/12/25/trump-china-ai-chips-bill"
-    },
-    {
-     "publisher": "Euronews",
-     "title": "Trump says he will sign bill curbing China's access to US AI chips",
-     "url": "https://www.euronews.com/2026/12/25/trump-says-he-will-sign-bill-curbing-chinas-access-to-us-ai-chips"
-    }
-   ]
-  },
-  {
    "title": "Pope Leo makes appeal for human dignity amid wars, rise in AI",
    "url": "https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai",
    "publisher": "The Hindu + CBS News",
@@ -730,21 +744,21 @@
    ]
   },
   {
-   "title": "Trump says weighing whether Cuba military action necessary: reports",
-   "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
-   "publisher": "CNA + The Hindu",
+   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
+   "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece",
+   "publisher": "The Straits Times + The Hindu",
    "section": "World",
-   "published": "2026-12-25T03:09:57Z",
+   "published": "2026-12-25T13:26:38Z",
    "reports": [
     {
-     "publisher": "CNA",
-     "title": "Trump says weighing whether Cuba military action necessary: NBC",
-     "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626"
+     "publisher": "The Straits Times",
+     "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+     "url": "https://www.straitstimes.com/world/middle-east/vessel-struck-at-yemens-ras-isa-port-military-sources-say"
     },
     {
      "publisher": "The Hindu",
-     "title": "Trump says weighing whether Cuba military action necessary: reports",
-     "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece"
+     "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
+     "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece"
     }
    ]
   }
