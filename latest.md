@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Finland shot down object likely Russian cruise missile
+26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/finland-says-object-it-shot-down-was-hig-650bff.html)
+
+Finland shot down an object in its airspace. President Stubb said the object was highly likely Russian. The missile was identified as a Kh-101 weapon. Officials tracked the object near Finland's eastern border. Finland's foreign minister demanded an explanation from Moscow.
+
+Sources: [CNA: Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation](https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951); [PBS News: Finnish president says it's 'highly likley' downed object was a Russian cruise missile](https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile); [CBS News: Finnish president says downed object was likely a Russian missile](https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/)
+
 ### South African sprinter Clarence Munyai dies at 28.
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/south-african-sprinter-clarence-munyai-w-f5d792.html)
 
