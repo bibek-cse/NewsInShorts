@@ -352,6 +352,40 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
+   "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
+   "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347",
+   "publisher": "France 24 + Sky News + DW + Al Jazeera + ABC News",
+   "section": "World",
+   "published": "2026-12-26T12:10:38Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+     "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows"
+    },
+    {
+     "publisher": "Sky News",
+     "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
+     "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472"
+    },
+    {
+     "publisher": "DW",
+     "title": "DR Congo: Ebola outbreak death toll tops 7,000",
+     "url": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Ebola death toll surpasses 7,000 in DR Congo",
+     "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
+     "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347"
+    }
+   ]
+  },
+  {
    "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
    "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
    "publisher": "France 24 + The Guardian + RFI + CBS News + The Hindu",
@@ -420,35 +454,11 @@
    ]
   },
   {
-   "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
-   "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347",
-   "publisher": "DW + Al Jazeera + ABC News",
+   "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+   "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1",
+   "publisher": "The Straits Times + NPR + PBS News",
    "section": "World",
-   "published": "2026-12-26T12:10:38Z",
-   "reports": [
-    {
-     "publisher": "DW",
-     "title": "DR Congo: Ebola outbreak death toll tops 7,000",
-     "url": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Ebola death toll surpasses 7,000 in DR Congo",
-     "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
-     "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347"
-    }
-   ]
-  },
-  {
-   "title": "Russia hits Kyiv with missiles after Christmas truce ends",
-   "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends",
-   "publisher": "The Straits Times + The Hindu + NPR",
-   "section": "World",
-   "published": "2026-12-26T09:09:57Z",
+   "published": "2026-12-26T19:14:07Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -456,72 +466,29 @@
      "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
     },
     {
-     "publisher": "The Hindu",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
-    },
-    {
      "publisher": "NPR",
      "title": "Russia hits Kyiv with missiles after Christmas truce ends",
      "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"
-    }
-   ]
-  },
-  {
-   "title": "'It felt like the backyard' - LeBron and Bronny make father-son history",
-   "url": "https://www.bbc.co.uk/sport/basketball/articles/c98rrj3zy816o",
-   "publisher": "The Guardian + Sky Sports + BBC News",
-   "section": "World",
-   "published": "2026-12-26T08:53:15Z",
-   "reports": [
-    {
-     "publisher": "The Guardian",
-     "title": "‘Tonight, he won’: LeBron and Bronny James become first father and son to face off in NBA",
-     "url": "https://www.theguardian.com/sport/2026/dec/25/lebron-james-bronny-father-son-nba-christmas-lakers-sixers"
     },
     {
-     "publisher": "Sky Sports",
-     "title": "History! LeBron and Bronny James become first father-son duo to face each other in NBA",
-     "url": "https://www.skysports.com/watch/video/13627451/philadelphia-76ers-los-angeles-lakers-nba-highlights"
-    },
-    {
-     "publisher": "BBC News",
-     "title": "'It felt like the backyard' - LeBron and Bronny make father-son history",
-     "url": "https://www.bbc.co.uk/sport/basketball/articles/c98rrj3zy816o"
-    }
-   ]
-  },
-  {
-   "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
-   "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece",
-   "publisher": "RFI + The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-25T20:23:39Z",
-   "reports": [
-    {
-     "publisher": "RFI",
-     "title": "DRC: Kinshasa floods leave at least 115 dead",
-     "url": "https://www.rfi.fr/en/africa/20261225-drc-kinshasa-floods-leave-at-least-115-dead"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Kinshasa floods leave at least 115 dead",
-     "url": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
-     "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece"
+     "publisher": "PBS News",
+     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+     "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
     }
    ]
   },
   {
    "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
    "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece",
-   "publisher": "The Straits Times + The Hindu",
+   "publisher": "Hindustan Times + The Straits Times + The Hindu",
    "section": "World",
    "published": "2026-12-26T15:12:00Z",
    "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz",
+     "url": "https://www.hindustantimes.com/world-news/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say-report-101798291635601.html"
+    },
     {
      "publisher": "The Straits Times",
      "title": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, official says",
@@ -531,6 +498,25 @@
      "publisher": "The Hindu",
      "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
      "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece"
+    }
+   ]
+  },
+  {
+   "title": "2 women killed in Saudi capital by debris from intercepted missile",
+   "url": "https://www.thehindu.com/news/international/2-women-killed-in-saudi-capital-by-debris-from-intercepted-missile/article71860002.ece",
+   "publisher": "Hindustan Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T16:26:51Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "2 killed, 24 others, including Indians, injured by debris of intercepted missile in Saudi Arabia",
+     "url": "https://www.hindustantimes.com/world-news/2-women-killed-in-saudi-capital-by-debris-from-an-intercepted-missile-that-is-blamed-on-houthis-101798299384134.html"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "2 women killed in Saudi capital by debris from intercepted missile",
+     "url": "https://www.thehindu.com/news/international/2-women-killed-in-saudi-capital-by-debris-from-intercepted-missile/article71860002.ece"
     }
    ]
   },
@@ -569,25 +555,6 @@
      "publisher": "DW",
      "title": "North Korea's Kim opens ski resort in tourism drive",
      "url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900"
-    }
-   ]
-  },
-  {
-   "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
-   "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472",
-   "publisher": "France 24 + Sky News",
-   "section": "World",
-   "published": "2026-12-26T10:42:00Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
-     "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows"
-    },
-    {
-     "publisher": "Sky News",
-     "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
-     "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472"
     }
    ]
   },
