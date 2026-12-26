@@ -352,79 +352,45 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
-   "title": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
-   "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends",
-   "publisher": "Hindustan Times + The Straits Times + CNA + The Hindu + France 24",
+   "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+   "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
+   "publisher": "France 24 + The Guardian + RFI + CBS News + The Hindu",
    "section": "World",
-   "published": "2026-12-26T06:05:34Z",
+   "published": "2026-12-26T11:02:34Z",
    "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.hindustantimes.com/world-news/us-news/russian-missiles-target-kyiv-after-christmas-truce-ends-101798239118870.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Russian missiles target Kyiv after Christmas truce ends",
-     "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
-    },
     {
      "publisher": "France 24",
-     "title": "Ukraine war live: At least one killed in Russian missiles strikes on Kyiv as Christmas truce ends",
-     "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends"
-    }
-   ]
-  },
-  {
-   "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
-   "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile",
-   "publisher": "The Moscow Times + ABC News + CBS News + The Hindu + PBS News",
-   "section": "World",
-   "published": "2026-12-25T17:12:47Z",
-   "reports": [
-    {
-     "publisher": "The Moscow Times",
-     "title": "Finland's President Says Object Shot Down in Finland Was Russian Cruise Missile",
-     "url": "https://www.themoscowtimes.com/2026/12/25/finlands-president-says-object-shot-down-in-finland-was-russian-cruise-missile-a812617"
+     "title": "Boko Haram attack kills more than 50 Chadian soldiers",
+     "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers"
     },
     {
-     "publisher": "ABC News",
-     "title": "Finnish president says downed object was likely a Russian cruise missile",
-     "url": "https://abcnews.com/International/wireStory/finnish-president-downed-object-russian-cruise-missile-139178340"
+     "publisher": "The Guardian",
+     "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+     "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
+    },
+    {
+     "publisher": "RFI",
+     "title": "France condemns Boko Haram's deadly attack on soldiers in Chad",
+     "url": "https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad"
     },
     {
      "publisher": "CBS News",
-     "title": "Finnish president says downed object was likely a Russian missile",
-     "url": "https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile"
+     "title": "Boko Haram attack kills 56 Chadian soldiers, army says",
+     "url": "https://www.cbsnews.com/news/boko-haram-attack-chad"
     },
     {
      "publisher": "The Hindu",
-     "title": "Finnish President says downed object was likely Russian cruise missile",
-     "url": "https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
-     "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile"
+     "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+     "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece"
     }
    ]
   },
   {
-   "title": "U.S. warship spotted off Cuba as fears of military strike mount",
-   "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece",
-   "publisher": "The Straits Times + The Japan Times + CNA + The Hindu",
+   "title": "US warship spotted off Cuba as fears of military strike mount",
+   "url": "https://www.hindustantimes.com/world-news/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount-101798274758832.html",
+   "publisher": "The Straits Times + The Japan Times + CNA + The Hindu + Hindustan Times",
    "section": "World",
-   "published": "2026-12-26T05:15:53Z",
+   "published": "2026-12-26T08:47:51Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -445,64 +411,74 @@
      "publisher": "The Hindu",
      "title": "U.S. warship spotted off Cuba as fears of military strike mount",
      "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "US warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.hindustantimes.com/world-news/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount-101798274758832.html"
     }
    ]
   },
   {
-   "title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
-   "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951",
-   "publisher": "The Straits Times + NDTV + CNA",
+   "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
+   "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347",
+   "publisher": "DW + Al Jazeera + ABC News",
    "section": "World",
-   "published": "2026-12-25T21:36:00Z",
+   "published": "2026-12-26T12:10:38Z",
+   "reports": [
+    {
+     "publisher": "DW",
+     "title": "DR Congo: Ebola outbreak death toll tops 7,000",
+     "url": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Ebola death toll surpasses 7,000 in DR Congo",
+     "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
+     "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347"
+    }
+   ]
+  },
+  {
+   "title": "Russia hits Kyiv with missiles after Christmas truce ends",
+   "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends",
+   "publisher": "The Straits Times + The Hindu + NPR",
+   "section": "World",
+   "published": "2026-12-26T09:09:57Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "Finland says object shot down was ‘highly likely’ Russian missile, reports new airspace violation",
-     "url": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "Finland Says Object Shot Down By Fighter Jets Was Russian Cruise Missile",
-     "url": "https://www.ndtv.com/world-news/finland-says-object-shot-down-by-fighter-jets-was-russian-cruise-missile-12513048"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
-     "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951"
-    }
-   ]
-  },
-  {
-   "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of violating Christmas ceasefire",
-   "url": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire",
-   "publisher": "ABC News + The Hindu + PBS News",
-   "section": "World",
-   "published": "2026-12-25T18:53:46Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Russian attack kills 2 as Moscow, Kyiv trade accusations of truce violations",
-     "url": "https://abcnews.com/International/wireStory/russian-attack-kills-2-moscow-kyiv-trade-accusations-139178234"
+     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1 and wounding 13",
+     "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
     },
     {
      "publisher": "The Hindu",
-     "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations",
-     "url": "https://www.thehindu.com/news/international/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/article71856294.ece"
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
     },
     {
-     "publisher": "PBS News",
-     "title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of violating Christmas ceasefire",
-     "url": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire"
+     "publisher": "NPR",
+     "title": "Russia hits Kyiv with missiles after Christmas truce ends",
+     "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"
     }
    ]
   },
   {
    "title": "'It felt like the backyard' - LeBron and Bronny make father-son history",
    "url": "https://www.bbc.co.uk/sport/basketball/articles/c98rrj3zy816o",
-   "publisher": "Sky Sports + BBC News",
+   "publisher": "The Guardian + Sky Sports + BBC News",
    "section": "World",
    "published": "2026-12-26T08:53:15Z",
    "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "‘Tonight, he won’: LeBron and Bronny James become first father and son to face off in NBA",
+     "url": "https://www.theguardian.com/sport/2026/dec/25/lebron-james-bronny-father-son-nba-christmas-lakers-sixers"
+    },
     {
      "publisher": "Sky Sports",
      "title": "History! LeBron and Bronny James become first father-son duo to face each other in NBA",
@@ -516,40 +492,102 @@
    ]
   },
   {
-   "title": "El Nino-linked landslides kill at least 17 in Ecuador",
-   "url": "https://www.france24.com/en/americas/20261226-el-nino-linked-landslides-kill-at-least-17-in-ecuador",
-   "publisher": "Al Jazeera + France 24",
+   "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
+   "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece",
+   "publisher": "RFI + The Straits Times + The Hindu",
    "section": "World",
-   "published": "2026-12-26T08:25:23Z",
+   "published": "2026-12-25T20:23:39Z",
    "reports": [
     {
-     "publisher": "Al Jazeera",
-     "title": "At least 17 dead in Ecuador after El Nino-linked floods and landslides",
-     "url": "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides"
+     "publisher": "RFI",
+     "title": "DRC: Kinshasa floods leave at least 115 dead",
+     "url": "https://www.rfi.fr/en/africa/20261225-drc-kinshasa-floods-leave-at-least-115-dead"
     },
     {
-     "publisher": "France 24",
-     "title": "El Nino-linked landslides kill at least 17 in Ecuador",
-     "url": "https://www.france24.com/en/americas/20261226-el-nino-linked-landslides-kill-at-least-17-in-ecuador"
+     "publisher": "The Straits Times",
+     "title": "Kinshasa floods leave at least 115 dead",
+     "url": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
+     "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece"
     }
    ]
   },
   {
-   "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
-   "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
-   "publisher": "France 24 + The Guardian",
+   "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+   "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece",
+   "publisher": "The Straits Times + The Hindu",
    "section": "World",
-   "published": "2026-12-26T07:15:27Z",
+   "published": "2026-12-26T15:12:00Z",
    "reports": [
     {
-     "publisher": "France 24",
-     "title": "Boko Haram attack kills more than 50 Chadian soldiers",
-     "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers"
+     "publisher": "The Straits Times",
+     "title": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, official says",
+     "url": "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+     "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece"
+    }
+   ]
+  },
+  {
+   "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+   "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+   "publisher": "The Moscow Times + The Guardian",
+   "section": "World",
+   "published": "2026-12-26T14:39:23Z",
+   "reports": [
+    {
+     "publisher": "The Moscow Times",
+     "title": "One Killed as Kyiv Hit by Missiles After Christmas Ceasefire",
+     "url": "https://www.themoscowtimes.com/2026/12/26/one-killed-as-kyiv-hit-by-missiles-after-christmas-ceasefire-a812620"
     },
     {
      "publisher": "The Guardian",
-     "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
-     "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
+     "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+     "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia"
+    }
+   ]
+  },
+  {
+   "title": "North Korea's Kim opens ski resort in tourism drive",
+   "url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900",
+   "publisher": "The Japan Times + DW",
+   "section": "World",
+   "published": "2026-12-26T13:47:00Z",
+   "reports": [
+    {
+     "publisher": "The Japan Times",
+     "title": "North Korea’s Kim opens ski resort as daughter hits slopes",
+     "url": "https://www.japantimes.co.jp/news/2026/12/26/asia-pacific/north-korea-kim-opens-ski-resort"
+    },
+    {
+     "publisher": "DW",
+     "title": "North Korea's Kim opens ski resort in tourism drive",
+     "url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900"
+    }
+   ]
+  },
+  {
+   "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
+   "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472",
+   "publisher": "France 24 + Sky News",
+   "section": "World",
+   "published": "2026-12-26T10:42:00Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+     "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows"
+    },
+    {
+     "publisher": "Sky News",
+     "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
+     "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472"
     }
    ]
   },
@@ -592,44 +630,6 @@
    ]
   },
   {
-   "title": "US warship spotted near Cuba as military tensions escalate",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions",
-   "publisher": "NDTV + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-26T05:16:38Z",
-   "reports": [
-    {
-     "publisher": "NDTV",
-     "title": "US Warship With Helicopters On It Seen Near Cuba Amid Military Attack Fears",
-     "url": "https://www.ndtv.com/world-news/us-warship-with-helicopters-on-it-seen-off-cuba-amid-military-attack-fears-12513556"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "US warship spotted near Cuba as military tensions escalate",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions"
-    }
-   ]
-  },
-  {
-   "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends",
-   "publisher": "The Straits Times + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-26T03:26:31Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Kyiv hit by missiles after Christmas ceasefire, one person killed",
-     "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends"
-    }
-   ]
-  },
-  {
    "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
    "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece",
    "publisher": "The Japan Times + The Hindu",
@@ -649,40 +649,21 @@
    ]
   },
   {
-   "title": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
-   "url": "https://www.thehindu.com/news/international/stampede-at-christmas-charity-event-in-nigeria/article71858325.ece",
-   "publisher": "Hindustan Times + The Hindu",
+   "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
+   "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire",
+   "publisher": "CNA + The Straits Times",
    "section": "World",
-   "published": "2026-12-26T02:29:53Z",
+   "published": "2026-12-25T23:45:55Z",
    "reports": [
     {
-     "publisher": "Hindustan Times",
-     "title": "Christmas charity event in Nigeria turns deadly as stampede kills at least 19",
-     "url": "https://www.hindustantimes.com/world-news/christmas-charity-event-in-nigeria-turns-deadly-as-stampede-kills-at-least-19-101798234796369.html"
+     "publisher": "CNA",
+     "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
+     "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251"
     },
     {
-     "publisher": "The Hindu",
-     "title": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
-     "url": "https://www.thehindu.com/news/international/stampede-at-christmas-charity-event-in-nigeria/article71858325.ece"
-    }
-   ]
-  },
-  {
-   "title": "Allen heroics help Bills end Broncos record on Christmas Day",
-   "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore",
-   "publisher": "The Guardian + Sky Sports",
-   "section": "World",
-   "published": "2026-12-26T01:14:00Z",
-   "reports": [
-    {
-     "publisher": "The Guardian",
-     "title": "NFL Christmas roundup: Allen lifts Bills past Denver as Bears clinch playoff spot and Seahawks top Rams",
-     "url": "https://www.theguardian.com/sport/2026/dec/25/nfl-christmas-day-games-2026-scores-results-roundup"
-    },
-    {
-     "publisher": "Sky Sports",
-     "title": "Allen heroics help Bills end Broncos record on Christmas Day",
-     "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore"
+     "publisher": "The Straits Times",
+     "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
+     "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire"
     }
    ]
   },
@@ -706,59 +687,21 @@
    ]
   },
   {
-   "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
-   "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece",
-   "publisher": "The Straits Times + The Hindu",
+   "title": "News Wrap: Finland says object shot down in its airspace was likely a Russian missile",
+   "url": "https://www.pbs.org/newshour/show/news-wrap-finland-says-object-shot-down-in-its-airspace-was-likely-a-russian-missile",
+   "publisher": "CNA + PBS News",
    "section": "World",
-   "published": "2026-12-25T20:23:39Z",
+   "published": "2026-12-25T23:00:45Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "Kinshasa floods leave at least 115 dead",
-     "url": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead"
+     "publisher": "CNA",
+     "title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
+     "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951"
     },
     {
-     "publisher": "The Hindu",
-     "title": "DR Congo’s capital Kinshasa floods leave at least 115 dead",
-     "url": "https://www.thehindu.com/news/international/dr-congos-capital-kinshasa-floods-leave-at-least-115-dead/article71857440.ece"
-    }
-   ]
-  },
-  {
-   "title": "Pope Leo makes appeal for human dignity amid wars, rise in AI",
-   "url": "https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai",
-   "publisher": "The Hindu + CBS News",
-   "section": "World",
-   "published": "2026-12-25T14:20:21Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Pope Leo XIV highlights challenges of AI in Christmas appeal for human dignity",
-     "url": "https://www.thehindu.com/news/international/pope-leo-xiv-highlights-challenges-of-ai-in-christmas-appeal-for-human-dignity/article71856190.ece"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Pope Leo makes appeal for human dignity amid wars, rise in AI",
-     "url": "https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai"
-    }
-   ]
-  },
-  {
-   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-   "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-25T13:26:38Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
-     "url": "https://www.straitstimes.com/world/middle-east/vessel-struck-at-yemens-ras-isa-port-military-sources-say"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-     "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece"
+     "publisher": "PBS News",
+     "title": "News Wrap: Finland says object shot down in its airspace was likely a Russian missile",
+     "url": "https://www.pbs.org/newshour/show/news-wrap-finland-says-object-shot-down-in-its-airspace-was-likely-a-russian-missile"
     }
    ]
   }
