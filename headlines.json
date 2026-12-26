@@ -352,40 +352,6 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
-   "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
-   "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347",
-   "publisher": "France 24 + Sky News + DW + Al Jazeera + ABC News",
-   "section": "World",
-   "published": "2026-12-26T12:10:38Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
-     "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows"
-    },
-    {
-     "publisher": "Sky News",
-     "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
-     "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472"
-    },
-    {
-     "publisher": "DW",
-     "title": "DR Congo: Ebola outbreak death toll tops 7,000",
-     "url": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Ebola death toll surpasses 7,000 in DR Congo",
-     "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
-     "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347"
-    }
-   ]
-  },
-  {
    "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
    "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
    "publisher": "France 24 + The Guardian + RFI + CBS News + The Hindu",
@@ -420,11 +386,40 @@
    ]
   },
   {
-   "title": "US warship spotted off Cuba as fears of military strike mount",
-   "url": "https://www.hindustantimes.com/world-news/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount-101798274758832.html",
-   "publisher": "The Straits Times + The Japan Times + CNA + The Hindu + Hindustan Times",
+   "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
+   "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347",
+   "publisher": "France 24 + Sky News + DW + ABC News",
    "section": "World",
-   "published": "2026-12-26T08:47:51Z",
+   "published": "2026-12-26T12:10:38Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+     "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows"
+    },
+    {
+     "publisher": "Sky News",
+     "title": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows",
+     "url": "https://news.sky.com/story/more-than-7000-dead-in-dr-congo-ebola-outbreak-government-data-shows-13627472"
+    },
+    {
+     "publisher": "DW",
+     "title": "DR Congo: Ebola outbreak death toll tops 7,000",
+     "url": "https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7-000/a-80297642"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
+     "url": "https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347"
+    }
+   ]
+  },
+  {
+   "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+   "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece",
+   "publisher": "The Straits Times + The Japan Times + CNA + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T05:15:53Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -445,35 +440,30 @@
      "publisher": "The Hindu",
      "title": "U.S. warship spotted off Cuba as fears of military strike mount",
      "url": "https://www.thehindu.com/news/international/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount/article71858402.ece"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "US warship spotted off Cuba as fears of military strike mount",
-     "url": "https://www.hindustantimes.com/world-news/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount-101798274758832.html"
     }
    ]
   },
   {
-   "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
-   "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1",
-   "publisher": "The Straits Times + NPR + PBS News",
+   "title": "Israeli military says it struck senior Hezbollah member",
+   "url": "https://www.channelnewsasia.com/world/israel-military-strike-senior-hezbollah-member-6737841",
+   "publisher": "The Hindu + The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-26T19:14:07Z",
+   "published": "2026-12-26T20:43:34Z",
    "reports": [
     {
+     "publisher": "The Hindu",
+     "title": "Israeli military says it struck senior Hezbollah member",
+     "url": "https://www.thehindu.com/news/international/israeli-military-says-it-struck-senior-hezbollah-member/article71860237.ece"
+    },
+    {
      "publisher": "The Straits Times",
-     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1 and wounding 13",
-     "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
+     "title": "Israel’s military says it struck senior Hezbollah member in Lebanon",
+     "url": "https://www.straitstimes.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member"
     },
     {
-     "publisher": "NPR",
-     "title": "Russia hits Kyiv with missiles after Christmas truce ends",
-     "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
-     "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
+     "publisher": "CNA",
+     "title": "Israeli military says it struck senior Hezbollah member",
+     "url": "https://www.channelnewsasia.com/world/israel-military-strike-senior-hezbollah-member-6737841"
     }
    ]
   },
@@ -498,6 +488,82 @@
      "publisher": "The Hindu",
      "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
      "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece"
+    }
+   ]
+  },
+  {
+   "title": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv",
+   "url": "https://www.japantimes.co.jp/news/2026/12/27/world/zelenskyy-warns-russia-strikes",
+   "publisher": "CNA + The Japan Times",
+   "section": "World",
+   "published": "2026-12-26T23:12:00Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv",
+     "url": "https://www.channelnewsasia.com/world/zelenksyy-warn-russia-strike-new-year-6737736"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Zelenskyy warns of Russia strikes before New Year as thousands without heating in Kyiv",
+     "url": "https://www.japantimes.co.jp/news/2026/12/27/world/zelenskyy-warns-russia-strikes"
+    }
+   ]
+  },
+  {
+   "title": "Doku spares Donnarumma's blushes as Man City beat Newcastle",
+   "url": "https://www.bbc.co.uk/sport/football/videos/cke89lll3pqzo",
+   "publisher": "Sky Sports + BBC News",
+   "section": "World",
+   "published": "2026-12-26T22:37:47Z",
+   "reports": [
+    {
+     "publisher": "Sky Sports",
+     "title": "Doku brilliance helps Man City overcome Donnarumma error to beat Newcastle",
+     "url": "https://www.skysports.com/watch/video/13627748/newcastle-1-2-manchester-city-premier-league-highlights"
+    },
+    {
+     "publisher": "BBC News",
+     "title": "Doku spares Donnarumma's blushes as Man City beat Newcastle",
+     "url": "https://www.bbc.co.uk/sport/football/videos/cke89lll3pqzo"
+    }
+   ]
+  },
+  {
+   "title": "Wave of US military aircraft positioning near Cuba: AFP analysis",
+   "url": "https://www.straitstimes.com/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis",
+   "publisher": "Hindustan Times + The Straits Times",
+   "section": "World",
+   "published": "2026-12-26T19:55:50Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "US military repositions key aircraft near Cuba: AFP analysis",
+     "url": "https://www.hindustantimes.com/world-news/us-news/us-military-repositions-key-aircraft-near-cuba-afp-analysis-101798312203592.html"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Wave of US military aircraft positioning near Cuba: AFP analysis",
+     "url": "https://www.straitstimes.com/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis"
+    }
+   ]
+  },
+  {
+   "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+   "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1",
+   "publisher": "NPR + PBS News",
+   "section": "World",
+   "published": "2026-12-26T19:14:07Z",
+   "reports": [
+    {
+     "publisher": "NPR",
+     "title": "Russia hits Kyiv with missiles after Christmas truce ends",
+     "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+     "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
     }
    ]
   },
@@ -612,63 +678,6 @@
      "publisher": "The Hindu",
      "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
      "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece"
-    }
-   ]
-  },
-  {
-   "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
-   "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire",
-   "publisher": "CNA + The Straits Times",
-   "section": "World",
-   "published": "2026-12-25T23:45:55Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
-     "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Russia attacks Kyiv after Christmas ceasefire, one person killed",
-     "url": "https://www.straitstimes.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire"
-    }
-   ]
-  },
-  {
-   "title": "Trinidad and Tobago recalls its diplomats from Cuba",
-   "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba",
-   "publisher": "ABC News + CBS News",
-   "section": "World",
-   "published": "2026-12-25T23:17:09Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-     "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Trinidad and Tobago recalls its diplomats from Cuba",
-     "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba"
-    }
-   ]
-  },
-  {
-   "title": "News Wrap: Finland says object shot down in its airspace was likely a Russian missile",
-   "url": "https://www.pbs.org/newshour/show/news-wrap-finland-says-object-shot-down-in-its-airspace-was-likely-a-russian-missile",
-   "publisher": "CNA + PBS News",
-   "section": "World",
-   "published": "2026-12-25T23:00:45Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
-     "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "News Wrap: Finland says object shot down in its airspace was likely a Russian missile",
-     "url": "https://www.pbs.org/newshour/show/news-wrap-finland-says-object-shot-down-in-its-airspace-was-likely-a-russian-missile"
     }
    ]
   }
