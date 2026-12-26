@@ -12,6 +12,195 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html",
+   "title": "Trump aims to curb China's US chip access",
+   "content_text": "Trump announced he will sign chip export legislation. The US Congress unanimously approved the bill. The truce extends through July 2027, The Korea Herald reports. Beijing called the bill a serious departure from understanding, The Korea Herald reports.",
+   "summary": "Trump announced he will sign chip export legislation. The US Congress unanimously approved the bill. The truce extends through July 2027, The Korea Herald…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-post.jpg",
+   "date_published": "2026-12-26T20:10:16Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "economy",
+    "people",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 32
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "can-the-us-block-china-s-access-to-ai-ch-bd5f0e",
+    "sources": [
+     {
+      "publisher": "Al Jazeera",
+      "title": "Can the US block China’s access to AI chips?",
+      "url": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "The Korea Herald",
+      "title": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "url": "https://www.koreaherald.com/article/10980280",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 1,
+      "quote": "WASHINGTON (AP) — US President Donald Trump on Thursday said he will sign sweeping legislation that would further restrict China's access to powerful computing chips but will also use presidential discretion as allowed by the bill to decide which chips to sell."
+     },
+     {
+      "source": 1,
+      "quote": "The bill, which Congress passed unanimously, is testing Trump's policy on China at a time the president is seeking to maintain a stable relationship with Beijing."
+     },
+     {
+      "source": 1,
+      "quote": "first struck in late 2025 — through July 2027 to keep trade ties stable."
+     },
+     {
+      "source": 1,
+      "quote": "On Thursday, Beijing denounced the US chip export bill as “a serious departure from the common understanding\" between Trump and Xi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-hi.html",
+   "title": "ट्रम्प का लक्ष्य चीन को अमेरिकी चिप्स तक पहुंचने से रोकना है।",
+   "content_text": "ट्रम्प ने घोषणा की कि वह चिप (सेमीकंडक्टर) के निर्यात से संबंधित कानून पर हस्ताक्षर करेंगे। अमेरिकी कांग्रेस ने सर्वसम्मति से इस विधेयक को मंजूरी दे दी। कोरिया हेराल्ड के अनुसार, यह शांति समझौता जुलाई 2027 तक जारी रहेगा। कोरिया हेराल्ड की रिपोर्ट के मुताबिक, बीजिंग ने इस बिल को समझ की कमी का गंभीर संकेत बताया है।",
+   "summary": "ट्रम्प ने घोषणा की कि वह चिप (सेमीकंडक्टर) के निर्यात से संबंधित कानून पर हस्ताक्षर करेंगे। अमेरिकी कांग्रेस ने सर्वसम्मति से इस विधेयक को मंजूरी दे दी।…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-hi-post.jpg",
+   "date_published": "2026-12-26T20:10:03Z",
+   "language": "hi",
+   "tags": [
+    "Global News",
+    "world",
+    "economy",
+    "people",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 45
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "can-the-us-block-china-s-access-to-ai-ch-bd5f0e",
+    "sources": [
+     {
+      "publisher": "Al Jazeera",
+      "title": "Can the US block China’s access to AI chips?",
+      "url": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "The Korea Herald",
+      "title": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "url": "https://www.koreaherald.com/article/10980280",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 1,
+      "quote": "WASHINGTON (AP) — US President Donald Trump on Thursday said he will sign sweeping legislation that would further restrict China's access to powerful computing chips but will also use presidential discretion as allowed by the bill to decide which chips to sell."
+     },
+     {
+      "source": 1,
+      "quote": "The bill, which Congress passed unanimously, is testing Trump's policy on China at a time the president is seeking to maintain a stable relationship with Beijing."
+     },
+     {
+      "source": 1,
+      "quote": "first struck in late 2025 — through July 2027 to keep trade ties stable."
+     },
+     {
+      "source": 1,
+      "quote": "On Thursday, Beijing denounced the US chip export bill as “a serious departure from the common understanding\" between Trump and Xi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-bn.html",
+   "title": "ট্রাম্প চীনের মার্কিন চিপ শিল্পে প্রবেশাধিকার সীমিত করতে চান।",
+   "content_text": "ট্রাম্প ঘোষণা করেছেন যে তিনি সেমিকন্ডাক্টর (চিপ) রপ্তানি সংক্রান্ত আইনটিতে স্বাক্ষর করবেন। মার্কিন কংগ্রেস সর্বসম্মতিক্রমে বিলটি অনুমোদন করেছে। \"কোরিয়া হেরাল্ড\"-এর তথ্য অনুযায়ী, এই শান্তি চুক্তিটি জুলাই ২০২৭ পর্যন্ত বহাল থাকবে। কোরিয়া হেরাল্ড জানিয়েছে, বেইজিং এই বিলটিকে বোঝাপড়ার গুরুতর বিচ্যুতি বলে অভিহিত করেছে।",
+   "summary": "ট্রাম্প ঘোষণা করেছেন যে তিনি সেমিকন্ডাক্টর (চিপ) রপ্তানি সংক্রান্ত আইনটিতে স্বাক্ষর করবেন। মার্কিন কংগ্রেস সর্বসম্মতিক্রমে বিলটি অনুমোদন করেছে। \"কোরিয়া…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-bn-post.jpg",
+   "date_published": "2026-12-26T20:09:43Z",
+   "language": "bn",
+   "tags": [
+    "Global News",
+    "world",
+    "economy",
+    "people",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/can-the-us-block-china-s-access-to-ai-ch-bd5f0e-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 41
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "can-the-us-block-china-s-access-to-ai-ch-bd5f0e",
+    "sources": [
+     {
+      "publisher": "Al Jazeera",
+      "title": "Can the US block China’s access to AI chips?",
+      "url": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
+      "date": "26 Dec 2026"
+     },
+     {
+      "publisher": "The Korea Herald",
+      "title": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
+      "url": "https://www.koreaherald.com/article/10980280",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 1,
+      "quote": "WASHINGTON (AP) — US President Donald Trump on Thursday said he will sign sweeping legislation that would further restrict China's access to powerful computing chips but will also use presidential discretion as allowed by the bill to decide which chips to sell."
+     },
+     {
+      "source": 1,
+      "quote": "The bill, which Congress passed unanimously, is testing Trump's policy on China at a time the president is seeking to maintain a stable relationship with Beijing."
+     },
+     {
+      "source": 1,
+      "quote": "first struck in late 2025 — through July 2027 to keep trade ties stable."
+     },
+     {
+      "source": 1,
+      "quote": "On Thursday, Beijing denounced the US chip export bill as “a serious departure from the common understanding\" between Trump and Xi."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/death-toll-in-congo-s-ebola-outbreak-sur-0ac7d0.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/death-toll-in-congo-s-ebola-outbreak-sur-0ac7d0.html",
    "title": "Congo Ebola death toll surpasses 7,000 people",

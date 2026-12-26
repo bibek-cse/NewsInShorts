@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Trump aims to curb China's US chip access
+26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html)
+
+Trump announced he will sign chip export legislation. The US Congress unanimously approved the bill. The truce extends through July 2027, The Korea Herald reports. Beijing called the bill a serious departure from understanding, The Korea Herald reports.
+
+Sources: [Al Jazeera: Can the US block China’s access to AI chips?](https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss); [The Korea Herald: Trump says he will sign a bill curbing China's access to advanced US computing chips](https://www.koreaherald.com/article/10980280)
+
 ### Congo Ebola death toll surpasses 7,000 people
 26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/death-toll-in-congo-s-ebola-outbreak-sur-0ac7d0.html)
 
@@ -80,13 +87,6 @@ Sources: [Al Jazeera: In call with Macron, Iranian president rejects cyberattack
 The U.S.-brokered ceasefire took effect at 11:01 p.m. Russia's Defense Ministry accused Ukraine of breaking the truce. Ukraine accused Russia of using drones and artillery, PBS News reports. The ceasefire is the first of three planned pauses. The pauses are set for New Year's and Orthodox Christmas, The Hindu reports.
 
 Sources: [PBS News: Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire](https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire); [The Hindu: U.S.-brokered Christmas truce begins between Russia, Ukraine](https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece)
-
-### Trump weighs Cuba military action necessity
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html)
-
-Trump will decide in weeks on Cuba action. He insists Cuba cannot hold offensive weapons. Rubio has been speaking with Cuba often. Trump did not expect intervention before year's end. Cuban President Diaz-Canel warned of harsh response.
-
-Sources: [The Hindu: Trump says weighing whether Cuba military action necessary: reports](https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece); [CNA: Trump says weighing whether Cuba military action necessary: NBC](https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626); [France 24: Trump says weighing whether Cuba military action necessary](https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary)
 
 More headlines:
 
