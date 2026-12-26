@@ -9,6 +9,27 @@
    "published": "2026-12-25T13:55:50Z"
   },
   {
+   "title": "GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning",
+   "url": "https://arxiv.org/abs/2612.39907",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+   "url": "https://arxiv.org/abs/2612.40054",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
+   "title": "Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers",
+   "url": "https://arxiv.org/abs/2612.40216",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-25T05:00:00Z"
+  },
+  {
    "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
    "url": "https://arxiv.org/abs/2612.39856",
    "publisher": "arXiv",
@@ -261,6 +282,13 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
+   "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
+   "url": "https://github.com/adaptyteam/paywall-expert",
+   "publisher": "GitHub",
+   "section": "Trending",
+   "published": "2026-12-24T01:17:11Z"
+  },
+  {
    "title": "Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027",
    "url": "https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/",
    "publisher": "FIDE",
@@ -303,34 +331,6 @@
    "published": "2026-12-23T05:00:00Z"
   },
   {
-   "title": "From Adaptive Filtering to Diffusion Models on Natural Image Manifolds: A Primer",
-   "url": "https://arxiv.org/abs/2612.35771",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
-   "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
-   "url": "https://arxiv.org/abs/2612.35695",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
-   "title": "CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents",
-   "url": "https://arxiv.org/abs/2612.35575",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
-   "title": "RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs",
-   "url": "https://arxiv.org/abs/2612.35707",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
    "title": "A Sonnet for Another Machine",
    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
    "publisher": "OpenAI",
@@ -352,17 +352,12 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
-   "title": "Finland says object it shot down was likely to have been a Russian cruise missile",
-   "url": "https://www.channelnewsasia.com/world/finland-says-object-it-shot-down-was-likely-have-been-russian-cruise-missile-6736951",
-   "publisher": "Hindustan Times + The Moscow Times + ABC News + CBS News + The Hindu + NDTV + PBS News + CNA",
+   "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
+   "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile",
+   "publisher": "The Moscow Times + ABC News + CBS News + The Hindu + PBS News",
    "section": "World",
-   "published": "2026-12-25T21:36:20Z",
+   "published": "2026-12-25T17:12:47Z",
    "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Finland President says object shot down by air force was likely Russian cruise missile",
-     "url": "https://www.hindustantimes.com/world-news/finland-president-says-object-shot-down-by-finnish-air-force-was-likely-russian-cruise-missile-101798197385489.html"
-    },
     {
      "publisher": "The Moscow Times",
      "title": "Finland's President Says Object Shot Down in Finland Was Russian Cruise Missile",
@@ -384,19 +379,110 @@
      "url": "https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece"
     },
     {
+     "publisher": "PBS News",
+     "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
+     "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile"
+    }
+   ]
+  },
+  {
+   "title": "Russian missiles target Kyiv after Christmas truce ends",
+   "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece",
+   "publisher": "Hindustan Times + The Straits Times + CNA + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T01:05:48Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.hindustantimes.com/world-news/us-news/russian-missiles-target-kyiv-after-christmas-truce-ends-101798239118870.html"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Russian missiles target Kyiv after Christmas truce ends",
+     "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
+    }
+   ]
+  },
+  {
+   "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+   "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece",
+   "publisher": "Hindustan Times + The Japan Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T01:39:32Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+     "url": "https://www.hindustantimes.com/world-news/us-news/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile-101798235623280.html"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+     "url": "https://www.japantimes.co.jp/news/2026/12/26/world/finland-russian-plane-violation"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+     "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece"
+    }
+   ]
+  },
+  {
+   "title": "Trinidad and Tobago recalls its diplomats from Cuba",
+   "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba",
+   "publisher": "Hindustan Times + ABC News + CBS News",
+   "section": "World",
+   "published": "2026-12-25T23:17:09Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
+     "url": "https://www.hindustantimes.com/world-news/us-news/trinidad-and-tobago-pulls-diplomats-from-cuba-amid-fears-of-a-us-military-intervention-101798228250326.html"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+     "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "Trinidad and Tobago recalls its diplomats from Cuba",
+     "url": "https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba"
+    }
+   ]
+  },
+  {
+   "title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
+   "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951",
+   "publisher": "The Straits Times + NDTV + CNA",
+   "section": "World",
+   "published": "2026-12-25T21:36:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Finland says object shot down was ‘highly likely’ Russian missile, reports new airspace violation",
+     "url": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile"
+    },
+    {
      "publisher": "NDTV",
      "title": "Finland Says Object Shot Down By Fighter Jets Was Russian Cruise Missile",
      "url": "https://www.ndtv.com/world-news/finland-says-object-shot-down-by-fighter-jets-was-russian-cruise-missile-12513048"
     },
     {
-     "publisher": "PBS News",
-     "title": "Finnish president says it's 'highly likley' downed object was a Russian cruise missile",
-     "url": "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile"
-    },
-    {
      "publisher": "CNA",
-     "title": "Finland says object it shot down was likely to have been a Russian cruise missile",
-     "url": "https://www.channelnewsasia.com/world/finland-says-object-it-shot-down-was-likely-have-been-russian-cruise-missile-6736951"
+     "title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
+     "url": "https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951"
     }
    ]
   },
@@ -473,21 +559,59 @@
    ]
   },
   {
-   "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-   "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
-   "publisher": "Hindustan Times + ABC News",
+   "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+   "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike",
+   "publisher": "The Straits Times + The Japan Times",
    "section": "World",
-   "published": "2026-12-25T21:23:10Z",
+   "published": "2026-12-26T01:43:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "US warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.straitstimes.com/world/united-states/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "U.S. warship spotted off Cuba as fears of military strike mount",
+     "url": "https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike"
+    }
+   ]
+  },
+  {
+   "title": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+   "url": "https://www.thehindu.com/news/international/stampede-at-christmas-charity-event-in-nigeria/article71858325.ece",
+   "publisher": "Hindustan Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-26T01:34:34Z",
    "reports": [
     {
      "publisher": "Hindustan Times",
-     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of a US military intervention",
-     "url": "https://www.hindustantimes.com/world-news/us-news/trinidad-and-tobago-pulls-diplomats-from-cuba-amid-fears-of-a-us-military-intervention-101798228250326.html"
+     "title": "Christmas charity event in Nigeria turns deadly as stampede kills at least 19",
+     "url": "https://www.hindustantimes.com/world-news/christmas-charity-event-in-nigeria-turns-deadly-as-stampede-kills-at-least-19-101798234796369.html"
     },
     {
-     "publisher": "ABC News",
-     "title": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-     "url": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507"
+     "publisher": "The Hindu",
+     "title": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+     "url": "https://www.thehindu.com/news/international/stampede-at-christmas-charity-event-in-nigeria/article71858325.ece"
+    }
+   ]
+  },
+  {
+   "title": "NFL: Allen heroics help Bills end Broncos record on Christmas Day",
+   "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore",
+   "publisher": "The Guardian + Sky Sports",
+   "section": "World",
+   "published": "2026-12-26T01:14:00Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "NFL Christmas round-up: Allen’s late TD pass lifts Bills past Broncos as Bears clinch playoff berth",
+     "url": "https://www.theguardian.com/sport/2026/dec/25/nfl-christmas-day-games-2026-scores-results-roundup"
+    },
+    {
+     "publisher": "Sky Sports",
+     "title": "NFL: Allen heroics help Bills end Broncos record on Christmas Day",
+     "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore"
     }
    ]
   },
@@ -500,7 +624,7 @@
    "reports": [
     {
      "publisher": "The Guardian",
-     "title": "Wembanyama pours in 41 as Spurs edge Knicks in Christmas Day NBA finals rematch",
+     "title": "Wembanyama scores 41 as Spurs edge Knicks and LeBron beats Lakers on LA return",
      "url": "https://www.theguardian.com/sport/2026/dec/25/nba-christmas-day-games-2026-scores-results-roundup"
     },
     {
@@ -587,25 +711,6 @@
    ]
   },
   {
-   "title": "Pope Leo laments ‘darkness of wars’ and warns of AI risks in Christmas message",
-   "url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message",
-   "publisher": "Hindustan Times + The Guardian",
-   "section": "World",
-   "published": "2026-12-25T14:57:53Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Pope Leo's Christmas message: World must 'wake up' to AI risks and suffering in Ukraine, Gaza",
-     "url": "https://www.hindustantimes.com/world-news/pope-leos-christmas-message-world-must-wake-up-to-ai-risks-and-suffering-in-ukraine-gaza-101798198229795.html"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Pope Leo laments ‘darkness of wars’ and warns of AI risks in Christmas message",
-     "url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message"
-    }
-   ]
-  },
-  {
    "title": "Pope Leo makes appeal for human dignity amid wars, rise in AI",
    "url": "https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai",
    "publisher": "The Hindu + CBS News",
@@ -625,25 +730,6 @@
    ]
   },
   {
-   "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
-   "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
-   "publisher": "The Korea Herald + NPR",
-   "section": "World",
-   "published": "2026-12-25T10:56:42Z",
-   "reports": [
-    {
-     "publisher": "The Korea Herald",
-     "title": "Trump says he will sign a bill curbing China's access to advanced US computing chips",
-     "url": "https://www.koreaherald.com/article/10980280"
-    },
-    {
-     "publisher": "NPR",
-     "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
-     "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips"
-    }
-   ]
-  },
-  {
    "title": "Trump says weighing whether Cuba military action necessary: reports",
    "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
    "publisher": "CNA + The Hindu",
@@ -659,25 +745,6 @@
      "publisher": "The Hindu",
      "title": "Trump says weighing whether Cuba military action necessary: reports",
      "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece"
-    }
-   ]
-  },
-  {
-   "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
-   "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state",
-   "publisher": "The Straits Times + The Japan Times",
-   "section": "World",
-   "published": "2026-12-25T00:46:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state'",
-     "url": "https://www.straitstimes.com/world/trump-says-rubio-speaking-to-cuba-describes-country-as-in-a-very-weakened-state"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump says Rubio speaking to Cuba, describes country as in ‘a very weakened state’",
-     "url": "https://www.japantimes.co.jp/news/2026/12/25/world/trump-cuba-weakened-state"
     }
    ]
   }
