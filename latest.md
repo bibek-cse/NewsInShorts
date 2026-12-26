@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Congo Ebola death toll surpasses 7,000 people
+26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/death-toll-in-congo-s-ebola-outbreak-sur-0ac7d0.html)
+
+Congo's Ebola outbreak has claimed over 7,000 lives. 7,021 people died out of 13,946 confirmed cases. Government forces fight rebels near health workers.
+
+Sources: [ABC News: Death toll in Congo's Ebola outbreak surpasses 7,000 people](https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347); [Al Jazeera: Ebola death toll surpasses 7,000 in DR Congo](https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo?traffic_source=rss); [DW: DR Congo: Ebola outbreak death toll tops 7,000](https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7000/a-80297642?maca=en-rss-en-world-4025-rdf)
+
 ### Finland shot down object likely Russian cruise missile
 26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/finland-says-object-it-shot-down-was-hig-650bff.html)
 
