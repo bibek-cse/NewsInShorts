@@ -180,7 +180,8 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             raise RuntimeError("No matching channel uploads. Check the sign-in before scheduling.")
         from .performance import choose, collect, looks
         taken, signals, trends = collect(api, feed, checkpoint)
-        if line := looks(feed):
+        from .growth import progress
+        for line in filter(None, (progress(api), looks(feed))):
             print("::notice::" + line)
         def queue():
             """Up to BATCH uploads a run, each with its own public time."""

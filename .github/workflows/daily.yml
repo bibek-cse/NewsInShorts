@@ -109,6 +109,7 @@ jobs:
         env:
           YT_TRIAL_END: ${{ vars.YT_TRIAL_END }}          # empty: no end date
           YT_PLAYLISTS: ${{ vars.YT_PLAYLISTS }}
+          YT_LANGS: ${{ vars.YT_LANGS || 'en,hi' }}       # docs/GROWTH.md
           YT_ANALYTICS_OAUTH: ${{ secrets.YT_ANALYTICS_OAUTH }}
           YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
