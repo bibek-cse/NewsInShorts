@@ -310,25 +310,25 @@
    "published": "2026-12-23T17:00:09Z"
   },
   {
+   "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+   "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-23T16:02:41Z"
+  },
+  {
+   "title": "Christmas in Low Earth Orbit",
+   "url": "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-23T15:53:02Z"
+  },
+  {
    "title": "Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027",
    "url": "https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/",
    "publisher": "FIDE",
    "section": "World",
    "published": "2026-12-23T09:08:19Z"
-  },
-  {
-   "title": "Three-Arm Evaluation of the CliniAtlas Agentic Harness on the Full 525-Case HealthBench Professional Benchmark",
-   "url": "https://arxiv.org/abs/2612.35713",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
-  },
-  {
-   "title": "HAMP: Hessian Aware Automatic Mixed Precision QAT for Resource Constrained AI Systems",
-   "url": "https://arxiv.org/abs/2612.35715",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-23T05:00:00Z"
   },
   {
    "title": "A Sonnet for Another Machine",
@@ -386,50 +386,31 @@
    ]
   },
   {
-   "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
-   "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
-   "publisher": "Sky News + BBC News + The Guardian",
+   "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+   "url": "https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece",
+   "publisher": "Al Jazeera + ABC News + NPR + The Hindu",
    "section": "World",
-   "published": "2026-12-27T05:40:00Z",
+   "published": "2026-12-27T07:44:54Z",
    "reports": [
     {
-     "publisher": "Sky News",
-     "title": "Hezbollah military commander killed in Israeli airstrike near Beirut",
-     "url": "https://news.sky.com/story/israel-says-it-struck-hezbollah-chief-at-hideout-near-beirut-in-lebanon-13627768"
+     "publisher": "Al Jazeera",
+     "title": "Serbia heads to presidential polls in shadow of deadly factory blasts",
+     "url": "https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts"
     },
     {
-     "publisher": "BBC News",
-     "title": "Hezbollah's top military commander killed in Israeli air strike",
-     "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o"
+     "publisher": "ABC News",
+     "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+     "url": "https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629"
     },
-    {
-     "publisher": "The Guardian",
-     "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
-     "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire"
-    }
-   ]
-  },
-  {
-   "title": "Russia hits Kyiv with missiles after Christmas truce",
-   "url": "https://www.koreaherald.com/article/10980861",
-   "publisher": "NPR + PBS News + The Korea Herald",
-   "section": "World",
-   "published": "2026-12-27T03:52:05Z",
-   "reports": [
     {
      "publisher": "NPR",
-     "title": "Russia hits Kyiv with missiles after Christmas truce ends",
-     "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends"
+     "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+     "url": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts"
     },
     {
-     "publisher": "PBS News",
-     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
-     "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
-    },
-    {
-     "publisher": "The Korea Herald",
-     "title": "Russia hits Kyiv with missiles after Christmas truce",
-     "url": "https://www.koreaherald.com/article/10980861"
+     "publisher": "The Hindu",
+     "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+     "url": "https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece"
     }
    ]
   },
@@ -482,64 +463,97 @@
    ]
   },
   {
-   "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
-   "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
-   "publisher": "The Guardian + CBS News + The Hindu",
+   "title": "Serbia votes for president in shadow of factory blasts",
+   "url": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723",
+   "publisher": "CNA + DW",
    "section": "World",
-   "published": "2026-12-26T11:02:34Z",
-   "reports": [
-    {
-     "publisher": "The Guardian",
-     "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
-     "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Boko Haram attack kills 56 Chadian soldiers, army says",
-     "url": "https://www.cbsnews.com/news/boko-haram-attack-chad"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
-     "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece"
-    }
-   ]
-  },
-  {
-   "title": "Israeli military says it struck Hezbollah’s chief of staff",
-   "url": "https://www.thehindu.com/news/international/israeli-military-says-it-struck-senior-hezbollah-member/article71860237.ece",
-   "publisher": "CNA + The Hindu",
-   "section": "World",
-   "published": "2026-12-27T05:20:44Z",
+   "published": "2026-12-27T09:46:00Z",
    "reports": [
     {
      "publisher": "CNA",
-     "title": "Israeli military says it struck senior Hezbollah member",
-     "url": "https://www.channelnewsasia.com/world/israel-military-strike-senior-hezbollah-member-6737841"
+     "title": "Serbia votes for president in shadow of deadly factory blast",
+     "url": "https://www.channelnewsasia.com/world/serbia-votes-president-in-shadow-deadly-factory-blast-6738146"
     },
     {
-     "publisher": "The Hindu",
-     "title": "Israeli military says it struck Hezbollah’s chief of staff",
-     "url": "https://www.thehindu.com/news/international/israeli-military-says-it-struck-senior-hezbollah-member/article71860237.ece"
+     "publisher": "DW",
+     "title": "Serbia votes for president in shadow of factory blasts",
+     "url": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723"
     }
    ]
   },
   {
-   "title": "Israel says it targeted Hezbollah's chief of staff in strike",
-   "url": "https://www.cbsnews.com/news/israel-strike-targets-hezbollah-chief-bilal-abu-issa",
-   "publisher": "Al Jazeera + CBS News",
+   "title": "Serbians vote in presidential election overshadowed by a deadly factory blast",
+   "url": "https://www.rfi.fr/en/international/20261227-serbians-vote-in-presidential-election-overshadowed-by-a-deadly-factory-blast",
+   "publisher": "France 24 + RFI",
    "section": "World",
-   "published": "2026-12-27T04:50:12Z",
+   "published": "2026-12-27T08:53:02Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Polls open for Serbian presidential vote in wake of deadly factory blast",
+     "url": "https://www.france24.com/en/europe/20261227-polls-open-in-serbian-presidential-vote-after-deadly-factory-blasts-overshadow-campaign"
+    },
+    {
+     "publisher": "RFI",
+     "title": "Serbians vote in presidential election overshadowed by a deadly factory blast",
+     "url": "https://www.rfi.fr/en/international/20261227-serbians-vote-in-presidential-election-overshadowed-by-a-deadly-factory-blast"
+    }
+   ]
+  },
+  {
+   "title": "Australia strike late but New Zealand on top in third Test",
+   "url": "https://www.skysports.com/cricket/news/12040/13627797/australia-strike-late-to-remove-opener-devon-conway-as-new-zealand-reach-109-3-on-second-day-of-third-test-in-melbourne",
+   "publisher": "The Hindu + Sky Sports",
+   "section": "World",
+   "published": "2026-12-27T08:44:00Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Australia slump to 81-3 as rain plays havoc in third New Zealand Test",
+     "url": "https://www.thehindu.com/sport/cricket/australia-slump-to-81-3-as-rain-plays-havoc-in-third-new-zealand-test/article71860160.ece"
+    },
+    {
+     "publisher": "Sky Sports",
+     "title": "Australia strike late but New Zealand on top in third Test",
+     "url": "https://www.skysports.com/cricket/news/12040/13627797/australia-strike-late-to-remove-opener-devon-conway-as-new-zealand-reach-109-3-on-second-day-of-third-test-in-melbourne"
+    }
+   ]
+  },
+  {
+   "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+   "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo",
+   "publisher": "Al Jazeera + BBC News",
+   "section": "World",
+   "published": "2026-12-27T08:33:11Z",
    "reports": [
     {
      "publisher": "Al Jazeera",
-     "title": "Targeted Israeli strike kills Hezbollah’s chief of staff near Beirut",
-     "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut"
+     "title": "US ambassador says Cuba is the ‘most isolated’ it has ever been",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/us-ambassador-says-cuba-is-the-most-isolated-it-has-ever-been"
     },
     {
-     "publisher": "CBS News",
-     "title": "Israel says it targeted Hezbollah's chief of staff in strike",
-     "url": "https://www.cbsnews.com/news/israel-strike-targets-hezbollah-chief-bilal-abu-issa"
+     "publisher": "BBC News",
+     "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+     "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo"
+    }
+   ]
+  },
+  {
+   "title": "Hezbollah senior commander killed in Israeli strike, armed group confirms",
+   "url": "https://www.thehindu.com/news/international/israeli-military-says-it-struck-senior-hezbollah-member/article71860237.ece",
+   "publisher": "The Guardian + The Hindu",
+   "section": "World",
+   "published": "2026-12-27T07:07:59Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
+     "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Hezbollah senior commander killed in Israeli strike, armed group confirms",
+     "url": "https://www.thehindu.com/news/international/israeli-military-says-it-struck-senior-hezbollah-member/article71860237.ece"
     }
    ]
   },
@@ -563,6 +577,25 @@
    ]
   },
   {
+   "title": "Russia hits Kyiv with missiles after Christmas truce",
+   "url": "https://www.koreaherald.com/article/10980861",
+   "publisher": "PBS News + The Korea Herald",
+   "section": "World",
+   "published": "2026-12-27T03:52:05Z",
+   "reports": [
+    {
+     "publisher": "PBS News",
+     "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+     "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "Russia hits Kyiv with missiles after Christmas truce",
+     "url": "https://www.koreaherald.com/article/10980861"
+    }
+   ]
+  },
+  {
    "title": "Cuban President says will not surrender in face of U.S. aggression: reports",
    "url": "https://www.thehindu.com/news/international/cuban-president-says-will-not-surrender-in-face-of-us-aggression-reports/article71861215.ece",
    "publisher": "The Straits Times + The Hindu",
@@ -578,6 +611,25 @@
      "publisher": "The Hindu",
      "title": "Cuban President says will not surrender in face of U.S. aggression: reports",
      "url": "https://www.thehindu.com/news/international/cuban-president-says-will-not-surrender-in-face-of-us-aggression-reports/article71861215.ece"
+    }
+   ]
+  },
+  {
+   "title": "Targeted Israeli strike kills Hezbollah’s chief of staff near Beirut",
+   "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-27T03:11:59Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Israeli military kills Hezbollah commander, group says",
+     "url": "https://www.straitstimes.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Targeted Israeli strike kills Hezbollah’s chief of staff near Beirut",
+     "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut"
     }
    ]
   },
@@ -639,21 +691,21 @@
    ]
   },
   {
-   "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
-   "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
-   "publisher": "The Moscow Times + The Guardian",
+   "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+   "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
+   "publisher": "CBS News + The Hindu",
    "section": "World",
-   "published": "2026-12-26T14:39:23Z",
+   "published": "2026-12-26T11:02:34Z",
    "reports": [
     {
-     "publisher": "The Moscow Times",
-     "title": "One Killed as Kyiv Hit by Missiles After Christmas Ceasefire",
-     "url": "https://www.themoscowtimes.com/2026/12/26/one-killed-as-kyiv-hit-by-missiles-after-christmas-ceasefire-a812620"
+     "publisher": "CBS News",
+     "title": "Boko Haram attack kills 56 Chadian soldiers, army says",
+     "url": "https://www.cbsnews.com/news/boko-haram-attack-chad"
     },
     {
-     "publisher": "The Guardian",
-     "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
-     "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia"
+     "publisher": "The Hindu",
+     "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+     "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece"
     }
    ]
   }
