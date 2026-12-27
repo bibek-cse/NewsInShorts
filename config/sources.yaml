@@ -73,6 +73,13 @@ domains:
     - {name: The Korea Herald, feed: "https://www.koreaherald.com/rss/newsAll", hosts: [koreaherald.com], agency: true}
     - {name: Taipei Times, feed: "https://www.taipeitimes.com/xml/index.rss", hosts: [taipeitimes.com], agency: true}
     - {name: RFI, feed: "https://www.rfi.fr/en/rss", hosts: [rfi.fr], agency: true}
+    # Science, space, business and discoveries: stories that are not politics or war
+    - {name: NASA, feed: "https://www.nasa.gov/news-release/feed/", hosts: [nasa.gov, science.nasa.gov]}
+    - {name: BBC News, feed: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
+    - {name: BBC News, feed: "https://feeds.bbci.co.uk/news/business/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
+    - {name: The Guardian, feed: "https://www.theguardian.com/science/rss", hosts: [theguardian.com], agency: true}
+    - {name: The Guardian, feed: "https://www.theguardian.com/uk/business/rss", hosts: [theguardian.com], agency: true}
+    - {name: The Hindu, feed: "https://www.thehindu.com/sci-tech/science/feeder/default.rss", hosts: [thehindu.com], agency: true}
     # Sport
     - {name: BBC News, feed: "https://feeds.bbci.co.uk/sport/rss.xml", hosts: [bbc.co.uk, bbc.com, bbci.co.uk], agency: true}
     - {name: Sky Sports, feed: "https://www.skysports.com/rss/12040", hosts: [skysports.com], agency: true}

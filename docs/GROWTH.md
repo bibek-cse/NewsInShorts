@@ -18,10 +18,16 @@ Five Shorts a day, in this mix ([growth.py](../newsinshorts/growth.py)):
 
 | Lane | A day | Why |
 |---|---|---|
-| "How it works" lessons, how-to-use-AI, AI model rankings | 2 | People search for them for months |
+| "How it works" lessons, how-to-use-AI, AI model rankings | 1 | People search for them for months |
 | Trending GitHub tool | 1 | Useful, and few channels cover it |
 | AI news, new models and research | 1 | The channel's subject |
-| World news | 1 | Reach on the day; it ages fast |
+| World news that people search for now | 2 | Reach on the day; it ages fast |
+
+**How it finds viral news** ([viral.py](../newsinshorts/viral.py)). Each story gets a heat from 0 to 100: how many outlets report it, how fast, whether it is in Google Trends (India, US, UK), and for tech, its votes on Hacker News. The hottest goes first. Trending words only move a story up; they never enter a script, and every story still passes the source and fact checks.
+
+**How it stays different.** The same story waits two days, and another story about the same country waits one day. War and disaster stories do not follow each other when something else is available. Science, space, business and culture are now covered too. World stories older than two days no longer go to YouTube.
+
+**How it runs.** It makes 5 to 7 stories a day, up to two and a half hours early, because GitHub often skips its timers. YouTube releases each one at its own set time.
 
 - **One story, one upload.** Before, one story could take three of the five daily places, once per language. Now a translation goes up only when the first version passed 500 views on its first day. The app still gets every language.
 - **Languages.** The repository variable `YT_LANGS` is `en,hi`. After two weeks, compare them in YouTube Studio and keep the stronger one: set `hi` or `en`. One language makes it easier for YouTube to find the right viewers.

@@ -81,7 +81,7 @@ class TestDiscovery(unittest.TestCase):
         item = dict(self.item, domain="AI")
         feed = dict(shorts=[dict(item, id="old",ytAuto=False),item])
         with tempfile.TemporaryDirectory() as tmp, patch.object(mirror,"on_channel",return_value={"prior":"known"}), \
-                patch("newsinshorts.performance.datetime") as clock, patch("newsinshorts.performance.trending_india",return_value=[]), \
+                patch("newsinshorts.performance.datetime") as clock, patch("newsinshorts.performance.trending_now",return_value=[]), \
                 patch.dict("os.environ",{"YT_PLAYLISTS":"","YT_ANALYTICS_OAUTH":"","YT_TRIAL_END":""}):
             clock.now.return_value = self.now
             (Path(tmp)/"media").mkdir()

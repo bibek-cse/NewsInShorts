@@ -50,7 +50,7 @@ def test_only_new_ai_papers_survive():
 
 def test_sources_and_mirror_drop_a_stale_queue(tmp_path):
     old = story(id="old-general", domain="News", youtube="queued", ytAuto=True)
-    feed = dict(shorts=[old, story()], seen=["https://nasa.gov/x"])
+    feed = dict(shorts=[old, story()], seen=["https://example.org/x"])
     api = MagicMock()
     api.channels().list().execute.return_value = {"items":[{"id":"target"}]}
     mirror.sync(tmp_path,api,"private",MagicMock(),MagicMock(),feed)

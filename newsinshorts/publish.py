@@ -4,8 +4,9 @@ Only shorts that pass every fact check are added. `feed.json` in the site folder
 so this runs the same on a laptop or on a fresh GitHub Actions machine."""
 from PIL import Image
 import json, os, re, shutil, subprocess, time
+from functools import lru_cache
 from pathlib import Path
-from . import ROOT, ai, db, pipeline, script, sources
+from . import ROOT, ai, db, pipeline, script, sources, viral
 from .repace import PACE
 
 KEEP = 100                    # newest shorts kept online (about 350 MB; GitHub Pages allows 1 GB)
@@ -126,31 +127,45 @@ def save(site, feed):
 ROUTINE = r"invit\w+ (?:public )?comment|request\w* for (?:comment|information|proposal)|comment period|consultation|newsletter|vacanc|webinar|alumn|known exploited|enforcement action|annual report|\bAPOD\b|meeting for the state|action plan|snapshot|bulletin|rapport|informe|flash update|situation (?:report|update)|sitrep|call for (?:papers|proposals|abstracts)"      # true, but nobody stops scrolling for it
 
 
-def ai_queue(feed, domain="AI"):
-    """Rotate across labs, applied research and new papers even when one source floods the feed."""
+def ai_queue(feed, domain="AI", signals=None):
+    """The most followed stories first, never one the channel just told, and with changing subjects and sources."""
     history = [s for s in feed["shorts"] if s.get("lang") == "en" and ai.allowed(s) and s["domain"] == domain]
     recent = [s["sources"][0]["publisher"] for s in history[:4]]
     fields = [(s.get("topics") or ["", ""])[min(1, len(s.get("topics") or [""]) - 1)] for s in history[:3]]
     pool = sources.topics(100, feed["seen"]).get(domain, [])
     floor = {"AI": 10, "World": 6, "Trending": 0}[domain]
     choices = [c for c in pool if c["score"] >= floor and not re.search(ROUTINE, c["title"], re.I)]
+    found, voted = signals or outside()
+    before = viral.told(feed)
+    for c in choices:
+        c["heat"], c["repeat"] = viral.heat(c, found, voted), viral.repeat(c, before)
+    choices = [c for c in choices if c["repeat"] < 100]         # told in the last two days
     def rank(c):
         item = c["items"][0]
-        found = ai.topics(item["title"], item["summary"], item["url"], domain)
-        topic = found[min(1, len(found) - 1)]
+        tags = ai.topics(item["title"], item["summary"], item["url"], domain)
+        topic = tags[min(1, len(tags) - 1)]
         lab = item["publisher"]
         outlets = len({i["publisher"] for i in c["items"]})
-        if domain == "World":       # more outlets on the same event, and official bodies, rank higher
-            preferred = 8 * outlets + 10 * any(not sources.agency(i["url"]) for i in c["items"]) + 6 * bool(set(found) & FOLLOWED)
-            if "sports" in found:       # about every third global story is sport, and one that several outlets cover
-                preferred += (16 if "sports" not in fields else -24) - (14 if outlets < 2 else 0)
+        if domain == "World":       # what people follow right now; official bodies and the followed countries count a little more
+            preferred = 10 * any(not sources.agency(i["url"]) for i in c["items"]) + 6 * bool(set(tags) & FOLLOWED) - viral.tired(item["title"], topic, before)
+            if "sports" in tags:       # about every third global story is sport, and one that several outlets cover
+                preferred += (10 if "sports" not in fields else -24) - (14 if outlets < 2 else 0)
         else:                       # an event the press agrees on, a lab's own post, then a paper
-            preferred = 8 * outlets + 8 if outlets > 1 else 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
-            preferred += 8 * bool({"race", "chips", "around"} & set(found))
-        return c["score"] + preferred - 19 * recent.count(lab) * (domain != "Trending") - 11 * fields.count(topic)
+            preferred = 8 if outlets > 1 else 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
+            preferred += 8 * bool({"race", "chips", "around"} & set(tags))
+        return .6 * c["score"] + 1.1 * c["heat"] - c["repeat"] + preferred - 19 * recent.count(lab) * (domain == "AI") - 11 * fields.count(topic)
     return sorted(choices, key=rank, reverse=True)
 
 
+@lru_cache(1)
+def outside():
+    """What people search for and vote for now, read once per edition."""
+    found, voted = viral.trends(), viral.votes()
+    print(f"Signals: {len(found)} searches, {len(voted)} front-page stories")
+    return found, voted
+
+
+HOT = 60                            # heat of a story that goes first
 FOLLOWED = {"usa", "japan", "russia", "india", "uk", "france"}
 
 
@@ -178,9 +193,13 @@ def section_queue(feed, groups=None):
     if "AI" in queues:
         queues["AI"] = with_lessons(feed, queues["AI"])
     history = [s["domain"] for s in feed["shorts"] if s.get("lang") == "en"][:6]
-    # The section seen least lately goes first: half AI (lessons and news in turn), the rest shared by tools and world news.
-    order = sorted(wanted, key=lambda g: history.count(g) * {"World": 1.5, "AI": .6, "Trending": 1.4}[g])
+    # The section seen least lately goes first: world news and AI (lessons and news in turn) share most of the day.
+    order = sorted(wanted, key=lambda g: history.count(g) * {"World": .8, "AI": .9, "Trending": 1.9}[g])
     out = []
+    # What everybody is talking about right now does not wait for its turn.
+    hot = max(((c["heat"], g, n) for g, q in queues.items() for n, c in enumerate(q) if c.get("heat", 0) >= HOT), default=None)
+    if hot:
+        out.append(dict(queues[hot[1]].pop(hot[2]), domain=hot[1]))
     while any(queues.values()):
         for g in order:
             if queues[g]:
@@ -281,6 +300,8 @@ def run(site, limit=3, log=print, groups=None):
     attempts = 0
     while queue and made < limit and attempts < max(5, limit * 3) and time.time() < stop:
         c = queue.pop(0)
+        if not c.get("kind") and viral.repeat(c, viral.told(feed)) >= 100:      # a story made a minute ago covers it
+            continue
         attempts += 1
         item = c["items"][0]
         # One primary source per explainer so a similar paper cannot supply
@@ -296,6 +317,8 @@ def run(site, limit=3, log=print, groups=None):
             vs = versions(sid, notes)
             for v in reversed(vs):
                 add(site, *v, feed)
+            for s in feed["shorts"][:len(vs)]:
+                s["heat"] = c.get("heat", 0)
             if c.get("kind") == "learn":
                 feed.setdefault("learned", {})[c["lesson"]] = int(time.time())
             elif c.get("kind") == "ranking":

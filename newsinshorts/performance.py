@@ -71,8 +71,9 @@ def owner_report():
 def choose(feed, now, taken, signals, trends=()):
     """The next short to upload and its public time. growth.py sets the daily mix; the language seen least lately
     goes first, and each language gets a peak window of its own audience."""
-    from . import growth, slots
-    options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now) and not growth.spent(s, feed)]
+    from . import growth, slots, viral
+    options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now) and not growth.spent(s, feed)
+               and not viral.doubled(s, feed, now.timestamp())]
     used = [d.timestamp() for d in taken]
     ends = os.environ.get("YT_TRIAL_END") or "9999-12-31"
     day = now.timestamp() - 86400
@@ -83,7 +84,7 @@ def choose(feed, now, taken, signals, trends=()):
         topics = s.get("topics") or []
         lasting = "learn" in topics or "ranking" in topics          # people search for these for months, so waiting costs nothing
         age = 0 if lasting else max(0, now.timestamp() - s["added"]) / 86400
-        return (signals.get(s["domain"], 0) + int(trend) + growth.need(s, recent) - bool(s.get("preprint")) - age
+        return (signals.get(s["domain"], 0) + int(trend) + growth.need(s, recent) + min(2, s.get("heat", 0) / 30) - bool(s.get("preprint")) - age
                 - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
                 - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
     for s in sorted(options, key=rank, reverse=True):
@@ -111,20 +112,13 @@ def collect(api, feed, checkpoint):
                 signals[domain] = signals.get(domain, 0) + min(1, sum(values)/len(values)/100)
     except Exception:
         print("::warning::Owner analytics unavailable. Using public statistics only.")
-    return taken, signals, trending_india()
+    return taken, signals, trending_now()
 
 
-def trending_india():
-    """Match Indian trending searches to candidates only. External strings never enter copy."""
-    from urllib.request import urlopen
-    from xml.etree import ElementTree
-    try:
-        with urlopen("https://trends.google.com/trending/rss?geo=IN", timeout=5) as response:
-            xml = ElementTree.fromstring(response.read(500000))
-        return [e.text.strip().casefold() for e in xml.findall("./channel/item/title")
-                if e.text and 4 <= len(e.text.strip()) <= 80]
-    except (OSError, ValueError, ElementTree.ParseError):
-        return []
+def trending_now():
+    """What India, the US and the UK search for now. It only orders the queue; outside strings never enter copy."""
+    from . import viral
+    return [t["name"] for t in viral.trends() if len(t["name"]) >= 4]
 
 
 def playlist(api, story, video_id):
