@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### Friend's AI pendant now runs errands for $999
+27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/friend-s-ai-pendant-is-now-999-per-month-4733eb.html)
+
+The package now costs users $999 per month. The service can now browse the internet and make purchases. The pendant hardware offers 40 hours of battery life.
+
+Sources: [The Verge: Friend’s AI pendant is now $999 per month](https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999); [TechCrunch: Friend’s AI pendant now does errands — for a whopping $999 a month](https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/)
+
 ### How to ask AI better questions
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-to-ask-ai-better-questions-d28832.html)
 
