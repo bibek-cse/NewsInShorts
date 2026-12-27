@@ -69,10 +69,10 @@ def owner_report():
 
 
 def choose(feed, now, taken, signals, trends=()):
-    """The next short to upload and its public time. The language seen least lately goes first, then
-    World news over older stories; each language gets a peak window of its own audience."""
-    from . import slots
-    options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now)]
+    """The next short to upload and its public time. growth.py sets the daily mix; the language seen least lately
+    goes first, and each language gets a peak window of its own audience."""
+    from . import growth, slots
+    options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now) and not growth.spent(s, feed)]
     used = [d.timestamp() for d in taken]
     ends = os.environ.get("YT_TRIAL_END") or "9999-12-31"
     day = now.timestamp() - 86400
@@ -83,9 +83,8 @@ def choose(feed, now, taken, signals, trends=()):
         topics = s.get("topics") or []
         lasting = "learn" in topics or "ranking" in topics          # people search for these for months, so waiting costs nothing
         age = 0 if lasting else max(0, now.timestamp() - s["added"]) / 86400
-        return (signals.get(s["domain"], 0) + int(trend) + 1.5 * (s["domain"] == "World") + 1.2 * lasting
-                - 1.5 * (s["domain"] == "Trending" or bool(s.get("preprint"))) - age       # few uploads a day: repositories and papers go last
-                - .8 * sum(x["domain"] == s["domain"] for x in recent) - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
+        return (signals.get(s["domain"], 0) + int(trend) + growth.need(s, recent) - bool(s.get("preprint")) - age
+                - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
                 - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
     for s in sorted(options, key=rank, reverse=True):
         at = slots.next_release(s["lang"], used, now.timestamp(), soon=s["domain"] == "World" or len(s["sources"]) > 1)

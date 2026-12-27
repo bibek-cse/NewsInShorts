@@ -137,7 +137,7 @@ def test_scarce_uploads_go_to_the_strongest_reels(monkeypatch):
     while (s := performance.choose(feed, now, [], {})[0]):
         order.append(s["id"])
         s["youtube"] = "done"
-    assert set(order[:2]) == {"world", "lesson"} and set(order[2:]) == {"repo", "paper"}, order
+    assert order[0] == "lesson" and order[-1] == "paper", order            # growth.MIX: lessons first; a preprint last
 
 
 def test_the_owners_name_never_reaches_youtube():

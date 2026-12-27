@@ -178,8 +178,8 @@ def section_queue(feed, groups=None):
     if "AI" in queues:
         queues["AI"] = with_lessons(feed, queues["AI"])
     history = [s["domain"] for s in feed["shorts"] if s.get("lang") == "en"][:6]
-    # The section seen least lately goes first. Global and AI News share the day; about one story in six is a repository.
-    order = sorted(wanted, key=lambda g: history.count(g) * {"World": .5, "AI": .6, "Trending": 2.5}[g])
+    # The section seen least lately goes first: half AI (lessons and news in turn), the rest shared by tools and world news.
+    order = sorted(wanted, key=lambda g: history.count(g) * {"World": 1.5, "AI": .6, "Trending": 1.4}[g])
     out = []
     while any(queues.values()):
         for g in order:

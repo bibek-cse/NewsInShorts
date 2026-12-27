@@ -1,0 +1,77 @@
+# 30-day growth plan
+
+Goal: 1,000 subscribers by 26 January 2027, from 94 on 27 December 2026. That is about 30 a day.
+
+**Why the date matters.** To share ad revenue, a channel needs 1,000 subscribers **and** either 4,000 public watch hours in 12 months or 10 million Shorts views in 90 days. From 1 February 2027 the second part doubles for new channels: 8,000 hours or 20 million views. Shorts watched in the Shorts feed do not count as watch hours.
+
+| Milestone | Needs | Realistic? |
+|---|---|---|
+| Fan funding (Super Thanks, memberships) | 500 subscribers, plus 3,000 hours or 3 million Shorts views in 90 days | The first target |
+| 1,000 subscribers | 30 a day | Hard but possible, with one or two hits |
+| Ad revenue | 1,000 subscribers, plus the hours or views above | Unlikely in 30 days |
+
+4,000 hours is about 48,000 views of a long video watched for five minutes each. So two good long videos a week matter more than extra Shorts.
+
+## What runs by itself
+
+Five Shorts a day, in this mix ([growth.py](../newsinshorts/growth.py)):
+
+| Lane | A day | Why |
+|---|---|---|
+| "How it works" lessons, how-to-use-AI, AI model rankings | 2 | People search for them for months |
+| Trending GitHub tool | 1 | Useful, and few channels cover it |
+| AI news, new models and research | 1 | The channel's subject |
+| World news | 1 | Reach on the day; it ages fast |
+
+- **One story, one upload.** Before, one story could take three of the five daily places, once per language. Now a translation goes up only when the first version passed 500 views on its first day. The app still gets every language.
+- **Languages.** The repository variable `YT_LANGS` is `en,hi`. After two weeks, compare them in YouTube Studio and keep the stronger one: set `hi` or `en`. One language makes it easier for YouTube to find the right viewers.
+- The daily run prints the subscriber count against the goal, and compares anime with real footage.
+
+## What only you can do
+
+| When | Task | Time |
+|---|---|---|
+| Today | Channel name, description, banner and links (below) | 10 min |
+| Every day | One post from the app's Posts view, or a poll from the list below | 2 min |
+| Every day | Answer every comment, and pin one question under the newest Short | 5 min |
+| Tuesday and Saturday | A long video of 5 to 8 minutes in your own voice. Saturday is "Real or Fake?" ([WEEKLY.md](WEEKLY.md)); Tuesday can be one AI tool, tested on screen | 1 hour |
+| Sunday | In Studio, open Shorts and sort by *Stayed to watch*. Make three more on the subject of the best one | 15 min |
+
+YouTube has no open way to publish posts from a program yet; its Posts API is limited to selected partners until 2027.
+
+## Channel text
+
+**Description**
+
+> AI and technology, explained in under a minute.
+> 🤖 How AI works, in simple animation
+> 🛠 New AI models and free GitHub tools
+> 🌍 The world story that matters today, with its sources on screen
+> 🔍 Every week: Real or Fake? We check a viral video.
+> New Shorts every day in English and हिन्दी. Subscribe and learn one new thing a day.
+
+**Keywords** (Studio → Settings → Channel): AI explained, how AI works, AI news, new AI models, ChatGPT tips, free AI tools, GitHub trending, open source AI, deepfake check, AI in Hindi, learn AI, technology explained
+
+**Links.** Check the website link: its address contains your GitHub name, and it is visible to everyone on the channel page.
+
+**Playlists** (exact names, so the daily run can fill them): `AI & Technology Explained | NewsInShorts`, `World Affairs | NewsInShorts`, `Trending on GitHub | NewsInShorts`. Add `Learn with Nibo` for the animated lessons.
+
+## Polls to post
+
+1. Which AI do you use most? ChatGPT / Gemini / Claude / None
+2. AI की कौन सी चीज़ सबसे मुश्किल लगती है? Prompt लिखना / सही टूल चुनना / भरोसा करना / सब कुछ
+3. Can you spot a deepfake? Always / Sometimes / Never
+4. What should Nibo learn next? Why the sky is blue / How a rocket flies / How the internet travels / How a QR code works
+5. Would you ride in a car with no driver? Yes / Only in the day / No
+6. आप Shorts किस भाषा में देखना चाहेंगे? हिन्दी / English / दोनों
+7. Should schools teach AI? From class 1 / From class 6 / Not at all
+
+## Lessons for children
+
+"Learn with Nibo" is made for curious learners of every age. If a video is made mainly for children, YouTube requires the *Made for kids* setting. That switches off comments, notifications and personalised ads, so it slows growth. Set it honestly, video by video. YouTube can also refuse to pay channels full of mass-produced children's videos, so each lesson needs its own idea and its own animation.
+
+## Do not
+
+- Buy subscribers or views, or trade "sub for sub". YouTube removes them and may close the channel.
+- Post more than five Shorts a day while the channel is new.
+- Use clips or music from TV channels, films or other creators.
