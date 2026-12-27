@@ -74,6 +74,7 @@ def metadata(s, privacy, signals=None, more=""):
         lines.append("Research summary only. Consult a qualified clinician for medical decisions.")
     lines += [s["hook"], "", s["text"], "", *([more] if more and lang == "en" else []), ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Sources", *sources, *credits, "",
               *([credit(s["music"])] if s.get("music") else []),
+              *(["Backgrounds: real photos and footage, redrawn in an anime style by our own software. Source pages are shown unchanged."] if s.get("anime") else []),
               "Original explainers. Sources on screen. Synthetic narration and AI-assisted summary.", REF + s["id"], "", hashtags(s)]
     description = nameless("\n".join(lines).replace("<", "").replace(">", ""))
     if len(description.encode()) > 5000:
@@ -177,8 +178,10 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         more = weekly_link()
         if not have:
             raise RuntimeError("No matching channel uploads. Check the sign-in before scheduling.")
-        from .performance import choose, collect
+        from .performance import choose, collect, looks
         taken, signals, trends = collect(api, feed, checkpoint)
+        if line := looks(feed):
+            print("::notice::" + line)
         def queue():
             """Up to BATCH uploads a run, each with its own public time."""
             nonlocal slot

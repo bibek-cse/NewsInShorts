@@ -10,7 +10,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
-from . import depth, render as R
+from . import anime, depth, render as R
 from .footage import Clip
 from .modern import ACCENT, label
 from .reel import Field, timed, words
@@ -159,16 +159,23 @@ class Post:
 
 class Moving:
     """A video shot. Played slightly slower than life when a beat outlasts it."""
-    def __init__(s, path):
-        s.clip, s.last = Clip(path), None
+    def __init__(s, path, drawn=False):
+        s.clip, s.last, s.drawn, s.cel = Clip(path), None, drawn, None
         s.length = s.clip.length / s.clip.fps if s.clip.fps else 0
         first = s.clip.read(.5)
         s.gain = 1. if first is None else float(np.clip(112 / max(20., first[::16, ::16].mean()), .9, 1.45))      # lift dark clips a little
 
     def frame(s, t, dur, k):
         rate = min(1., (s.length - .15) / max(dur, .1))
-        img = s.clip.read(max(0., t) * rate)
-        s.last = img if img is not None else s.last
+        at = max(0., t) * rate
+        if s.drawn:                                   # hand-drawn animation holds each drawing for a few frames
+            n = int(at * anime.STEP)
+            if n != s.cel:
+                img = s.clip.read(n / anime.STEP)
+                s.cel, s.last = n, anime.paint(img, (W, H)) if img is not None else s.last
+        else:
+            img = s.clip.read(at)
+            s.last = img if img is not None else s.last
         if s.last is None:
             return None
         if s.last.shape[:2] != (H, W):                # library clips are kept a little smaller
@@ -181,7 +188,7 @@ class Still:
     """A photograph that moves like footage: the camera glides and near things pass faster than far ones."""
     ROOM = 1.16                                   # spare picture around the frame for the move
 
-    def __init__(s, path):
+    def __init__(s, path, drawn=False):
         img = cv2.imread(str(path))
         w, h = round(W * s.ROOM), round(H * s.ROOM)
         k = max(w / img.shape[1], h / img.shape[0])
@@ -193,6 +200,8 @@ class Still:
         gw, gh = W // 4, H // 4
         s.gx, s.gy = np.meshgrid(np.linspace(-.5, .5, gw, dtype=np.float32), np.linspace(-.5, .5, gh, dtype=np.float32))
         far = cv2.resize(depth.near(s.img), (w // 4, h // 4), interpolation=cv2.INTER_AREA)
+        if drawn:                                     # depth is read from the real photograph, then the picture is painted
+            s.img = anime.paint(s.img)
         y0, x0 = (far.shape[0] - gh) // 2, (far.shape[1] - gw) // 2
         s.near = far[y0:y0 + gh, x0:x0 + gw]
 
@@ -335,9 +344,10 @@ def heading(story):
 
 
 @lru_cache(20)
-def file_label(credit):
-    f, _ = R.fit_copy("File footage: " + credit, "text", "en", 780, 1, 25)
-    return R.text_layer(lambda d: d.text((8, 6), "File footage: " + credit, font=f, fill=(226, 228, 232)), 800, 44, shadow=True)
+def file_label(credit, drawn=False):
+    line = ("Anime version of real footage: " if drawn else "File footage: ") + credit
+    f, _ = R.fit_copy(line, "text", "en", 780, 1, 25)
+    return R.text_layer(lambda d: d.text((8, 6), line, font=f, fill=(226, 228, 232)), 800, 44, shadow=True)
 
 
 class Documentary:
@@ -383,12 +393,16 @@ class Documentary:
     def _shots(self, story, root):
         """The edit: which picture runs from when to when."""
         own, every = {}, []
+        self.anime, self.drawn = bool(story.get("anime")), set()
         for c in story.get("broll") or []:
             if not re.fullmatch(r"broll\d+\.(?:mp4|jpg)", c.get("file", "")) or not (root / c["file"]).is_file():
                 continue
-            shot = Moving(root / c["file"]) if c["file"].endswith("mp4") else Still(root / c["file"])
+            drawn = self.anime and not c.get("own")            # the owner's pictures show named people: never redrawn
+            shot = (Moving if c["file"].endswith("mp4") else Still)(root / c["file"], drawn)
             if isinstance(shot, Moving) and shot.length < 2:
                 continue
+            if drawn:
+                self.drawn.add(shot)
             item = (shot, c.get("credit", "").removeprefix("Stock footage: "))
             own.setdefault(c.get("beat", len(every)), []).append(item)
             every.append(item)
@@ -429,7 +443,7 @@ class Documentary:
     def picture(self, t):
         if not self.edit:
             f = self.field.frame(t, 0)
-            return f, ""
+            return f, "", False
         k = max(0, sum(t >= a for a, _, _ in self.edit) - 1)
         a, b, (shot, credit) = self.edit[k]
         f = shot.frame(t - a, b - a, k)
@@ -444,18 +458,18 @@ class Documentary:
                 f = cv2.addWeighted(old, 1 - p, f, p, 0)
         if f is None:
             f = np.full((H, W, 3), 24, np.uint8)
-        return (f if f.shape[:2] == (H, W) else R.cover(f)), credit
+        return (f if f.shape[:2] == (H, W) else R.cover(f)), credit, shot in self.drawn
 
     def frame(self, n):
         t = n / FPS
         i = sum(t >= c for c in self.cuts)
         if i >= len(self.beats):
-            f, _ = self.picture(self.cuts[-1] - .05)
+            f = self.picture(self.cuts[-1] - .05)[0]
             f = cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 7), (W, H)), alpha=.42)
             R.blend(f, self.end, 0, 0, R.ease((t - self.cuts[-1]) / .3))
             return framed(f, self.story.get("domain"))
         b = self.beats[i]
-        f, credit = self.picture(t)
+        f, credit, drawn = self.picture(t)
         elapsed = t - b["_start"]
         proof = self.proof and self.proof[0] == i and elapsed < min(PROOF, b["_dur"])
         if proof:
@@ -494,7 +508,7 @@ class Documentary:
                 cv2.rectangle(f, (LEFT - 28, y + c.pad + 6), (LEFT - 20, y + c.pad + 6 + int((c.h - 2 * c.pad - 12) * bar)), ACCENT.get(self.story.get("domain"), ACCENT["AI"])[::-1], -1)
                 c.draw(f, t, y, True)
         if credit:
-            R.blend(f, file_label(credit), LEFT - 8, 1532)
+            R.blend(f, file_label(credit, drawn), LEFT - 8, 1532)
         if i == len(self.beats) - 1:                         # the closing question: ask once, with the button in view
             invite(f, self.ask, elapsed)
         return framed(f, self.story.get("domain"))

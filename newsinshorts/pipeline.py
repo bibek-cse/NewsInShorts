@@ -285,7 +285,8 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
         story = load(sid)
         step("Finding footage", .38)
         broll.prepare(story, d)                  # full-screen topic footage for every line
-        from . import music
+        from . import anime, music
+        story["anime"] = anime.choose(story)     # some calm stories are drawn; translations copy this
         story["music"] = music.choose(story, story_seed(story))
         store(sid, story)
         step("Rendering", .45)
