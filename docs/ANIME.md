@@ -16,7 +16,7 @@ These always keep real pictures, whatever the setting: war, attacks, deaths, dis
 
 ## What viewers are told
 
-Each drawn shot is labelled *Anime version of real footage*, followed by the credit. The YouTube description says so too.
+The video shows only the footage credit, such as *Footage: NASA*. The YouTube description says that the backgrounds are real footage redrawn in an anime style. Keep that line: the CC BY licences ask for changes to be mentioned.
 
 ## Is it working?
 
