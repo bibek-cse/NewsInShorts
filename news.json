@@ -12,6 +12,142 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49.html",
+   "title": "Serbia votes amid factory blasts and political shifts",
+   "content_text": "Voting is underway in Serbia's presidential election. Deadly blasts hit the Prva Iskra factory in Baric. Moscow has denied any involvement in the blasts. The student movement is expected to gain another victory.",
+   "summary": "Voting is underway in Serbia's presidential election. Deadly blasts hit the Prva Iskra factory in Baric. Moscow has denied any involvement in the blasts.…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/serbia-votes-in-presidential-election-in-95ae49-post.jpg",
+   "date_published": "2026-12-27T10:35:12Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "business",
+    "people",
+    "russia"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/serbia-votes-in-presidential-election-in-95ae49.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 28
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "serbia-votes-in-presidential-election-in-95ae49",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "url": "https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece",
+      "date": "27 Dec 2026"
+     },
+     {
+      "publisher": "ABC News",
+      "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "url": "https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629",
+      "date": "27 Dec 2026"
+     },
+     {
+      "publisher": "Al Jazeera",
+      "title": "Serbia heads to presidential polls in shadow of deadly factory blasts",
+      "url": "https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss",
+      "date": "27 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Voting was underway in Serbia's presidential election on Sunday (December 27, 2026),"
+     },
+     {
+      "source": 0,
+      "quote": "Successive explosions on December 12 at the Prva Iskra factory in Baric — one of Europe's few producers of TNT — killed 20 people,"
+     },
+     {
+      "source": 0,
+      "quote": "Moscow has denied any involvement."
+     },
+     {
+      "source": 1,
+      "quote": "Voting is underway in Serbia's presidential election, with a student movement expected to win"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49-hi.html",
+   "title": "सर्बिया में कारखानों में विस्फोटों और राजनीतिक बदलावों के बीच मतदान हुआ।",
+   "content_text": "सर्बिया में राष्ट्रपति चुनाव के लिए मतदान प्रक्रिया चल रही है। बारिक शहर में स्थित प्रवा इस्क्रा कारखाने में भीषण विस्फोट हुआ। मॉस्को ने इन विस्फोटों में किसी भी तरह की अपनी भागीदारी से इनकार किया है। अपेक्षित है कि छात्र आंदोलन एक और महत्वपूर्ण सफलता प्राप्त करेगा।",
+   "summary": "सर्बिया में राष्ट्रपति चुनाव के लिए मतदान प्रक्रिया चल रही है। बारिक शहर में स्थित प्रवा इस्क्रा कारखाने में भीषण विस्फोट हुआ। मॉस्को ने इन विस्फोटों में…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/serbia-votes-in-presidential-election-in-95ae49-hi-post.jpg",
+   "date_published": "2026-12-27T10:34:59Z",
+   "language": "hi",
+   "tags": [
+    "Global News",
+    "world",
+    "business",
+    "people",
+    "russia"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/serbia-votes-in-presidential-election-in-95ae49-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 38
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "serbia-votes-in-presidential-election-in-95ae49",
+    "sources": [
+     {
+      "publisher": "The Hindu",
+      "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "url": "https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece",
+      "date": "27 Dec 2026"
+     },
+     {
+      "publisher": "ABC News",
+      "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "url": "https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629",
+      "date": "27 Dec 2026"
+     },
+     {
+      "publisher": "Al Jazeera",
+      "title": "Serbia heads to presidential polls in shadow of deadly factory blasts",
+      "url": "https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss",
+      "date": "27 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Voting was underway in Serbia's presidential election on Sunday (December 27, 2026),"
+     },
+     {
+      "source": 0,
+      "quote": "Successive explosions on December 12 at the Prva Iskra factory in Baric — one of Europe's few producers of TNT — killed 20 people,"
+     },
+     {
+      "source": 0,
+      "quote": "Moscow has denied any involvement."
+     },
+     {
+      "source": 1,
+      "quote": "Voting is underway in Serbia's presidential election, with a student movement expected to win"
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/friend-s-ai-pendant-is-now-999-per-month-4733eb.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/friend-s-ai-pendant-is-now-999-per-month-4733eb.html",
    "title": "Friend's AI pendant now runs errands for $999",

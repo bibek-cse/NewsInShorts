@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Serbia votes amid factory blasts and political shifts
+27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49.html)
+
+Voting is underway in Serbia's presidential election. Deadly blasts hit the Prva Iskra factory in Baric. Moscow has denied any involvement in the blasts. The student movement is expected to gain another victory.
+
+Sources: [The Hindu: Serbia votes in presidential election in the wake of deadly factory blasts](https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece); [ABC News: Serbia votes in presidential election in the wake of deadly factory blasts](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629); [Al Jazeera: Serbia heads to presidential polls in shadow of deadly factory blasts](https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss)
+
 ### Boko Haram attack kills 56 Chadian soldiers
 26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77.html)
 
@@ -80,13 +87,6 @@ Sources: [Sky Sports: Sinckler eligible for England at 2027 World Cup after join
 The truce extension avoids unnecessary economic disruption. The deal maintains Chinese mineral supplies to the US. Beijing confirmed the extension via its Ministry of Commerce. Both nations will use trade consultation mechanisms.
 
 Sources: [Taipei Times: US, China agree to extend trade truce, despite tensions](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061); [Euronews: US and China extend trade truce until July 2027](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions); [BBC News: US and China agree to extend trade truce by six months](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss)
-
-### Macron urges Iranian president to halt hostile actions
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/in-call-with-macron-iranian-president-re-8e591f.html)
-
-Macron urged Tehran to stop hostile actions against France. Iran's president rejected the French cyberattack claims. France blamed the IRGC for October supermarket hacks. These hacks raised temperatures in freezers. At least 11 other European nations saw similar incidents. Macron committed to continuing Middle East negotiations.
-
-Sources: [Al Jazeera: In call with Macron, Iranian president rejects cyberattack accusations](https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss); [CNA: Macron says he asked Iranian president to stop ‘hostile actions’ against France](https://www.channelnewsasia.com/world/macron-says-he-asked-iranian-president-stop-hostile-actions-against-france-6736476)
 
 More headlines:
 
