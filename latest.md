@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Man Utd beat Forest to climb out of relegation zone
+27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/man-utd-beat-forest-to-climb-out-of-prem-2fb944.html)
+
+The match ended with a 2-0 scoreline. United sat bottom of the table on Christmas Day. Both goals resulted from well-worked corners. Pochettino's team registered a clean sheet.
+
+Sources: [CNA: Man Utd beat Forest to climb out of Premier League relegation zone](https://www.channelnewsasia.com/world/manchester-united-beat-forest-premier-league-6738631); [Al Jazeera: Manchester United beat Nottingham Forest 2-0 to move out of relegation zone](https://www.aljazeera.com/sports/2026/12/27/manchester-united-beat-nottingham-forest-2-0-to-move-out-of-relegation-zone?traffic_source=rss)
+
 ### Serbia votes amid factory blasts and political shifts
 27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49.html)
 
@@ -80,13 +87,6 @@ Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of t
 Sinckler joined Saracens from French side Toulon. He has played 68 Tests for England. He won two Six Nations titles. Joe Shaw praised his set-piece quality.
 
 Sources: [Sky Sports: Sinckler eligible for England at 2027 World Cup after joining Saracens](https://www.skysports.com/rugby-union/news/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon); [The Guardian: ‘Unfinished business’: Kyle Sinckler to join Saracens from Toulon on one-year deal](https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union); [BBC News: Saracens sign England and Lions prop Sinckler](https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o?at_medium=RSS&at_campaign=rss)
-
-### US and China extend trade truce by six months
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/us-china-agree-to-extend-trade-truce-des-158333.html)
-
-The truce extension avoids unnecessary economic disruption. The deal maintains Chinese mineral supplies to the US. Beijing confirmed the extension via its Ministry of Commerce. Both nations will use trade consultation mechanisms.
-
-Sources: [Taipei Times: US, China agree to extend trade truce, despite tensions](https://www.taipeitimes.com/News/front/archives/2026/12/25/2003870061); [Euronews: US and China extend trade truce until July 2027](https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions); [BBC News: US and China agree to extend trade truce by six months](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss)
 
 More headlines:
 
