@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from datetime import timezone
+from . import relabel
 from .ai import allowed
 from .discovery import title_of, keywords, hashtags, kind, KIND
 
@@ -214,8 +215,10 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             checkpoint(feed)
             continue
         try:
+            if s.get("added", 0) < relabel.SINCE and relabel.clean(path):
+                print(sid, "had an old end card; it is clean now")
             body = metadata(s, privacy, signals, more)
-        except ValueError as exc:                   # one odd story must never stop the others from going up
+        except (ValueError, subprocess.CalledProcessError) as exc:                   # one odd story must never stop the others from going up
             s["youtube"] = "held"
             if slot:
                 taken.remove(slot)                  # its time goes to the next reel
