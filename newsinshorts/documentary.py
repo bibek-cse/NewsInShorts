@@ -345,7 +345,7 @@ def heading(story):
 
 @lru_cache(20)
 def file_label(credit, drawn=False):
-    line = ("Anime version of real footage: " if drawn else "File footage: ") + credit
+    line = ("Footage: " if drawn else "File footage: ") + credit
     f, _ = R.fit_copy(line, "text", "en", 780, 1, 25)
     return R.text_layer(lambda d: d.text((8, 6), line, font=f, fill=(226, 228, 232)), 800, 44, shadow=True)
 

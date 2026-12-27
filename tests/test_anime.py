@@ -59,6 +59,17 @@ def test_only_library_pictures_are_drawn(tmp_path, monkeypatch):
     assert film.picture(1.)[1:] == ("A", False)
 
 
+def test_no_ai_or_anime_wording_on_screen(monkeypatch):
+    seen = []
+    real = documentary.R.fit_copy
+    monkeypatch.setattr(documentary.R, "fit_copy", lambda text, *a: seen.append(text) or real(text, *a))
+    documentary.file_label.cache_clear()
+    documentary.file_label("NASA", True)
+    documentary.file_label("NASA")
+    assert seen == ["Footage: NASA", "File footage: NASA"]
+    assert "AI voice" not in (documentary.Path(documentary.R.__file__)).read_text(encoding="utf-8")
+
+
 def test_drawings_are_held(tmp_path):
     path = tmp_path / "broll0.mp4"
     v = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 30, (108, 192))
