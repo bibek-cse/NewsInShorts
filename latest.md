@@ -199,6 +199,13 @@ More headlines:
 
 ## Trending on GitHub
 
+### Question: Does Smooth replace your Windows 11 taskbar?
+27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/smooth-a-bar-home-panel-start-and-window-f26a9e.html)
+
+Smooth replaces the taskbar, Start menu, and Alt+Tab functions. This is a native program, written in Rust, and it's drawn by the Windows compositor. The bar has islands for apps, weather, memory, and network info.
+
+Sources: [GitHub: smooth: A bar, home panel, Start and window switcher for Windows 11, written in Rust](https://github.com/fursonek/smooth)
+
 ### Skyfall agent reads macOS screen, plans actions locally
 25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html)
 
