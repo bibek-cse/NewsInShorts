@@ -99,9 +99,9 @@ More headlines:
 - Christmas in Low Earth Orbit ([NASA](https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/))
 - Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027 ([FIDE](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/))
 - FIDE Circuit 2026-27: Sindarov leads before the final competition of the year ([FIDE](https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/))
-- Israeli protest against new government turns violent as Eisenkot warns against incitement ([PBS News](https://www.pbs.org/newshour/world/israeli-leader-warns-against-immediate-threat-as-latest-anti-government-protest-begins), [The Straits Times](https://www.straitstimes.com/world/middle-east/pro-netanyahu-protesters-clash-with-israeli-police-set-fires), [The Hindu](https://www.thehindu.com/news/international/israels-latest-anti-government-protest-turns-violent-as-new-leader-warns-against-incitement/article71860346.ece), [The Korea Herald](https://www.koreaherald.com/article/10980858), [NPR](https://www.npr.org/2026/12/26/nx-s1-6092810/israeli-protest-government-violent-eisenkot-incitement))
-- Serbia votes in presidential election in the wake of deadly factory blasts ([Al Jazeera](https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts), [ABC News](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629), [NPR](https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts), [The Hindu](https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece))
-- Wave of US military aircraft positioning near Cuba: Report ([The Straits Times](https://www.straitstimes.com/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis), [The Japan Times](https://www.japantimes.co.jp/news/2026/12/27/world/us-military-cuba), [CNA](https://www.channelnewsasia.com/world/us-military-aircraft-cuba-special-operations-6737971))
+- Israeli protest against new government turns violent as Eisenkot warns against incitement ([PBS News](https://www.pbs.org/newshour/world/israeli-leader-warns-against-immediate-threat-as-latest-anti-government-protest-begins), [The Straits Times](https://www.straitstimes.com/world/middle-east/pro-netanyahu-protesters-clash-with-israeli-police-set-fires), [The Korea Herald](https://www.koreaherald.com/article/10980858), [NPR](https://www.npr.org/2026/12/26/nx-s1-6092810/israeli-protest-government-violent-eisenkot-incitement))
+- Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah ([The Straits Times](https://www.straitstimes.com/world/middle-east/israeli-airstrikes-hit-lebanons-eastern-bekaa-valley-security-sources-say), [The Japan Times](https://www.japantimes.co.jp/news/2026/12/27/world/israel-strikes-eastern-lebanon), [The Hindu](https://www.thehindu.com/news/international/israel-launches-wave-of-strikes-on-eastern-lebanon-in-escalating-attacks-on-hezbollah/article71862594.ece))
+- Serbia votes in presidential election as students remove parts of Vucic's power structure ([NPR](https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts), [The Hindu](https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece), [ABC News](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629))
 
 ## AI News
 
@@ -184,6 +184,7 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- Dedicated cryptanalysis safeguards for Gemini ([Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/))
 - GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning ([arXiv](https://arxiv.org/abs/2612.39907))
 - Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance ([arXiv](https://arxiv.org/abs/2612.40054))
 - Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers ([arXiv](https://arxiv.org/abs/2612.40216))
@@ -195,7 +196,6 @@ More headlines:
 - Confidence Inflation from RL Post-Training in Video Language Models ([arXiv](https://arxiv.org/abs/2612.40101))
 - Design and Analysis of Nano Medical Foundation Models ([arXiv](https://arxiv.org/abs/2612.39824))
 - Scaling Laws of Machine Learning Conference Peer Review ([arXiv](https://arxiv.org/abs/2612.39915))
-- "Draw Me the Moon that Looks Like a Boat": Evaluating Visual Simile Canonicity in Text-to-Image Models ([arXiv](https://arxiv.org/abs/2612.39991))
 
 ## Trending on GitHub
 
