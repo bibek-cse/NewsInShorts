@@ -139,7 +139,7 @@ def test_only_the_three_sections_are_polled():
         if src.get("api") != "github":
             assert src.get("learn") or src["name"] in {o["name"] for o in sources.owners(src.get("feed") or src["listing"])}
     assert sources.source_for("https://github.com/owner/repo")["name"] == "GitHub"
-    assert not sources.source_for("https://www.nasa.gov/")
+    assert not sources.source_for("https://www.example.org/")
 
 
 def test_github_trending_skips_lists_and_forks(monkeypatch):
@@ -234,7 +234,7 @@ def test_edition_rotates_publishers(monkeypatch):
     pool = [dict(title="AI release",score=50,items=[item(name)]) for name in ("OpenAI","Anthropic")]
     monkeypatch.setattr(sources,"topics",lambda *a: {"AI":pool})
     past = dict(lang="en",domain="AI",sources=[item("OpenAI")],topics=["models"])
-    assert publish.ai_queue(dict(shorts=[past],seen=[]))[0]["items"][0]["publisher"] == "Anthropic"
+    assert publish.ai_queue(dict(shorts=[past],seen=[]), signals=([], []))[0]["items"][0]["publisher"] == "Anthropic"
 
 
 def test_each_short_goes_online_and_a_failed_push_does_not_stop_the_edition(tmp_path, monkeypatch):

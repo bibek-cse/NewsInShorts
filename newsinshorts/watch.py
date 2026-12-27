@@ -5,7 +5,7 @@ the position of each line on it. The app on the phone picks the lines and plays 
 import hashlib, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from . import ai, sources
+from . import ai, sources, viral
 from .publish import ROUTINE
 
 KEEP, OFFICIAL_HOURS, PER_SOURCE, BATCH = 50, 120, 3, 15      # official sites post less often, so their posts stay longer
@@ -131,7 +131,8 @@ def breaking(found, past, now, outlets=3, hours=8, per_day=4, gap=2):
     for domain, c in events(found, now, hours):
         n = len({i["publisher"] for i in c["items_all"]})
         urls = [ai.canonical(i["url"]) for i in c["items_all"]]
-        if n >= outlets and not called & set(urls) and (best is None or n > best["outlets"]):
+        again = any(now - p["at"] < 86400 and viral.alike(c["title"], p.get("title", "")) >= .7 for p in past)      # the next chapter of today's call
+        if n >= outlets and not again and not called & set(urls) and (best is None or n > best["outlets"]):
             best = dict(at=int(now), title=c["title"], outlets=n, urls=urls, group=domain)
     return best
 

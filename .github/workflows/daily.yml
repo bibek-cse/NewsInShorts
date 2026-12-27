@@ -1,7 +1,7 @@
 name: New shorts
 
 on:
-  schedule:            # newsinshorts/slots.py plans 3 to 7 irregular hours each day (7 am to 10 pm India time) and catches up when GitHub starts late
+  schedule:            # newsinshorts/slots.py plans 5 to 7 irregular hours each day (7 am to 10 pm India time) and catches up when GitHub starts late
     - cron: "11,31,51 * * * *"
   workflow_run:        # every scan is one more wake-up call
     workflows: [Scan for new posts]

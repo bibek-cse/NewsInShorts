@@ -1,16 +1,17 @@
-"""Today's posting plan: 3 to 7 stories at irregular times, different every day.
+"""Today's plan: 5 to 7 stories at irregular times, different every day.
 
 The timer wakes the workflow several times an hour; this compares what the plan wants by now with what was made today.
 Runs on its own (python3 newsinshorts/slots.py), so the check needs no installs."""
 import hashlib, os, random, sys, time
 
+EARLY = 150
 FIRST, LAST, GAP = 7, 22, 2          # India time: posts fall between 7 am and 10 pm, at least 2 hours apart
 
 
 def plan(day, salt=""):
     """(hours, minute delays) for one India-time date, like '2026-12-21'."""
     rng = random.Random(hashlib.sha256(f"{salt}|{day}".encode()).digest())
-    count = rng.randint(3, 7)
+    count = rng.randint(5, 7)
     while True:
         hours = sorted(rng.sample(range(FIRST, LAST + 1), count))
         if all(b - a >= GAP for a, b in zip(hours, hours[1:])):
@@ -31,14 +32,15 @@ def decide(t=None, salt=""):
 
 def due(editions, t=None, salt=""):
     """(make some now, how many, today's hours). GitHub starts timers late or skips them, so this counts what the
-    plan should have made by now and what was made today, and catches up two stories at a time."""
+    plan should have made by now and what was made today, and catches up three stories at a time. It works
+    EARLY minutes ahead: a skipped timer then costs nothing, because YouTube has its own public times."""
     now = time.time() if t is None else t
     n = now_india(now)
     day = time.strftime("%Y-%m-%d", n)
     hours, waits = plan(day, salt)
-    want = sum(h * 60 + w <= n.tm_hour * 60 + n.tm_min for h, w in zip(hours, waits))
+    want = sum(h * 60 + w <= n.tm_hour * 60 + n.tm_min + EARLY for h, w in zip(hours, waits)) if n.tm_hour * 60 + n.tm_min + EARLY >= FIRST * 60 else 0
     made = sum(time.strftime("%Y-%m-%d", now_india(e)) == day for e in editions)
-    return want > made, min(2, max(0, want - made)), hours
+    return want > made, min(3, max(0, want - made)), hours
 
 
 # When each audience watches Shorts, as local-time release windows. Posts go out shortly before the peak,

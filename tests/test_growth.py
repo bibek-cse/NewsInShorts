@@ -45,7 +45,7 @@ def test_daily_mix(monkeypatch):
         if not s:
             break
         taken.append(at); s.update(youtube="ABCDEFGHIJK", ytAt=int(at.timestamp())); got.append(growth.lane(s))
-    assert len(got) >= 4 and got.count("World") <= 1 and got.count("lesson") == 2 and len(set(got)) >= 3
+    assert len(got) >= 4 and got.count("World") == 2 and got.count("lesson") == 1 and len(set(got)) == 4
 
 
 def test_progress():

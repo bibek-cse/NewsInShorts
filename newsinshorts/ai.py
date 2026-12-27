@@ -50,6 +50,10 @@ WORLD = {
     "health": r"who|pandemic|outbreak|vaccin\w+|cholera|measles|malaria|mpox|ebola|health emergency",
     "economy": r"trade|tariffs?|economy|economic|inflation|imf|world bank|gdp|exports?|imports?|debt",
     "people": r"refugees?|migrants?|humanitarian|famine|aid|displaced|elections?|vote|parliament|president|prime minister",
+    "space": r"nasa|isro|spacex|spacecraft|space (?:station|agency|telescope|mission)|astronauts?|asteroids?|comets?|eclipse|lunar|(?:the|to|on) moon|mars|rocket launch|satellites?|telescope|galax(?:y|ies)|exoplanets?",
+    "discovery": r"scientists?|researchers|archaeolog\w+|fossils?|dinosaurs?|ancient|new species|species|breakthrough|physicists?|nobel",
+    "business": r"companies|merger|takeover|stock market|stocks|airlines?|automakers?|carmakers?|factory|factories|layoffs?|startups?|chipmakers?|retailers?",
+    "culture": r"unesco|heritage|museum|festival|temple|pyramids?|artefacts?|artifacts?|world record|wildlife|tigers?|elephants?|whales?|pandas?|tourism|tourists?",
 }
 WORLD = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in WORLD.items()}
 AGENT = re.compile(r"\b(?:agents?|agentic|autonomous|multi.agent|mcp|tool.use|browser.use|computer.use|assistant|copilot|swarm|workflow)\b", re.I)

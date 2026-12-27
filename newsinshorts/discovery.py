@@ -140,7 +140,7 @@ def fresh(s, when):
     for fmt in ("%d %b %Y", "%Y-%m-%d", "%B %d, %Y", "%d %B %Y"):
         try:
             day = datetime.strptime(raw.split("T")[0], fmt).date()
-            return 0 <= (when.date() - day).days <= 7
+            return 0 <= (when.date() - day).days <= (2 if s.get("domain") == "World" else 7)      # old news is no news
         except ValueError:
             pass
     return False

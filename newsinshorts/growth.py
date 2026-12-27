@@ -4,8 +4,8 @@ Five uploads a day is all a new channel gets, so no slot is spent on the same st
 language. Its translation follows only when the first version did well. Every story still goes in the app in every language."""
 import os
 
-# Uploads a day in each lane. Lessons and tools are searched for months; most news is over in a day.
-MIX = {"lesson": 2, "Trending": 1, "AI": 1, "World": 1}
+# Uploads a day in each lane. World news follows what people search for now (viral.py); lessons and tools are found for months.
+MIX = {"World": 2, "lesson": 1, "AI": 1, "Trending": 1}
 WINNER = 500                      # first-day views that earn a translation
 GOAL = 1000                       # subscribers
 
