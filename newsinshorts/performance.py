@@ -31,10 +31,24 @@ def snapshot(api, feed, now):
                     options = candidates(story)
                     story.setdefault("ytSamples", {}).setdefault(str(window), dict(
                         window=window, hours=round(age, 1), views=int(stats["viewCount"]),
-                        likes=int(stats["likeCount"]), domain=story["domain"],
+                        likes=int(stats["likeCount"]), domain=story["domain"], anime=bool(story.get("anime")),
                         variant=options.index(title) if title in options else None))
             rows.extend(story.get("ytSamples", {}).values())
     return taken, weights(rows)
+
+
+def looks(feed):
+    """One line that compares anime reels with real-footage reels after their first day, AI and Trending only."""
+    from statistics import median
+    groups = {True: [], False: []}
+    for s in feed["shorts"]:
+        x = (s.get("ytSamples") or {}).get("1")
+        if x and "anime" in x and x["domain"] in ("AI", "Trending"):
+            groups[x["anime"]].append(x["views"])
+    if not all(groups.values()):
+        return ""
+    say = lambda k, name: f"{name}: {len(groups[k])} reels, median {median(groups[k]):.0f} views"
+    return f"First-day views. {say(True, 'Anime')}. {say(False, 'Real footage')}." + ("" if min(map(len, groups.values())) >= 5 else " Too few to judge yet.")
 
 
 def owner_report():

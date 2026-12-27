@@ -12,6 +12,7 @@ on:
       groups: {description: "Sections to make: World, AI, Trending (empty = all three, in turn)", default: ""}
       approve_run: {description: "To publish held shorts you have watched: the number in that run's web address", default: ""}
       remake: {description: "Make published shorts again with the current voice, pacing and music: all, or ids separated by commas", default: ""}
+      anime: {description: "Anime look for this run: auto, all or off (empty = the NIS_ANIME variable)", default: ""}
       repace: {description: "Give published shorts the current narration pace without rewriting them: all, or ids separated by commas", default: ""}
 
 permissions:
@@ -48,6 +49,7 @@ jobs:
       YT_VISIBILITY: ${{ vars.YT_VISIBILITY || (github.repository == 'bibek-cse/NewsInShorts' && 'public' || '') }}
       NIS_ONLINE_SPEECH: ${{ vars.NIS_ONLINE_SPEECH || (github.repository == 'bibek-cse/NewsInShorts' && '1' || '0') }}
       KOKORO_DIR: /home/runner/models
+      NIS_ANIME: ${{ inputs.anime || vars.NIS_ANIME || 'auto' }}       # docs/ANIME.md
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
       LLM_TRANSLATOR: ${{ !secrets.LLM_BASE_URL && 'translategemma:12b' || '' }}
