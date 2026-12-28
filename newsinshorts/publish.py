@@ -6,7 +6,7 @@ from PIL import Image
 import json, os, re, shutil, subprocess, time
 from functools import lru_cache
 from pathlib import Path
-from . import ROOT, ai, db, pipeline, script, sources, viral
+from . import ROOT, ai, audience, db, pipeline, script, sources, viral
 from .repace import PACE
 
 KEEP = 100                    # newest shorts kept online (about 350 MB; GitHub Pages allows 1 GB)
@@ -136,7 +136,7 @@ def ai_queue(feed, domain="AI", signals=None):
     floor = {"AI": 10, "World": 6, "Trending": 0}[domain]
     choices = [c for c in pool if c["score"] >= floor and not re.search(ROUTINE, c["title"], re.I)]
     found, voted = signals or outside()
-    before = viral.told(feed)
+    before, known = viral.told(feed), audience.learn(feed)
     for c in choices:
         c["heat"], c["repeat"] = viral.heat(c, found, voted), viral.repeat(c, before)
     choices = [c for c in choices if c["repeat"] < 100]         # told in the last two days
@@ -153,7 +153,7 @@ def ai_queue(feed, domain="AI", signals=None):
         else:                       # an event the press agrees on, a lab's own post, then a paper
             preferred = 8 if outlets > 1 else 20 if lab in {"Anthropic", "OpenAI"} else 14 if lab == "arXiv" else 0
             preferred += 8 * bool({"race", "chips", "around"} & set(tags))
-        return .6 * c["score"] + 1.1 * c["heat"] - c["repeat"] + preferred - 19 * recent.count(lab) * (domain == "AI") - 11 * fields.count(topic)
+        return .6 * c["score"] + 1.1 * c["heat"] + 10 * audience.score(known, tags, domain) - c["repeat"] + preferred - 19 * recent.count(lab) * (domain == "AI") - 11 * fields.count(topic)
     return sorted(choices, key=rank, reverse=True)
 
 

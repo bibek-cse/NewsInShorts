@@ -182,7 +182,8 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         from .performance import choose, collect, looks
         taken, signals, trends = collect(api, feed, checkpoint)
         from .growth import progress
-        for line in filter(None, (progress(api), looks(feed))):
+        from .audience import report
+        for line in filter(None, (progress(api), looks(feed), report(feed))):
             print("::notice::" + line)
         def queue():
             """Up to BATCH uploads a run, each with its own public time."""
