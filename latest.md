@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Bangladesh bars former PM Hasina’s return.
+28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html)
+
+Sheikh Hasina attempted to return from India to Bangladesh, ABC News reports. She was prevented from entering her homeland at the border. The attempt unleashed violence killing at least seven people. She stated she will try to return again, RFI reports.
+
+Sources: [ABC News: Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts](https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143); [RFI: Ousted Bangladesh PM Hasina says blocked from returning home](https://www.rfi.fr/en/international/20261227-ousted-bangladesh-pm-hasina-says-blocked-from-returning-home)
+
 ### Ecuador boat capsizes amid El Niño rains.
 28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/at-least-6-killed-as-boat-capsizes-off-e-9e2dc2.html)
 
@@ -80,13 +87,6 @@ Sources: [Al Jazeera: Sudan says army clashing with RSF fighters who crossed bor
 China stated it would firmly support Cuba's sovereignty. US President Trump weighed military operations in Cuba. US has imposed sanctions and an oil blockade since January. The US sanctions crippled Cuba's economy and caused shortages. A November US sanction wave included Chinese companies. China called these sanctions illegal and accused Washington.
 
 Sources: [The Straits Times: China says US should ‘cease threats of force’ against Cuba](https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba); [France 24: China urges US to 'cease threats of force' against Cuba as Trump weighs military action](https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action); [Hindustan Times: ‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US](https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html)
-
-### Chennai to host Total Chess World Championship Tour round
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/chennai-to-host-total-chess-world-champi-e889fc.html)
-
-The Sports Development Authority of Tamil Nadu signed a three-year agreement with Total Chess. The Tour introduces a new approach across three formats: Fast Classic, Rapid, and Blitz. The Tour will feature four legs, with Chennai hosting the opening round. Norway Chess conceived the global chess property, sanctioned by FIDE.
-
-Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/)
 
 More headlines:
 

@@ -12,6 +12,189 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html",
+   "title": "Bangladesh bars former PM Hasina’s return.",
+   "content_text": "Sheikh Hasina attempted to return from India to Bangladesh, ABC News reports. She was prevented from entering her homeland at the border. The attempt unleashed violence killing at least seven people. She stated she will try to return again, RFI reports.",
+   "summary": "Sheikh Hasina attempted to return from India to Bangladesh, ABC News reports. She was prevented from entering her homeland at the border. The attempt…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/bangladesh-bars-former-prime-minister-sh-9a6037-post.jpg",
+   "date_published": "2026-12-28T20:20:46Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "india"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/bangladesh-bars-former-prime-minister-sh-9a6037.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 31
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "bangladesh-bars-former-prime-minister-sh-9a6037",
+    "sources": [
+     {
+      "publisher": "ABC News",
+      "title": "Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts",
+      "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143",
+      "date": "28 Dec 2026"
+     },
+     {
+      "publisher": "RFI",
+      "title": "Ousted Bangladesh PM Hasina says blocked from returning home",
+      "url": "https://www.rfi.fr/en/international/20261227-ousted-bangladesh-pm-hasina-says-blocked-from-returning-home",
+      "date": "27 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Sheikh Hasina, the ousted former prime minister of Bangladesh, has attempted to return from exile in India but was blocked at the border"
+     },
+     {
+      "source": 0,
+      "quote": "NEW DELHI -- Sheikh Hasina, the ousted former prime minister of Bangladesh, attempted Monday to return to her homeland from exile in India, but was prevented from entering the country."
+     },
+     {
+      "source": 0,
+      "quote": "Emotions surrounding her attempted return unleashed violence that killed at least seven people and sent 50 to hospitals, mostly with bullet wounds, according to reports."
+     },
+     {
+      "source": 1,
+      "quote": "I will again try to go back to my country,\" she added before leaving in a car with tinted windows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037-hi.html",
+   "title": "बांग्लादेश ने पूर्व पीएम हसीना की वापसी पर रोक लगा दी है।",
+   "content_text": "एबीसी न्यूज़ के मुताबिक, शेख हसीना भारत से बांग्लादेश लौटने की कोशिश कर रही थीं। उसे सीमा पर उसके अपने देश में प्रवेश करने से रोक दिया गया। इस प्रयास के परिणामस्वरूप हिंसा भड़की, जिसमें कम से कम सात लोगों की मौत हो गई। आरएफआई की रिपोर्ट के अनुसार, उसने कहा कि वह फिर से वापस आने की कोशिश करेगी।",
+   "summary": "एबीसी न्यूज़ के मुताबिक, शेख हसीना भारत से बांग्लादेश लौटने की कोशिश कर रही थीं। उसे सीमा पर उसके अपने देश में प्रवेश करने से रोक दिया गया। इस प्रयास के…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/bangladesh-bars-former-prime-minister-sh-9a6037-hi-post.jpg",
+   "date_published": "2026-12-28T20:20:35Z",
+   "language": "hi",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "india"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/bangladesh-bars-former-prime-minister-sh-9a6037-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 42
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "bangladesh-bars-former-prime-minister-sh-9a6037",
+    "sources": [
+     {
+      "publisher": "ABC News",
+      "title": "Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts",
+      "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143",
+      "date": "28 Dec 2026"
+     },
+     {
+      "publisher": "RFI",
+      "title": "Ousted Bangladesh PM Hasina says blocked from returning home",
+      "url": "https://www.rfi.fr/en/international/20261227-ousted-bangladesh-pm-hasina-says-blocked-from-returning-home",
+      "date": "27 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Sheikh Hasina, the ousted former prime minister of Bangladesh, has attempted to return from exile in India but was blocked at the border"
+     },
+     {
+      "source": 0,
+      "quote": "NEW DELHI -- Sheikh Hasina, the ousted former prime minister of Bangladesh, attempted Monday to return to her homeland from exile in India, but was prevented from entering the country."
+     },
+     {
+      "source": 0,
+      "quote": "Emotions surrounding her attempted return unleashed violence that killed at least seven people and sent 50 to hospitals, mostly with bullet wounds, according to reports."
+     },
+     {
+      "source": 1,
+      "quote": "I will again try to go back to my country,\" she added before leaving in a car with tinted windows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037-bn.html",
+   "title": "বাংলাদেশ সরকার প্রাক্তন প্রধানমন্ত্রী হাসিনা শেখের দেশে ফেরা নিষিদ্ধ করেছে।",
+   "content_text": "এবিসি নিউজ-এর সূত্রে জানা যায়, শেখ হাসিনা ভারত থেকে বাংলাদেশে ফেরার চেষ্টা করেছিলেন। তাকে সীমান্তে তার নিজের দেশে ঢোকার অনুমতি দেওয়া হয়নি। এই প্রচেষ্টা সহিংসতা সৃষ্টি করেছে, যার ফলস্বরূপ অন্তত সাতজন মানুষ নিহত হয়েছেন। আরএফআই-এর সূত্রে জানা যায়, তিনি জানিয়েছেন যে তিনি আবার ফিরে আসার চেষ্টা করবেন।",
+   "summary": "এবিসি নিউজ-এর সূত্রে জানা যায়, শেখ হাসিনা ভারত থেকে বাংলাদেশে ফেরার চেষ্টা করেছিলেন। তাকে সীমান্তে তার নিজের দেশে ঢোকার অনুমতি দেওয়া হয়নি। এই প্রচেষ্টা…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/bangladesh-bars-former-prime-minister-sh-9a6037-bn-post.jpg",
+   "date_published": "2026-12-28T20:20:18Z",
+   "language": "bn",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "india"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/bangladesh-bars-former-prime-minister-sh-9a6037-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 40
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "bangladesh-bars-former-prime-minister-sh-9a6037",
+    "sources": [
+     {
+      "publisher": "ABC News",
+      "title": "Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts",
+      "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143",
+      "date": "28 Dec 2026"
+     },
+     {
+      "publisher": "RFI",
+      "title": "Ousted Bangladesh PM Hasina says blocked from returning home",
+      "url": "https://www.rfi.fr/en/international/20261227-ousted-bangladesh-pm-hasina-says-blocked-from-returning-home",
+      "date": "27 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Sheikh Hasina, the ousted former prime minister of Bangladesh, has attempted to return from exile in India but was blocked at the border"
+     },
+     {
+      "source": 0,
+      "quote": "NEW DELHI -- Sheikh Hasina, the ousted former prime minister of Bangladesh, attempted Monday to return to her homeland from exile in India, but was prevented from entering the country."
+     },
+     {
+      "source": 0,
+      "quote": "Emotions surrounding her attempted return unleashed violence that killed at least seven people and sent 50 to hospitals, mostly with bullet wounds, according to reports."
+     },
+     {
+      "source": 1,
+      "quote": "I will again try to go back to my country,\" she added before leaving in a car with tinted windows."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc.html",
    "title": "How is an AI chip made?",
