@@ -71,7 +71,8 @@ def owner_report():
 def choose(feed, now, taken, signals, trends=()):
     """The next short to upload and its public time. growth.py sets the daily mix; the language seen least lately
     goes first, and each language gets a peak window of its own audience."""
-    from . import growth, slots, viral
+    from . import audience, growth, slots, viral
+    known = audience.learn(feed, now.timestamp())
     options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now) and not growth.spent(s, feed)
                and not viral.doubled(s, feed, now.timestamp())]
     used = [d.timestamp() for d in taken]
@@ -84,7 +85,7 @@ def choose(feed, now, taken, signals, trends=()):
         topics = s.get("topics") or []
         lasting = "learn" in topics or "ranking" in topics          # people search for these for months, so waiting costs nothing
         age = 0 if lasting else max(0, now.timestamp() - s["added"]) / 86400
-        return (signals.get(s["domain"], 0) + int(trend) + growth.need(s, recent) + min(2, s.get("heat", 0) / 30) - bool(s.get("preprint")) - age
+        return (signals.get(s["domain"], 0) + audience.score(known, topics, s["domain"]) + int(trend) + growth.need(s, recent) + min(2, s.get("heat", 0) / 30) - bool(s.get("preprint")) - age
                 - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
                 - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
     for s in sorted(options, key=rank, reverse=True):

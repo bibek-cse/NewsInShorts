@@ -72,6 +72,10 @@ function write(key, value) {
   try {localStorage.setItem('nis.ai.'+key,JSON.stringify(value))} catch {notice('Storage is unavailable in this browser')}
 }
 let language = read('language','en'), auto = read('auto',true), saved = new Set(read('saved',[]));
+// For you learns on this device (foryou.js). The small language model (agent.js) joins in the installed app, or when switched on.
+const taste = createForYou(localStorageOrNothing()), installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let personal = read('personal',true), smart = read('smart',!!installed), shown = 0, agent;
+function localStorageOrNothing() {try {return localStorage} catch {return {getItem(){},setItem(){},removeItem(){}}}}
 let muted = true, filter = 'all', list = [], library = [], active = -1, stopped = false, pending = false;
 let view = 'reels', toastTimer, tick, lastTick, desired = location.hash.slice(1);
 const current = () => list[active];
@@ -146,7 +150,7 @@ function makeList() {
   }
   const rows = [...picks.values()];
   if (filter==='latest') rows.sort((a,b)=>(b.published||b.added)-(a.published||a.added));
-  return rows;
+  return filter==='all' && personal ? taste.arrange(rows) : rows;
 }
 function markup(s) {
   const body = s.brief ? '<div class="reader"><small>'+esc(s.publisher)+' · '+(s.preprint?'Preprint':'Quick read')+'</small><div class="paper"><div></div></div><strong></strong></div>'
@@ -172,7 +176,7 @@ function openPost(n) {
     s.refs.map(r=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'"><span><small>'+esc(r.publisher)+'</small>'+esc(r.title)+'</span>'+icon('external')+'</a>').join(''));
 }
 function display(keep) {
-  halt(); active = -1; $('#menu').innerHTML=menu(); highlight(); list = makeList();
+  noted(); halt(); active = -1; $('#menu').innerHTML=menu(); highlight(); list = makeList();
   stream.setAttribute('aria-busy','false');
   $('#tools').hidden = !list.length;
   if (view==='posts') {posts();return}
@@ -225,6 +229,7 @@ function progress(seconds,total) {
   bar.nextElementSibling.textContent=clock(Math.max(0,Math.ceil(total-seconds)));
 }
 function finished() {
+  current().done=true;
   if (auto && active+1<list.length) go(active+1);
   else {stopped=true;halt();controls()}
 }
@@ -280,9 +285,28 @@ function showLine(force=false) {
     const voice=new SpeechSynthesisUtterance(text);voice.lang='en-US';speechSynthesis.speak(voice);
   }
 }
+// What was just left behind: how much of it played, and for how long it was there.
+function noted() {
+  const s=current(), v=card()?.querySelector('video');
+  if (!s || !personal || !shown) return;
+  const at=s.brief ? s.time||0 : v?.currentTime||0, all=s.brief ? s.seconds : v?.duration||s.seconds;
+  taste.left(s, s.done ? 1 : all ? at/all : 0, (performance.now()-shown)/1000);
+  shown=0;
+}
+// Compares the headlines with the liked ones in the background. The new order shows the next time the list opens.
+function think() {
+  if (!smart || !personal || agent || taste.likes.length<3 || !navigator.onLine || navigator.connection?.saveData) return;
+  const items=library.filter(s=>s.refs[0].title).map(s=>({id:s.id,title:s.refs[0].title})).slice(0,160);
+  if (!items.length) return;
+  try {agent=new Worker('agent.js',{type:'module'})} catch {return}
+  agent.onmessage=e=>{if (e.data.near) taste.near(e.data.near);agent.terminate()};
+  agent.onerror=()=>agent.terminate();
+  agent.postMessage({likes:taste.likes,items});
+}
 function wanted(n) {
   if (!list[n] || active===n) return;
-  halt(); active=n; stopped=false;
+  noted();
+  halt(); active=n; stopped=false; shown=performance.now();
   const s=current(), node=card();
   [...stream.children].forEach((el,i)=>{
     const v=el.querySelector('video');
@@ -364,6 +388,7 @@ async function share(s=current()) {
   try {
     if (navigator.share) await navigator.share({title:title(s),url});
     else {await navigator.clipboard.writeText(url);notice('Story link copied')}
+    if (personal) taste.learn(s,1.5);
   } catch (e) {
     if (e.name!=='AbortError') {
       sheet('Share this reel','<input class="url" aria-label="Story link" readonly value="'+esc(url)+'">');
@@ -375,6 +400,9 @@ const actions={
   browse() {
     sheet('Browse sections','<div class="options">'+menu()+'<h3>Settings</h3><button data-action="language">'+icon('globe')+langs[language]+
       '</button><button data-action="auto">'+icon('play')+'Autoplay · '+(auto?'On':'Off')+'</button>'+
+      '<button data-action="personal">'+icon('home')+'For you learns here · '+(personal?'On':'Off')+'</button>'+
+      (personal?'<button data-action="smart">'+icon('chip')+'Compare headlines with AI · '+(smart?'On':'Off')+'</button>':'')+
+      (taste.count?'<button data-action="forget">'+icon('close')+'Forget what it learned</button>':'')+
       '<a href="https://www.youtube.com/@ainewsinshorts" rel="noopener" target="_blank">'+icon('youtube')+'YouTube'+icon('external')+'</a></div>');
     highlight();
   },
@@ -386,6 +414,7 @@ const actions={
   save() {
     const key=current().pair;
     saved.has(key)?saved.delete(key):saved.add(key);
+    if (personal) taste.learn(current(),saved.has(key)?2:-1);
     write('saved',[...saved]); notice(saved.has(key)?'Saved to this device':'Removed from Saved');
     if (filter==='saved') display(); else controls();
   },
@@ -408,6 +437,9 @@ const actions={
     if (dialog.open) dialog.close();
     display(keep);
   },
+  personal(){personal=!personal;write('personal',personal);actions.browse();notice(personal?'For you learns on this device':'For you shows the editors’ order')},
+  smart(){smart=!smart;write('smart',smart);actions.browse();if(smart){notice('A 45 MB model loads once, on this device');think()}},
+  forget(){taste.reset();actions.browse();notice('Forgotten')},
   close(){dialog.close()},retry(){location.reload()},share(){share()},source
 };
 document.addEventListener('click',e=>{
@@ -429,7 +461,9 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();actions[action]();
 });
 dialog.addEventListener('close',play);
-document.addEventListener('visibilitychange',()=>document.hidden?halt():play());
+document.addEventListener('visibilitychange',()=>{
+  if (document.hidden) {noted();halt()} else {shown=performance.now();play()}
+});
 window.addEventListener('resize',()=>{if(current())stream.scrollTop=active*stream.clientHeight});
 // A link can open a reel (#id) or a section (#World).
 function route() {
@@ -471,5 +505,5 @@ async function start() {
     queue();
   }
 }
-start();
+start().then(()=>setTimeout(think,8000));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
