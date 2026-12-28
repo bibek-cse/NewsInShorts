@@ -81,8 +81,7 @@ def metadata(s, privacy, signals=None, more=""):
     description = nameless("\n".join(lines).replace("<", "").replace(">", ""))
     if len(description.encode()) > 5000:
         raise ValueError("Review long description")
-    abroad = {k: dict(title=t[:100], description=description) for k, t in (made.get("titles") or {}).items() if t and not NAME.search(t)}
-    return dict(**(dict(localizations=abroad) if abroad else {}), snippet=dict(title=title, description=description,
+    return dict(snippet=dict(title=title, description=description,
                              categoryId=KIND.get(kind(s), KIND["AI"])[3],
                              defaultLanguage=lang, defaultAudioLanguage=lang,
                              tags=[k for k in keywords(s) if not NAME.search(k)]),
@@ -234,7 +233,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             body["status"].update(privacyStatus="private", publishAt=slot.astimezone(timezone.utc).isoformat().replace("+00:00","Z"))
         elif privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
             body["status"].update(privacyStatus="private", publishAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s["added"])))
-        request = api.videos().insert(part="snippet,status,paidProductPlacementDetails" + (",localizations" if body.get("localizations") else ""),
+        request = api.videos().insert(part="snippet,status,paidProductPlacementDetails",
                                       body=body, media_body=media(str(path), mimetype="video/mp4", resumable=True),
                                       notifySubscribers=privacy == "public")
         # Persist before the first network write. An ambiguous response needs review.

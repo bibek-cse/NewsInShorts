@@ -350,14 +350,13 @@ def file_label(credit, drawn=False):
     return R.text_layer(lambda d: d.text((8, 6), line, font=f, fill=(226, 228, 232)), 800, 44, shadow=True)
 
 
-def chapter(beat, lang, domain):
+def chapter(beat, lang, domain, before=None):
     """The label of a line, such as WHY IT HAPPENED, as a small tag in the section colour."""
     from .parts import label as name
-    text = name(beat, lang)
+    text = name(beat, lang, before)
     if not text:
         return None
-    text = text.upper() if lang == "en" else text
-    face = Face(38 if lang == "en" else 40, lang)
+    face, _ = wrap(text, lang, WIDE - 60, 1, 38 if lang == "en" else 40)
     w = round(face.getlength(text)) + 48
     def paint(d):
         d.rounded_rectangle((0, 0, w, 64), 12, fill=ACCENT.get(domain, ACCENT["AI"]))
@@ -401,7 +400,7 @@ class Documentary:
             # The hook stays whole and large; other lines come in phrases of up to three rows.
             groups = [words(b)] if i == 0 and len(words(b)) <= 13 else R.chunk(words(b), max_words=9, max_chars=46)
             self.text.append([Typed(g, lang, 104 if i == 0 else 82, 5 if i == 0 else 3, block=i == 0) for g in groups if g])
-        self.chapters = [chapter(b, self.lang, story.get("domain")) if i else None for i, b in enumerate(self.beats)]
+        self.chapters = [chapter(b, self.lang, story.get("domain"), self.beats[i - 1]) if i else None for i, b in enumerate(self.beats)]
         self.cues = [(self.beats[0]["_start"] + .05, "impact")] + [(b["_start"], "whoosh") for b in self.beats[1:]]
         first = self.beats[0]
         self.cover = self.frame(int(max(first["_start"], first["_start"] + first["_dur"] - .25) * FPS))

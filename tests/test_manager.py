@@ -30,6 +30,15 @@ def test_titles_the_story_does_not_support_are_refused(title, why):
     assert why in manager.flaw(title, short())
 
 
+def test_checks_do_not_refuse_true_titles():
+    united = short(hook="Man Utd beat Forest to climb out of relegation zone", text="The match ended 2-0.", sources=[dict(publisher="CNA", title="Manchester United beat Forest", url="https://www.channelnewsasia.com/x")], proof=[])
+    assert manager.flaw("Manchester United win 2-0 and escape the bottom", united) is None
+    chad = short(hook="Boko Haram attack kills 56 Chadian soldiers", text="More than 200 fighters died.", sources=[dict(publisher="BBC News", title="Dozens of soldiers killed in Chad", url="https://www.bbc.com/x")], proof=[])
+    assert manager.flaw("Chad: 56 soldiers killed by Boko Haram", chad) is None and manager.flaw("chad loses 56 soldiers", chad) == "no capital letters"
+    roads = short(text="People travelled by sea due to road closures.")
+    assert manager.flaw("Ecuador boat capsizes as roads close", roads) is None
+
+
 def test_true_titles_pass_and_the_best_one_wins():
     good = "Ecuador boat capsizes: 6 dead, 3 missing"
     assert manager.flaw(good, short()) is None and manager.flaw("Ecuador Boat Capsizes in Heavy Rain, 6 Dead", short()) is None
@@ -41,30 +50,20 @@ def test_true_titles_pass_and_the_best_one_wins():
     assert manager.plan(short(), dict(shorts=[]), thinker([good], audience="mars"))["audience"] == "global"
 
 
-def test_the_title_reaches_youtube_with_its_translations(monkeypatch):
-    s = short(yt=dict(title="Ecuador boat capsizes: 6 dead, 3 missing", audience="us", by="manager", titles=dict(es="Ecuador: vuelca un barco, 6 muertos y 3 desaparecidos")))
+def test_the_title_reaches_youtube():
+    s = short(yt=dict(title="Ecuador boat capsizes: 6 dead, 3 missing", audience="us", by="manager"))
     body = mirror.metadata(s, "public")
-    assert body["snippet"]["title"] == s["yt"]["title"] and body["localizations"]["es"]["title"].startswith("Ecuador: vuelca")
-    assert "Sources" in body["localizations"]["es"]["description"]
-    plain = mirror.metadata(short(), "public")
-    assert "localizations" not in plain and plain["snippet"]["title"] == "Ecuador boat capsizes amid El Niño rains | World News"
-
-
-def test_a_translation_that_changes_the_facts_is_left_out():
-    title = "Ecuador boat capsizes: 6 dead"
-    out = {("es", 1): "Ecuador: vuelca un barco, 6 muertos", ("es", 2): "Ecuador boat overturns, 6 dead", ("pt", 1): "Equador: barco vira, 60 mortos", ("pt", 2): "Ecuador boat, 60 dead", ("fr", 1): "Un bateau, 6 morts", ("fr", 2): "A boat, 6 dead"}
-    def translate(text, a, b):
-        code = (b if "(en)" in a else a).split("(")[1][:2]
-        return out[code, 1 if "(en)" in a else 2]
-    langs = {k: manager.LANGUAGES[k] for k in ("es", "pt", "fr")}
-    assert manager.abroad(title, translate, lambda p: dict(verdicts=[dict(id=0, same=True), dict(id=1, same=False)]), langs) == {"es": out["es", 1]}
+    assert body["snippet"]["title"] == s["yt"]["title"]
+    assert mirror.metadata(short(), "public")["snippet"]["title"] == "Ecuador boat capsizes amid El Niño rains | World News"
 
 
 def test_story_order_is_shared_with_the_measured_one():
     c = [dict(title=f"story {i}", items=[dict(publisher="BBC")]) for i in range(10)]
-    got = [x["title"][-1] for x in manager.order(c, dict(shorts=[]), lambda p: dict(order=[7, 0, 1, 2, 3, 4, 5, 6]))]
+    def rate(prompt):
+        return dict(scores=[dict(id=int(n), score=10 if t == "7" else 5) for n, t in __import__("re").findall(r"ID (\d+): story (\d)", prompt)])
+    got = [x["title"][-1] for x in manager.order(c, dict(shorts=[]), rate)]
     assert got[0] == "0" and got.index("7") < 7 and got[8:] == ["8", "9"] and len(set(got)) == 10
-    assert manager.order(c, dict(shorts=[]), lambda p: 1 / 0) == c and manager.order(c, dict(shorts=[])) == c
+    assert manager.order(c, dict(shorts=[]), lambda p: dict(scores=[dict(id=i, score=5) for i in range(8)])) == c and manager.order(c, dict(shorts=[]), lambda p: 1 / 0) == c and manager.order(c, dict(shorts=[])) == c
 
 
 def test_time_follows_the_audience():
@@ -88,7 +87,6 @@ def test_results_are_shown_to_the_manager_and_to_the_owner():
 def test_upload_asks_once(monkeypatch):
     calls = []
     monkeypatch.setattr(manager, "plan", lambda s, feed: calls.append(1) or dict(title="Ecuador boat capsizes: 6 dead", audience="us", by="manager"))
-    monkeypatch.setattr(manager, "abroad", lambda t: {})
     s = short()
     assert manager.prepare(s, {})["audience"] == "us" and manager.prepare(s, {})["title"] and len(calls) == 1
 
@@ -98,7 +96,7 @@ def test_a_chapter_label_needs_support():
     assert parts.keep(b("number", "It killed 6 people.", "six people died")) == "number" and parts.keep(b("number", "It killed people.", "people died")) is None
     assert parts.keep(b("why", "Rain made the sea rough.", "It capsized because of heavy rain")) == "why" and parts.keep(b("why", "The boat was red.", "The boat was red and white")) is None
     assert parts.keep(b("next", "A report will follow.", "Officials will publish a report")) == "next" and parts.keep(b("next", "It ended.", "The search ended on Sunday")) is None
-    assert parts.keep(b("gossip", "x", "y")) is None and parts.label(dict(part="why"), "hi") == "ऐसा क्यों हुआ" and parts.label({}, "en") == ""
+    assert parts.keep(b("gossip", "x", "y")) is None and parts.label(dict(part="why"), "hi") == "ऐसा क्यों हुआ" and parts.label({}, "en") == "" and parts.label(dict(part="why", evidence=dict(by="CNA")), "en", dict(part="why")) == "CNA"
 
 
 def test_the_kind_of_hook_is_not_read_aloud():

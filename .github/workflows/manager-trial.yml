@@ -20,8 +20,9 @@ jobs:
       LLM_SOURCE_CHARS: "5000"
       NIS_ONLINE_SPEECH: "1"
       KOKORO_DIR: /home/runner/models
-      MODELS: ${{ inputs.models || 'gemma4:e4b gemma4:12b' }}
+      MODELS: ${{ inputs.models || 'gemma4:12b' }}
       PYTHONUNBUFFERED: "1"
+      TRY_SECTIONS: ${{ github.event_name == 'pull_request' && '2' || '3' }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}

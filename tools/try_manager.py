@@ -50,6 +50,15 @@ for group in todo:
             say("  HOOK:", st["hook"])
             for b in st["beats"][1:]:
                 say(f"  [{b.get('part', '-')}] {b['text']}   <<{b['evidence']['quote'][:140]}>>")
+            import base64, cv2, numpy as np
+            clip, cells = cv2.VideoCapture(str(site / "media" / f"{sid}.mp4")), []
+            for at in np.linspace(1.6, made[-1]["duration"] - 2, 8):
+                clip.set(cv2.CAP_PROP_POS_MSEC, at * 1000)
+                ok, img = clip.read()
+                cells.append(cv2.resize(img, (300, 533)) if ok else np.zeros((533, 300, 3), np.uint8))
+            code = base64.b64encode(cv2.imencode(".jpg", np.vstack([np.hstack(cells[:4]), np.hstack(cells[4:])]), [1, 62])[1]).decode()
+            for k in range(0, len(code), 4000):
+                print("SHEET", c["domain"], code[k:k + 4000])
             break
         except Exception as exc:
             traceback.print_exc()
@@ -66,6 +75,3 @@ for s in made + old:
         if p and m == models[-1]:
             at = performance.when(dict(s, yt=p), performance.datetime.now(performance.IST), [])
             say("  time:", at and at.strftime("%a %H:%M India"))
-            if p.get("title") and s in (made + old)[:3]:
-                t = time.time()
-                say("  abroad:", json.dumps(manager.abroad(p["title"]), ensure_ascii=False), f"{time.time() - t:.0f} s")

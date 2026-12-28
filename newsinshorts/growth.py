@@ -22,12 +22,22 @@ def languages():
     return [x for x in asked if x in ("en", "hi", "bn")] or ["en", "hi"]
 
 
+def up(s):
+    return bool(s.get("ytAt") or len(s.get("youtube") or "") == 11 or s.get("youtube") in ("sending", "uploaded"))
+
+
+def at_home(s):
+    """A story for viewers in India: about India, or a lesson people there search for in their own language."""
+    return bool({"india", "learn"} & set(s.get("topics") or []))
+
+
 def spent(s, feed):
     """True when this version should stay off YouTube: another language of the story is there and was no hit."""
     if s["lang"] not in languages():
         return True
-    others = [x for x in feed["shorts"] if x is not s and x.get("pair") and x.get("pair") == s.get("pair") and x.get("lang") != s["lang"]
-              and (x.get("ytAt") or len(x.get("youtube") or "") == 11 or x.get("youtube") in ("sending", "uploaded"))]
+    if s["lang"] != "en" and "en" in languages() and not at_home(s) and s.get("pair") and any(x.get("pair") == s["pair"] and x.get("lang") == "en" and x.get("youtube") == "queued" for x in feed["shorts"]):
+        return True                     # the English version goes first: once a translation is up, the rest of the world would never see it
+    others = [x for x in feed["shorts"] if x is not s and x.get("pair") and x.get("pair") == s.get("pair") and x.get("lang") != s["lang"] and up(x)]
     return bool(others) and not any(((x.get("ytSamples") or {}).get("1") or {}).get("views", 0) >= WINNER for x in others)
 
 

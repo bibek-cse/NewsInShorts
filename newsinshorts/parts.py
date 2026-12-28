@@ -34,6 +34,8 @@ def keep(beat):
     return part
 
 
-def label(beat, lang):
-    row = LABELS.get(beat.get("part"))
-    return row[("en", "hi", "bn").index(lang)] if row and lang in ("en", "hi", "bn") else ""
+def label(beat, lang, before=None):
+    """The words above a line: its chapter, unless the line before has the same one, and the outlet it rests on."""
+    row = LABELS.get(beat.get("part")) if beat.get("part") != (before or {}).get("part") else None
+    name = row[("en", "hi", "bn").index(lang)] if row and lang in ("en", "hi", "bn") else ""
+    return " · ".join(filter(None, [name.upper() if lang == "en" else name, (beat.get("evidence") or {}).get("by")]))

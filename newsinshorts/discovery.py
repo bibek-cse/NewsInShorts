@@ -136,14 +136,15 @@ def fresh(s, when):
         return False
     if kind(s) == "learn":                       # an explainer does not go stale; it waits for a free slot for a month
         return when.timestamp() - s.get("added", 0) < 30 * 86400
-    raw = s["sources"][0].get("date") or ""
-    for fmt in ("%d %b %Y", "%Y-%m-%d", "%B %d, %Y", "%d %B %Y"):
-        try:
-            day = datetime.strptime(raw.split("T")[0], fmt).date()
-            return 0 <= (when.date() - day).days <= (2 if s.get("domain") == "World" else 7)      # old news is no news
-        except ValueError:
-            pass
-    return False
+    days = []
+    for x in s["sources"] if s.get("domain") == "World" else s["sources"][:1]:      # an event is as new as its newest report
+        for fmt in ("%d %b %Y", "%Y-%m-%d", "%B %d, %Y", "%d %B %Y"):
+            try:
+                days.append((when.date() - datetime.strptime((x.get("date") or "").split("T")[0], fmt).date()).days)
+                break
+            except ValueError:
+                pass
+    return bool(days) and 0 <= min(days) <= (2 if s.get("domain") == "World" else 7)      # old news is no news
 
 
 def weights(rows):

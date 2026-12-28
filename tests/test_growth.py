@@ -54,3 +54,18 @@ def test_progress():
     assert growth.progress(api) == "Subscribers: 94 of 1,000. All views: 2,100."
     api.channels().list().execute.return_value = {}
     assert growth.progress(api) == ""
+
+
+def test_english_goes_first_except_for_stories_at_home(monkeypatch):
+    monkeypatch.setenv("YT_LANGS", "en,hi")
+    world, world_hi = reel("a", topics=["world", "russia"]), reel("a-hi", lang="hi", topics=["world", "russia"])
+    home, home_hi = reel("b", topics=["world", "india"]), reel("b-hi", lang="hi", topics=["world", "india"])
+    feed = dict(shorts=[world, world_hi, home, home_hi])
+    assert growth.spent(world_hi, feed) and not growth.spent(world, feed) and not growth.spent(home_hi, feed) and not growth.spent(home, feed)
+
+
+def test_an_event_is_as_new_as_its_newest_report():
+    from newsinshorts.discovery import fresh
+    row = lambda *dates: reel("w", "World", hook="Man Utd beat Forest", topics=["world", "sports"], sources=[dict(publisher=p, title="Man Utd beat Forest in the Premier League", url=u, date=d) for (p, u), d in
+        zip([("CNA", "https://www.channelnewsasia.com/x"), ("Al Jazeera", "https://www.aljazeera.com/x")], dates)])
+    assert fresh(row("1 Dec 2026", "27 Dec 2026"), NOW) and not fresh(row("1 Dec 2026", "20 Dec 2026"), NOW)

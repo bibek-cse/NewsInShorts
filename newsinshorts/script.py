@@ -191,7 +191,7 @@ ACTIONS = [(r"meets?|met|meeting", r"meets?|met|meetings?|summit|face-to-face|in
            (r"kill(?:s|ed)|dies?|died|dead", r"kill\w*|die[sd]?|dead|deaths?|dying|fatal\w*|toll"), (r"arrest(?:s|ed)|detain(?:s|ed)", r"arrest\w*|detain\w*|detention|custody"),
            (r"resigns?|resigned|quits?", r"resign\w*|quit\w*|step\w* down|stood down"), (r"bans?|banned", r"ban(?:s|ned|ning)?|prohibit\w*|outlaw\w*|block\w*"),
            (r"invades?|invaded", r"inva\w+"), (r"sues?|sued", r"sue[sd]?|suing|lawsuits?|legal action"), (r"visits?|visited", r"visit\w*|trip|travel\w*|arriv\w*"),
-           (r"wins?|won", r"wins?|won|winner|winning|victory"), (r"attack(?:s|ed)", r"\w*attack\w*|str(?:ike|ikes|uck)|bomb\w*|raid\w*|assault\w*|shell\w*"),
+           (r"wins?|won", r"wins?|won|winner|winning|victory|beat\w*|defeat\w*"), (r"attack(?:s|ed)", r"\w*attack\w*|str(?:ike|ikes|uck)|bomb\w*|raid\w*|assault\w*|shell\w*"),
            (r"withdraws?|withdrew", r"withdr\w+|pull\w* out"), (r"fires?|fired|sacks?|sacked", r"fire[sd]?|firing|sack\w*|dismiss\w*|launch\w*|shot|shoot\w*")]
 
 
@@ -204,7 +204,7 @@ def invented(hook, facts):
 def too_soon(hook, facts):
     """The verb a headline tells as done while the reports only speak of a plan: "signs a bill" for "to sign a bill"."""
     h, f = norm(hook), norm(facts)
-    for m in re.finditer(r"\b(?:to|will|plans? to|set to|expected to|poised to|about to) ([a-z]{3,})\b", f):
+    for m in re.finditer(r"(?<!due )(?<!linked )(?<!able )(?<!ability )(?<!according )\b(?:to|will|plans? to|set to|expected to|poised to|about to) ([a-z]{3,})\b", f):
         v = m[1]
         done = rf"\b(?:{v}s|{v}es|{v}d|{v}ed|{v[:-1]}ies|{v[:-1]}ied)\b"
         if re.search(done, h) and not re.search(done, f):
@@ -235,10 +235,7 @@ def check(story, texts, name=None, pairs=False, shop=False):
             bad.append((i, "the sentence talks about the future but the quote does not"))
         if re.search(NOT, q) and not re.search(NOT, norm(b["text"])):
             bad.append((i, "the quote contains a 'not' that the sentence leaves out"))
-        if pairs and ev.get("by"):                                  # one outlet's own report: fine when the sentence names it
-            if norm(ev["by"]) not in norm(b["text"]):
-                bad.append((i, f"only {ev['by']} says this, so the sentence must name it"))
-        elif pairs:
+        if pairs and not ev.get("by"):                              # one outlet's own report carries its name: see credit()
             a = b["evidence"].get("also")
             if not a or a["source"] == ev["source"] or not 0 <= a["source"] < len(T) or len(norm(a["quote"]).split()) < 4 or norm(a["quote"]).strip('"') not in T[a["source"]]:
                 bad.append((i, "a second, different channel does not back this with an exact quote"))
@@ -325,7 +322,8 @@ Return JSON only: {"verdicts": [{"id": 0, "supported": true, "reason": "a few wo
 
 def attribute(story, sources, texts):
     """World stories: a sentence backed by two outlets stands as it is. One that only a single outlet
-    supports keeps its exact quote and gains that outlet's name, so nobody's claim is told as settled fact."""
+    supports keeps its exact quote and gains that outlet's name, so nobody's claim is told as settled fact.
+    credit() then says each name once; the label above every line shows it as well."""
     for b in story["beats"]:
         ev = b["evidence"]
         a = ev.get("also")
@@ -337,8 +335,17 @@ def attribute(story, sources, texts):
             continue
         ev.pop("also", None)
         ev["by"] = sources[ev["source"]]["publisher"]
-        if norm(ev["by"]) not in norm(b["text"]):
-            b["text"] = b["text"].rstrip(" .") + f", {ev['by']} reports."
+
+
+def credit(story):
+    """The first line that rests on one outlet names it aloud. "CNA reports" after every sentence makes people leave."""
+    said = set()
+    for b in story["beats"]:
+        by = b["evidence"].get("by")
+        if by and by not in said and norm(by) not in norm(b["text"]):
+            b["text"] = b["text"].rstrip(" .") + f", {by} reports."
+        if by:
+            said.add(by)
 
 
 CONFLICT = re.compile(r"\b(?:war|truce|ceasefire|attack\w*|strikes?|airstrikes?|barrage|missiles?|drones?|troops|forces|accus\w+|blam\w+|killed|clash\w*|shelling|hostages?|sanctions?)\b", re.I)
@@ -648,6 +655,8 @@ implications or reactions. Skip missing context instead of padding the story."""
         note = "\n\nYour last answer failed these checks. Write a new answer that fixes them:\n- " + "\n- ".join(complaints)
     else:
         raise ValueError(why[0].upper() + why[1:])
+    if kind == "cross":
+        credit(story)
     from .parts import keep
     for b in story["beats"]:
         b["part"] = keep(b)
