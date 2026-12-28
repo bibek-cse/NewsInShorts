@@ -126,7 +126,10 @@ def commons(term, kind, extra="", strict=True):
         r = c.get("https://commons.wikimedia.org/w/api.php", params=dict(action="query", format="json", generator="search",
                   gsrnamespace=6, gsrlimit=30, gsrsearch=f"{term} {extra} filetype:{kind}", prop="videoinfo", viurlwidth=1920,
                   viprop="url|size|mime|extmetadata" + ("|derivatives" if kind == "video" else "")))
-        pages = sorted(r.raise_for_status().json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        got = r.raise_for_status().json()
+        if "query" not in got and (got.get("error") or got.get("warnings")):          # a refused search is not an empty one
+            raise httpx.HTTPError(str(got.get("error") or got.get("warnings"))[:160])
+        pages = sorted(got.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
     for rank, p in enumerate(pages):
         i = (p.get("videoinfo") or p.get("imageinfo") or [{}])[0]

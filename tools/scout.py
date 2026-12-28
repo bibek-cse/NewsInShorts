@@ -28,7 +28,7 @@ SPORT_VIDEO = """soccer|football pitch|rugby|cricket|tennis|table tennis|swimmin
 def sport():
     global PHOTO, VIDEO
     PHOTO, VIDEO = SPORT_PHOTO, SPORT_VIDEO
-    photo("Unsplash haslicense:unrestricted", "haslicense:attribution -haslicense:cc-by-sa", "haslicense:unrestricted")          # share-alike hits would fill the page and be thrown away
+    photo("haslicense:attribution -haslicense:cc-by-sa", "haslicense:unrestricted")          # share-alike hits would fill the page and be thrown away
 
 
 def music():
@@ -59,10 +59,13 @@ def music():
 
 
 def tries(term, kind, extra):
-    for wait in (0, 8, 25, 60):
+    for wait in (3, 8, 25, 60):
         time.sleep(wait)
-        try: return broll.commons(term, kind, extra, strict=False)
-        except Exception as exc: print("retry", term, repr(exc)[:90])
+        try:
+            hits = broll.commons(term, kind, extra, strict=False)
+            print("search", term, "|", extra, len(hits), flush=True)
+            return hits
+        except Exception as exc: print("retry", term, repr(exc)[:260], flush=True)
     return []
 
 

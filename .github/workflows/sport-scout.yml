@@ -4,7 +4,7 @@ permissions: {contents: write}
 jobs:
   scout:
     runs-on: ubuntu-latest
-    timeout-minutes: 150      # slow on purpose, third round
+    timeout-minutes: 150      # slow on purpose, fourth round
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
