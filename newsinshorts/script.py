@@ -412,9 +412,17 @@ ACTORS = "russian|ukrainian|israeli|palestinian|iranian|american|us|u\\.s\\.|chi
 HARM = r"(?:missiles?|drones?|air ?strikes?|strikes?|barrage|attacks?|shelling|bomb(?:ing|s)?|offensive|raids?|artillery|forces|troops|soldiers|gunmen|fire)"
 
 
+SAID = r"(?:says?|said|claims?|claimed|alleges?|alleged|insists?|insisted|den(?:y|ies|ied)|according to|accus\w+|blam\w+|told|announced|warn\w*|believes?|call\w*|vow\w*|threat\w+|stat(?:es|ed)|report\w*)"
+PARTY = rf"\b(?:{ACTORS}|president|prime minister|ministry|minister|trump|putin|netanyahu|zelenskyy?|kremlin|white house|pentagon|spokes\w+|officials?|mp)\b"
+
+
 def unattributed(beat):
-    """A line about deaths, injuries or damage must name the side its own quote holds responsible."""
+    """A line about deaths, injuries or damage must name the side its own quote holds responsible, and what a side
+    in the story says must stay its claim: "Hezbollah says the blast was an accident", never "the blast was an accident"."""
     q, t = norm(beat["evidence"]["quote"]), norm(beat["text"])
+    claim = re.search(rf"(?:^|[,;:] )([^,;:]*{PARTY}[^,;:]*?) (?:also )?(?:says?|said|claims?|claimed|alleges?|alleged|insists?|insisted)\b|according to ([^,;:]*{PARTY})", q)
+    if claim and not re.search(rf"\b{SAID}\b", t):
+        return f"the quote is a claim by {(claim[1] or claim[2]).strip()[:60]}: say in the sentence who says it"
     if not re.search(r"\b(?:kill\w*|dead|died|deaths?|wound\w*|injur\w*|destroy\w*|damag\w*)\b", t):
         return None
     m = re.search(rf"\b({ACTORS})\b(?:\W+\w+){{0,3}}?\W+{HARM}\b", q)

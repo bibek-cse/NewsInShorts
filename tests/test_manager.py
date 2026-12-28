@@ -172,3 +172,12 @@ def test_the_larger_model_settles_fairness(monkeypatch):
     monkeypatch.setenv("LLM_MANAGER", "big")
     asked.clear()
     assert len(script.write(src, ask=fake, kind="world")["beats"]) == 4 and asked == [None, "big"]
+
+
+def test_a_claim_stays_a_claim():
+    b = lambda text, quote: dict(text=text, evidence=dict(quote=quote))
+    quote = "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says"
+    assert "hezbollah" in script.unattributed(b("Explosions in south Beirut resulted from a chemical reaction.", quote))
+    assert script.unattributed(b("Hezbollah says a chemical reaction caused the explosions.", quote)) is None
+    assert script.unattributed(b("The base was empty.", "The base was empty, according to the Israeli army")) and script.unattributed(b("The boat sank on Monday.", "The boat sank on Monday near the coast")) is None
+    assert script.unattributed(b("Rain is expected.", "Rain is expected on Friday, the weather service said")) is None
