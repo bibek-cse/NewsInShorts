@@ -4,7 +4,7 @@ The writer names the chapter. A label is itself a claim, so code checks it: "The
 "The reason" needs a source line that gives a reason, "What comes next" needs one that speaks of the future."""
 import re
 
-from .script import FUTURE, norm, numbers
+from .script import FUTURE, SAYS_FUTURE, norm, numbers
 
 LABELS = {
     "what": ("What happened", "क्या हुआ", "কী হয়েছে"),
@@ -29,6 +29,8 @@ NEEDS = {
 def keep(beat):
     """The chapter of a line when its own words and quote support that label, otherwise nothing."""
     part, quote = str(beat.get("part") or "").strip().lower(), norm((beat.get("evidence") or {}).get("quote", ""))
+    if part not in LABELS:                 # the writer forgot: only what code can see for itself
+        part = "next" if re.search(FUTURE, quote) and re.search(SAYS_FUTURE, norm(beat["text"])) else "number" if re.search(r"\d", beat["text"]) else ""
     if part not in LABELS or part == "number" and not numbers(beat["text"]) or part in NEEDS and not re.search(NEEDS[part], quote):
         return None
     return part

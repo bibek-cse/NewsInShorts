@@ -135,3 +135,9 @@ def test_a_number_in_a_cross_headline_needs_two_outlets():
     story = lambda hook: dict(hook=hook, beats=[])
     assert any("only one outlet" in m for _, m in script.check(story("Chip law starts January 2"), texts, pairs=True))
     assert not script.check(story("Chip law passes after 6 votes"), texts, pairs=True) and not script.check(story("Chip law starts January 2"), texts)
+
+
+def test_a_forgotten_chapter_is_read_from_the_line():
+    b = lambda text, quote, **k: dict(k, text=text, evidence=dict(quote=quote))
+    assert parts.keep(b("It costs $999 a month.", "The price is $999 a month")) == "number"
+    assert parts.keep(b("She will try again next month.", "Next month, I will try again")) == "next" and parts.keep(b("She went home.", "She went home")) is None

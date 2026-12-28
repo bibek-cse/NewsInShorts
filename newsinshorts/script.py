@@ -604,6 +604,8 @@ def write(sources, lang="en", ask=llm, kind="tech", name=None, title=None):
     lines = [lines_of(s["text"][:room]) for s in sources]
     blocks = "\n\n".join(f"SOURCE {i}{(' NEWS' if s.get('outlet') else ' OFFICIAL') if kind == 'news' else ''}: {s['publisher']}, {s['date']}. Page title: {s['title']}\n" + "\n".join(f"[{i}.{k}] {x}" for k, x in enumerate(lines[i])) for i, s in enumerate(sources))
     prompt = {"news": NEWS, "explore": EXPLORE, "cross": CROSS, "world": WORLD, "trending": TRENDING, "learn": LEARN, "check": CHECK}.get(kind, PROMPT) % dict(title=title, language={"en": "English", "hi": "Hindi in Devanagari script; keep each quote in the source's own language"}.get(lang, lang), sources=blocks)
+    if kind in ("ai", "world", "cross", "trending"):
+        prompt = re.sub(r'("cite":\s*"0\.12")', r'\1, "part": "what"', prompt, count=1)
     prompt += (CHAPTERS if kind in ("ai", "world", "cross", "trending") else "") + """
 Write a concise documentary sequence. Keep the spoken body under %d words.
 Every sentence must add new information supported by its own cited line.
@@ -619,7 +621,7 @@ implications or reactions. Skip missing context instead of padding the story."""
             raw["beats"] = [b for b in raw["beats"] if isinstance(b, dict) and isinstance(b.get("text"), str) and ("cite" in b or "quote" in b)]
             hook = title if kind == "learn" else pick_hook(raw, lang, texts)
         except (ValueError, KeyError, TypeError, AttributeError) as e:       # broken JSON or missing parts: ask again
-            why, note = f"the model's answer was not usable ({type(e).__name__})", "\n\nYour last answer was not valid. Return exactly the JSON described above, with text and cite in every beat."
+            why, note = f"the model's answer was not usable ({type(e).__name__})", "\n\nYour last answer was not valid. Return exactly the JSON described above, with text, cite and any other part it asks for in every beat."
             continue
         screen = raw.get("hook_lines") or []
         if not all(isinstance(x, str) for x in screen) or norm(" ".join(screen)) != norm(hook):
@@ -676,6 +678,9 @@ implications or reactions. Skip missing context instead of padding the story."""
                 gap = unfair(story, texts, ask)
                 if gap and (better := repair(story, gap, blocks, lines, sources, texts, ask)):
                     story, gap = better, unfair(better, texts, ask)
+                if gap and ask is llm and os.environ.get("LLM_MANAGER"):      # the small writer is a nervous judge: the larger model reads the same rule and decides
+                    gap = unfair(story, texts, lambda p: llm(p, os.environ["LLM_MANAGER"]))
+                    print("Second opinion on fairness:", gap or "fair")
             except (ValueError, KeyError, TypeError, AttributeError):
                 gap = "one side is missing: the fairness check gave no answer"
             if gap:
