@@ -141,3 +141,34 @@ def test_a_forgotten_chapter_is_read_from_the_line():
     b = lambda text, quote, **k: dict(k, text=text, evidence=dict(quote=quote))
     assert parts.keep(b("It costs $999 a month.", "The price is $999 a month")) == "number"
     assert parts.keep(b("She will try again next month.", "Next month, I will try again")) == "next" and parts.keep(b("She went home.", "She went home")) is None
+
+
+def test_dates_in_a_headline():
+    texts = ["Set to become law on Jan 2, with 2 votes left.", "It will become law on 1 January, after 2 days."]
+    bad = script.check(dict(hook="Chip law starts January 2nd", beats=[]), texts, pairs=True)
+    assert "jan 2" in bad[0][1] and script.dates("Jan. 2 and 14 March") == {"jan 2", "mar 14"} and script.dates("May 40 people") == {"may 40"}
+    assert manager.flaw("Deadly blasts hit Serbian factory", short(hook="Serbia votes amid factory blasts", text="Deadly blasts hit a factory.", sources=[dict(publisher="DW", title="Serbia votes", url="https://dw.com/x")], proof=[])) is None
+
+
+def test_the_larger_model_settles_fairness(monkeypatch):
+    text = "US forces struck a port in Cuba on Sunday, the White House said. Cuba said it was no threat to anyone. The port of Mariel lost power for hours after the attack. Leaders in Mexico called for calm talks on Monday."
+    src = [dict(publisher="WHO", title="US strikes port in Cuba", date="28 Dec 2026", text=text)]
+    asked = []
+    def fake(prompt, model=None, as_json=True):
+        if prompt.startswith("You check a short news script"):
+            asked.append(model)
+            return dict(fair=model == "big", missing="more from Cuba")
+        if prompt.startswith("A short news script"):
+            raise ValueError
+        if prompt.startswith("You are a strict"):
+            return dict(verdicts=[dict(id=i, supported=True) for i in range(9)])
+        if prompt.startswith("You check a news headline"):
+            return dict(same=True)
+        return dict(hook="US strikes port in Cuba", beats=[dict(text=t, cite=f"0.{i}", part="what") for i, t in enumerate(["US forces hit a Cuban port on Sunday, says Washington.", "Cuba says it is no threat.", "Mariel port had no electricity for hours.", "Mexico's leaders asked for calm talks."])])
+    monkeypatch.setattr(script, "llm", fake)
+    monkeypatch.delenv("LLM_MANAGER", raising=False)
+    with pytest.raises(ValueError, match="one side"):
+        script.write(src, ask=fake, kind="world")
+    monkeypatch.setenv("LLM_MANAGER", "big")
+    asked.clear()
+    assert len(script.write(src, ask=fake, kind="world")["beats"]) == 4 and asked == [None, "big"]

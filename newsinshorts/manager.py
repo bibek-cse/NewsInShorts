@@ -132,7 +132,8 @@ def flaw(title, s):
     strange = [w for w in re.findall(r"(?<=[\w,:'’] )[A-Z][a-z]{3,}", title) if script.norm(w)[:5] not in known]      # a name the story never mentions
     if strange and not istitle(title):
         return "a name the story does not have: " + strange[0]
-    if s.get("domain") == "World" and not viral.names(title) & viral.names(" . ".join([s["hook"]] + [x.get("title") or "" for x in s["sources"]])):
+    about = {n[:5] for n in viral.names(" . ".join([s["hook"]] + [x.get("title") or "" for x in s["sources"]]))}      # Serbian counts as Serbia
+    if s.get("domain") == "World" and not any(n[:5] in about for n in viral.names(title)):
         return "does not say who or where"
     return None
 

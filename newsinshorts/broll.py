@@ -157,7 +157,7 @@ STORY: %s
 
 # Pictures that would themselves claim something happened. They need the word in the line or the headline: never an
 # erupting volcano behind "severe consequences".
-LITERAL = {"volcano", "dna strand", "wildfire smoke", "storm clouds", "lightning", "rocket launch", "space telescope and nebula", "starry sky", "pills", "hospital ward",
+LITERAL = {"locomotive", "freight train", "volcano", "dna strand", "wildfire smoke", "storm clouds", "lightning", "rocket launch", "space telescope and nebula", "starry sky", "pills", "hospital ward",
            "nuclear power plant", "barbed wire", "army tank", "fighter jets", "military helicopter", "glacier", "ocean waves", "microscope", "dry cracked earth", "courthouse",
            "border fence", "stock exchange", "gold bars", "oil refinery", "oil pump", "snowy street", "desert dunes", "flood water", "fireworks", "drone", "robot dog", "mri scanner",
            "quantum chip", "refrigerator", "washing machine", "self-driving car", "chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court",

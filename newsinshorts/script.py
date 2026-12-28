@@ -212,6 +212,13 @@ def too_soon(hook, facts):
     return None
 
 
+def dates(s):
+    """{"jan 2"} for January 2nd, Jan. 2 or 2 January."""
+    month = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+    s = norm(s)
+    return {f"{m[1]} {int(m[2])}" for m in re.finditer(rf"\b{month} (\d{{1,2}})(?:st|nd|rd|th)?\b", s)} | {f"{m[2]} {int(m[1])}" for m in re.finditer(rf"\b(\d{{1,2}})(?:st|nd|rd|th)? {month}\b", s)}
+
+
 def check(story, texts, name=None, pairs=False, shop=False):
     """Return a list of problems. Empty means every beat is backed by an exact quote from an official page."""
     bad = []
@@ -245,7 +252,7 @@ def check(story, texts, name=None, pairs=False, shop=False):
         bad.append((-1, f"opening: the first sentence must name {name} and say where it is or what it is"))
     if numbers(story["hook"]) - everything:
         bad.append((0, "the hook contains a number no source has"))
-    if pairs and (alone := {n for n in numbers(story["hook"]) & everything if sum(n in numbers(t) for t in texts) < 2}):
+    if pairs and (alone := {n for n in numbers(story["hook"]) & everything if sum(n in numbers(t) for t in texts) < 2} | {d for d in dates(story["hook"]) if sum(d in dates(t) for t in texts) < 2}):
         bad.append((0, f"the hook states {', '.join(sorted(alone))}, which only one outlet reports: leave that number or date out of the hook"))
     facts = " . ".join(story.get("titles", []) + [b["evidence"]["quote"] for b in story["beats"]] + [(b["evidence"].get("also") or {}).get("quote", "") for b in story["beats"]])
     if facts.strip(" .") and (word := invented(story["hook"], facts)):
