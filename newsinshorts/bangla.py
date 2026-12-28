@@ -3,6 +3,7 @@ import copy
 import json
 import re
 from .script import split_lines
+from .voice import DIYA
 from .hindi import by_translator, values
 
 
@@ -12,7 +13,7 @@ def edition(story, ask, translate=None):
     lines = by_translator(original, ask, translate, "bn") if translate else by_writer(original, ask)
     for beat, line in zip(st["beats"], lines):
         beat["text"] = line.strip()
-    st.update(id=story["id"] + "-bn", pair=story["id"], lang="bn", voice="bn-IN-TanishaaNeural",
+    st.update(id=story["id"] + "-bn", pair=story["id"], lang="bn", voice=DIYA["bn"],
               hook=lines[0], hook_lines=split_lines(lines[0]))
     return st
 

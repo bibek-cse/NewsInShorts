@@ -43,7 +43,7 @@ def create(urls, title=None, domain=None, lang="en", voice_id=None, kind=None, *
         raise ValueError(f"{kind} is not a format for {domain}")
     if kind == "cross" and len({o["name"] for o in owners}) < 2:
         raise ValueError("A story from news outlets needs two different outlets")
-    voice_id = voice_id or ("hi-IN-SwaraNeural" if lang == "hi" else os.environ.get("NIS_VOICE") or "en-US-EmmaMultilingualNeural")
+    voice_id = voice_id or (lang == "en" and os.environ.get("NIS_VOICE")) or voice.DIYA[lang]
     if voice_id not in voice.VOICES:
         raise ValueError("Unknown voice")
     slug = re.sub(r"[^a-z0-9]+", "-", (title or "short").lower()).strip("-")[:40].strip("-") or "short"
@@ -261,7 +261,7 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
             from . import broll
             if ask or os.environ.get("LLM_BASE_URL"):
                 st = script.write(arts, rq["lang"], ask or script.llm, kind, rq.get("place"), title=rq.get("title"))
-                shots = dict(title=arts[0]["title"], beats=[dict(text=st["hook"])] + [dict(text=b["text"]) for b in st["beats"]])
+                shots = dict(title=arts[0]["title"], domain=rq["domain"], hook=st["hook"], sources=[{k: a[k] for k in ("title", "url")} for a in arts], beats=[dict(text=st["hook"])] + [dict(text=b["text"]) for b in st["beats"]])
                 broll.scenes(shots, ask or script.llm)       # which library scenes run behind each line
                 script.rest()
             else:

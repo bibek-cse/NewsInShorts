@@ -62,7 +62,8 @@ def refresh_slides(site, item):
             "-of", "csv=p=0", str(src)], timeout=15))
         from PIL import ImageFont
         from .render import logo_layer
-        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength(credit := "Voice by " + ("Emma" if item.get("lang", "en") == "en" else "Diya"))
+        from .voice import narrator
+        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength(credit := "Voice by " + narrator(item.get("lang", "en")))
         badge = src.with_suffix(".logo.png")
         Image.fromarray(logo_layer(31)).save(badge)
         graph = ("[0:v]split[back][front];[back]scale=864:1536,crop=720:1280,"
