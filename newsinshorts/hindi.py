@@ -74,6 +74,8 @@ def sound(en, hi, lang="hi"):
     low, high, name, counts = ("\u0980", "\u09ff", "Bengali", BENGALI) if lang == "bn" else ("\u0900", "\u097f", "Hindi", WORDS)
     if not letters or sum(low <= c <= high for c in letters) < .5 * len(letters):
         return "not in " + name
+    if any("\u0900" <= c <= "\u0dff" and not low <= c <= high and c not in "\u0964\u0965" for c in hi):
+        return "a word is in the script of another Indian language"
     if re.search(r"[\u0900-\u09ff][A-Za-z]|[A-Za-z][\u0900-\u09ff]", hi):
         return "a word mixes two alphabets: write each name in one alphabet"
     a, b = values(en), values(hi)

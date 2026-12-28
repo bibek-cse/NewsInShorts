@@ -65,7 +65,8 @@ def metadata(s, privacy, signals=None, more=""):
     if privacy not in ("private", "public", "unlisted"):
         raise ValueError("Invalid visibility")
     lang = s["lang"]
-    title = title_of(s, signals)
+    made = s.get("yt") or {}                         # the channel manager's choice, checked against the story when it was made
+    title = made.get("title") or title_of(s, signals)
     if not title or NAME.search(title) or len(title) > 100 or "<" in title or ">" in title:
         raise ValueError("Review title before publishing")
     sources = [f'{x["publisher"]} — {x["url"]}' for x in s["sources"]]
@@ -182,8 +183,8 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
         from .performance import choose, collect, looks
         taken, signals, trends = collect(api, feed, checkpoint)
         from .growth import progress
-        from .audience import report
-        for line in filter(None, (progress(api), looks(feed), report(feed))):
+        from . import audience, manager
+        for line in filter(None, (progress(api), looks(feed), audience.report(feed), manager.report(feed))):
             print("::notice::" + line)
         def queue():
             """Up to BATCH uploads a run, each with its own public time."""
@@ -194,6 +195,8 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
                 if not pick:
                     print("Nothing more to upload now" if n else "No new reel is waiting, or the next hours are full")
                     return
+                if manager.prepare(pick, feed):            # its audience is known now, so its time may be better
+                    slot = performance.when(pick, performance.datetime.now(performance.IST), [d.timestamp() for d in taken]) or slot
                 taken.append(slot)
                 yield pick
         waiting = queue()

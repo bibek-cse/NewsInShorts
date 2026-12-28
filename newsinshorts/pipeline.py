@@ -1,5 +1,5 @@
 """One short, end to end: read pages > write > fact check > capture > narrate and render > review queue."""
-import json, os, re, time, traceback, uuid
+import calendar, json, os, re, time, traceback, uuid
 from . import DATA, ai, db, script, sources, voice
 
 
@@ -86,11 +86,14 @@ def read_article(url, domain=None):
     if len(text.split()) < 40:
         raise ValueError(f"Could not read enough text from {url}")
     d = ""
+    with db.db() as c:
+        row = c.execute("SELECT title, published FROM items WHERE url=?", (url,)).fetchone()
     if m and m.date:
         t = time.strptime(m.date, "%Y-%m-%d")
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"
-    with db.db() as c:
-        row = c.execute("SELECT title, published FROM items WHERE url=?", (url,)).fetchone()
+        # Some outlets' pages only yield the month, which reads as its first day. The outlet's own feed knows the day.
+        if t.tm_mday == 1 and row and abs(calendar.timegm(t) - row["published"]) > 2 * 86400:
+            d = ""
     if not d and row:
         t = time.gmtime(row["published"])
         d = f"{t.tm_mday} {time.strftime('%b %Y', t)}"

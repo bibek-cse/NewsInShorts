@@ -37,10 +37,15 @@ class TestDiscovery(unittest.TestCase):
         self.assertIsNone(choose(feed,self.now,[],{})[0])
         feed["shorts"].append(self.item)
         self.assertEqual(choose(feed,self.now,[],{})[0], self.item)
-        # English went out lately, so the Hindi version of another story goes next.
+        # English leads. After three English shorts the Hindi version of another story goes next, once a day.
         hindi = dict(self.item, id="other-hi", lang="hi", pair="other")
-        feed["shorts"] = [dict(self.item, id="done", youtube="ABCDEFGHIJK", ytAt=int(now) - 3600), self.item, hindi]
+        done = [dict(self.item, id=f"done{i}", pair=f"done{i}", domain=d, youtube="ABCDEFGHIJK", ytAt=int(now) - 3600) for i, d in enumerate(["World", "World", "World"])]
+        feed["shorts"] = [*done[:1], self.item, hindi]
+        self.assertEqual(choose(feed,self.now,[],{})[0]["id"], self.item["id"])
+        feed["shorts"] = [*done, self.item, hindi]
         self.assertEqual(choose(feed,self.now,[],{})[0]["id"], "other-hi")
+        feed["shorts"] = [*done, dict(hindi, id="was-hi", pair="was", youtube="ABCDEFGHIJK", ytAt=int(now) - 3600), self.item, hindi]
+        self.assertEqual(choose(feed,self.now,[],{})[0]["id"], self.item["id"])
 
     def test_fresh(self):
         self.assertFalse(fresh(self.item,self.now+timedelta(days=9)))

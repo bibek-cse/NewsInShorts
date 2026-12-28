@@ -439,6 +439,7 @@ def test_a_single_outlet_claim_names_the_outlet():
              dict(text="Talks lasted 2 days.", evidence=dict(source=0, quote="after 2 days of talks", also=dict(source=1, quote="Officials said the port reopened")))]
     s = dict(hook="Port reopens on Monday", beats=beats)
     script.attribute(s, src, texts)
+    script.credit(s)
     assert beats[0]["text"] == "The port reopened on Monday." and "also" in beats[0]["evidence"]
     assert beats[1]["text"] == "Talks lasted 2 days, BBC News reports." and beats[1]["evidence"]["by"] == "BBC News"
     assert script.check(s, texts, pairs=True) == []

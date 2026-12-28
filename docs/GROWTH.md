@@ -25,13 +25,24 @@ Five Shorts a day, in this mix ([growth.py](../newsinshorts/growth.py)):
 
 **How it finds viral news** ([viral.py](../newsinshorts/viral.py)). Each story gets a heat from 0 to 100: how many outlets report it, how fast, whether it is in Google Trends (India, US, UK), and for tech, its votes on Hacker News. The hottest goes first. Trending words only move a story up; they never enter a script, and every story still passes the source and fact checks.
 
+**The channel manager** ([manager.py](../newsinshorts/manager.py)). A second, larger open model (Gemma 4 12B) thinks only about YouTube:
+
+- **Which story.** It scores the day's candidates from 0 to 10 for viewers around the world. Its order and the measured heat count equally.
+- **Which title.** It writes six and picks one. The spoken headline is a candidate too. Code refuses a title with a number, name, action or timing the story does not have, and hype words. A second reading checks the meaning, and a question is allowed only if the video answers it. If nothing passes, the older rules write the title.
+- **What time.** It names the region that cares most, and the release goes to that region's next peak ([slots.py](../newsinshorts/slots.py)).
+- **What it learns from.** It sees the channel's best and worst first days each time. The run's summary compares its titles with the earlier ones.
+
+The repository variable `LLM_MANAGER` changes the model. Try a change first with Actions → *Try the channel manager*, which publishes nothing. In the first trial the smaller writer model called an unsigned bill a veto, so it does not write titles.
+
+**One story, with its details** ([parts.py](../newsinshorts/parts.py)). Each Short tells one event in up to six lines: what happened, who, the key number, the reason, each side, what comes next. A label above the line says which question it answers, with the outlet beside it. The outlet's name is spoken once.
+
 **How it learns** ([audience.py](../newsinshorts/audience.py)). After each run it compares first-day views by topic, inside one language and one lane. It uses the result only when it can predict the channel's own videos better than luck, and never with fewer than 30 results. Until then the run's summary says so and nothing changes. Later it nudges the order; the daily mix, the fact checks and big news stay in charge.
 
 **How it stays different.** The same story waits two days, and another story about the same country waits one day. War and disaster stories do not follow each other when something else is available. Science, space, business and culture are now covered too. World stories older than two days no longer go to YouTube.
 
 **How it runs.** It makes 5 to 7 stories a day, up to two and a half hours early, because GitHub often skips its timers. YouTube releases each one at its own set time.
 
-- **One story, one upload.** Before, one story could take three of the five daily places, once per language. Now a translation goes up only when the first version passed 500 views on its first day. The app still gets every language.
+- **One story, one upload.** Before, one story could take three of the five daily places, once per language. Now a translation goes up only when the first version passed 500 views on its first day. The English version goes first, so a Hindi upload no longer keeps a story from the rest of the world. Stories about India and lessons may start in Hindi, one a day. The app still gets every language.
 - **Languages.** The repository variable `YT_LANGS` is `en,hi`. After two weeks, compare them in YouTube Studio and keep the stronger one: set `hi` or `en`. One language makes it easier for YouTube to find the right viewers.
 - The daily run prints the subscriber count against the goal, and compares anime with real footage.
 
@@ -41,6 +52,7 @@ Five Shorts a day, in this mix ([growth.py](../newsinshorts/growth.py)):
 |---|---|---|
 | Today | Channel name, description, banner and links (below) | 10 min |
 | Every day | One post from the app's Posts view, or a poll from the list below | 2 min |
+| Once | Studio on a computer → Settings → Upload defaults → Advanced settings: check that *Allow automatic dubbing* is on. YouTube then dubs the English Shorts for other languages | 2 min |
 | Every day | Answer every comment, and pin one question under the newest Short | 5 min |
 | Tuesday and Saturday | A long video of 5 to 8 minutes in your own voice. Saturday is "Real or Fake?" ([WEEKLY.md](WEEKLY.md)); Tuesday can be one AI tool, tested on screen | 1 hour |
 | Sunday | In Studio, open Shorts and sort by *Stayed to watch*. Make three more on the subject of the best one | 15 min |

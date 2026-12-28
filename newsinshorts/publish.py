@@ -174,7 +174,8 @@ def with_lessons(feed, news):
     from . import learn
     told = [s for s in feed["shorts"] if s.get("lang") == "en" and s["domain"] == "AI"]
     hot = [c for c in news if len({i["publisher"] for i in c["items"]}) >= 3 and time.time() - max(i["published"] for i in c["items"]) < 10 * 3600][:1]
-    news, lessons = [c for c in news if c not in hot], learn.queue(feed)
+    from .manager import order
+    news, lessons = order([c for c in news if c not in hot], feed), learn.queue(feed)
     first = lessons if not told or told[0].get("topics", [""])[0] != "learn" else news
     second = news if first is lessons else lessons
     out = list(hot)
@@ -192,6 +193,10 @@ def section_queue(feed, groups=None):
     queues = {g: ai_queue(feed, g) for g in wanted}
     if "AI" in queues:
         queues["AI"] = with_lessons(feed, queues["AI"])
+    from . import manager
+    for g in ("World", "Trending"):                       # AI already alternates lessons and news; its news is ordered in with_lessons
+        if g in queues:
+            queues[g] = manager.order(queues[g], feed)
     history = [s["domain"] for s in feed["shorts"] if s.get("lang") == "en"][:6]
     # The section seen least lately goes first: world news and AI (lessons and news in turn) share most of the day.
     order = sorted(wanted, key=lambda g: history.count(g) * {"World": .8, "AI": .9, "Trending": 1.9}[g])
