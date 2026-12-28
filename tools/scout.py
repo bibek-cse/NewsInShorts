@@ -19,16 +19,14 @@ Shibuya|Akihabara|Tokyo Tower|Singapore skyline|Marina Bay|Hsinchu|Mount Fuji|Os
 
 
 # python tools/scout.py sport: grounds, courts and equipment for the sport reels (newsinshorts/sport.py).
-SPORT_PHOTO = """darts|dartboard|darts board flight|darts tournament stage|gymnastics|artistic gymnastics|gymnastics apparatus|parallel bars|gymnastics floor hall|kabaddi|kabaddi court|kabaddi stadium
-badminton|shuttlecock|weightlifting|barbell plates|archery|archery target|snooker|table tennis ball|wrestling|boxing gloves|golf|hockey stick ball|basketball|basketball court
-indoor arena seats|sports arena interior|arena spotlights|scoreboard|trophy|medals sport|referee whistle|stopwatch|sports hall floor|stage lights audience|stadium seats|stadium night""".replace("\n", "|").split("|")
+SPORT_PHOTO = "darts|dartboard|gymnastics|artistic gymnastics|gymnastics apparatus|parallel bars|kabaddi|badminton|badminton court|shuttlecock|archery|snooker|basketball court|golf course|indoor arena|scoreboard|trophy|sports hall".split("|")
 SPORT_VIDEO = """soccer|football pitch|rugby|cricket|tennis|table tennis|swimming|athletics|cyclists race|wrestling|volleyball|horse racing|motorsport|weightlifting|stadium lights""".replace("\n", "|").split("|")
 
 
 def sport():
     global PHOTO, VIDEO
     PHOTO, VIDEO = SPORT_PHOTO, SPORT_VIDEO
-    photo("haslicense:attribution -haslicense:cc-by-sa", "haslicense:unrestricted")          # share-alike hits would fill the page and be thrown away
+    photo("haslicense:unrestricted", "haslicense:attribution")
 
 
 def music():
@@ -59,7 +57,7 @@ def music():
 
 
 def tries(term, kind, extra):
-    for wait in (3, 8, 25, 60):
+    for wait in (4, 10, 25, 60, 60):
         time.sleep(wait)
         try:
             hits = broll.commons(term, kind, extra, strict=False)

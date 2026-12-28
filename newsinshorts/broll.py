@@ -127,8 +127,8 @@ def commons(term, kind, extra="", strict=True):
                   gsrnamespace=6, gsrlimit=30, gsrsearch=f"{term} {extra} filetype:{kind}", prop="videoinfo", viurlwidth=1920,
                   viprop="url|size|mime|extmetadata" + ("|derivatives" if kind == "video" else "")))
         got = r.raise_for_status().json()
-        if "query" not in got and (got.get("error") or got.get("warnings")):          # a refused search is not an empty one
-            raise httpx.HTTPError(str(got.get("error") or got.get("warnings"))[:160])
+        if got.get("error"):                     # "search is too busy" is not the same as "no such picture"
+            raise httpx.HTTPError(str(got["error"])[:160])
         pages = sorted(got.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
     for rank, p in enumerate(pages):
