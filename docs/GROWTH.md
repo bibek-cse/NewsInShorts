@@ -25,6 +25,8 @@ Five Shorts a day, in this mix ([growth.py](../newsinshorts/growth.py)):
 
 **How it finds viral news** ([viral.py](../newsinshorts/viral.py)). Each story gets a heat from 0 to 100: how many outlets report it, how fast, whether it is in Google Trends (India, US, UK), and for tech, its votes on Hacker News. The hottest goes first. Trending words only move a story up; they never enter a script, and every story still passes the source and fact checks.
 
+**How it learns** ([audience.py](../newsinshorts/audience.py)). After each run it compares first-day views by topic, inside one language and one lane. It uses the result only when it can predict the channel's own videos better than luck, and never with fewer than 30 results. Until then the run's summary says so and nothing changes. Later it nudges the order; the daily mix, the fact checks and big news stay in charge.
+
 **How it stays different.** The same story waits two days, and another story about the same country waits one day. War and disaster stories do not follow each other when something else is available. Science, space, business and culture are now covered too. World stories older than two days no longer go to YouTube.
 
 **How it runs.** It makes 5 to 7 stories a day, up to two and a half hours early, because GitHub often skips its timers. YouTube releases each one at its own set time.

@@ -1,0 +1,20 @@
+name: For you with the real phone model
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['web/site/agent.js', 'web/site/foryou.js', 'web/site/app.js', 'tools/try_agent.py', '.github/workflows/phone-model.yml']
+permissions: {contents: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium
+          python -m pytest -q tests/test_foryou.py -m "slow or not slow"
+          python tools/try_agent.py
