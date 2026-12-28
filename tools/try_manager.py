@@ -64,7 +64,7 @@ for group in todo:
             traceback.print_exc()
             say("Skipped", c["title"][:80], str(exc)[:300])
 
-old = [s for s in feed["shorts"] if s["lang"] == "en" and not s.get("yt")][:6]
+old = [s for s in feed["shorts"] if s["lang"] == "en" and not s.get("yt")][:4]
 for s in made + old:
     say(f"## Title for: {s['hook']}  ({'new' if s in made else 'already on the site'})")
     say("  rules:", title_of(s))

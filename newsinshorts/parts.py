@@ -1,7 +1,7 @@
 """One story, told in chapters: a small label above each line says which question it answers.
 
 The writer names the chapter. A label is itself a claim, so code checks it: "The key number" needs a number,
-"Why it happened" needs a source line that gives a reason, "What comes next" needs one that speaks of the future."""
+"The reason" needs a source line that gives a reason, "What comes next" needs one that speaks of the future."""
 import re
 
 from .script import FUTURE, norm, numbers
@@ -10,7 +10,7 @@ LABELS = {
     "what": ("What happened", "क्या हुआ", "কী হয়েছে"),
     "who": ("Who is involved", "कौन शामिल है", "কারা জড়িত"),
     "number": ("The key number", "सबसे अहम आँकड़ा", "মূল সংখ্যা"),
-    "why": ("Why it happened", "ऐसा क्यों हुआ", "কেন এমন হলো"),
+    "why": ("The reason", "वजह", "কারণ"),
     "how": ("How it works", "यह कैसे काम करता है", "কীভাবে কাজ করে"),
     "background": ("The background", "पृष्ठभूमि", "প্রেক্ষাপট"),
     "sides": ("What they say", "किसने क्या कहा", "কে কী বলছে"),

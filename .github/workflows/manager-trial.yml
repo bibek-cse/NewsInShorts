@@ -22,7 +22,7 @@ jobs:
       KOKORO_DIR: /home/runner/models
       MODELS: ${{ inputs.models || 'gemma4:12b' }}
       PYTHONUNBUFFERED: "1"
-      TRY_SECTIONS: ${{ github.event_name == 'pull_request' && '2' || '3' }}
+      TRY_SECTIONS: ${{ github.event_name == 'pull_request' && '1' || '3' }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}

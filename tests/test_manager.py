@@ -96,7 +96,7 @@ def test_a_chapter_label_needs_support():
     assert parts.keep(b("number", "It killed 6 people.", "six people died")) == "number" and parts.keep(b("number", "It killed people.", "people died")) is None
     assert parts.keep(b("why", "Rain made the sea rough.", "It capsized because of heavy rain")) == "why" and parts.keep(b("why", "The boat was red.", "The boat was red and white")) is None
     assert parts.keep(b("next", "A report will follow.", "Officials will publish a report")) == "next" and parts.keep(b("next", "It ended.", "The search ended on Sunday")) is None
-    assert parts.keep(b("gossip", "x", "y")) is None and parts.label(dict(part="why"), "hi") == "ऐसा क्यों हुआ" and parts.label({}, "en") == "" and parts.label(dict(part="why", evidence=dict(by="CNA")), "en", dict(part="why")) == "CNA"
+    assert parts.keep(b("gossip", "x", "y")) is None and parts.label(dict(part="why"), "hi") == "वजह" and parts.label({}, "en") == "" and parts.label(dict(part="why", evidence=dict(by="CNA")), "en", dict(part="why")) == "CNA"
 
 
 def test_the_kind_of_hook_is_not_read_aloud():
@@ -108,3 +108,30 @@ def test_the_kind_of_hook_is_not_read_aloud():
 def test_a_word_in_the_wrong_script_is_caught():
     from newsinshorts.hindi import sound
     assert "another Indian language" in sound("On Christmas Day, United sat at the bottom.", "ক্রিসমাস தினத்தன்று, ইউনাইটেড দল পয়েন্ট তালিকায় সবার নিচে ছিল।", "bn") and sound("On Christmas Day.", "क्रिसमस के दिन।") is None
+
+
+def test_a_question_must_be_answered():
+    ask, tell = "Why did a boat capsize off Ecuador?", "Ecuador boat capsizes: 6 dead"
+    def think(answer):
+        return lambda p: dict(answered=answer) if p.startswith("A viewer clicks") else thinker([ask, tell])(p)
+    assert manager.plan(short(), dict(shorts=[]), think(True))["title"] == ask.rstrip(".") and manager.plan(short(), dict(shorts=[]), think(False))["title"] == tell
+
+
+def test_the_missing_side_is_added_and_checked():
+    texts = ["US forces struck a port in Cuba on Sunday, the White House said. Cuba said it was no threat to anyone and denied hosting any missiles.", "A strike hit a Cuban port, officials in Washington confirmed on Sunday."]
+    lines, src = [script.lines_of(t) for t in texts], [dict(publisher="BBC News"), dict(publisher="DW")]
+    story = dict(hook="US strikes Cuban port", titles=["US strikes port in Cuba"], beats=[dict(text="US forces struck a Cuban port.", evidence=dict(source=0, quote="US forces struck a port in Cuba on Sunday"), part="what"),
+                                                                                             dict(text="A report will follow.", evidence=dict(source=1, quote="x"), part="next")])
+    def ask(ok, text="Cuba says it is no threat and denies hosting missiles."):
+        return lambda p: dict(text=text, cite="0.1") if p.startswith("A short news script") else dict(verdicts=[dict(id=i, supported=ok) for i in range(3)])
+    better = script.repair(story, "Cuba's denial is missing", "", lines, src, texts, ask(True))
+    assert [b["part"] for b in better["beats"]] == ["what", "sides", "next"] and better["beats"][1]["evidence"]["by"] == "BBC News"
+    assert script.repair(story, "x", "", lines, src, texts, ask(False)) is None                                      # the judge does not believe it
+    assert script.repair(story, "x", "", lines, src, texts, ask(True, "Cuba denies hosting 40 missiles.")) is None   # an invented number
+
+
+def test_a_number_in_a_cross_headline_needs_two_outlets():
+    texts = ["The bill becomes law on Jan 1, the paper said, after 6 votes.", "It becomes law on Jan 2, the agency said, after 6 votes."]
+    story = lambda hook: dict(hook=hook, beats=[])
+    assert any("only one outlet" in m for _, m in script.check(story("Chip law starts January 2"), texts, pairs=True))
+    assert not script.check(story("Chip law passes after 6 votes"), texts, pairs=True) and not script.check(story("Chip law starts January 2"), texts)
