@@ -19,15 +19,10 @@ Shibuya|Akihabara|Tokyo Tower|Singapore skyline|Marina Bay|Hsinchu|Mount Fuji|Os
 
 
 # python tools/scout.py sport: grounds, courts and equipment for the sport reels (newsinshorts/sport.py).
-SPORT_PHOTO = """football pitch grass|soccer ball grass|football goal net|football stadium floodlights|corner flag football|football stadium seats
-rugby ball|rugby stadium|rugby posts|rugby pitch|cricket bat ball|cricket stumps|cricket stadium floodlights|cricket pitch|tennis racket ball|clay tennis court|tennis stadium|grass tennis court
-badminton shuttlecock|badminton court|table tennis table|table tennis racket|basketball court indoor|basketball hoop|basketball arena|field hockey stick|field hockey pitch|ice hockey rink|ice hockey puck
-running track lanes|athletics stadium track|starting blocks athletics|hurdles track|long jump pit|velodrome|road cycling race|racing bicycle|olympic swimming pool|swimming pool lanes|golf ball|golf green flag
-boxing ring|boxing gloves|wrestling mat|kabaddi|volleyball net|volleyball court|beach volleyball court|formula one car|race track asphalt|motor racing circuit|starting grid racing|motorcycle racing
-baseball stadium|baseball glove|american football ball|american football stadium|dartboard|darts|snooker table|billiard balls|gymnastics hall|ski slope|ski jumping hill|barbell weights|archery target|horse racing track
-trophy cup|medals sport|stadium lights night|empty stadium seats|olympic rings""".replace("\n", "|").split("|")
-SPORT_VIDEO = """football stadium|soccer match|soccer training|rugby match|cricket stadium|cricket match|tennis match|badminton|table tennis match|basketball|field hockey|ice hockey game|athletics race|hurdles race|cycling race|velodrome|swimming competition|golf
-boxing match|wrestling match|kabaddi|volleyball match|formula one|motor racing|karting race|motorcycle race|baseball game|american football game|darts|snooker|gymnastics|ski race|ski jumping|weightlifting|archery|horse race|stadium crowd|chess game""".replace("\n", "|").split("|")
+SPORT_PHOTO = """shuttlecock|badminton|badminton racket|badminton hall|dart board|bullseye dartboard|darts player|kabaddi match|kabaddi players|wrestling|freestyle wrestling|wrestling arena|gymnastics|gymnastics rings|balance beam|pommel horse|racecourse|horse race|race horses
+soccer field|soccer stadium|soccer goal|goalpost|Wembley Stadium|Camp Nou|Allianz Arena|Old Trafford|football boots|cricket ball|cricket bat|Eden Gardens|Lord's Cricket Ground|cricket match|tennis ball|tennis net|Wimbledon court|rugby|rugby match|rugby union
+volleyball|volleyball ball|weightlifting|weight plates|barbell|pool balls|snooker|archery|javelin|sprinters race|olympic stadium|stadium floodlights|sports hall|podium""".replace("\n", "|").split("|")
+SPORT_VIDEO = """soccer|football pitch|rugby|cricket|tennis|table tennis|swimming|athletics|cyclists race|wrestling|volleyball|horse racing|motorsport|weightlifting|stadium lights""".replace("\n", "|").split("|")
 
 
 def sport():
