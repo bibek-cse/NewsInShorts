@@ -12,6 +12,180 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc.html",
+   "title": "How is an AI chip made?",
+   "content_text": "Chipmaking happens in cleanrooms where air and temperature are tightly controlled by robots. Modern chips can have up to 100 layers, which must align with nanometer precision. Different lithography systems are used for varying layer sizes on the chip. EUV machines handle the smallest, most critical layers of the chip. Even small dust specks can ruin the microchip, so fabs must be extremely clean.",
+   "summary": "Chipmaking happens in cleanrooms where air and temperature are tightly controlled by robots. Modern chips can have up to 100 layers, which must align with…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-is-an-ai-chip-made-89c2fc-post.jpg",
+   "date_published": "2026-12-28T10:43:08Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "learn",
+    "chips"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-is-an-ai-chip-made-89c2fc.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 41
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-is-an-ai-chip-made-89c2fc",
+    "sources": [
+     {
+      "publisher": "ASML",
+      "title": "How microchips are made",
+      "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "In the cleanrooms of the chipmakers’ fabs (fabrication facilities), air quality and temperature are kept tightly controlled as robots transport their precious wafers from machine to machine."
+     },
+     {
+      "source": 0,
+      "quote": "Modern chips can have up to 100 layers, which all need to align on top of each other with nanometer precision (called 'overlay')."
+     },
+     {
+      "source": 0,
+      "quote": "The size of the features printed on the chip varies depending on the layer, which means that different types of lithography systems are used for different layers."
+     },
+     {
+      "source": 0,
+      "quote": "Our latest-generation EUV (extreme ultraviolet) machines are used for the most critical layers with the smallest features,"
+     },
+     {
+      "source": 0,
+      "quote": "If even the smallest speck of dust or other foreign materials ends up on the wafer, it can ruin the microchip, so chipmakers are careful to keep their fabs clean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc-hi.html",
+   "title": "एक एआई चिप कैसे बनाई जाती है?",
+   "content_text": "चिप बनाने की प्रक्रिया उन विशेष कमरों में होती है जिन्हें \"क्लीन रूम\" कहा जाता है, जहाँ रोबोटों द्वारा हवा और तापमान को बहुत सावधानीपूर्वक नियंत्रित किया जाता है। आधुनिक चिप्स में 100 परतें तक हो सकती हैं, और इन परतों को नैनोमीटर की सटीकता के साथ संरेखित किया जाना चाहिए। चिप पर विभिन्न परतों के आकार के लिए अलग-अलग लिथोग्राफी प्रणालियों का उपयोग किया जाता है। ईयूवी मशीनें चिप के सबसे छोटे और सबसे महत्वपूर्ण परतों को संभालने का काम करती हैं। भले ही धूल के छोटे-छोटे कण भी माइक्रोचिप को खराब कर सकते हैं, इसलिए निर्माण इकाइयों (फैब) को अत्यंत स्वच्छ होना चाहिए।",
+   "summary": "चिप बनाने की प्रक्रिया उन विशेष कमरों में होती है जिन्हें \"क्लीन रूम\" कहा जाता है, जहाँ रोबोटों द्वारा हवा और तापमान को बहुत सावधानीपूर्वक नियंत्रित किया…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-is-an-ai-chip-made-89c2fc-hi-post.jpg",
+   "date_published": "2026-12-28T10:42:54Z",
+   "language": "hi",
+   "tags": [
+    "AI News",
+    "learn",
+    "chips"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-is-an-ai-chip-made-89c2fc-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 63
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-is-an-ai-chip-made-89c2fc",
+    "sources": [
+     {
+      "publisher": "ASML",
+      "title": "How microchips are made",
+      "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "In the cleanrooms of the chipmakers’ fabs (fabrication facilities), air quality and temperature are kept tightly controlled as robots transport their precious wafers from machine to machine."
+     },
+     {
+      "source": 0,
+      "quote": "Modern chips can have up to 100 layers, which all need to align on top of each other with nanometer precision (called 'overlay')."
+     },
+     {
+      "source": 0,
+      "quote": "The size of the features printed on the chip varies depending on the layer, which means that different types of lithography systems are used for different layers."
+     },
+     {
+      "source": 0,
+      "quote": "Our latest-generation EUV (extreme ultraviolet) machines are used for the most critical layers with the smallest features,"
+     },
+     {
+      "source": 0,
+      "quote": "If even the smallest speck of dust or other foreign materials ends up on the wafer, it can ruin the microchip, so chipmakers are careful to keep their fabs clean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc-bn.html",
+   "title": "একটি এআই (কৃত্রিম বুদ্ধিমত্তা) চিপ কীভাবে তৈরি করা হয়?",
+   "content_text": "চিপ তৈরির প্রক্রিয়াটি \"ক্লিনরুম\"-গুলোতে সম্পন্ন হয়, যেখানে রোবটদের মাধ্যমে বাতাসের গুণমান এবং তাপমাত্রা কঠোরভাবে নিয়ন্ত্রণ করা হয়। আধুনিক চিপে ১০০টা স্তর থাকতে পারে, যা ন্যানোমিটারের নিখুঁততায় সাজাতে হয়। চিপের বিভিন্ন স্তরের আকারের জন্য বিভিন্ন লিথোগ্রাফি পদ্ধতি ব্যবহার করা হয়। ইইউভি (EUV) মেশিনগুলো চিপের সবচেয়ে ছোট এবং গুরুত্বপূর্ণ স্তরগুলোর ওপর কাজ করে। এমনকি ক্ষুদ্র ধূলিকণা পর্যন্ত মাইক্রোচিপের ক্ষতি করতে পারে, তাই উৎপাদন কেন্দ্রগুলো অত্যন্ত পরিচ্ছন্ন হতে হবে।",
+   "summary": "চিপ তৈরির প্রক্রিয়াটি \"ক্লিনরুম\"-গুলোতে সম্পন্ন হয়, যেখানে রোবটদের মাধ্যমে বাতাসের গুণমান এবং তাপমাত্রা কঠোরভাবে নিয়ন্ত্রণ করা হয়। আধুনিক চিপে ১০০টা স্তর…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-is-an-ai-chip-made-89c2fc-bn-post.jpg",
+   "date_published": "2026-12-28T10:42:34Z",
+   "language": "bn",
+   "tags": [
+    "AI News",
+    "learn",
+    "chips"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-is-an-ai-chip-made-89c2fc-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 54
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-is-an-ai-chip-made-89c2fc",
+    "sources": [
+     {
+      "publisher": "ASML",
+      "title": "How microchips are made",
+      "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "In the cleanrooms of the chipmakers’ fabs (fabrication facilities), air quality and temperature are kept tightly controlled as robots transport their precious wafers from machine to machine."
+     },
+     {
+      "source": 0,
+      "quote": "Modern chips can have up to 100 layers, which all need to align on top of each other with nanometer precision (called 'overlay')."
+     },
+     {
+      "source": 0,
+      "quote": "The size of the features printed on the chip varies depending on the layer, which means that different types of lithography systems are used for different layers."
+     },
+     {
+      "source": 0,
+      "quote": "Our latest-generation EUV (extreme ultraviolet) machines are used for the most critical layers with the smallest features,"
+     },
+     {
+      "source": 0,
+      "quote": "If even the smallest speck of dust or other foreign materials ends up on the wafer, it can ruin the microchip, so chipmakers are careful to keep their fabs clean."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/at-least-6-killed-as-boat-capsizes-off-e-9e2dc2.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/at-least-6-killed-as-boat-capsizes-off-e-9e2dc2.html",
    "title": "Ecuador boat capsizes amid El Niño rains.",

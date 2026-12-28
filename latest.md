@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### How is an AI chip made?
+28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc.html)
+
+Chipmaking happens in cleanrooms where air and temperature are tightly controlled by robots. Modern chips can have up to 100 layers, which must align with nanometer precision. Different lithography systems are used for varying layer sizes on the chip. EUV machines handle the smallest, most critical layers of the chip. Even small dust specks can ruin the microchip, so fabs must be extremely clean.
+
+Sources: [ASML: How microchips are made](https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made)
+
 ### Friend's AI pendant now runs errands for $999
 27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/friend-s-ai-pendant-is-now-999-per-month-4733eb.html)
 
