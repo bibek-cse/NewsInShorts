@@ -3,9 +3,10 @@ name: Try the channel manager
 on:
   workflow_dispatch:
     inputs:
+      sport: {description: "1 = only a sport reel", default: ""}
       models: {description: "Managers to compare, separated by spaces", default: "gemma4:12b"}
   pull_request:
-    paths: ['newsinshorts/manager.py', 'newsinshorts/parts.py', 'newsinshorts/script.py', 'tools/try_manager.py', '.github/workflows/manager-trial.yml']
+    paths: ['newsinshorts/manager.py', 'newsinshorts/parts.py', 'newsinshorts/script.py', 'newsinshorts/sport.py', 'tools/try_manager.py', '.github/workflows/manager-trial.yml']
 permissions: {contents: read}
 jobs:
   trial:
@@ -22,6 +23,7 @@ jobs:
       KOKORO_DIR: /home/runner/models
       MODELS: ${{ inputs.models || 'gemma4:12b' }}
       PYTHONUNBUFFERED: "1"
+      TRY_SPORT: ${{ inputs.sport || (github.head_ref == 'sport-settings' && '1') || '' }}
       TRY_SECTIONS: ${{ github.event_name == 'pull_request' && '1' || '3' }}
     steps:
       - uses: actions/checkout@v4

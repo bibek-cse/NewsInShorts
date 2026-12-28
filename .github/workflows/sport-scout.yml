@@ -1,17 +1,19 @@
-name: Scout sport footage
+name: Cut sport clips
 on: {push: {branches: [sport-settings], paths: ['.github/workflows/sport-scout.yml']}}
 permissions: {contents: write}
 jobs:
-  scout:
+  cut:
     runs-on: ubuntu-latest
-    timeout-minutes: 150      # slow on purpose, second round
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install -q -r requirements.txt
-      - run: python tools/scout.py sport
-      - if: always()
-        run: |
-          cd public && git init -q && git checkout -q -b sport-scout && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Sport candidates to review"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sport-scout
+      - run: python tools/scout.py clips football-6 golf-1 basketball-game-6
+      - run: |
+          python -c "
+          import base64; c=base64.b64encode(open('public/sheet.jpg','rb').read()).decode()
+          for k in range(0,len(c),4000): print('CLIPS',c[k:k+4000])"
+          git clone -q --depth 1 --branch library "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lib && cp -n public/*.mp4 lib/ && cd lib && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Reviewed sport clips" && git push -q origin library && ls | wc -l

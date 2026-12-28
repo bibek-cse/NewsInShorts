@@ -32,6 +32,11 @@ for m in models:
     say(f"  {time.time() - t:.0f} s")
 
 made, todo = [], [queues["World"][:4], queues["AI"][:3], queues["Trending"][:2]][: int(os.environ.get("TRY_SECTIONS", 3))]
+if os.environ.get("TRY_SPORT"):              # only sport reels: is the background the right sport?
+    from newsinshorts import sport
+    found = [c for c in queues["World"] if sport.setting(dict(title=c["title"], topics=["world", "sports"] if "sports" in __import__("newsinshorts.ai", fromlist=["topics"]).topics(c["title"], c["items"][0]["summary"], c["items"][0]["url"], "World") else [], domain="World", sources=[dict(url=x["url"], title=x["title"]) for x in c["items"]], beats=[]))]
+    say("Sport stories today:", [c["title"][:70] for c in found][:12])
+    todo = [found[:6]]
 for group in todo:
     for c in group:
         try:
@@ -48,6 +53,7 @@ for group in todo:
             made.append(dict(tmp["shorts"][0], heat=c.get("heat", 0)))
             say(f"## Script, {c['domain']}, {time.time() - t:.0f} s, video {made[-1]['duration']} s")
             say("  HOOK:", st["hook"])
+            say("  VOICE:", st["voice"], "  BACKGROUND:", [x["term"] for x in st.get("broll") or []])
             for b in st["beats"][1:]:
                 say(f"  [{b.get('part', '-')}] {b['text']}   <<{b['evidence']['quote'][:140]}>>")
             import base64, cv2, numpy as np
@@ -64,7 +70,7 @@ for group in todo:
             traceback.print_exc()
             say("Skipped", c["title"][:80], str(exc)[:300])
 
-old = [s for s in feed["shorts"] if s["lang"] == "en" and not s.get("yt")][:4]
+old = [] if os.environ.get("TRY_SPORT") else [s for s in feed["shorts"] if s["lang"] == "en" and not s.get("yt")][:4]
 for s in made + old:
     say(f"## Title for: {s['hook']}  ({'new' if s in made else 'already on the site'})")
     say("  rules:", title_of(s))

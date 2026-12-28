@@ -172,6 +172,7 @@ def clips():
     """Cut the clips listed in tools/clips.json: the clearest six and a half seconds, upright, without sound."""
     rows, broll.SHOT = [], 6.5
     for c in json.load(open(Path(__file__).parent / "clips.json")):
+        if sys.argv[2:] and c["id"] not in sys.argv[2:]: continue            # python tools/scout.py clips golf-1 football-6
         raw = Path("download" + (Path(c["src"].split("?")[0]).suffix or ".webm"))
         try:
             for wait in (2, 20, 60, 120):
