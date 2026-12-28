@@ -90,6 +90,9 @@ Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of t
 
 More headlines:
 
+- WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
+- From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data ([NASA](https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/))
+- Webb Telescope Brings Hidden Stars to Light ([NASA](https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/))
 - Astana to host the 2030 FIDE Chess Olympiad ([FIDE](https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/))
 - WSTC Grand Final: Eight teams qualify for the quarterfinals ([FIDE](https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/))
 - FIDE and Freedom Holding Corp. sign memorandum outlining €14 million in support for chess in 2027 ([FIDE](https://www.fide.com/fide-and-freedom-holding-corp-sign-memorandum-outlining-e14-million-in-support-for-chess-in-2027/))
@@ -99,9 +102,6 @@ More headlines:
 - NASA’s MoonFall Lunar Drones Taking Shape at JPL ([NASA](https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/))
 - NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission ([NASA](https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/))
 - Christmas in Low Earth Orbit ([NASA](https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/))
-- Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027 ([FIDE](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/))
-- FIDE Circuit 2026-27: Sindarov leads before the final competition of the year ([FIDE](https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/))
-- Serbia's student movement says its candidate Radomir Saicic won the presidential election ([PBS News](https://www.pbs.org/newshour/world/serbia-votes-in-presidential-election-as-students-remove-parts-of-vucics-power-structure), [DW](https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723), [France 24](https://www.france24.com/en/europe/20261227-polls-close-in-serbia-s-presidential-election-with-student-backed-candidate-seen-as-favorite), [The Hindu](https://www.thehindu.com/news/international/serbia-election-result-radomir-saicic-president-december-28-2026/article71863137.ece), [BBC News](https://www.bbc.co.uk/news/articles/cw2447qzr0vro), [ABC News](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629))
 
 ## AI News
 

@@ -2,6 +2,27 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "WSTC Grand Final: Kurchatov and Wisdom to play for the world title",
+   "url": "https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-28T19:29:14Z"
+  },
+  {
+   "title": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+   "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-28T15:25:51Z"
+  },
+  {
+   "title": "Webb Telescope Brings Hidden Stars to Light",
+   "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-28T15:13:01Z"
+  },
+  {
    "title": "Astana to host the 2030 FIDE Chess Olympiad",
    "url": "https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/",
    "publisher": "FIDE",
@@ -275,27 +296,6 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
-   "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
-   "url": "https://arxiv.org/abs/2612.37838",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "When Decodable Grid States Fail to Compose",
-   "url": "https://arxiv.org/abs/2612.37803",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "MIMIR: Self-Supervised Whole-Slide Image Registration in Foundation-Model Feature Space",
-   "url": "https://arxiv.org/abs/2612.38098",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
    "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
    "url": "https://github.com/adaptyteam/paywall-expert",
    "publisher": "GitHub",
@@ -352,31 +352,117 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
+   "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+   "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793",
+   "publisher": "The Hindu + France 24 + PBS News + ABC News",
+   "section": "World",
+   "published": "2026-12-28T18:33:36Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts in Kyiv",
+     "url": "https://www.thehindu.com/news/international/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-in-kyiv/article71864909.ece"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
+     "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of 2nd planned ceasefire",
+     "url": "https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+     "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793"
+    }
+   ]
+  },
+  {
+   "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
+   "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568",
+   "publisher": "Al Jazeera + PBS News + ABC News",
+   "section": "World",
+   "published": "2026-12-28T18:26:21Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+     "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Putin calls Russian missile crossing into Finland an 'unintentional' incident",
+     "url": "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
+     "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
+    }
+   ]
+  },
+  {
+   "title": "Who is Radomir Saicic, the chemistry professor who will be Serbia's new president?",
+   "url": "https://www.rfi.fr/en/international/20261228-who-is-radomir-saicic-the-chemistry-professor-who-will-be-serbia-s-new-president",
+   "publisher": "CNA + The Hindu + RFI",
+   "section": "World",
+   "published": "2026-12-28T15:45:15Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Radomir Saicic, from chemistry professor to Serbia's president",
+     "url": "https://www.channelnewsasia.com/world/radomir-saici-serbia-presidential-election-6738671"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Radomir Saicic, from chemistry professor to Serbia's President",
+     "url": "https://www.thehindu.com/news/international/radomir-saicic-from-chemistry-professor-to-serbias-president/article71863789.ece"
+    },
+    {
+     "publisher": "RFI",
+     "title": "Who is Radomir Saicic, the chemistry professor who will be Serbia's new president?",
+     "url": "https://www.rfi.fr/en/international/20261228-who-is-radomir-saicic-the-chemistry-professor-who-will-be-serbia-s-new-president"
+    }
+   ]
+  },
+  {
+   "title": "Cuban President rejects U.S. justification for strike, says military ready to respond",
+   "url": "https://www.thehindu.com/news/international/cuban-president-rejects-us-justification-for-strike-says-military-ready-to-respond/article71865035.ece",
+   "publisher": "CNA + The Straits Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-28T12:34:29Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Cuban President Diaz-Canel rejects US justification for strike, says military ready to respond",
+     "url": "https://www.channelnewsasia.com/world/cuba-rejects-united-states-military-strikes-respond-6739606"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Cuba’s President Diaz-Canel rejects US justification for strike, says military ready to respond",
+     "url": "https://www.straitstimes.com/world/cubas-diaz-canel-rejects-us-justification-for-strike-says-military-ready-to-respond"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Cuban President rejects U.S. justification for strike, says military ready to respond",
+     "url": "https://www.thehindu.com/news/international/cuban-president-rejects-us-justification-for-strike-says-military-ready-to-respond/article71865035.ece"
+    }
+   ]
+  },
+  {
    "title": "Serbia's student movement says its candidate Radomir Saicic won the presidential election",
    "url": "https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629",
-   "publisher": "PBS News + DW + France 24 + The Hindu + BBC News + ABC News",
+   "publisher": "DW + BBC News + ABC News",
    "section": "World",
    "published": "2026-12-28T08:26:14Z",
    "reports": [
     {
-     "publisher": "PBS News",
-     "title": "Serbia's student movement says its candidate Radomir Saicic won the presidential election",
-     "url": "https://www.pbs.org/newshour/world/serbia-votes-in-presidential-election-as-students-remove-parts-of-vucics-power-structure"
-    },
-    {
      "publisher": "DW",
      "title": "Serbia's student movement declares victory in presidential election",
      "url": "https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723"
-    },
-    {
-     "publisher": "France 24",
-     "title": "🔴Serbia's student movement declares victory of candidate Radomir Saicic in presidential election",
-     "url": "https://www.france24.com/en/europe/20261227-polls-close-in-serbia-s-presidential-election-with-student-backed-candidate-seen-as-favorite"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Serbia’s student movement says its candidate Radomir Saicic won the presidential election",
-     "url": "https://www.thehindu.com/news/international/serbia-election-result-radomir-saicic-president-december-28-2026/article71863137.ece"
     },
     {
      "publisher": "BBC News",
@@ -391,408 +477,287 @@
    ]
   },
   {
-   "title": "Ousted Bangladesh Prime Minister Sheikh Hasina says she was turned back from border crossing",
-   "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143",
-   "publisher": "France 24 + The Hindu + The Guardian + ABC News",
+   "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
+   "url": "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096",
+   "publisher": "The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-28T08:42:35Z",
+   "published": "2026-12-28T19:33:49Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
+     "url": "https://www.straitstimes.com/world/cuba-calls-for-emergency-meeting-of-un-security-council-after-us-strikes"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
+     "url": "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096"
+    }
+   ]
+  },
+  {
+   "title": "Macron calls US strikes on Cuba a violation of international law",
+   "url": "https://www.straitstimes.com/world/europe/macron-calls-us-strikes-on-cuba-a-violation-of-international-law",
+   "publisher": "RFI + The Straits Times",
+   "section": "World",
+   "published": "2026-12-28T19:29:04Z",
+   "reports": [
+    {
+     "publisher": "RFI",
+     "title": "Macron condemns US military strike on Cuba as a violation of international law",
+     "url": "https://www.rfi.fr/en/international/20261228-french-left-calls-for-action-as-trump-launches-military-strike-on-cuba"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Macron calls US strikes on Cuba a violation of international law",
+     "url": "https://www.straitstimes.com/world/europe/macron-calls-us-strikes-on-cuba-a-violation-of-international-law"
+    }
+   ]
+  },
+  {
+   "title": "US prepared for Cuba retaliation that never came",
+   "url": "https://www.straitstimes.com/world/us-prepared-for-cuba-retaliation-that-never-came",
+   "publisher": "Hindustan Times + The Straits Times",
+   "section": "World",
+   "published": "2026-12-28T19:28:47Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.hindustantimes.com/world-news/us-news/us-prepared-for-cuba-retaliation-that-never-came-101798485613421.html"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.straitstimes.com/world/us-prepared-for-cuba-retaliation-that-never-came"
+    }
+   ]
+  },
+  {
+   "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
+   "url": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201",
+   "publisher": "The Straits Times + CNA",
+   "section": "World",
+   "published": "2026-12-28T19:09:10Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.straitstimes.com/world/europe/russias-putin-admits-finland-missile-incursion-blames-technical-fault"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201"
+    }
+   ]
+  },
+  {
+   "title": "Putin admits 'responsibility' for missile entering Finland",
+   "url": "https://www.hindustantimes.com/world-news/us-news/putin-admits-responsibility-for-missile-entering-finland-101798484269399.html",
+   "publisher": "The Moscow Times + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-28T18:57:48Z",
+   "reports": [
+    {
+     "publisher": "The Moscow Times",
+     "title": "Putin Blames ‘Technical Malfunction’ for Missile Entering Finland in Call With Finnish President",
+     "url": "https://www.themoscowtimes.com/2026/12/28/putin-blames-technical-malfunction-for-missile-entering-finland-in-call-with-a812625"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Putin admits 'responsibility' for missile entering Finland",
+     "url": "https://www.hindustantimes.com/world-news/us-news/putin-admits-responsibility-for-missile-entering-finland-101798484269399.html"
+    }
+   ]
+  },
+  {
+   "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves, docks",
+   "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks",
+   "publisher": "Hindustan Times + The Straits Times",
+   "section": "World",
+   "published": "2026-12-28T18:41:41Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves, docks",
+     "url": "https://www.hindustantimes.com/world-news/us-news/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks-101798482847860.html"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves, docks",
+     "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks"
+    }
+   ]
+  },
+  {
+   "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+   "url": "https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917",
+   "publisher": "PBS News + ABC News",
+   "section": "World",
+   "published": "2026-12-28T18:18:16Z",
+   "reports": [
+    {
+     "publisher": "PBS News",
+     "title": "Trump says U.S. has launched strikes on Cuba after months of rising tensions",
+     "url": "https://www.pbs.org/newshour/politics/trump-says-u-s-has-launched-strikes-on-cuba-after-months-of-rising-tensions"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+     "url": "https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917"
+    }
+   ]
+  },
+  {
+   "title": "Trump gives shifting justifications for Cuba strikes",
+   "url": "https://www.straitstimes.com/world/united-states/trump-gives-shifting-justifications-for-cuba-strikes",
+   "publisher": "France 24 + The Straits Times",
+   "section": "World",
+   "published": "2026-12-28T17:47:24Z",
    "reports": [
     {
      "publisher": "France 24",
-     "title": "Ousted PM Hasina says she was denied entry into Bangladesh",
-     "url": "https://www.france24.com/en/asia-pacific/20261228-ousted-bangladesh-pm-hasina-arrives-at-india-border-ahead-of-planned-return-home"
+     "title": "Trump gives shifting justifications for Cuba strikes",
+     "url": "https://www.france24.com/en/americas/20261228-trump-gives-shifting-justifications-for-cuba-strikes"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump gives shifting justifications for Cuba strikes",
+     "url": "https://www.straitstimes.com/world/united-states/trump-gives-shifting-justifications-for-cuba-strikes"
+    }
+   ]
+  },
+  {
+   "title": "Dream run ends for debutant Self as Anderson progresses in world championship",
+   "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace",
+   "publisher": "BBC News + The Guardian",
+   "section": "World",
+   "published": "2026-12-28T17:40:01Z",
+   "reports": [
+    {
+     "publisher": "BBC News",
+     "title": "Anderson through but Self's dream run ends",
+     "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Dream run ends for debutant Self as Anderson progresses in world championship",
+     "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace"
+    }
+   ]
+  },
+  {
+   "title": "Palestinian death toll from Gaza war reaches 75,000, Gaza’s health ministry says",
+   "url": "https://www.straitstimes.com/world/middle-east/palestinian-death-toll-from-gaza-war-reaches-75000",
+   "publisher": "The Hindu + The Straits Times",
+   "section": "World",
+   "published": "2026-12-28T17:07:52Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, says Gaza's Health Ministry",
+     "url": "https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Palestinian death toll from Gaza war reaches 75,000, Gaza’s health ministry says",
+     "url": "https://www.straitstimes.com/world/middle-east/palestinian-death-toll-from-gaza-war-reaches-75000"
+    }
+   ]
+  },
+  {
+   "title": "Sudan declares Ethiopia 'aggressor state' as thousands flee border fighting",
+   "url": "https://www.thehindu.com/news/international/sudan-declares-ethiopia-aggressor-state-as-thousands-flee-border-fighting/article71866234.ece",
+   "publisher": "RFI + The Hindu",
+   "section": "World",
+   "published": "2026-12-28T16:43:36Z",
+   "reports": [
+    {
+     "publisher": "RFI",
+     "title": "Sudan declares Ethiopia 'aggressor state', calls for emergency UN meeting",
+     "url": "https://www.rfi.fr/en/africa/20261228-mon-8am-sudan-declares-ethiopia-aggressor-state-calls-for-emergency-un-meetingy"
     },
     {
      "publisher": "The Hindu",
-     "title": "Sheikh Hasina denied entry into Bangladesh as she attempts to return two years after fleeing to India",
-     "url": "https://www.thehindu.com/news/national/sheikh-hasina-returns-to-bangladesh-border-petrapole-december-28-2026/article71864186.ece"
+     "title": "Sudan declares Ethiopia 'aggressor state' as thousands flee border fighting",
+     "url": "https://www.thehindu.com/news/international/sudan-declares-ethiopia-aggressor-state-as-thousands-flee-border-fighting/article71866234.ece"
+    }
+   ]
+  },
+  {
+   "title": "Crowds in Miami's Little Havana celebrate US military strikes on Cuba",
+   "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba",
+   "publisher": "The Straits Times + Euronews",
+   "section": "World",
+   "published": "2026-12-28T14:54:08Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Miami's Little Havana erupts in celebration after US strikes on Cuba",
+     "url": "https://www.straitstimes.com/world/miamis-little-havana-erupts-in-celebration-after-us-strikes-on-cuba"
+    },
+    {
+     "publisher": "Euronews",
+     "title": "Crowds in Miami's Little Havana celebrate US military strikes on Cuba",
+     "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba"
+    }
+   ]
+  },
+  {
+   "title": "Sikh temple shooting in California leaves multiple injured",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sikh-temple-shooting-in-california-leaves-multiple-injured",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-28T14:19:38Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Six wounded in shooting at Sikh temple in California",
+     "url": "https://www.straitstimes.com/world/six-people-wounded-in-shooting-at-sikh-place-of-worship-in-california"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Sikh temple shooting in California leaves multiple injured",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sikh-temple-shooting-in-california-leaves-multiple-injured"
+    }
+   ]
+  },
+  {
+   "title": "US strikes Cuba, warns against retaliation",
+   "url": "https://www.france24.com/en/video/20261228-us-strikes-cuba-warns-against-retaliation",
+   "publisher": "The Korea Herald + France 24",
+   "section": "World",
+   "published": "2026-12-28T13:33:07Z",
+   "reports": [
+    {
+     "publisher": "The Korea Herald",
+     "title": "Trump announces US strike on Cuba, warns against retaliation",
+     "url": "https://www.koreaherald.com/article/10982157"
+    },
+    {
+     "publisher": "France 24",
+     "title": "US strikes Cuba, warns against retaliation",
+     "url": "https://www.france24.com/en/video/20261228-us-strikes-cuba-warns-against-retaliation"
+    }
+   ]
+  },
+  {
+   "title": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
+   "url": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh",
+   "publisher": "ABC News + The Guardian",
+   "section": "World",
+   "published": "2026-12-28T13:06:30Z",
+   "reports": [
+    {
+     "publisher": "ABC News",
+     "title": "Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts",
+     "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143"
     },
     {
      "publisher": "The Guardian",
      "title": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
      "url": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Ousted Bangladesh Prime Minister Sheikh Hasina says she was turned back from border crossing",
-     "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143"
-    }
-   ]
-  },
-  {
-   "title": "Trump says U.S. launched 'precision strike' against Cuba",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike",
-   "publisher": "Al Jazeera + France 24 + CNA + NPR",
-   "section": "World",
-   "published": "2026-12-28T08:20:42Z",
-   "reports": [
-    {
-     "publisher": "Al Jazeera",
-     "title": "Trump says US launched strike against Cuba",
-     "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba"
-    },
-    {
-     "publisher": "France 24",
-     "title": "🔴 Trump announces US military launched 'precision' strike against Cuba",
-     "url": "https://www.france24.com/en/americas/20261228-us-military-launches-a-precision-strike-against-cuba-trump-announces"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Trump says US military launched precision strike against Cuba",
-     "url": "https://www.channelnewsasia.com/world/trump-us-military-strike-cuba-6739266"
-    },
-    {
-     "publisher": "NPR",
-     "title": "Trump says U.S. launched 'precision strike' against Cuba",
-     "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
-    }
-   ]
-  },
-  {
-   "title": "At least 6 killed as boat capsizes off Ecuador’s coast as heavy rain linked to El Nino lashes region",
-   "url": "https://www.straitstimes.com/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rain-linked-to-el-nino-lashes-region",
-   "publisher": "The Hindu + ABC News + PBS News + The Straits Times",
-   "section": "World",
-   "published": "2026-12-28T00:01:00Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "At least six killed as boat capsizes off Ecuador’s coast as heavy rains linked to El Niño lash region",
-     "url": "https://www.thehindu.com/news/international/at-least-six-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rains-linked-to-el-nino-lash-region/article71862960.ece"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "At least 6 killed as boat capsizes off Ecuador's coast as heavy rains linked to El Niño lash region",
-     "url": "https://abcnews.com/International/wireStory/6-killed-boat-capsizes-off-ecuadors-coast-heavy-139197961"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "At least 6 killed as boat capsizes off Ecuador's coast amid floods linked to El Niño",
-     "url": "https://www.pbs.org/newshour/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-amid-floods-linked-to-el-nino"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "At least 6 killed as boat capsizes off Ecuador’s coast as heavy rain linked to El Nino lashes region",
-     "url": "https://www.straitstimes.com/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rain-linked-to-el-nino-lashes-region"
-    }
-   ]
-  },
-  {
-   "title": "Lawmakers warn Trump against military action in Cuba",
-   "url": "https://www.cbsnews.com/video/lawmakers-warn-trump-against-military-action-cuba",
-   "publisher": "The Straits Times + CNA + CBS News",
-   "section": "World",
-   "published": "2026-12-28T00:10:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US lawmakers warn against launching military action on Cuba",
-     "url": "https://www.straitstimes.com/world/united-states/us-lawmakers-warn-against-launching-cuba-military-action"
-    },
-    {
-     "publisher": "CNA",
-     "title": "US lawmakers warn against launching Cuba military action",
-     "url": "https://www.channelnewsasia.com/world/us-lawmakers-warn-cuba-military-action-6738696"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Lawmakers warn Trump against military action in Cuba",
-     "url": "https://www.cbsnews.com/video/lawmakers-warn-trump-against-military-action-cuba"
-    }
-   ]
-  },
-  {
-   "title": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
-   "url": "https://www.theguardian.com/sport/2026/dec/27/beau-graves-jack-drayton-luke-littler-pdc-world-championship-darts-history",
-   "publisher": "Sky Sports + BBC News + The Guardian",
-   "section": "World",
-   "published": "2026-12-27T23:59:50Z",
-   "reports": [
-    {
-     "publisher": "Sky Sports",
-     "title": "Highlights: Greaves makes history with sensational win over Drayton",
-     "url": "https://www.skysports.com/watch/video/13627973/highlights-beau-greaves-makes-history-with-sensational-win-over-jack-drayton"
-    },
-    {
-     "publisher": "BBC News",
-     "title": "Greaves makes history with win to reach last 16",
-     "url": "https://www.bbc.co.uk/sport/darts/articles/cvj665rwz70wo"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
-     "url": "https://www.theguardian.com/sport/2026/dec/27/beau-graves-jack-drayton-luke-littler-pdc-world-championship-darts-history"
-    }
-   ]
-  },
-  {
-   "title": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-   "url": "https://www.pbs.org/newshour/health/the-number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says",
-   "publisher": "ABC News + NPR + PBS News",
-   "section": "World",
-   "published": "2026-12-27T19:08:05Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-     "url": "https://abcnews.com/International/wireStory/ebola-congo-tops-14000-confirmed-cases-139195713"
-    },
-    {
-     "publisher": "NPR",
-     "title": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-     "url": "https://www.npr.org/2026/12/27/g-s1-161236/number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-     "url": "https://www.pbs.org/newshour/health/the-number-of-confirmed-ebola-cases-in-congo-tops-14000-government-says"
-    }
-   ]
-  },
-  {
-   "title": "Japan executes 2 death row inmates including 2016 care home killer",
-   "url": "https://abcnews.com/International/wireStory/japan-executes-2-death-row-inmates-including-2016-139201601",
-   "publisher": "The Hindu + ABC News",
-   "section": "World",
-   "published": "2026-12-28T08:42:37Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Japan executes two death row inmates including 2016 care home killer",
-     "url": "https://www.thehindu.com/news/international/japan-executes-two-death-row-inmates-including-2016-care-home-killer/article71863844.ece"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Japan executes 2 death row inmates including 2016 care home killer",
-     "url": "https://abcnews.com/International/wireStory/japan-executes-2-death-row-inmates-including-2016-139201601"
-    }
-   ]
-  },
-  {
-   "title": "Trump will not sign China AI chip bill but will let it become law",
-   "url": "https://www.japantimes.co.jp/business/2026/12/28/tech/trump-china-chips-bill-taiwan",
-   "publisher": "The Hindu + The Japan Times",
-   "section": "World",
-   "published": "2026-12-28T08:32:00Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Donald Trump won’t sign China AI chip Bill but will let it become law",
-     "url": "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump will not sign China AI chip bill but will let it become law",
-     "url": "https://www.japantimes.co.jp/business/2026/12/28/tech/trump-china-chips-bill-taiwan"
-    }
-   ]
-  },
-  {
-   "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
-   "url": "https://www.japantimes.co.jp/business/2026/12/28/singapore-megaspeed-financial-crime-charge",
-   "publisher": "The Hindu + The Japan Times",
-   "section": "World",
-   "published": "2026-12-28T07:54:00Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Megaspeed charged by Singapore prosecutors in case linked to Nvidia",
-     "url": "https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
-     "url": "https://www.japantimes.co.jp/business/2026/12/28/singapore-megaspeed-financial-crime-charge"
-    }
-   ]
-  },
-  {
-   "title": "U.S. hit military targets in Cuba, says Trump",
-   "url": "https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-28T07:40:27Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US hit military targets in Cuba, says Trump",
-     "url": "https://www.straitstimes.com/world/united-states/strike-on-cuba-completely-successful-trump"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "U.S. hit military targets in Cuba, says Trump",
-     "url": "https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece"
-    }
-   ]
-  },
-  {
-   "title": "Ukrainian drone strikes injure nine in southern Russia, officials say",
-   "url": "https://www.thehindu.com/news/international/ukrainian-drone-strikes-injure-nine-in-southern-russia-officials-say/article71864048.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-28T06:45:45Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Ukrainian drone strikes injure 9 in southern Russia, officials say",
-     "url": "https://www.straitstimes.com/world/europe/ukrainian-drone-strikes-injure-9-in-southern-russia-officials-say"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Ukrainian drone strikes injure nine in southern Russia, officials say",
-     "url": "https://www.thehindu.com/news/international/ukrainian-drone-strikes-injure-nine-in-southern-russia-officials-say/article71864048.ece"
-    }
-   ]
-  },
-  {
-   "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
-   "url": "https://www.channelnewsasia.com/world/explosions-in-south-beirut-caused-factory-chemical-reaction-hezbollah-says-6738771",
-   "publisher": "France 24 + CNA",
-   "section": "World",
-   "published": "2026-12-28T05:55:00Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
-     "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
-     "url": "https://www.channelnewsasia.com/world/explosions-in-south-beirut-caused-factory-chemical-reaction-hezbollah-says-6738771"
-    }
-   ]
-  },
-  {
-   "title": "Trump refuses to sign chip export controls but lets them become law",
-   "url": "https://www.euronews.com/2026/12/28/trump-says-he-wont-sign-chips-export-control-bill",
-   "publisher": "Sky News + Euronews",
-   "section": "World",
-   "published": "2026-12-28T05:39:33Z",
-   "reports": [
-    {
-     "publisher": "Sky News",
-     "title": "Trump refuses to sign AI chip export bill - as he calls Taiwan part of China",
-     "url": "https://news.sky.com/story/trump-wont-sign-ai-chip-export-bill-over-china-concerns-but-it-will-become-law-anyway-13627980"
-    },
-    {
-     "publisher": "Euronews",
-     "title": "Trump refuses to sign chip export controls but lets them become law",
-     "url": "https://www.euronews.com/2026/12/28/trump-says-he-wont-sign-chips-export-control-bill"
-    }
-   ]
-  },
-  {
-   "title": "Senior Iranian official confirms Vance proposed direct talks with US",
-   "url": "https://www.hindustantimes.com/world-news/us-news/us-asked-iran-for-direct-talks-says-senior-iranian-official-101798428811744.html",
-   "publisher": "The Straits Times + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-28T04:25:05Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US asked Iran for direct talks, says senior Iranian official",
-     "url": "https://www.straitstimes.com/world/middle-east/us-asked-iran-for-direct-talks-says-senior-iranian-official"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Senior Iranian official confirms Vance proposed direct talks with US",
-     "url": "https://www.hindustantimes.com/world-news/us-news/us-asked-iran-for-direct-talks-says-senior-iranian-official-101798428811744.html"
-    }
-   ]
-  },
-  {
-   "title": "Student-backed professor Radomir Saicic wins Serbia presidential vote",
-   "url": "https://www.japantimes.co.jp/news/2026/12/28/world/serbia-president-election",
-   "publisher": "The Straits Times + The Japan Times",
-   "section": "World",
-   "published": "2026-12-28T04:25:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Student-backed professor Radomir Saicic wins Serbia presidential vote",
-     "url": "https://www.straitstimes.com/world/europe/serbias-saicic-set-to-win-presidential-vote-pollster"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Student-backed professor Radomir Saicic wins Serbia presidential vote",
-     "url": "https://www.japantimes.co.jp/news/2026/12/28/world/serbia-president-election"
-    }
-   ]
-  },
-  {
-   "title": "Radomir Saicic, from chemistry professor to Serbia's President",
-   "url": "https://www.thehindu.com/news/international/radomir-saicic-from-chemistry-professor-to-serbias-president/article71863789.ece",
-   "publisher": "CNA + The Hindu",
-   "section": "World",
-   "published": "2026-12-28T02:08:37Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Radomir Saicic, from chemistry professor to Serbia's president",
-     "url": "https://www.channelnewsasia.com/world/radomir-saici-serbia-presidential-election-6738671"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Radomir Saicic, from chemistry professor to Serbia's President",
-     "url": "https://www.thehindu.com/news/international/radomir-saicic-from-chemistry-professor-to-serbias-president/article71863789.ece"
-    }
-   ]
-  },
-  {
-   "title": "What to know about rising tensions between the U.S. and Cuba",
-   "url": "https://www.thehindu.com/news/international/what-to-know-about-rising-tensions-between-the-us-and-cuba/article71863785.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-28T01:57:49Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Explainer: What to know about rising tensions between the US and Cuba",
-     "url": "https://www.straitstimes.com/world/united-states/explainer-what-to-know-about-rising-tensions-between-the-us-and-cuba"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "What to know about rising tensions between the U.S. and Cuba",
-     "url": "https://www.thehindu.com/news/international/what-to-know-about-rising-tensions-between-the-us-and-cuba/article71863785.ece"
-    }
-   ]
-  },
-  {
-   "title": "U.S. Democrats, some Republicans warn against Trump attack on Cuba",
-   "url": "https://www.thehindu.com/news/international/us-democrats-some-republicans-warn-against-trump-attack-on-cuba/article71863798.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-28T01:52:25Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US Democrats, some Republicans warn against Trump attack on Cuba",
-     "url": "https://www.straitstimes.com/world/us-democrats-some-republicans-warn-against-trump-attack-on-cuba"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "U.S. Democrats, some Republicans warn against Trump attack on Cuba",
-     "url": "https://www.thehindu.com/news/international/us-democrats-some-republicans-warn-against-trump-attack-on-cuba/article71863798.ece"
-    }
-   ]
-  },
-  {
-   "title": "Tiger Woods makes shaky return for Jupiter Links Golf Club in TGL season opener",
-   "url": "https://www.japantimes.co.jp/sports/2026/12/28/more-sports/tiger-woods-tgl-return",
-   "publisher": "Sky Sports + The Japan Times",
-   "section": "World",
-   "published": "2026-12-28T00:43:00Z",
-   "reports": [
-    {
-     "publisher": "Sky Sports",
-     "title": "LA holds off Woods' Jupiter Links to take season opener win",
-     "url": "https://www.skysports.com/watch/video/13627961/tgl-highlights-la-holds-off-woods-jupiter-links-to-take-season-opener-win"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Tiger Woods makes shaky return for Jupiter Links Golf Club in TGL season opener",
-     "url": "https://www.japantimes.co.jp/sports/2026/12/28/more-sports/tiger-woods-tgl-return"
     }
    ]
   }
