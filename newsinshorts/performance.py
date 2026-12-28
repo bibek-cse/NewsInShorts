@@ -68,15 +68,22 @@ def owner_report():
     return {v: pct for v, views, seconds, pct, subs in result.get("rows", []) if views >= 100}
 
 
+def when(s, now, used):
+    """The public time of a short: its audience's next free peak, or soon for news."""
+    from . import slots
+    at = slots.next_release(s["lang"], used, now.timestamp(), soon=s["domain"] == "World" or len(s["sources"]) > 1, audience=(s.get("yt") or {}).get("audience"))
+    slot = at and now + timedelta(seconds=round(at - now.timestamp()))
+    return slot if slot and slot.date().isoformat() < (os.environ.get("YT_TRIAL_END") or "9999-12-31") else None
+
+
 def choose(feed, now, taken, signals, trends=()):
-    """The next short to upload and its public time. growth.py sets the daily mix; the language seen least lately
-    goes first, and each language gets a peak window of its own audience."""
-    from . import audience, growth, slots, viral
+    """The next short to upload and its public time. growth.py sets the daily mix. English leads, a Hindi
+    short gets its turn after a few English ones, and each one gets a peak window of its own audience."""
+    from . import audience, growth, viral
     known = audience.learn(feed, now.timestamp())
     options = [s for s in feed["shorts"] if s.get("youtube") == "queued" and s.get("ytAuto") and fresh(s, now) and not growth.spent(s, feed)
-               and not viral.doubled(s, feed, now.timestamp())]
+               and not viral.doubled(s, feed, now.timestamp()) and not growth.enough(s, feed, now.timestamp())]
     used = [d.timestamp() for d in taken]
-    ends = os.environ.get("YT_TRIAL_END") or "9999-12-31"
     day = now.timestamp() - 86400
     recent = [s for s in feed["shorts"] if s.get("ytAt", 0) > day]
     def rank(s):
@@ -86,14 +93,11 @@ def choose(feed, now, taken, signals, trends=()):
         lasting = "learn" in topics or "ranking" in topics          # people search for these for months, so waiting costs nothing
         age = 0 if lasting else max(0, now.timestamp() - s["added"]) / 86400
         return (signals.get(s["domain"], 0) + audience.score(known, topics, s["domain"]) + int(trend) + growth.need(s, recent) + min(2, s.get("heat", 0) / 30) - bool(s.get("preprint")) - age
-                - 1.2 * sum(x["lang"] == s["lang"] for x in recent)
+                + (s["lang"] == "en") - (.4 if s["lang"] == "en" else 1.2) * sum(x["lang"] == s["lang"] for x in recent)
                 - 2 * any(x.get("pair") and x.get("pair") == s.get("pair") for x in recent if now.timestamp() < x["ytAt"]))
     for s in sorted(options, key=rank, reverse=True):
-        at = slots.next_release(s["lang"], used, now.timestamp(), soon=s["domain"] == "World" or len(s["sources"]) > 1)
-        if at:
-            slot = now + timedelta(seconds=round(at - now.timestamp()))
-            if slot.date().isoformat() < ends:
-                return s, slot
+        if slot := when(s, now, used):
+            return s, slot
     return None, None
 
 

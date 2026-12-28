@@ -53,6 +53,7 @@ jobs:
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'http://localhost:11434/v1' }}
       LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemma4:e4b' }}
       LLM_TRANSLATOR: ${{ !secrets.LLM_BASE_URL && 'translategemma:12b' || '' }}
+      LLM_MANAGER: ${{ !secrets.LLM_BASE_URL && (vars.LLM_MANAGER || 'gemma4:12b') || '' }}      # chooses stories, titles and audience for YouTube: newsinshorts/manager.py
       LLM_NO_THINK: ${{ !secrets.LLM_BASE_URL && '1' || '' }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
       PYTHONUNBUFFERED: "1"
@@ -77,7 +78,7 @@ jobs:
           sudo systemctl stop ollama || true
           OLLAMA_CONTEXT_LENGTH=8000 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 nohup ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
-          ollama pull "$LLM_MODEL" | tail -1; ollama pull "$LLM_TRANSLATOR" | tail -1
+          ollama pull "$LLM_MODEL" | tail -1; ollama pull "$LLM_TRANSLATOR" | tail -1; ollama pull "$LLM_MANAGER" | tail -1
           echo "LLM_SOURCE_CHARS=5000" >> "$GITHUB_ENV"
       - name: Get the current site
         run: git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" public && rm -rf public/.git

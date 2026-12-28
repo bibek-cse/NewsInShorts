@@ -56,6 +56,15 @@ WINDOWS = {
         + [("UTC", (14, 0, 15, 30))],
 }
 WINDOWS["bn"] = WINDOWS["hi"]
+# English Shorts whose subject matters most to one part of the world (manager.py says which).
+AUDIENCE = {
+    "us": [("America/New_York", w) for w in [(7, 0, 8, 30), (11, 30, 13, 0), (16, 30, 20, 0)]],
+    "uk": [("Europe/London", w) for w in [(7, 0, 8, 30), (12, 0, 13, 0), (16, 30, 20, 0)]],
+    "europe": [("Europe/Berlin", w) for w in [(7, 0, 8, 30), (12, 0, 13, 30), (17, 0, 20, 0)]],
+    "india": [("Asia/Kolkata", w) for w in [(8, 0, 9, 0), (13, 0, 14, 0), (18, 30, 21, 30)]],
+    "asia": [("Asia/Singapore", w) for w in [(7, 30, 9, 0), (12, 0, 13, 30), (18, 0, 21, 0)]],
+    "global": [("UTC", w) for w in [(13, 0, 16, 30), (18, 0, 21, 0)]],       # the UK and Europe after lunch or in the evening, the US awake, India's night
+}
 
 
 def release(lang, after=None, taken=(), rng=None):
@@ -84,19 +93,23 @@ def release(lang, after=None, taken=(), rng=None):
 PER_DAY, APART, AHEAD = 5, 2.25 * 3600, 16 * 3600      # five strong Shorts a day, spread out, and never planned far ahead: news must stay new
 
 
-def next_release(lang, taken=(), after=None, gap=APART, per_day=PER_DAY, rng=None, soon=False):
+def next_release(lang, taken=(), after=None, gap=APART, per_day=PER_DAY, rng=None, soon=False, audience=None):
     """The next free YouTube time for a language: a random minute inside its audience's next peak window, at least
     two and a quarter hours from every other upload, and at most five a day. Every story still goes in the app.
-    soon is for news: the first free time, except at night in India for Hindi and Bengali. None when the next hours are full."""
+    audience is the part of the world an English short matters to most. soon is for news: the first free time, except at night in India for Hindi and Bengali. None when the next hours are full."""
     from datetime import datetime, timedelta, timezone
     from zoneinfo import ZoneInfo
     rng = rng or random.Random()
     now = time.time() if after is None else after
+    if soon and lang == "en" and audience in AUDIENCE:        # news waits for its audience to be awake, but no longer than ten hours
+        at = next_release(lang, taken, now, gap, per_day, rng, audience=audience)
+        if at and at < now + 10 * 3600:
+            return at
     first, last, spans = now + 25 * 60, now + AHEAD, []
     if soon:
         awake = lambda x: lang == "en" or now_india(x).tm_hour >= 6
         spans = [(x, x + 1800) for x in range(int(first), int(last), 1800) if awake(x)]
-    for zone, (h1, m1, h2, m2) in [] if soon else WINDOWS.get(lang, WINDOWS["en"]):
+    for zone, (h1, m1, h2, m2) in [] if soon else (lang == "en" and AUDIENCE.get(audience)) or WINDOWS.get(lang, WINDOWS["en"]):
         z = ZoneInfo(zone)
         today = datetime.fromtimestamp(now, timezone.utc).astimezone(z).date()
         for d in range(3):

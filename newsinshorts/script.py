@@ -149,8 +149,23 @@ using different openings (a number, a question, a contrast, a consequence for th
 Each must be true from the cited lines. Put your best in "hook" as well."""
 
 
+CHAPTERS = """
+
+One story only, told completely, so a viewer anywhere in the world who never heard of it understands it.
+Aim for 6 beats. Order them as answers to the questions a viewer asks next: what happened, who and where, the key number,
+why it happened or what came before, who is affected or what each side says, and what comes next. Skip a question the source
+does not answer. Every beat must be about the same event: leave out other news on the page. Join each line to the one before
+it, so it sounds like one person telling a story and not a list of facts. Say in a few words who or what an unfamiliar name is,
+when the cited line says so.
+Give every beat a "part" as well, the question it answers, one of: what, who, number, why, how, background, sides, impact, next, limit.
+For example {"text":"...","cite":"0.12","part":"why"}."""
+
+TAG = re.compile(r"^\s*(?:hook|question|number|contrast|consequence|name(?: first)?|option)\s*\d*\s*[:\-–]\s+", re.I)      # the writer sometimes answers with the kind of hook in front
+
+
 def pick_hook(raw, lang, texts):
     """Rank the writer's hook options with the hook scorer. Only options whose numbers all appear in the sources qualify."""
+    raw = dict(raw, hook=TAG.sub("", raw["hook"]), hooks=[TAG.sub("", h) for h in raw.get("hooks") or [] if isinstance(h, str)])
     if lang != "en":
         return raw["hook"].strip()
     from .ytagent import best_hook
@@ -277,7 +292,7 @@ def rest():
     """Take the local models out of memory before the browser and the renderer need it. Other services ignore this."""
     base = os.environ.get("LLM_BASE_URL", "")
     if "localhost:11434" in base:
-        for m in (os.environ.get("LLM_MODEL"), os.environ.get("LLM_TRANSLATOR")):
+        for m in (os.environ.get("LLM_MODEL"), os.environ.get("LLM_TRANSLATOR"), os.environ.get("LLM_MANAGER")):
             try:
                 m and httpx.post("http://localhost:11434/api/generate", json=dict(model=m, keep_alive=0), timeout=30)
             except httpx.HTTPError:
@@ -552,14 +567,14 @@ def write(sources, lang="en", ask=llm, kind="tech", name=None, title=None):
     lines = [lines_of(s["text"][:room]) for s in sources]
     blocks = "\n\n".join(f"SOURCE {i}{(' NEWS' if s.get('outlet') else ' OFFICIAL') if kind == 'news' else ''}: {s['publisher']}, {s['date']}. Page title: {s['title']}\n" + "\n".join(f"[{i}.{k}] {x}" for k, x in enumerate(lines[i])) for i, s in enumerate(sources))
     prompt = {"news": NEWS, "explore": EXPLORE, "cross": CROSS, "world": WORLD, "trending": TRENDING, "learn": LEARN, "check": CHECK}.get(kind, PROMPT) % dict(title=title, language={"en": "English", "hi": "Hindi in Devanagari script; keep each quote in the source's own language"}.get(lang, lang), sources=blocks)
-    prompt += """
-Write a concise documentary sequence. Keep the spoken body under 85 words.
+    prompt += (CHAPTERS if kind in ("ai", "world", "cross", "trending") else "") + """
+Write a concise documentary sequence. Keep the spoken body under %d words.
 Every sentence must add new information supported by its own cited line.
 Look for a specific place or time, a mechanism explained in everyday language,
 a measurement with its unit and baseline, and who experiences the consequence.
 Include a meaningful limitation or next step only if explicitly stated.
 Distinguish a forecast from an observation. Never invent causes, comparisons,
-implications or reactions. Skip missing context instead of padding the story.""" + ("" if kind == "learn" else HOOKS)
+implications or reactions. Skip missing context instead of padding the story.""" % (105 if kind in ("ai", "world", "cross", "trending") else 85) + ("" if kind == "learn" else HOOKS)
     note, why = "", ""
     for attempt in range(3):
         try:
@@ -578,6 +593,7 @@ implications or reactions. Skip missing context instead of padding the story."""
                 b["evidence"]["also"] = cited(x["also"], lines)
             if kind == "check":
                 b["evidence"]["by"] = sources[0]["publisher"]
+            b["part"] = x.get("part")
         story = dict(hook=hook, hook_lines=screen, beats=beats)
         if kind in ("cross", "world"):
             story["titles"] = [x["title"] for x in sources]
@@ -597,7 +613,7 @@ implications or reactions. Skip missing context instead of padding the story."""
             hook_ok = kind == "learn" or hook_ok and not any("hook" in m for _, m in bad)      # an explainer's headline comes from the list, not from the writer
             drop = {i for i, m in bad if "hook" not in m}
             story["beats"] = [b for i, b in enumerate(story["beats"]) if i not in drop]
-        enough = 4 if kind in ("explore", "learn") and attempt < 2 else 3
+        enough = 4 if attempt < 2 and kind in ("ai", "world", "cross", "trending", "explore", "learn") else 3          # a story with its details needs four lines; three only as a last resort
         names = who([x["title"] for x in sources]) if kind in ("cross", "world") else []
         if hook_ok and (gap := unnamed(story, names)):
             hook_ok = False
@@ -632,6 +648,11 @@ implications or reactions. Skip missing context instead of padding the story."""
         note = "\n\nYour last answer failed these checks. Write a new answer that fixes them:\n- " + "\n- ".join(complaints)
     else:
         raise ValueError(why[0].upper() + why[1:])
+    from .parts import keep
+    for b in story["beats"]:
+        b["part"] = keep(b)
+        if not b["part"]:
+            del b["part"]
     if kind in ("ai", "world", "cross", "trending", "learn") and len({b["evidence"]["quote"] for b in story["beats"]}) < 3:
         raise ValueError("Need three distinct supporting passages")
     if kind == "news":

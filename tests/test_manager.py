@@ -1,0 +1,112 @@
+import time
+from datetime import datetime, timezone
+from unittest.mock import MagicMock
+
+import pytest
+
+from newsinshorts import manager, mirror, parts, script, slots
+
+NOW = time.time()
+
+
+def short(**k):
+    return dict(dict(id="boat", pair="boat", lang="en", domain="World", topics=["world"], youtube="queued", ytAuto=True, added=int(NOW), heat=20,
+                     hook="Ecuador boat capsizes amid El Niño rains.", text="At least 6 people died and 3 went missing. Mudslides killed 18 people in Esmeraldas.",
+                     sources=[dict(publisher="The Straits Times", title="At least 6 killed as boat capsizes off Ecuador's coast", url="https://www.straitstimes.com/x", date="28 Dec 2026"),
+                              dict(publisher="BBC News", title="Ecuador boat accident kills six", url="https://www.bbc.com/news/x", date="28 Dec 2026")],
+                     proof=[dict(source=0, quote="At least six people died and three went missing when a boat capsized off Ecuador's coast")]), **k)
+
+
+def thinker(titles, best=0, audience="us", same=True):
+    def think(prompt):
+        return dict(same=same) if "OURS:" in prompt else dict(titles=titles, best=best, audience=audience)
+    return think
+
+
+@pytest.mark.parametrize("title,why", [
+    ("Ecuador Boat Disaster: 60 People Dead", "number"), ("SHOCKING Ecuador boat accident", "hype"), ("Ecuador boat capsizes!", "hype"), ("A boat went down in the rain", "who or where"),
+    ("Ecuador boat sinks near Galapagos islands", "a name"), ("Bibek on the Ecuador boat accident", "hype"), ("Short", "length"), ("Ecuador president resigns after boat accident", "resigns")])
+def test_titles_the_story_does_not_support_are_refused(title, why):
+    assert why in manager.flaw(title, short())
+
+
+def test_true_titles_pass_and_the_best_one_wins():
+    good = "Ecuador boat capsizes: 6 dead, 3 missing"
+    assert manager.flaw(good, short()) is None and manager.flaw("Ecuador Boat Capsizes in Heavy Rain, 6 Dead", short()) is None
+    p = manager.plan(short(), dict(shorts=[]), thinker(["Ecuador boat sinks, 99 dead", good, "Why a boat capsized off Ecuador's coast"], best=1))
+    assert p == dict(title=good, audience="us", by="manager")
+    # A title that twists the story, a broken answer and other languages all fall back to the rules.
+    assert manager.plan(short(), dict(shorts=[]), thinker([good], same=False)) == dict(audience="us", by="rules")
+    assert manager.plan(short(), dict(shorts=[]), lambda p: dict(wrong=1)) is None and manager.plan(short(lang="hi"), dict(shorts=[]), thinker([good])) is None
+    assert manager.plan(short(), dict(shorts=[]), thinker([good], audience="mars"))["audience"] == "global"
+
+
+def test_the_title_reaches_youtube_with_its_translations(monkeypatch):
+    s = short(yt=dict(title="Ecuador boat capsizes: 6 dead, 3 missing", audience="us", by="manager", titles=dict(es="Ecuador: vuelca un barco, 6 muertos y 3 desaparecidos")))
+    body = mirror.metadata(s, "public")
+    assert body["snippet"]["title"] == s["yt"]["title"] and body["localizations"]["es"]["title"].startswith("Ecuador: vuelca")
+    assert "Sources" in body["localizations"]["es"]["description"]
+    plain = mirror.metadata(short(), "public")
+    assert "localizations" not in plain and plain["snippet"]["title"] == "Ecuador boat capsizes amid El Niño rains | World News"
+
+
+def test_a_translation_that_changes_the_facts_is_left_out():
+    title = "Ecuador boat capsizes: 6 dead"
+    out = {("es", 1): "Ecuador: vuelca un barco, 6 muertos", ("es", 2): "Ecuador boat overturns, 6 dead", ("pt", 1): "Equador: barco vira, 60 mortos", ("pt", 2): "Ecuador boat, 60 dead", ("fr", 1): "Un bateau, 6 morts", ("fr", 2): "A boat, 6 dead"}
+    def translate(text, a, b):
+        code = (b if "(en)" in a else a).split("(")[1][:2]
+        return out[code, 1 if "(en)" in a else 2]
+    langs = {k: manager.LANGUAGES[k] for k in ("es", "pt", "fr")}
+    assert manager.abroad(title, translate, lambda p: dict(verdicts=[dict(id=0, same=True), dict(id=1, same=False)]), langs) == {"es": out["es", 1]}
+
+
+def test_story_order_is_shared_with_the_measured_one():
+    c = [dict(title=f"story {i}", items=[dict(publisher="BBC")]) for i in range(10)]
+    got = [x["title"][-1] for x in manager.order(c, dict(shorts=[]), lambda p: dict(order=[7, 0, 1, 2, 3, 4, 5, 6]))]
+    assert got[0] == "0" and got.index("7") < 7 and got[8:] == ["8", "9"] and len(set(got)) == 10
+    assert manager.order(c, dict(shorts=[]), lambda p: 1 / 0) == c and manager.order(c, dict(shorts=[])) == c
+
+
+def test_time_follows_the_audience():
+    noon = datetime(2026, 12, 28, 6, tzinfo=timezone.utc).timestamp()
+    hour = lambda at, zone: datetime.fromtimestamp(at, __import__("zoneinfo").ZoneInfo(zone)).hour
+    for _ in range(20):
+        assert hour(slots.next_release("en", [], noon, audience="us"), "America/New_York") in (7, 8, 11, 12, 16, 17, 18, 19)
+        assert hour(slots.next_release("en", [], noon, audience="india"), "Asia/Kolkata") in (13, 18, 19, 20, 21)
+    assert slots.next_release("en", [], noon, soon=True, audience="us") < noon + 10 * 3600
+    assert slots.next_release("en", [], noon, soon=True) < noon + 3600
+
+
+def test_results_are_shown_to_the_manager_and_to_the_owner():
+    row = lambda i, v, **k: short(id=str(i), hook=f"title {i}", ytSamples={"1": dict(views=v)}, **k)
+    feed = dict(shorts=[row(i, i * 10) for i in range(8)])
+    assert "70 views: title 7" in manager.record(feed) and "0 views: title 0" in manager.record(feed) and manager.report(feed) == ""
+    feed["shorts"] += [row(20 + i, 100, yt=dict(title="x", by="manager")) for i in range(5)]
+    assert manager.report(feed) == "Titles by the AI manager: 5 Shorts, median 100 first-day views. Before: 8, median 35."
+
+
+def test_upload_asks_once(monkeypatch):
+    calls = []
+    monkeypatch.setattr(manager, "plan", lambda s, feed: calls.append(1) or dict(title="Ecuador boat capsizes: 6 dead", audience="us", by="manager"))
+    monkeypatch.setattr(manager, "abroad", lambda t: {})
+    s = short()
+    assert manager.prepare(s, {})["audience"] == "us" and manager.prepare(s, {})["title"] and len(calls) == 1
+
+
+def test_a_chapter_label_needs_support():
+    b = lambda part, text, quote: dict(part=part, text=text, evidence=dict(quote=quote))
+    assert parts.keep(b("number", "It killed 6 people.", "six people died")) == "number" and parts.keep(b("number", "It killed people.", "people died")) is None
+    assert parts.keep(b("why", "Rain made the sea rough.", "It capsized because of heavy rain")) == "why" and parts.keep(b("why", "The boat was red.", "The boat was red and white")) is None
+    assert parts.keep(b("next", "A report will follow.", "Officials will publish a report")) == "next" and parts.keep(b("next", "It ended.", "The search ended on Sunday")) is None
+    assert parts.keep(b("gossip", "x", "y")) is None and parts.label(dict(part="why"), "hi") == "ऐसा क्यों हुआ" and parts.label({}, "en") == ""
+
+
+def test_the_kind_of_hook_is_not_read_aloud():
+    raw = dict(hook="Question: Does Smooth replace your taskbar?", hooks=["Number: 3 tools in one bar"])
+    assert not script.pick_hook(raw, "en", ["3 tools"]).startswith(("Question", "Number"))
+    assert script.pick_hook(dict(hook="Contrast: नया टूल"), "hi", []) == "नया टूल"
+
+
+def test_a_word_in_the_wrong_script_is_caught():
+    from newsinshorts.hindi import sound
+    assert "another Indian language" in sound("On Christmas Day, United sat at the bottom.", "ক্রিসমাস தினத்தன்று, ইউনাইটেড দল পয়েন্ট তালিকায় সবার নিচে ছিল।", "bn") and sound("On Christmas Day.", "क्रिसमस के दिन।") is None

@@ -7,6 +7,7 @@ import os
 # Uploads a day in each lane. World news follows what people search for now (viral.py); lessons and tools are found for months.
 MIX = {"World": 2, "lesson": 1, "AI": 1, "Trending": 1}
 WINNER = 500                      # first-day views that earn a translation
+ABROAD = {"hi": 1, "bn": 1}       # uploads a day in these languages. English leads: YouTube can dub it for the rest of the world
 GOAL = 1000                       # subscribers
 
 
@@ -28,6 +29,13 @@ def spent(s, feed):
     others = [x for x in feed["shorts"] if x is not s and x.get("pair") and x.get("pair") == s.get("pair") and x.get("lang") != s["lang"]
               and (x.get("ytAt") or len(x.get("youtube") or "") == 11 or x.get("youtube") in ("sending", "uploaded"))]
     return bool(others) and not any(((x.get("ytSamples") or {}).get("1") or {}).get("views", 0) >= WINNER for x in others)
+
+
+def enough(s, feed, now):
+    """True when a language other than English already has its uploads for the day."""
+    if s["lang"] not in ABROAD or "en" not in languages():
+        return False
+    return sum(x["lang"] == s["lang"] and now - 86400 < x.get("ytAt", 0) for x in feed["shorts"] if x is not s) >= ABROAD[s["lang"]]
 
 
 def need(s, recent):

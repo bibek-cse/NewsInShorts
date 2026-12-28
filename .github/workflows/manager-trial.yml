@@ -1,0 +1,47 @@
+name: Try the channel manager
+# Runs the real models on today's news. It has no access to YouTube and publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: "Managers to compare, separated by spaces", default: "gemma4:12b"}
+  pull_request:
+    paths: ['newsinshorts/manager.py', 'newsinshorts/parts.py', 'newsinshorts/script.py', 'tools/try_manager.py', '.github/workflows/manager-trial.yml']
+permissions: {contents: read}
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LLM_BASE_URL: http://localhost:11434/v1
+      LLM_MODEL: gemma4:e4b
+      LLM_TRANSLATOR: translategemma:12b
+      LLM_NO_THINK: "1"
+      LLM_API_KEY: local
+      LLM_SOURCE_CHARS: "5000"
+      NIS_ONLINE_SPEECH: "1"
+      KOKORO_DIR: /home/runner/models
+      MODELS: ${{ inputs.models || 'gemma4:e4b gemma4:12b' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg espeak-ng
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium > /dev/null
+      - uses: actions/cache@v4
+        with: {path: "/home/runner/models", key: models-v2}
+      - name: Start the models
+        run: |
+          sudo fallocate -l 10G /mnt/spare && sudo chmod 600 /mnt/spare && sudo mkswap -q /mnt/spare && sudo swapon /mnt/spare || true
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          sudo systemctl stop ollama || true
+          OLLAMA_CONTEXT_LENGTH=8000 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
+          for m in $LLM_MODEL $LLM_TRANSLATOR $MODELS; do ollama pull "$m" > /dev/null 2>&1; done; ollama list; df -h / | tail -1
+      - run: python tools/try_manager.py $MODELS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: trial, path: trial, if-no-files-found: ignore, retention-days: 7}

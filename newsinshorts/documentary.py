@@ -350,6 +350,21 @@ def file_label(credit, drawn=False):
     return R.text_layer(lambda d: d.text((8, 6), line, font=f, fill=(226, 228, 232)), 800, 44, shadow=True)
 
 
+def chapter(beat, lang, domain):
+    """The label of a line, such as WHY IT HAPPENED, as a small tag in the section colour."""
+    from .parts import label as name
+    text = name(beat, lang)
+    if not text:
+        return None
+    text = text.upper() if lang == "en" else text
+    face = Face(38 if lang == "en" else 40, lang)
+    w = round(face.getlength(text)) + 48
+    def paint(d):
+        d.rounded_rectangle((0, 0, w, 64), 12, fill=ACCENT.get(domain, ACCENT["AI"]))
+        face.draw(d, 24, 46, text, INK)
+    return R.text_layer(paint, w + 2, 68, shadow=False)
+
+
 class Documentary:
     def __init__(self, story, root):
         root = Path(root)
@@ -386,6 +401,7 @@ class Documentary:
             # The hook stays whole and large; other lines come in phrases of up to three rows.
             groups = [words(b)] if i == 0 and len(words(b)) <= 13 else R.chunk(words(b), max_words=9, max_chars=46)
             self.text.append([Typed(g, lang, 104 if i == 0 else 82, 5 if i == 0 else 3, block=i == 0) for g in groups if g])
+        self.chapters = [chapter(b, self.lang, story.get("domain")) if i else None for i, b in enumerate(self.beats)]
         self.cues = [(self.beats[0]["_start"] + .05, "impact")] + [(b["_start"], "whoosh") for b in self.beats[1:]]
         first = self.beats[0]
         self.cover = self.frame(int(max(first["_start"], first["_start"] + first["_dur"] - .25) * FPS))
@@ -507,6 +523,9 @@ class Documentary:
                 bar = R.ease((t - c.times[0][0]) / .2)
                 cv2.rectangle(f, (LEFT - 28, y + c.pad + 6), (LEFT - 20, y + c.pad + 6 + int((c.h - 2 * c.pad - 12) * bar)), ACCENT.get(self.story.get("domain"), ACCENT["AI"])[::-1], -1)
                 c.draw(f, t, y, True)
+                if self.chapters[i] is not None and not posts and not proof:      # which question this line answers
+                    p = R.out_expo(min(1., max(0., elapsed) / .45))
+                    R.blend(f, self.chapters[i], LEFT - 28 - round(60 * (1 - p)), y - 62, p)
         if credit:
             R.blend(f, file_label(credit, drawn), LEFT - 8, 1532)
         if i == len(self.beats) - 1:                         # the closing question: ask once, with the button in view
