@@ -48,11 +48,12 @@ def test_every_sport_has_enough_reviewed_pictures():
             assert files.setdefault(x["file"], scene) == scene, x["file"]            # one picture, one sport
 
 
-def test_nothing_from_outside_the_sport_is_shown(tmp_path, monkeypatch):
+@pytest.mark.parametrize("have", (1, 4))
+def test_nothing_from_outside_the_sport_is_shown(tmp_path, monkeypatch, have):
     asked = []
     def give(name, folder, k, seen, rng):
         asked.append(name)
-        return [dict(file=f"broll{k}.jpg", term=name, credit="x", url=f"https://x/{k}")] if asked.count(name) <= 4 else []
+        return [dict(file=f"broll{k}.jpg", term=name, credit="x", url=f"https://x/{k}")] if name == sport.ANY or asked.count(name) <= have else []
     monkeypatch.setattr(broll, "footage", lambda *a: [])
     monkeypatch.setattr(broll, "picture", give)
     monkeypatch.setattr(broll, "own", lambda *a: [])
@@ -60,7 +61,8 @@ def test_nothing_from_outside_the_sport_is_shown(tmp_path, monkeypatch):
     s["beats"] += [dict(text="Paris and the parliament watched.")] * 4
     broll.scenes(s, lambda p: pytest.fail("the writer is not asked"))
     broll.prepare(s, tmp_path)
-    assert set(asked) <= {"football pitch", sport.ANY} and len(s["broll"]) >= 6
+    shown = [c["term"] for c in s["broll"]]                 # a thin sport borrows neutral pictures, a well-stocked one repeats its own
+    assert shown == ["football pitch"] * have + [sport.ANY] * (4 - have)
     assert s["broll"][0]["term"] == "football pitch"
 
 

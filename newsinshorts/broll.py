@@ -406,10 +406,10 @@ def prepare(story, folder, minutes=9):
     got, seen, stop, usual = [], set(), time.time() + 60 * minutes, list(USUAL[story["domain"]])
     rng.shuffle(usual)
     if game := sport.setting(story):              # nothing from outside the sport, even when its own pictures run out
-        usual = [game] * 6 + [sport.ANY] * 4
+        usual = [game] * 12 + [sport.ANY] * 4
 
     def find(name, beat):
-        if len(got) >= 14 or time.time() > stop:
+        if len(got) >= 14 or time.time() > stop or name == sport.ANY and len(got) >= 4:      # four of its own: they return, no neutral ones
             return 0
         new = []
         try:
@@ -435,7 +435,7 @@ def prepare(story, folder, minutes=9):
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
             mine = find(usual.pop(0), i)
-    while len(got) < min(7, len(story["beats"]) + 2) and usual and time.time() < stop:      # enough variety for the whole reel
+    while len(got) < (12 if game else min(7, len(story["beats"]) + 2)) and usual and time.time() < stop:      # enough variety for the whole reel
         find(usual.pop(0), len(story["beats"]))
     print(f"Footage: {len(got)} shots for {len(story['beats'])} beats: " + ", ".join(f"{c['term']} ({c['file'][-3:]})" for c in got))
     story["broll"] = got

@@ -34,9 +34,11 @@ for m in models:
 made, todo = [], [queues["World"][:4], queues["AI"][:3], queues["Trending"][:2]][: int(os.environ.get("TRY_SECTIONS", 3))]
 if os.environ.get("TRY_SPORT"):              # only sport reels: is the background the right sport?
     from newsinshorts import sport
-    found = [c for c in queues["World"] if sport.setting(dict(title=c["title"], topics=["world", "sports"] if "sports" in __import__("newsinshorts.ai", fromlist=["topics"]).topics(c["title"], c["items"][0]["summary"], c["items"][0]["url"], "World") else [], domain="World", sources=[dict(url=x["url"], title=x["title"]) for x in c["items"]], beats=[]))]
-    say("Sport stories today:", [c["title"][:70] for c in found][:12])
-    todo = [found[:6]]
+    topics = lambda c: __import__("newsinshorts.ai", fromlist=["topics"]).topics(c["title"], c["items"][0]["summary"], c["items"][0]["url"], "World")
+    found = [(sport.setting(dict(title=c["title"], topics=topics(c), domain="World", sources=[dict(url=x["url"], title=x["title"]) for x in c["items"]], beats=[])), c) for c in queues["World"]]
+    say("Sport today:", [f"{g}: {c['title'][:50]}" for g, c in found if g])
+    first = {g: c for g, c in reversed(found) if g}          # the best story of each sport
+    todo = [[first[g]] for g in dict.fromkeys(("football pitch", "cricket ground", *first)) if g in first][:2]
 for group in todo:
     for c in group:
         try:

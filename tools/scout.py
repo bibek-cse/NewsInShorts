@@ -19,16 +19,16 @@ Shibuya|Akihabara|Tokyo Tower|Singapore skyline|Marina Bay|Hsinchu|Mount Fuji|Os
 
 
 # python tools/scout.py sport: grounds, courts and equipment for the sport reels (newsinshorts/sport.py).
-SPORT_PHOTO = """shuttlecock|badminton|badminton racket|badminton hall|dart board|bullseye dartboard|darts player|kabaddi match|kabaddi players|wrestling|freestyle wrestling|wrestling arena|gymnastics|gymnastics rings|balance beam|pommel horse|racecourse|horse race|race horses
-soccer field|soccer stadium|soccer goal|goalpost|Wembley Stadium|Camp Nou|Allianz Arena|Old Trafford|football boots|cricket ball|cricket bat|Eden Gardens|Lord's Cricket Ground|cricket match|tennis ball|tennis net|Wimbledon court|rugby|rugby match|rugby union
-volleyball|volleyball ball|weightlifting|weight plates|barbell|pool balls|snooker|archery|javelin|sprinters race|olympic stadium|stadium floodlights|sports hall|podium""".replace("\n", "|").split("|")
+SPORT_PHOTO = """darts|dartboard|darts board flight|darts tournament stage|gymnastics|artistic gymnastics|gymnastics apparatus|parallel bars|gymnastics floor hall|kabaddi|kabaddi court|kabaddi stadium
+badminton|shuttlecock|weightlifting|barbell plates|archery|archery target|snooker|table tennis ball|wrestling|boxing gloves|golf|hockey stick ball|basketball|basketball court
+indoor arena seats|sports arena interior|arena spotlights|scoreboard|trophy|medals sport|referee whistle|stopwatch|sports hall floor|stage lights audience|stadium seats|stadium night""".replace("\n", "|").split("|")
 SPORT_VIDEO = """soccer|football pitch|rugby|cricket|tennis|table tennis|swimming|athletics|cyclists race|wrestling|volleyball|horse racing|motorsport|weightlifting|stadium lights""".replace("\n", "|").split("|")
 
 
 def sport():
     global PHOTO, VIDEO
     PHOTO, VIDEO = SPORT_PHOTO, SPORT_VIDEO
-    photo(); video()
+    photo("Unsplash haslicense:unrestricted", "haslicense:attribution -haslicense:cc-by-sa", "haslicense:unrestricted")          # share-alike hits would fill the page and be thrown away
 
 
 def music():
@@ -112,11 +112,11 @@ def video():
     grid({t: x for t, x, _ in done}, [r for *_, r in done], "v", 9)
 
 
-def photo():
+def photo(*searches):
     c = httpx.Client(timeout=40, headers=broll.UA, follow_redirects=True)
     def one(term):
         cells, picks, seen = [], [], set()
-        for extra in ("Unsplash haslicense:unrestricted", "haslicense:attribution", "haslicense:unrestricted"):
+        for extra in searches or ("Unsplash haslicense:unrestricted", "haslicense:attribution", "haslicense:unrestricted"):
             for i in tries(term, "bitmap", extra)[:7]:
                 if len(picks) >= 10 or i["page"] in seen or i.get("mime") != "image/jpeg" or min(i.get("width", 0), i.get("height", 0)) < 1080: continue
                 seen.add(i["page"])
