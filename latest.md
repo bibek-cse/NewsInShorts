@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Ecuador boat capsizes amid El Niño rains.
+28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/at-least-6-killed-as-boat-capsizes-off-e-9e2dc2.html)
+
+At least 6 people died and 3 went missing. The boat capsized off Ecuador’s coast. The sea route connected Tachina and Palestina. Passengers traveled by sea due to road closures. Mudslides killed 18 people in Esmeraldas and Atacames. The El Niño pattern caused heavy rain in both countries.
+
+Sources: [The Straits Times: At least 6 killed as boat capsizes off Ecuador’s coast as heavy rain linked to El Nino lashes region](https://www.straitstimes.com/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rain-linked-to-el-nino-lashes-region); [PBS News: At least 6 killed as boat capsizes off Ecuador's coast amid floods linked to El Niño](https://www.pbs.org/newshour/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-amid-floods-linked-to-el-nino); [ABC News: At least 6 killed as boat capsizes off Ecuador's coast as heavy rains linked to El Niño lash region](https://abcnews.com/International/wireStory/6-killed-boat-capsizes-off-ecuadors-coast-heavy-139197961)
+
 ### Man Utd beat Forest to climb out of relegation zone
 27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/man-utd-beat-forest-to-climb-out-of-prem-2fb944.html)
 
@@ -80,13 +87,6 @@ Sources: [The Straits Times: China says US should ‘cease threats of force’ a
 The Sports Development Authority of Tamil Nadu signed a three-year agreement with Total Chess. The Tour introduces a new approach across three formats: Fast Classic, Rapid, and Blitz. The Tour will feature four legs, with Chennai hosting the opening round. Norway Chess conceived the global chess property, sanctioned by FIDE.
 
 Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/)
-
-### England prop Sinckler returns to Prem for 2027/28.
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/sinckler-eligible-for-england-at-2027-wo-ae1718.html)
-
-Sinckler joined Saracens from French side Toulon. He has played 68 Tests for England. He won two Six Nations titles. Joe Shaw praised his set-piece quality.
-
-Sources: [Sky Sports: Sinckler eligible for England at 2027 World Cup after joining Saracens](https://www.skysports.com/rugby-union/news/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon); [The Guardian: ‘Unfinished business’: Kyle Sinckler to join Saracens from Toulon on one-year deal](https://www.theguardian.com/sport/2026/dec/24/kyle-sinckler-saracens-toulon-england-rugby-union); [BBC News: Saracens sign England and Lions prop Sinckler](https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o?at_medium=RSS&at_campaign=rss)
 
 More headlines:
 
