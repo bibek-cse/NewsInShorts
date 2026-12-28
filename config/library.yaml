@@ -1003,6 +1003,14 @@ scenes:
     credit: Wing1990hk, CC BY 3.0
   - file: Reigate_Park_Church_Hall_13.jpg
     credit: ReigateParkChurchSocialMedia, CC0
+  - file: Badminton_2012_Olympics.jpg
+    credit: Chris Eason, CC BY 2.0
+  - file: Shuttlecock.jpg
+    credit: BlackKnight, Public domain
+  - file: Shuttlecock_(3294913646).jpg
+    credit: Chris Eason, CC BY 2.0
+  - file: Badminton_court.jpg
+    credit: Jishnu12684, CC0
 - name: table tennis
   words:
   - table tennis
@@ -1026,6 +1034,10 @@ scenes:
     credit: Mark Solarski marksolarski, CC0
   - file: Lion_Rise_Indoor_Sport_Complex_201207.jpg
     credit: Wing1990hk, CC BY 3.0
+  - file: Amplus_Basketball_Court_-_October_2023.jpg
+    credit: Alyssiui, CC0
+  - file: Autumn_night_at_basketball_court_at_Havukoski_youth_centre,_Havukoski,_Vantaa,_Finland,_2021_October.jpg
+    credit: Ximonic, CC BY 3.0
   clips:
   - id: basketball-game-5
     credit: Benoît Prieur, CC0
@@ -1088,6 +1100,12 @@ scenes:
     credit: DesiBoy101, CC BY 4.0
   - file: Players_in_action_during_semi-final_of_PKL_2024_at_Balewadi_Stadium_in_Pune.jpg
     credit: DesiBoy101, CC BY 4.0
+  - file: Kabaddi_....JPG
+    credit: Wasielgallery, Public domain
+  - file: Kabaddi..JPG
+    credit: Wasielgallery, CC BY 3.0
+  - file: Kabaddi.....JPG
+    credit: Wasielgallery, CC BY 3.0
 - name: wrestling mat
   words:
   - wrestling
@@ -1218,6 +1236,12 @@ scenes:
     credit: Igor Ovsyannykov igorovsyannykov, CC0
   - file: Golf_ball_by_Japanese_company_Srixon.jpg
     credit: R. Henrik Nilsson, CC BY 4.0
+  - file: Abu_Dhabi_Golf_Course_Pavilion_View.jpg
+    credit: Yourusernamewillbepublic2, CC0
+  - file: Tee_box_at_The_Ridges_at_Village_Creek_State_Park_golf_course_near_Wynne,_Arkansas.jpg
+    credit: Brandonrush, CC0
+  - file: Haliday_Bay_Golf_Course,_2011.jpg
+    credit: Rob and Stephanie Levy, CC BY 2.0
   clips:
   - id: golf-1
     credit: Idyllic Golfer, CC BY 3.0
@@ -1261,6 +1285,18 @@ scenes:
   pictures:
   - file: Harrows_Bristle_Board_Bullseye.JPG
     credit: Christian Gidlöf, Public domain
+  - file: Dart_board.jpg
+    credit: Kurt Kaiser, CC0
+  - file: Superbet_Poland_Darts_Open_2026.jpg
+    credit: Bartek23ef, CC BY 4.0
+  - file: Salle_de_jeu_du_Darts_de_l%27Auxois.jpg
+    credit: Salle de jeu du Darts de l'Auxoi, CC BY 4.0
+  - file: Darts_in_a_dartboard.jpg
+    credit: PeterPan23, Public domain
+  - file: Dartboard_(5144219908).jpg
+    credit: The Local People Photo Archive, CC BY 2.0
+  - file: Dartboard_(1502289625).jpg
+    credit: Ananta Bhadra Lamichhane from Ka, CC BY 2.0
 - name: snooker table
   words:
   - snooker
@@ -1278,6 +1314,12 @@ scenes:
   pictures:
   - file: Gymnastics_at_the_2015_European_Games_7.jpg
     credit: Presidential Press and Informati, CC BY 4.0
+  - file: Olympic_Artistic_Gymnastics_tournament,_Rio_Olympic_Arena,_Rio_de_Janeiro,_Brazil.jpg
+    credit: PIVISO, CC0
+  - file: Spare_rhythmic_gymnastics_equipment.jpg
+    credit: Ayuntamiento Roquetas de Mar, Public domain
+  - file: Parallel_bars_1386-01.jpg
+    credit: Raphael Goetter, CC BY 2.0
 - name: ski slope
   words:
   - skiing
@@ -1315,6 +1357,10 @@ scenes:
     credit: J. Rachel Spencer, Public domain
   - file: Archery_Stands_Near_One_Tree_Hill.jpg
     credit: Ingolfson, Public domain
+  - file: Mens_Individual_Archery_Paris_2024.jpg
+    credit: Whoisjohngalt, CC0
+  - file: 3D_Archery_Championship_116.jpg
+    credit: Neil Wilson 70, CC BY 2.0
 - name: horse racing
   words:
   - horse racing
@@ -1361,14 +1407,16 @@ scenes:
   pictures:
   - file: Fenway_Parks_%22Lone_Red_Seat%22_(2630316084).jpg
     credit: David, CC BY 2.0
-  - file: Social_distancing_seat_markings_at_the_Dripping_Pan_Lewes_FC_Women_v_London_Bees_30_08_2020_pre_season-38_(50288917453).jpg
-    credit: James Boyes from UK, CC BY 2.0
   - file: New_York_Stadium_floodlights_(8688625736).jpg
     credit: John Lord from Edinburgh, Scotla, CC BY 2.0
-  - file: Floodlights_on_(7725435736).jpg
-    credit: Ben Sutherland from Crystal Pala, CC BY 2.0
-  - file: Olympic_Stadium_Munich_0592.jpg
-    credit: Karl Gritschke (1923-1990), uplo, Public domain
+  - file: Emirates_Arena_before_Indoor_Grand_Prix_(49537323523).jpg
+    credit: Daniel from Glasgow, United King, CC BY 2.0
+  - file: Sports_hall_in_Borowo_(gm._Czempi%C5%84)_(5).jpg
+    credit: MOs810, CC BY 4.0
+  - file: LionTree_Arena_interior,_RIMAC_Sports_Complex,_UC_San_Diego.jpg
+    credit: Greenstrat, Public domain
+  - file: Arena_interior_design.jpg
+    credit: Baraka official, CC0
 places:
 - name: Washington
   words:

@@ -37,12 +37,13 @@ if os.environ.get("TRY_SPORT"):              # only sport reels: is the backgrou
     topics = lambda c: __import__("newsinshorts.ai", fromlist=["topics"]).topics(c["title"], c["items"][0]["summary"], c["items"][0]["url"], "World")
     found = [(sport.setting(dict(title=c["title"], topics=topics(c), domain="World", sources=[dict(url=x["url"], title=x["title"]) for x in c["items"]], beats=[])), c) for c in queues["World"]]
     say("Sport today:", [f"{g}: {c['title'][:50]}" for g, c in found if g])
-    first = {g: c for g, c in reversed(found) if g}          # the best story of each sport
+    again = [(sport.setting(s), dict(title=s["hook"], domain="World", heat=0, urls=[x["url"] for x in s["sources"]])) for s in feed["shorts"] if s["lang"] == "en"]      # published ones, made anew
+    first = {g: c for g, c in reversed(found + again) if g}          # the best story of each sport
     todo = [[first[g]] for g in dict.fromkeys(("football pitch", "cricket ground", *first)) if g in first][:2]
 for group in todo:
     for c in group:
         try:
-            sid = pipeline.create(publish.urls_for(c), c["items"][0]["title"], c["domain"], voice_id=os.getenv("NIS_VOICE"))
+            sid = pipeline.create(c.get("urls") or publish.urls_for(c), c["items"][0]["title"] if c.get("items") else c["title"], c["domain"], voice_id=os.getenv("NIS_VOICE"))
             t = time.time()
             pipeline.run(sid)
             row = db.shorts(sid)[0]

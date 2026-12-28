@@ -40,8 +40,7 @@ def test_every_sport_has_enough_reviewed_pictures():
     lib = broll.library()[0]
     for scene in [*sport.SPORTS, sport.ANY]:
         entry = lib[scene]
-        thin = scene in ("kabaddi mat", "dartboard", "gymnastics hall")          # few free pictures exist; neutral sport pictures fill up
-        assert len(entry.get("pictures", [])) + len(entry.get("clips", [])) >= (1 if thin else 3), scene
+        assert len(entry.get("pictures", [])) + len(entry.get("clips", [])) >= 3, scene
     files = {}
     for scene in [*sport.SPORTS, sport.ANY]:
         for x in lib[scene].get("pictures", []):
