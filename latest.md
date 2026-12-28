@@ -90,6 +90,7 @@ Sources: [FIDE: Chennai, home of Viswanathan Anand, to host inaugural round of t
 
 More headlines:
 
+- Astana to host the 2030 FIDE Chess Olympiad ([FIDE](https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/))
 - WSTC Grand Final: Eight teams qualify for the quarterfinals ([FIDE](https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/))
 - FIDE and Freedom Holding Corp. sign memorandum outlining €14 million in support for chess in 2027 ([FIDE](https://www.fide.com/fide-and-freedom-holding-corp-sign-memorandum-outlining-e14-million-in-support-for-chess-in-2027/))
 - Timur Turlov and Enes Efendioğlu discuss World Rapid and Blitz Championships and the rise of Turkish chess ([FIDE](https://www.fide.com/timur-turlov-and-enes-efendioglu-discuss-world-rapid-and-blitz-championships-and-the-rise-of-turkish-chess/))
@@ -100,8 +101,7 @@ More headlines:
 - Christmas in Low Earth Orbit ([NASA](https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/))
 - Chennai, home of Viswanathan Anand, to host inaugural round of the Total Chess World Championship Tour in March 2027 ([FIDE](https://www.fide.com/chennai-home-of-viswanathan-anand-to-host-inaugural-round-of-total-chess-world-championship-tour-in-march-2027/))
 - FIDE Circuit 2026-27: Sindarov leads before the final competition of the year ([FIDE](https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/))
-- At least 6 killed as boat capsizes off Ecuador’s coast as heavy rain linked to El Nino lashes region ([The Hindu](https://www.thehindu.com/news/international/at-least-six-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rains-linked-to-el-nino-lash-region/article71862960.ece), [ABC News](https://abcnews.com/International/wireStory/6-killed-boat-capsizes-off-ecuadors-coast-heavy-139197961), [PBS News](https://www.pbs.org/newshour/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-amid-floods-linked-to-el-nino), [The Straits Times](https://www.straitstimes.com/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rain-linked-to-el-nino-lashes-region))
-- Serbia's student-led movement declares victory in presidential election ([DW](https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723), [France 24](https://www.france24.com/en/europe/20261227-polls-close-in-serbia-s-presidential-election-with-student-backed-candidate-seen-as-favorite), [Al Jazeera](https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election), [BBC News](https://www.bbc.co.uk/news/articles/cw2447qzr0vro))
+- Serbia's student movement says its candidate Radomir Saicic won the presidential election ([PBS News](https://www.pbs.org/newshour/world/serbia-votes-in-presidential-election-as-students-remove-parts-of-vucics-power-structure), [DW](https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723), [France 24](https://www.france24.com/en/europe/20261227-polls-close-in-serbia-s-presidential-election-with-student-backed-candidate-seen-as-favorite), [The Hindu](https://www.thehindu.com/news/international/serbia-election-result-radomir-saicic-president-december-28-2026/article71863137.ece), [BBC News](https://www.bbc.co.uk/news/articles/cw2447qzr0vro), [ABC News](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629))
 
 ## AI News
 
