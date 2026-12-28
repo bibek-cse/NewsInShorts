@@ -34,6 +34,10 @@ VOICES = {
 }
 
 
+# The channel has one narrator, Diya. Every reel uses her voice for its language, whatever it is about.
+DIYA = {"en": "en-US-EmmaMultilingualNeural", "hi": "hi-IN-SwaraNeural", "bn": "bn-IN-TanishaaNeural"}
+
+
 def _models():
     import os
     d = __import__("pathlib").Path(os.environ.get("KOKORO_DIR", DATA / "models"))
@@ -289,7 +293,7 @@ def broadcast(text, voice, speed, gap, old=None):
                                input=said.encode("utf-8"), check=True, timeout=25)
             else:
                 import time
-                for attempt in range(2):
+                for wait in (1, 5, 15, 40, None):          # Diya's own voice is worth a minute: the spare voice sounds like someone else
                     try:
                         marks = []
                         with open(path, "wb") as out:
@@ -301,9 +305,9 @@ def broadcast(text, voice, speed, gap, old=None):
                                     marks.append((part["text"], part["offset"] / 1e7, part["duration"] / 1e7))
                         break
                     except Exception:
-                        if attempt:
+                        if wait is None:
                             raise
-                        time.sleep(1)
+                        time.sleep(wait)
             raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", str(path),
                                            "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"])
             whole = np.frombuffer(raw, dtype="<f4")

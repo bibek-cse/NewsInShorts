@@ -1,5 +1,6 @@
 """Hindi edition. The English script is already fact checked; this makes sure nothing changes on the way into Hindi."""
 import copy, re
+from .voice import DIYA
 from .script import NUM, split_lines
 
 PROMPT = """Translate this news short into natural spoken Hindi, the way a composed radio newsreader would say it on television. Conversational, not bookish.
@@ -149,5 +150,5 @@ def edition(story, ask, translate=None):
             b["text_hi"] = b.get("text_hi") or h
     for b in beats:
         b["text"] = b["text_hi"]
-    st.update(id=story["id"] + "-hi", pair=story["id"], lang="hi", voice="hi-IN-SwaraNeural", hook=beats[0]["text"], hook_lines=st.get("hook_lines_hi") or split_lines(beats[0]["text"]))
+    st.update(id=story["id"] + "-hi", pair=story["id"], lang="hi", voice=DIYA["hi"], hook=beats[0]["text"], hook_lines=st.get("hook_lines_hi") or split_lines(beats[0]["text"]))
     return st

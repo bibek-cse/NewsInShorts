@@ -18,6 +18,17 @@ silicon wafer|semiconductor|cleanroom|industrial robot|robot arm|humanoid robot|
 Shibuya|Akihabara|Tokyo Tower|Singapore skyline|Marina Bay|Hsinchu|Mount Fuji|Osaka|Red Square|Times Square|Big Ben|Gateway of India|Bangalore|Kremlin|New York skyline|Shanghai|Shenzhen""".replace("\n", "|").split("|")
 
 
+# python tools/scout.py sport: grounds, courts and equipment for the sport reels (newsinshorts/sport.py).
+SPORT_PHOTO = "darts|dartboard|gymnastics|artistic gymnastics|gymnastics apparatus|parallel bars|kabaddi|badminton|badminton court|shuttlecock|archery|snooker|basketball court|golf course|indoor arena|scoreboard|trophy|sports hall".split("|")
+SPORT_VIDEO = """soccer|football pitch|rugby|cricket|tennis|table tennis|swimming|athletics|cyclists race|wrestling|volleyball|horse racing|motorsport|weightlifting|stadium lights""".replace("\n", "|").split("|")
+
+
+def sport():
+    global PHOTO, VIDEO
+    PHOTO, VIDEO = SPORT_PHOTO, SPORT_VIDEO
+    photo("haslicense:unrestricted", "haslicense:attribution")
+
+
 def music():
     rows = {}
     def one(t):
@@ -46,11 +57,25 @@ def music():
 
 
 def tries(term, kind, extra):
-    for wait in (0, 8, 25, 60):
+    for wait in (4, 10, 25, 60, 60):
         time.sleep(wait)
-        try: return broll.commons(term, kind, extra, strict=False)
-        except Exception as exc: print("retry", term, repr(exc)[:90])
+        try:
+            hits = broll.commons(term, kind, extra, strict=False)
+            print("search", term, "|", extra, len(hits), flush=True)
+            return hits
+        except Exception as exc: print("retry", term, repr(exc)[:260], flush=True)
     return []
+
+
+def patient(c, url):
+    """One picture, politely: the file host refuses quick visitors, and an empty row then looks like "nothing found"."""
+    for wait in (1.2, 10, 30, 75):
+        time.sleep(wait)
+        r = c.get(url)
+        if r.status_code not in (429, 500, 502, 503, 504): break
+        print("busy", r.status_code, r.headers.get("retry-after"), flush=True)
+    r.raise_for_status()
+    return cv2.imdecode(np.frombuffer(r.content, np.uint8), 1)
 
 
 def grid(found, rows, prefix, per=8):
@@ -73,11 +98,9 @@ def video():
         for i in tries(term, "video", "haslicense:unrestricted") + tries(term, "video", "haslicense:attribution"):
             if len(picks) >= 9: break
             if max(i.get("width", 0), i.get("height", 0)) < 1000: continue
-            im = None
-            for wait in (0, 5, 20):
-                time.sleep(wait + .4)
-                r = c.get(i.get("thumburl") or "")
-                if r.status_code == 200: im = cv2.imdecode(np.frombuffer(r.content, np.uint8), 1); break
+            try: im = patient(c, i.get("thumburl") or "")
+            except Exception as exc:
+                print("poster", term, repr(exc)[:110]); continue
             if im is None: continue
             h, w = im.shape[:2]; k = 190 / max(w, h * 1.78); im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)[:110]
             cell = np.zeros((165, 194, 3), np.uint8); cell[:im.shape[0], :im.shape[1]] = im
@@ -86,27 +109,27 @@ def video():
             cells.append(cell); picks.append(dict(title=i["title"], page=i["page"], who=i["who"], licence=i["licence"], w=i.get("width"), h=i.get("height"), size=i.get("size"), src=(srcs or [dict(src=i["url"])])[0]["src"]))
         print(term, len(picks), flush=True)
         return term, picks, np.hstack([label(term, 165)] + cells + [np.zeros((165, 194, 3), np.uint8)] * (9 - len(cells)))
-    with ThreadPoolExecutor(2) as p: done = list(p.map(one, VIDEO))
+    done = [one(t) for t in VIDEO]
     grid({t: x for t, x, _ in done}, [r for *_, r in done], "v", 9)
 
 
-def photo():
+def photo(*searches):
     c = httpx.Client(timeout=40, headers=broll.UA, follow_redirects=True)
     def one(term):
         cells, picks, seen = [], [], set()
-        for extra in ("Unsplash haslicense:unrestricted", "haslicense:attribution", "haslicense:unrestricted"):
+        for extra in searches or ("Unsplash haslicense:unrestricted", "haslicense:attribution", "haslicense:unrestricted"):
             for i in tries(term, "bitmap", extra)[:7]:
                 if len(picks) >= 10 or i["page"] in seen or i.get("mime") != "image/jpeg" or min(i.get("width", 0), i.get("height", 0)) < 1080: continue
                 seen.add(i["page"])
                 try:
-                    r = c.get(i.get("thumburl") or i["url"]); r.raise_for_status()
-                    im = cv2.resize(broll.portrait(cv2.imdecode(np.frombuffer(r.content, np.uint8), 1)), (150, 267), interpolation=cv2.INTER_AREA)
-                except Exception: continue
+                    im = cv2.resize(broll.portrait(patient(c, i.get("thumburl") or i["url"])), (150, 267), interpolation=cv2.INTER_AREA)
+                except Exception as exc:
+                    print("picture", term, repr(exc)[:110]); continue
                 cv2.putText(im, str(len(picks)), (5, 30), 0, 1, (0, 0, 0), 6); cv2.putText(im, str(len(picks)), (5, 30), 0, 1, (0, 255, 255), 2)
                 cells.append(im); picks.append(dict(title=i["title"], page=i["page"], who=i["who"], licence=i["licence"]))
-        print(term, len(picks), flush=True)
+        print(term, len(picks), "of", len(seen), flush=True)
         return term, picks, np.hstack([label(term, 267)] + cells + [np.zeros((267, 150, 3), np.uint8)] * (10 - len(cells)))
-    with ThreadPoolExecutor(2) as p: done = list(p.map(one, PHOTO))
+    done = [one(t) for t in PHOTO]
     grid({t: x for t, x, _ in done}, [r for *_, r in done], "p")
 
 
@@ -150,6 +173,7 @@ def clips():
     """Cut the clips listed in tools/clips.json: the clearest six and a half seconds, upright, without sound."""
     rows, broll.SHOT = [], 6.5
     for c in json.load(open(Path(__file__).parent / "clips.json")):
+        if sys.argv[2:] and c["id"] not in sys.argv[2:]: continue            # python tools/scout.py clips golf-1 football-6
         raw = Path("download" + (Path(c["src"].split("?")[0]).suffix or ".webm"))
         try:
             for wait in (2, 20, 60, 120):

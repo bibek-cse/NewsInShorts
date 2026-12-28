@@ -374,7 +374,7 @@ class Documentary:
         except Exception as exc:
             if not story["voice"].endswith("Neural") or R.os.getenv("NIS_ONLINE_SPEECH") != "1":
                 raise
-            print("Online narration unavailable, using the offline voice:", type(exc).__name__, str(exc)[:120])
+            print("::warning::Diya's voice could not be reached, using the spare one:", type(exc).__name__, str(exc)[:120])
             work, self.audio, self.cuts, self.total = timed(dict(story, voice=R.V.offline(story["voice"])))
         self.beats = work["beats"]
         self._shots(story, root)

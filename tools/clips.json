@@ -243,5 +243,26 @@
   "page": "https://commons.wikimedia.org/wiki/File:Stanley_Hong_Kong_Drone_2020.webm",
   "credit": "Bert Brothers, CC BY 3.0",
   "title": "Stanley Hong Kong Drone 2020"
+ },
+ {
+  "id": "football-6",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/Latvia-Gibraltar_football_2026-03-31.webm/Latvia-Gibraltar_football_2026-03-31.webm.1080p.vp9.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Latvia-Gibraltar_football_2026-03-31.webm",
+  "credit": "Mārtiņš Bruņenieks, CC0",
+  "title": "Latvia-Gibraltar football 2026-03-31"
+ },
+ {
+  "id": "golf-1",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/89/Leon_Golf_%26_Country_Club%2C_Leon_Iowa.._Drone_flyover_holes_1_thru_9.webm/Leon_Golf_%26_Country_Club%2C_Leon_Iowa.._Drone_flyover_holes_1_thru_9.webm.1080p.vp9.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Leon_Golf_%26_Country_Club,_Leon_Iowa.._Drone_flyover_holes_1_thru_9.webm",
+  "credit": "Idyllic Golfer, CC BY 3.0",
+  "title": "Leon Golf & Country Club, Leon Iowa.. Drone flyover holes 1 thru 9"
+ },
+ {
+  "id": "basketball-game-6",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Varsity_Military_Basketball_League_of_Europe_%281021231%29.webm/Varsity_Military_Basketball_League_of_Europe_%281021231%29.webm.1080p.vp9.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Varsity_Military_Basketball_League_of_Europe_(1021231).webm",
+  "credit": "U.S. Army video by Staff Sgt. Re, Public domain",
+  "title": "Varsity Military Basketball League of Europe (1021231)"
  }
 ]

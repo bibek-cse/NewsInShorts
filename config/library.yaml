@@ -526,182 +526,6 @@ scenes:
   pictures:
   - file: Subway_Train_Arrives_At_Metro_Station_in_Motion_(Unsplash).jpg
     credit: JESHOOTS.COM jeshoots, CC0
-- name: chess board
-  words:
-  - chess
-  - grandmaster
-  - grandmasters
-  - fide
-  - gukesh
-  - carlsen
-  - pragg
-  pictures:
-  - file: Gold-Silver_Chess_Set.jpg
-    credit: The People's Internet, CC0
-  - file: Chess_pieces_child_(Unsplash).jpg
-    credit: Michał Parzuchowski mparzuchowsk, CC0
-  - file: Vintage_chess_pieces_(Unsplash).jpg
-    credit: Lou Levit loulevit, CC0
-  - file: Glass_chess_pieces,_king_and_queen.jpg
-    credit: Andy Burgess, CC BY 2.0
-  - file: Modern_Fianchetto_Setup._Chess_game_Staunton_No._6.jpg
-    credit: Wilfredo Rodríguez (Wilfredor), CC0
-- name: cricket ground
-  words:
-  - cricket
-  - test match
-  - wicket
-  - wickets
-  - odi
-  - t20
-  - ipl
-  - ashes
-  - batsman
-  - bowler
-  pictures:
-  - file: Dubai_Stadium_2019.jpg
-    credit: Dave Morton, Public domain
-  - file: Himachal_Pradesh_Cricket_Association_Stadium.jpg
-    credit: Pranavg2010, CC0
-  - file: Sydney_Cricket_Ground,_during_the_2017-18_Ashes-2.jpg
-    credit: www.davidmolloyphotography.com, CC BY 2.0
-  - file: Melbourne_Cricket_Ground_Panorama.jpg
-    credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
-  - file: GandM_Flare_DXM_bat-Purist_156g_ball.jpg
-    credit: Marie-Lan Nguyen, CC BY 2.5
-  clips:
-  - id: cricket-4
-    credit: PattmanSport, CC BY 3.0
-    page: https://commons.wikimedia.org/wiki/File:Nambour_v_Landsborough_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_7_Round_15.webm
-  - id: cricket-5
-    credit: PattmanSport, CC BY 4.0
-    page: https://commons.wikimedia.org/wiki/File:USC_v_Palmwoods_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_6_Semi_Final_(1).webm
-  - id: cricket-6
-    credit: PattmanSport, CC BY 3.0
-    page: https://commons.wikimedia.org/wiki/File:Nambour_v_USC_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_3_Round_15.webm
-- name: football pitch
-  words:
-  - football
-  - soccer
-  - premier league
-  - champions league
-  - fifa
-  - uefa
-  - la liga
-  - goalkeeper
-  - striker
-  pictures:
-  - file: Liverpool_football_stadium_(Unsplash).jpg
-    credit: Ambitious Creative Co. - Rick Ba, CC0
-  clips:
-  - &id001
-    id: soccer-goal-1
-    credit: Celsoazevedo, CC BY 4.0
-    page: https://commons.wikimedia.org/wiki/File:Sidemen_Charity_Match_2025_-_Penalty_and_first_goal.webm
-- name: stadium
-  words:
-  - stadium
-  - world cup
-  - championship
-  - championships
-  - tournament
-  - olympics
-  - olympic
-  - league
-  pictures:
-  - file: Liverpool_football_stadium_(Unsplash).jpg
-    credit: Ambitious Creative Co. - Rick Ba, CC0
-  - file: Melbourne_Cricket_Ground_Panorama.jpg
-    credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
-  clips:
-  - *id001
-- name: tennis court
-  words:
-  - tennis
-  - grand slam
-  - wimbledon
-  - australian open
-  - french open
-  - atp
-  - wta
-  pictures:
-  - file: Courts_(Unsplash).jpg
-    credit: Wil Seaman wilsea, CC0
-  - file: Tennis_line_markings_(Unsplash).jpg
-    credit: Erwan Hesry erwanhesry, CC0
-  - file: Gaithersburg_tennis_court_(Unsplash).jpg
-    credit: Chris Chondrogiannis cchondro, CC0
-- name: basketball court
-  words:
-  - basketball
-  - nba
-  pictures:
-  - file: Basketball_going_into_a_basketball_hoop_with_sunset_in_background.jpg
-    credit: Shixart1985, CC BY 2.0
-  clips:
-  - id: basketball-game-5
-    credit: Benoît Prieur, CC0
-    page: https://commons.wikimedia.org/wiki/File:Ain_Star_Game_2019_-_ASVEL_-_%C3%89lan_sportif_chalonnais_-_5.webm
-  - id: basketball-game-4
-    credit: Benoît Prieur, CC0
-    page: https://commons.wikimedia.org/wiki/File:Ain_Star_Game_2019_-_ASVEL_-_%C3%89lan_sportif_chalonnais_-_4.webm
-- name: hockey pitch
-  words:
-  - hockey
-  pictures:
-  - file: Peak_to_Peak_Charter_School_soccer_field_and_running_track,_Lafayette,_Colorado,_USA_-_2025.jpg
-    credit: Mikepascoe, CC0
-  clips:
-  - id: hockey-7
-    credit: Shev123, CC0
-    page: https://commons.wikimedia.org/wiki/File:2012%E2%80%9313_Men%27s_FIH_Hockey_World_League_-_15.webm
-  - id: hockey-8
-    credit: Shev123, CC0
-    page: https://commons.wikimedia.org/wiki/File:2012%E2%80%9313_Men%27s_FIH_Hockey_World_League_-_16.webm
-- name: runners
-  words:
-  - marathon
-  - athletics
-  - runner
-  - runners
-  - sprint
-  pictures:
-  - file: KD_MARATHON_2026_-_Fadil_06.jpg
-    credit: Fadelski, CC BY 4.0
-  - file: Peak_to_Peak_Charter_School_soccer_field_and_running_track,_Lafayette,_Colorado,_USA_-_2025.jpg
-    credit: Mikepascoe, CC0
-  clips:
-  - id: marathon-1
-    credit: U.S. Army video by Sgt. Sarla Do, Public domain
-    page: https://commons.wikimedia.org/wiki/File:52nd_Annual_Berlin_Marathon_(1028332).webm
-- name: cyclists
-  words:
-  - cycling
-  - cyclist
-  - cyclists
-  - tour de france
-  pictures:
-  - file: KD_MARATHON_2026_-_Fadil_05.jpg
-    credit: Fadelski, CC BY 4.0
-  - file: KD_MARATHON_2026_-_Fadil_12.jpg
-    credit: Fadelski, CC BY 4.0
-- name: swimming pool
-  words:
-  - swimming
-  - swimmer
-  - swimmers
-  pictures:
-  - file: Swimming_laps_(Unsplash_rAyIvNqlwCY).jpg
-    credit: Artem Verbo artemverbo, CC0
-- name: golf course
-  words:
-  - golf
-  - golfer
-  pictures:
-  - file: C%C3%A9ly_golf_course_(Unsplash).jpg
-    credit: Viktor Kiryanov vki, CC0
-  - file: Two_bags_full_of_golf_clubs_(Unsplash).jpg
-    credit: Igor Ovsyannykov igorovsyannykov, CC0
 - name: silicon wafer
   words:
   - wafer
@@ -1047,17 +871,552 @@ scenes:
   - id: hong-kong-4
     credit: Bert Brothers, CC BY 3.0
     page: https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Night_Cityscape_2020.webm
+# Sports: grounds, courts and equipment, one scene for each sport in newsinshorts/sport.py.
+- name: football pitch
+  words:
+  - football
+  - soccer
+  - premier league
+  - champions league
+  - fifa
+  - uefa
+  - la liga
+  - goalkeeper
+  - striker
+  pictures:
+  - file: Liverpool_football_stadium_(Unsplash).jpg
+    credit: Ambitious Creative Co. - Rick Ba, CC0
+  - file: Adidas_soccer_ball_on_a_grass_pitch_(Unsplash).jpg
+    credit: Peter Glaser baraida, CC0
+  - file: Soccer_Net,_Woodland_Chase_Park,_Mississauga_(21729038406).jpg
+    credit: Mustang Joe, CC0
+  - file: Well_lit_soccer_stadium_(Unsplash).jpg
+    credit: Mario Klassen marioklassen, CC0
+  - file: Drone_aerial_view_of_the_soccer_stadium_(Unsplash).jpg
+    credit: Liane Metzler liane, CC0
+  - file: '%C5%8Cmiya_Park_Soccer_Stadium,_R1068484.jpg'
+    credit: yoppy from Kawasaki, Kanagawa, J, CC BY 2.0
+  - file: Soccer_goals_in_the_south_field_in_Brastad_3.jpg
+    credit: W.carter, CC0
+  - file: Fence_and_soccer_goal_in_the_north_field_in_Brastad_1.jpg
+    credit: W.carter, CC0
+  - file: Family_Stand_Floodlights,_Cardiff_City_Stadium_-_Cardiff_City_v_West_Brom,_September_28,_2021.jpg
+    credit: Daniel, CC BY 2.0
+  clips:
+  - id: soccer-goal-1
+    credit: Celsoazevedo, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:Sidemen_Charity_Match_2025_-_Penalty_and_first_goal.webm
+  - id: football-6
+    credit: Mārtiņš Bruņenieks, CC0
+    page: https://commons.wikimedia.org/wiki/File:Latvia-Gibraltar_football_2026-03-31.webm
+- name: rugby pitch
+  words:
+  - rugby
+  - six nations
+  pictures:
+  - file: School_rugby_pitch_(6932935732).jpg
+    credit: Simon_sees from Australia, CC BY 2.0
+  - file: Rugby_pitch_VfR_D%C3%B6hren_06.jpg
+    credit: SpesBona, CC BY 4.0
+  - file: Stothert_and_Pitt_Rugby_Pitch_-_panoramio.jpg
+    credit: Keith Daulby, CC BY 3.0
+  - file: Rugby_pitch,_Watchetts_Recreation_Ground,_Camberley,_Surrey_02.jpg
+    credit: Mertbiol, CC0
+  - file: Woonona_Shamrocks_rugby_pitch.jpg
+    credit: Mx. Granger, CC0
+  - file: Rugby_Ball_at_Tag_Rugby_event_260905.jpg
+    credit: Aspere, CC0
+- name: cricket ground
+  words:
+  - cricket
+  - test match
+  - wicket
+  - wickets
+  - odi
+  - t20
+  - ipl
+  - ashes
+  - batsman
+  - bowler
+  pictures:
+  - file: Dubai_Stadium_2019.jpg
+    credit: Dave Morton, Public domain
+  - file: Himachal_Pradesh_Cricket_Association_Stadium.jpg
+    credit: Pranavg2010, CC0
+  - file: Sydney_Cricket_Ground,_during_the_2017-18_Ashes-2.jpg
+    credit: www.davidmolloyphotography.com, CC BY 2.0
+  - file: Melbourne_Cricket_Ground_Panorama.jpg
+    credit: '[ https://www.flickr.com/photos/, CC BY 2.0'
+  - file: GandM_Flare_DXM_bat-Purist_156g_ball.jpg
+    credit: Marie-Lan Nguyen, CC BY 2.5
+  - file: Pitch_(22_Yards)_Society_Cricket_Academy.jpg
+    credit: Sayan492005, CC0
+  - file: Cricket_pitch_at_MVGR.jpg
+    credit: Saiphani02, CC BY 4.0
+  - file: GandM_Purist-Grace_match_cricket_balls.jpg
+    credit: Marie-Lan Nguyen, CC BY 2.5
+  - file: Grace_match_junior_cricket_ball.jpg
+    credit: Marie-Lan Nguyen, CC BY 2.5
+  - file: Cricket_Match_at_Ardingly_Village_-_53931070400.jpg
+    credit: Tim Sheerman-Chase, CC BY 2.0
+  clips:
+  - id: cricket-4
+    credit: PattmanSport, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Nambour_v_Landsborough_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_7_Round_15.webm
+  - id: cricket-5
+    credit: PattmanSport, CC BY 4.0
+    page: https://commons.wikimedia.org/wiki/File:USC_v_Palmwoods_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_6_Semi_Final_(1).webm
+  - id: cricket-6
+    credit: PattmanSport, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Nambour_v_USC_%E2%80%93_2021-22_Sunshine_Coast_Cricket_Association_Division_3_Round_15.webm
+- name: tennis court
+  words:
+  - tennis
+  - grand slam
+  - wimbledon
+  - australian open
+  - french open
+  - atp
+  - wta
+  pictures:
+  - file: Courts_(Unsplash).jpg
+    credit: Wil Seaman wilsea, CC0
+  - file: Tennis_line_markings_(Unsplash).jpg
+    credit: Erwan Hesry erwanhesry, CC0
+  - file: Gaithersburg_tennis_court_(Unsplash).jpg
+    credit: Chris Chondrogiannis cchondro, CC0
+  - file: Clay_Tennis_Court_(8cbf55ed-84e6-46d3-b321-6f8affb75b7d).JPG
+    credit: National Park Service, Public domain
+  - file: Centre_Court_Wimbledon_(2).jpg
+    credit: Spiralz from England, CC BY 2.0
+  - file: No._1_Court,_Wimbledon_(7481315340).jpg
+    credit: Daniel from Glasgow, United King, CC BY 2.0
+  - file: Tennis_courts_and_scorecards.jpg
+    credit: MarkBuckawicki, CC0
+- name: badminton court
+  words:
+  - badminton
+  pictures:
+  - file: Badminton-1428046.jpg
+    credit: annca, CC0
+  - file: Kam_Fung_Court_Badminton_Court_201401.jpg
+    credit: Wing1990hk, CC BY 3.0
+  - file: Reigate_Park_Church_Hall_13.jpg
+    credit: ReigateParkChurchSocialMedia, CC0
+  - file: Badminton_2012_Olympics.jpg
+    credit: Chris Eason, CC BY 2.0
+  - file: Shuttlecock.jpg
+    credit: BlackKnight, Public domain
+  - file: Shuttlecock_(3294913646).jpg
+    credit: Chris Eason, CC BY 2.0
+  - file: Badminton_court.jpg
+    credit: Jishnu12684, CC0
+- name: table tennis
+  words:
+  - table tennis
+  pictures:
+  - file: Table_tennis_racket_(51465161213).jpg
+    credit: Jonas Perkuhn, CC0
+  - file: Table_Tennis_Racket.jpg
+    credit: Erlkönig1732, CC0
+  - file: PRC_DHS_Double_Happiness_Table_tennis_bat_01.JPG
+    credit: PGYF, Public domain
+- name: basketball court
+  words:
+  - basketball
+  - nba
+  pictures:
+  - file: Basketball_going_into_a_basketball_hoop_with_sunset_in_background.jpg
+    credit: Shixart1985, CC BY 2.0
+  - file: Old_basketball_court_(Unsplash).jpg
+    credit: Tanja Heffner tanjaheffner, CC0
+  - file: Hoop_Dream_(Unsplash).jpg
+    credit: Mark Solarski marksolarski, CC0
+  - file: Lion_Rise_Indoor_Sport_Complex_201207.jpg
+    credit: Wing1990hk, CC BY 3.0
+  - file: Amplus_Basketball_Court_-_October_2023.jpg
+    credit: Alyssiui, CC0
+  - file: Autumn_night_at_basketball_court_at_Havukoski_youth_centre,_Havukoski,_Vantaa,_Finland,_2021_October.jpg
+    credit: Ximonic, CC BY 3.0
+  clips:
+  - id: basketball-game-5
+    credit: Benoît Prieur, CC0
+    page: https://commons.wikimedia.org/wiki/File:Ain_Star_Game_2019_-_ASVEL_-_%C3%89lan_sportif_chalonnais_-_5.webm
+  - id: basketball-game-4
+    credit: Benoît Prieur, CC0
+    page: https://commons.wikimedia.org/wiki/File:Ain_Star_Game_2019_-_ASVEL_-_%C3%89lan_sportif_chalonnais_-_4.webm
+  - id: basketball-game-6
+    credit: U.S. Army video by Staff Sgt. Re, Public domain
+    page: https://commons.wikimedia.org/wiki/File:Varsity_Military_Basketball_League_of_Europe_(1021231).webm
+- name: ice hockey rink
+  words:
+  - ice hockey
+  - nhl
+  pictures:
+  - file: Ingalls_Ice_Rink_(Yale_Hockey).jpg
+    credit: Quintin Soloviev, CC BY 4.0
+  - file: Hart_Center_Holy_Cross_ice_hockey_rink.jpg
+    credit: Kenneth C. Zirkel, CC BY 4.0
+  - file: The_Rink_in_the_American_Dream_Meadowlands_during_ice_hockey_practicing.jpg
+    credit: ArielR20130725, CC0
+  - file: Ice-hockey_puck_2.JPG
+    credit: Santeri Viinamäki, CC BY 4.0
+  - file: Ice_hockey_junior_puck.JPG
+    credit: Zunter, CC BY 3.0
+- name: hockey pitch
+  words:
+  - hockey
+  pictures:
+  - file: Lok_Fu_Recreation_Ground_Artificial_Ture_Hockey_Soccer_Pitch_%26_Football_Field_2016.jpg
+    credit: Wpcpey, CC BY 4.0
+  - file: Hockey_stick_held_in_front_of_an_outdoor_hockey_field.jpg
+    credit: JaredMcKenzie, CC0
+  clips:
+  - id: hockey-7
+    credit: Shev123, CC0
+    page: https://commons.wikimedia.org/wiki/File:2012%E2%80%9313_Men%27s_FIH_Hockey_World_League_-_15.webm
+  - id: hockey-8
+    credit: Shev123, CC0
+    page: https://commons.wikimedia.org/wiki/File:2012%E2%80%9313_Men%27s_FIH_Hockey_World_League_-_16.webm
+- name: volleyball court
+  words:
+  - volleyball
+  pictures:
+  - file: Beach_volleyball_court_in_Tomasz%C3%B3w_Mazowiecki,_Poland.jpg
+    credit: Warszawska róg Szerokiej w Tomas, Public domain
+  - file: Fireman%27s_Park_volleyball_court.jpg
+    credit: PiperMcCorkle, CC0
+  - file: UQ_Beach_Volleyball_court.jpg
+    credit: Kyethepie21, CC0
+  - file: Nallikari_Beach_Oulu_20140427.jpg
+    credit: Estormiz, CC0
+  - file: Ball_used_at_a_NCAA_beach_volleyball_match_at_Stanford_in_2016_(26424944002).jpg
+    credit: John Loo from Sunnyvale, USA, CC BY 2.0
+- name: kabaddi mat
+  words:
+  - kabaddi
+  pictures:
+  - file: Players_in_action_during_semi-final_of_PKL_2024_at_Balewadi_Stadium,_Pune.jpg
+    credit: DesiBoy101, CC BY 4.0
+  - file: Players_in_action_during_semi-final_of_PKL_2024_at_Balewadi_Stadium_in_Pune.jpg
+    credit: DesiBoy101, CC BY 4.0
+  - file: Kabaddi_....JPG
+    credit: Wasielgallery, Public domain
+  - file: Kabaddi..JPG
+    credit: Wasielgallery, CC BY 3.0
+  - file: Kabaddi.....JPG
+    credit: Wasielgallery, CC BY 3.0
+- name: wrestling mat
+  words:
+  - wrestling
+  - wrestler
+  pictures:
+  - file: Wrestling_Arena,Excel_Centre,_London_2012_(8374051590).jpg
+    credit: Kent Capture, CC BY 2.0
+  - file: Wisconsin_Field_House_during_wrestling_meet_in_Feb._7,_2025_(IMG19630).jpg
+    credit: SecretName101, CC BY 4.0
+  - file: USAFA_Wrestling_Vs_South_Dakota_State_-_Image_9_of_34.jpg
+    credit: U.S. Air Force photo/Joshua Arms, Public domain
+- name: boxing ring
+  words:
+  - boxing
+  - boxer
+  - heavyweight
+  pictures:
+  - file: Boxing_ring_at_the_2012_Summer_Olympics.jpg
+    credit: sachab, CC BY 2.0
+  - file: Boxing_ring_at_the_2012_Summer_Olympics_(2).jpg
+    credit: sachab, CC BY 2.0
+  - file: CES_2012_-_ESPN_3D_boxing_ring_(6764178361).jpg
+    credit: The Conmunity - Pop Culture Geek, CC BY 2.0
+  - file: Black_boxing_gloves.jpg
+    credit: Airman 1st Class Kerelin Molina, Public domain
+  - file: Pair_of_boxing_gloves.jpg
+    credit: Petey21, CC0
+- name: racing circuit
+  words:
+  - formula 1
+  - formula one
+  - grand prix
+  - motorsport
+  pictures:
+  - file: One_scene_at_Super_Formula_Public_Test_at_Suzuka_Fan_Thanksgiving_Day_(2).JPG
+    credit: Tokumeigakarinoaoshima, CC0
+  - file: One_scene_at_Super_Formula_Public_Test_at_Suzuka_Fan_Thanksgiving_Day_(6).JPG
+    credit: Tokumeigakarinoaoshima, CC0
+  - file: One_scene_at_Super_Formula_Public_Test_at_Suzuka_Fan_Thanksgiving_Day_(1).JPG
+    credit: Tokumeigakarinoaoshima, CC0
+  - file: Renault_Formula_One_racing_car_(49667991997).jpg
+    credit: Ivan Radic, CC BY 2.0
+  - file: 2022_Formula_One_car_at_the_2021_British_Grand_Prix_(51350002179).jpg
+    credit: Jen Ross, CC BY 2.0
+  - file: Snetterton_Racing_Circuit_(9096594820).jpg
+    credit: John Fielding from Norwich, UK, CC BY 2.0
+- name: motorcycle racing
+  words:
+  - motogp
+  pictures:
+  - file: Racing_Around_The_Curve_(Unsplash).jpg
+    credit: Joe Neric jneric, CC0
+  - file: Motorcycle_racing_Monza.jpg
+    credit: Curzio Campodimaggio, CC BY 2.0
+  - file: KTM_racing_motorcycle_71.jpg
+    credit: Sonia Fantoli, CC BY 2.0
+  - file: Yamaha_racing_motorcycle_(19624680309).jpg
+    credit: Daniel Hartwig from San Mateo, C, CC BY 2.0
+- name: runners
+  words:
+  - marathon
+  - athletics
+  - runner
+  - runners
+  - sprint
+  pictures:
+  - file: KD_MARATHON_2026_-_Fadil_06.jpg
+    credit: Fadelski, CC BY 4.0
+  - file: Peak_to_Peak_Charter_School_soccer_field_and_running_track,_Lafayette,_Colorado,_USA_-_2025.jpg
+    credit: Mikepascoe, CC0
+  - file: Brillia_Running_Stadium_track.jpg
+    credit: Petewarrior, CC BY 4.0
+  - file: Pan_Am_and_Parapan_Am_Athletics_Stadium_Track_-_Women%27s_4_%C3%97_400_metres_relay_(20023291670).jpg
+    credit: Harvey K from Toronto, Canada, CC BY 2.0
+  - file: Track_and_field_stadium-2.jpg
+    credit: 'derivative work: Jesfr ( talk ), CC BY 1.0'
+  - file: MPC_hurdles_2.jpg
+    credit: Guylaen, CC0
+  - file: MPC_hurdles.jpg
+    credit: Guylaen, CC0
+  clips:
+  - id: marathon-1
+    credit: U.S. Army video by Sgt. Sarla Do, Public domain
+    page: https://commons.wikimedia.org/wiki/File:52nd_Annual_Berlin_Marathon_(1028332).webm
+- name: cyclists
+  words:
+  - cycling
+  - cyclist
+  - cyclists
+  - tour de france
+  pictures:
+  - file: KD_MARATHON_2026_-_Fadil_05.jpg
+    credit: Fadelski, CC BY 4.0
+  - file: KD_MARATHON_2026_-_Fadil_12.jpg
+    credit: Fadelski, CC BY 4.0
+  - file: Velodrome_de_Saint_Denis.jpg
+    credit: 123francois321, CC0
+  - file: Men%27s_Cycling_Road_Race_(8427313747).jpg
+    credit: Kent Capture, CC BY 2.0
+  - file: Classic_vintage_racing_bike_(41927959172).jpg
+    credit: Markus Spiske from Forchheim, Ba, CC0
+  - file: Classic_vintage_racing_bike_(42055269292).jpg
+    credit: Markus Spiske from Forchheim, Ba, CC0
+- name: swimming pool
+  words:
+  - swimming
+  - swimmer
+  - swimmers
+  pictures:
+  - file: Swimming_laps_(Unsplash_rAyIvNqlwCY).jpg
+    credit: Artem Verbo artemverbo, CC0
+  - file: Olympic_Size_Swimming_Pool_(2069924837).jpg
+    credit: Richie Diesterheft from Chicago,, CC BY 2.0
+  - file: Swimming_pool_in_the_Olympic_Stade_-_panoramio.jpg
+    credit: Jiaqian AirplaneFan, CC BY 3.0
+  - file: Olympic_Sized_Swimming_Pool_in_Palava_City.jpg
+    credit: Otherrahul, CC BY 4.0
+  - file: Swimming_pool_with_lane_ropes_in_place.jpg
+    credit: Xander from Yellowknife, NT, Can, CC BY 2.0
+- name: golf course
+  words:
+  - golf
+  - golfer
+  pictures:
+  - file: C%C3%A9ly_golf_course_(Unsplash).jpg
+    credit: Viktor Kiryanov vki, CC0
+  - file: Two_bags_full_of_golf_clubs_(Unsplash).jpg
+    credit: Igor Ovsyannykov igorovsyannykov, CC0
+  - file: Golf_ball_by_Japanese_company_Srixon.jpg
+    credit: R. Henrik Nilsson, CC BY 4.0
+  - file: Abu_Dhabi_Golf_Course_Pavilion_View.jpg
+    credit: Yourusernamewillbepublic2, CC0
+  - file: Tee_box_at_The_Ridges_at_Village_Creek_State_Park_golf_course_near_Wynne,_Arkansas.jpg
+    credit: Brandonrush, CC0
+  - file: Haliday_Bay_Golf_Course,_2011.jpg
+    credit: Rob and Stephanie Levy, CC BY 2.0
+  clips:
+  - id: golf-1
+    credit: Idyllic Golfer, CC BY 3.0
+    page: https://commons.wikimedia.org/wiki/File:Leon_Golf_%26_Country_Club,_Leon_Iowa.._Drone_flyover_holes_1_thru_9.webm
 - name: american football field
   words:
   - nfl
   - super bowl
   - touchdown
   - quarterback
-  pictures: []
+  pictures:
+  - file: UNC_chapel_hill_kenan_football_stadium_aerial.jpg
+    credit: CramBetter.com, CC BY 4.0
+  - file: Clemson_Memorial_Stadium,_football_game_vs._U_of_Louisville.jpg
+    credit: Jason A G, CC BY 2.0
+  - file: Brown_University_football_Stadium_(Quintin_Soloviev).jpg
+    credit: Quintin Soloviev, CC BY 4.0
+  - file: American_football_in_Tel-Aviv,_Israel.jpg
+    credit: Ron Almog רון אלמוג Camera locat, CC BY 2.0
+  - file: American_Football_(2293918256).jpg
+    credit: Anderson Mancini from Sao Paulo,, CC BY 2.0
   clips:
   - id: stadium-0
     credit: CramBetter.com, CC BY 4.0
     page: https://commons.wikimedia.org/wiki/File:UNC_chapel_hill_kenan_football_stadium_aerial.webm
+- name: baseball field
+  words:
+  - baseball
+  pictures:
+  - file: K%C5%8Dnoike_Baseball_Stadium_1.jpg
+    credit: Degueulasse, CC BY 3.0
+  - file: Pensacola_baseball_stadium_on_the_bay_2013.jpg
+    credit: thatlostdog--, CC BY 2.0
+  - file: Naraden_Stadium_%EF%BC%88K%C5%8Dnoike_Baseball_Stadium%EF%BC%89.jpg
+    credit: Degueulasse, CC BY 3.0
+  - file: Billy_Loes_Model_A2121_Wilson_Baseball_Glove_Used_by_the_Pumphrey_Family_-_DPLA_-_70760073b6f2a78392df047ded16852e_(page_7).jpg
+    credit: Wilson Sporting Goods Company, Public domain
+- name: dartboard
+  words:
+  - darts
+  pictures:
+  - file: Harrows_Bristle_Board_Bullseye.JPG
+    credit: Christian Gidlöf, Public domain
+  - file: Dart_board.jpg
+    credit: Kurt Kaiser, CC0
+  - file: Superbet_Poland_Darts_Open_2026.jpg
+    credit: Bartek23ef, CC BY 4.0
+  - file: Salle_de_jeu_du_Darts_de_l%27Auxois.jpg
+    credit: Salle de jeu du Darts de l'Auxoi, CC BY 4.0
+  - file: Darts_in_a_dartboard.jpg
+    credit: PeterPan23, Public domain
+  - file: Dartboard_(5144219908).jpg
+    credit: The Local People Photo Archive, CC BY 2.0
+  - file: Dartboard_(1502289625).jpg
+    credit: Ananta Bhadra Lamichhane from Ka, CC BY 2.0
+- name: snooker table
+  words:
+  - snooker
+  pictures:
+  - file: 2021_World_Snooker_Championship_table_setup.jpg
+    credit: Pete from Liverpool, UK, CC0
+  - file: World_Snooker_Championship_2015.jpeg
+    credit: Caff Williams, CC0
+  - file: Pool_Tournament_(9802016).jpg
+    credit: U.S. Navy photo by Seaman Ayanna, Public domain
+- name: gymnastics hall
+  words:
+  - gymnastics
+  - gymnast
+  pictures:
+  - file: Gymnastics_at_the_2015_European_Games_7.jpg
+    credit: Presidential Press and Informati, CC BY 4.0
+  - file: Olympic_Artistic_Gymnastics_tournament,_Rio_Olympic_Arena,_Rio_de_Janeiro,_Brazil.jpg
+    credit: PIVISO, CC0
+  - file: Spare_rhythmic_gymnastics_equipment.jpg
+    credit: Ayuntamiento Roquetas de Mar, Public domain
+  - file: Parallel_bars_1386-01.jpg
+    credit: Raphael Goetter, CC BY 2.0
+- name: ski slope
+  words:
+  - skiing
+  - slalom
+  pictures:
+  - file: Ski_slope_(Unsplash).jpg
+    credit: Toa Heftiba heftiba, CC0
+  - file: Ski_racers_(Unsplash).jpg
+    credit: Toa Heftiba heftiba, CC0
+  - file: Snow_covered_mountains_in_Keystone_Ski_Resort_(Unsplash).jpg
+    credit: Eric Miller _ericmiller, CC0
+  - file: Ski_lift_Derby_crosses_Bosses_slope,_Peisey-Vallandry,_2020.jpg
+    credit: DimiTalen, CC0
+  - file: Ski_school_on_moguls,_Edelweiss_slope,_Les_Arcs.jpg
+    credit: DimiTalen, CC0
+  - file: Mostec_-_Ljubljana_-_ski_jumping_hill.jpg
+    credit: Snoflaxe, CC0
+- name: weightlifting
+  words:
+  - weightlifting
+  pictures:
+  - file: Barbell_pad_back_squat.jpg
+    credit: RickyBennison, CC0
+  - file: Ten-pound_iron_barbell.jpg
+    credit: JH Moyer, CC BY 2.0
+  - file: Barbell-collars-olympic-range.jpg
+    credit: Eamonn Leaver, CC BY 2.0
+- name: archery range
+  words:
+  - archery
+  pictures:
+  - file: The_results_of_one_round_of_archery_competition_on_a_target_during_the_Warrior_Games_100512-F-3646G-167.jpg
+    credit: Senior Airman Christopher Griffi, Public domain
+  - file: U.S._Air_Force_Staff_Sgt._Charles_Leverette_marks_where_arrows_have_hit_a_target_while_scoring_the_archery_portion_of_the_Warrior_Games_at_the_U.S._Olympic_Training_Center_in_Colorado_May_12,_2010_100512-F-KR851-006.jpg
+    credit: J. Rachel Spencer, Public domain
+  - file: Archery_Stands_Near_One_Tree_Hill.jpg
+    credit: Ingolfson, Public domain
+  - file: Mens_Individual_Archery_Paris_2024.jpg
+    credit: Whoisjohngalt, CC0
+  - file: 3D_Archery_Championship_116.jpg
+    credit: Neil Wilson 70, CC BY 2.0
+- name: horse racing
+  words:
+  - horse racing
+  - jockey
+  pictures:
+  - file: Close_horse_race_(Unsplash).jpg
+    credit: Noah Silliman noahsilliman, CC0
+  - file: Start_of_a_horse_race_at_Santa_Anita.jpg
+    credit: Rennett Stowe from USA, CC BY 2.0
+  - file: Horse_Race_Complex_03.jpg
+    credit: Gabby Canonizado, CC BY 2.0
+  - file: The_Hamengku_Buwono_X_King%27s_Cup_Horse_Race_2025_in_Bantul,_Special_Region_of_Yogyakarta,_Indonesia.jpg
+    credit: Czsalmon, CC0
+- name: chess board
+  words:
+  - chess
+  - grandmaster
+  - grandmasters
+  - fide
+  - gukesh
+  - carlsen
+  - pragg
+  pictures:
+  - file: Gold-Silver_Chess_Set.jpg
+    credit: The People's Internet, CC0
+  - file: Chess_pieces_child_(Unsplash).jpg
+    credit: Michał Parzuchowski mparzuchowsk, CC0
+  - file: Vintage_chess_pieces_(Unsplash).jpg
+    credit: Lou Levit loulevit, CC0
+  - file: Glass_chess_pieces,_king_and_queen.jpg
+    credit: Andy Burgess, CC BY 2.0
+  - file: Modern_Fianchetto_Setup._Chess_game_Staunton_No._6.jpg
+    credit: Wilfredo Rodríguez (Wilfredor), CC0
+- name: sports arena
+  words:
+  - stadium
+  - world cup
+  - championship
+  - championships
+  - tournament
+  - olympics
+  - olympic
+  - league
+  pictures:
+  - file: Fenway_Parks_%22Lone_Red_Seat%22_(2630316084).jpg
+    credit: David, CC BY 2.0
+  - file: New_York_Stadium_floodlights_(8688625736).jpg
+    credit: John Lord from Edinburgh, Scotla, CC BY 2.0
+  - file: Emirates_Arena_before_Indoor_Grand_Prix_(49537323523).jpg
+    credit: Daniel from Glasgow, United King, CC BY 2.0
+  - file: Sports_hall_in_Borowo_(gm._Czempi%C5%84)_(5).jpg
+    credit: MOs810, CC BY 4.0
+  - file: LionTree_Arena_interior,_RIMAC_Sports_Complex,_UC_San_Diego.jpg
+    credit: Greenstrat, Public domain
+  - file: Arena_interior_design.jpg
+    credit: Baraka official, CC0
 places:
 - name: Washington
   words:

@@ -22,7 +22,7 @@ import httpx
 import numpy as np
 import yaml
 
-from . import ROOT
+from . import ROOT, sport
 
 SHOT = 6.0                      # seconds per shot
 
@@ -126,7 +126,10 @@ def commons(term, kind, extra="", strict=True):
         r = c.get("https://commons.wikimedia.org/w/api.php", params=dict(action="query", format="json", generator="search",
                   gsrnamespace=6, gsrlimit=30, gsrsearch=f"{term} {extra} filetype:{kind}", prop="videoinfo", viurlwidth=1920,
                   viprop="url|size|mime|extmetadata" + ("|derivatives" if kind == "video" else "")))
-        pages = sorted(r.raise_for_status().json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        got = r.raise_for_status().json()
+        if got.get("error"):                     # "search is too busy" is not the same as "no such picture"
+            raise httpx.HTTPError(str(got["error"])[:160])
+        pages = sorted(got.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
     for rank, p in enumerate(pages):
         i = (p.get("videoinfo") or p.get("imageinfo") or [{}])[0]
@@ -160,11 +163,7 @@ STORY: %s
 LITERAL = {"locomotive", "freight train", "volcano", "dna strand", "wildfire smoke", "storm clouds", "lightning", "rocket launch", "space telescope and nebula", "starry sky", "pills", "hospital ward",
            "nuclear power plant", "barbed wire", "army tank", "fighter jets", "military helicopter", "glacier", "ocean waves", "microscope", "dry cracked earth", "courthouse",
            "border fence", "stock exchange", "gold bars", "oil refinery", "oil pump", "snowy street", "desert dunes", "flood water", "fireworks", "drone", "robot dog", "mri scanner",
-           "quantum chip", "refrigerator", "washing machine", "self-driving car", "chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court",
-           "hockey pitch", "runners", "cyclists", "swimming pool", "golf course", "american football field"}
-
-
-SPORT = {"chess board", "cricket ground", "football pitch", "stadium", "tennis court", "basketball court", "hockey pitch", "runners", "cyclists", "swimming pool", "golf course", "american football field"}
+           "quantum chip", "refrigerator", "washing machine", "self-driving car", *sport.SPORTS, sport.ANY}
 
 
 def fitting(names, story, text):
@@ -174,7 +173,12 @@ def fitting(names, story, text):
 
 
 def scenes(story, ask=None):
-    """A shot list for every beat: first the places it names, then the writer's picks from the library."""
+    """A shot list for every beat: first the places it names, then the writer's picks from the library.
+    A sport story shows its own sport from the first line to the last: see sport.py."""
+    if game := sport.setting(story):
+        for b in story["beats"]:
+            b["scenes"] = [game, game]
+        return story
     picks = {}
     try:
         lines = "\n".join(f"ID {i}: {b['text']}" for i, b in enumerate(story["beats"]))
@@ -183,12 +187,8 @@ def scenes(story, ask=None):
     except Exception as exc:
         print("Shot list skipped, using key words:", type(exc).__name__)
     main = places((story.get("title") or "") + " " + story["beats"][0]["text"])
-    from . import ai
-    game = [n for n in by_words((story.get("title") or "") + " " + story["beats"][0]["text"]) if n in SPORT] if ai.sport(story.get("title") or "") else []
     for i, b in enumerate(story["beats"]):
         mine = places(b["text"]) or (main if i == 0 else [])
-        if game:                                 # sport: the ground first, then at most one place; "ICC" is cricket here, not the court
-            mine = [game[i % len(game)]] + [n for n in mine if n != "The Hague"][:1]
         b["scenes"] = list(dict.fromkeys(mine[:2] + (fitting(picks.get(i) or [], story, " ".join([story.get("title") or story.get("hook", ""), b["text"]])) or by_words(b["text"]))))[:4]
     return story
 
@@ -408,9 +408,11 @@ def prepare(story, folder, minutes=9):
         scenes(story)
     got, seen, stop, usual = [], set(), time.time() + 60 * minutes, list(USUAL[story["domain"]])
     rng.shuffle(usual)
+    if game := sport.setting(story):              # nothing from outside the sport, even when its own pictures run out
+        usual = [game] * 12 + [sport.ANY] * 4
 
     def find(name, beat):
-        if len(got) >= 14 or time.time() > stop:
+        if len(got) >= 14 or time.time() > stop or name == sport.ANY and len(got) >= 4:      # four of its own: they return, no neutral ones
             return 0
         new = []
         try:
@@ -436,7 +438,7 @@ def prepare(story, folder, minutes=9):
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
             mine = find(usual.pop(0), i)
-    while len(got) < min(7, len(story["beats"]) + 2) and usual and time.time() < stop:      # enough variety for the whole reel
+    while len(got) < (12 if game else min(7, len(story["beats"]) + 2)) and usual and time.time() < stop:      # enough variety for the whole reel
         find(usual.pop(0), len(story["beats"]))
     print(f"Footage: {len(got)} shots for {len(story['beats'])} beats: " + ", ".join(f"{c['term']} ({c['file'][-3:]})" for c in got))
     story["broll"] = got
