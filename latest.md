@@ -206,6 +206,13 @@ More headlines:
 
 ## Trending on GitHub
 
+### Superdesk: See tokenized stocks next to real prices.
+29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/superdesk-tokenized-stocks-next-to-the-r-8165fe.html)
+
+Superdesk puts tokenized stocks and perpetuals in one table next to the share price, showing the gap between them. It lets you compare stocks and crypto side by side, with one switch changing radars between crypto, stocks, ETFs, and commodities. The platform shows price, volume, futures positions, and whales next to each other for a coin or stock. You can ask AI agents to compare coins or check for unusual funding right now using its MCP server. The system provides data with a date, and the page indicates when the data is old. The platform is for users who want research, not investment advice, and no Superdesk account is needed.
+
+Sources: [GitHub: superdesk: Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents.](https://github.com/superdesk-one/superdesk)
+
 ### Question: Does Smooth replace your Windows 11 taskbar?
 27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/smooth-a-bar-home-panel-start-and-window-f26a9e.html)
 
