@@ -2,6 +2,20 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "Training Deep Networks as Teams of Reinforcement Learning Agents",
+   "url": "https://arxiv.org/abs/2612.41475",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
+   "title": "AGE: Aggregating Generations as Evidence for Composed Image Retrieval",
+   "url": "https://arxiv.org/abs/2612.41543",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
    "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
    "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
    "publisher": "NASA",
@@ -289,13 +303,6 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
-   "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
-   "url": "https://arxiv.org/abs/2612.37840",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
    "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
    "url": "https://github.com/adaptyteam/paywall-expert",
    "publisher": "GitHub",
@@ -345,18 +352,60 @@
    "published": "2026-12-22T16:15:11Z"
   },
   {
-   "title": "LokoSpace-AI-Desktop: LokoSpace AI Desktop | Forward Deployed Engineering (FDE), multi-agent collaboration, Agent Harness & AI plugin marketplace. Build and sell plugins with Claude Code, Codex and MC",
-   "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
-   "publisher": "GitHub",
-   "section": "Trending",
-   "published": "2026-12-22T09:24:35Z"
+   "title": "Putin says Russian missile crossed into Finland unintentionally",
+   "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border",
+   "publisher": "PBS News + The Hindu + Sky News + ABC News + NDTV + The Korea Herald + NPR + CBS News",
+   "section": "World",
+   "published": "2026-12-29T08:19:35Z",
+   "reports": [
+    {
+     "publisher": "PBS News",
+     "title": "Putin calls Russian missile crossing into Finland an 'unintentional' incident",
+     "url": "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Putin confirms Russian missile crossed into Finland last week in 'unintentional' incident",
+     "url": "https://www.thehindu.com/news/international/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident/article71866471.ece"
+    },
+    {
+     "publisher": "Sky News",
+     "title": "Putin admits Russian missile crossed into Finland",
+     "url": "https://news.sky.com/story/putin-admits-russian-missile-crossed-into-finland-following-technical-malfunction-13628188"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
+     "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
+     "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "Putin admits Russian missile crossed into Finland in ‘unintentional’ incident",
+     "url": "https://www.koreaherald.com/article/10983005"
+    },
+    {
+     "publisher": "NPR",
+     "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
+     "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "Putin says Russian missile crossed into Finland unintentionally",
+     "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border"
+    }
+   ]
   },
   {
    "title": "Gaza war death toll reaches 75,000: Health ministry",
-   "url": "https://www.hindustantimes.com/world-news/gaza-war-death-toll-reaches-75-000-health-ministry-101798509516703.html",
-   "publisher": "The Hindu + The Straits Times + PBS News + The Japan Times + France 24 + Hindustan Times",
+   "url": "https://www.channelnewsasia.com/world/gaza-war-death-toll-reaches-75000-health-ministry-6739651",
+   "publisher": "The Hindu + The Straits Times + PBS News + France 24 + NPR + CNA",
    "section": "World",
-   "published": "2026-12-29T02:01:31Z",
+   "published": "2026-12-29T08:15:38Z",
    "reports": [
     {
      "publisher": "The Hindu",
@@ -374,67 +423,52 @@
      "url": "https://www.pbs.org/newshour/world/palestinian-death-toll-from-israel-hamas-war-has-reached-75000-gazas-health-ministry-says"
     },
     {
-     "publisher": "The Japan Times",
-     "title": "Number of deaths in Gaza since start of war reaches 75,000, health ministry says",
-     "url": "https://www.japantimes.co.jp/news/2026/12/29/world/gaza-war-death-toll-75000"
-    },
-    {
      "publisher": "France 24",
      "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
      "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
     },
     {
-     "publisher": "Hindustan Times",
+     "publisher": "NPR",
+     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
+     "url": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza"
+    },
+    {
+     "publisher": "CNA",
      "title": "Gaza war death toll reaches 75,000: Health ministry",
-     "url": "https://www.hindustantimes.com/world-news/gaza-war-death-toll-reaches-75-000-health-ministry-101798509516703.html"
+     "url": "https://www.channelnewsasia.com/world/gaza-war-death-toll-reaches-75000-health-ministry-6739651"
     }
    ]
   },
   {
-   "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
-   "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825",
-   "publisher": "Al Jazeera + PBS News + ABC News + The Hindu + Sky News + NDTV",
+   "title": "US hits Cuban military plant that officials said made fuel-saving stoves, repaired fishing boats",
+   "url": "https://www.hindustantimes.com/world-news/us-hits-cuban-military-plant-that-officials-said-made-fuel-saving-stoves-repaired-fishing-boats-101798512970772.html",
+   "publisher": "The Straits Times + The Hindu + Hindustan Times",
    "section": "World",
-   "published": "2026-12-29T01:20:43Z",
+   "published": "2026-12-29T07:11:40Z",
    "reports": [
     {
-     "publisher": "Al Jazeera",
-     "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-     "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Putin calls Russian missile crossing into Finland an 'unintentional' incident",
-     "url": "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
-     "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
+     "publisher": "The Straits Times",
+     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves and docks",
+     "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks"
     },
     {
      "publisher": "The Hindu",
-     "title": "Putin confirms Russian missile crossed into Finland last week in 'unintentional' incident",
-     "url": "https://www.thehindu.com/news/international/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident/article71866471.ece"
+     "title": "U.S. hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats",
+     "url": "https://www.thehindu.com/news/international/us-hits-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-repaired-fishing-boats/article71867367.ece"
     },
     {
-     "publisher": "Sky News",
-     "title": "Putin admits Russian missile crossed into Finland",
-     "url": "https://news.sky.com/story/putin-admits-russian-missile-crossed-into-finland-following-technical-malfunction-13628188"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
-     "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825"
+     "publisher": "Hindustan Times",
+     "title": "US hits Cuban military plant that officials said made fuel-saving stoves, repaired fishing boats",
+     "url": "https://www.hindustantimes.com/world-news/us-hits-cuban-military-plant-that-officials-said-made-fuel-saving-stoves-repaired-fishing-boats-101798512970772.html"
     }
    ]
   },
   {
-   "title": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
-   "url": "https://www.france24.com/en/americas/20261229-live-un-security-council-to-hold-emergency-meeting-on-us-strikes-on-cuba",
-   "publisher": "The Straits Times + CNA + The Hindu + France 24",
+   "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
+   "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece",
+   "publisher": "The Straits Times + CNA + The Hindu",
    "section": "World",
-   "published": "2026-12-29T02:48:54Z",
+   "published": "2026-12-29T06:59:49Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -450,88 +484,30 @@
      "publisher": "The Hindu",
      "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
      "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
-     "url": "https://www.france24.com/en/americas/20261229-live-un-security-council-to-hold-emergency-meeting-on-us-strikes-on-cuba"
     }
    ]
   },
   {
-   "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
-   "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793",
-   "publisher": "The Hindu + France 24 + PBS News + ABC News",
+   "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
+   "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties",
+   "publisher": "The Hindu + CNA + Al Jazeera",
    "section": "World",
-   "published": "2026-12-28T18:33:36Z",
+   "published": "2026-12-29T06:31:25Z",
    "reports": [
     {
      "publisher": "The Hindu",
-     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts in Kyiv",
-     "url": "https://www.thehindu.com/news/international/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-in-kyiv/article71864909.ece"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
-     "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of 2nd planned ceasefire",
-     "url": "https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
-     "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793"
-    }
-   ]
-  },
-  {
-   "title": "US prepared for Cuba retaliation that never came",
-   "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231",
-   "publisher": "Hindustan Times + The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-29T01:41:00Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.hindustantimes.com/world-news/us-news/us-prepared-for-cuba-retaliation-that-never-came-101798485613421.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.straitstimes.com/world/united-states/us-prepared-for-cuba-retaliation-that-never-came"
+     "title": "Chinese Foreign Minister hails ‘historic’ year in U.S. ties",
+     "url": "https://www.thehindu.com/news/international/chinese-foreign-minister-hails-historic-year-in-us-ties/article71867431.ece"
     },
     {
      "publisher": "CNA",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231"
-    }
-   ]
-  },
-  {
-   "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
-   "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/russia-putin-finland-missile",
-   "publisher": "The Straits Times + CNA + The Japan Times",
-   "section": "World",
-   "published": "2026-12-29T00:12:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.straitstimes.com/world/europe/russias-putin-admits-finland-missile-incursion-blames-technical-fault"
+     "title": "Chinese foreign minister hails 'historic' year in US ties",
+     "url": "https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846"
     },
     {
-     "publisher": "CNA",
-     "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.channelnewsasia.com/world/putin-admits-finland-missile-incursion-6740201"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/russia-putin-finland-missile"
+     "publisher": "Al Jazeera",
+     "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
+     "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties"
     }
    ]
   },
@@ -560,21 +536,121 @@
    ]
   },
   {
-   "title": "Brazil, Canada and Mexico urge US to halt further strikes on Cuba",
-   "url": "https://www.france24.com/en/americas/20261229-brazil-canada-and-mexico-urge-us-to-halt-further-strikes-on-cuba",
-   "publisher": "NDTV + France 24",
+   "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+   "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793",
+   "publisher": "France 24 + PBS News + ABC News",
    "section": "World",
-   "published": "2026-12-29T02:25:03Z",
+   "published": "2026-12-28T18:33:36Z",
    "reports": [
     {
-     "publisher": "NDTV",
-     "title": "Brazil, Canada, Mexico Urge US To Avoid \"Further Military Action\" Against Cuba",
-     "url": "https://www.ndtv.com/world-news/brazil-canada-mexico-urge-us-to-avoid-further-military-action-against-cuba-12524011"
+     "publisher": "France 24",
+     "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
+     "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire"
     },
     {
+     "publisher": "PBS News",
+     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of 2nd planned ceasefire",
+     "url": "https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+     "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793"
+    }
+   ]
+  },
+  {
+   "title": "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike",
+   "url": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104",
+   "publisher": "France 24 + ABC News",
+   "section": "World",
+   "published": "2026-12-29T09:57:09Z",
+   "reports": [
+    {
      "publisher": "France 24",
-     "title": "Brazil, Canada and Mexico urge US to halt further strikes on Cuba",
-     "url": "https://www.france24.com/en/americas/20261229-brazil-canada-and-mexico-urge-us-to-halt-further-strikes-on-cuba"
+     "title": "Russia and Ukraine set to swap hundreds more POWs, Moscow lawmaker says",
+     "url": "https://www.france24.com/en/europe/20261229-russia-and-ukraine-set-to-swap-hundreds-more-pows-moscow-lawmaker-says"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike",
+     "url": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104"
+    }
+   ]
+  },
+  {
+   "title": "Salva Kiir seeks to extend 15-year rule in South Sudan election",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/salva-kiir-seeks-to-extend-15-year-rule-in-south-sudan-election",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-29T09:05:38Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "President Kiir launches campaign in South Sudan's first national election",
+     "url": "https://www.straitstimes.com/world/president-kiir-launches-campaign-in-south-sudans-first-national-election"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Salva Kiir seeks to extend 15-year rule in South Sudan election",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/salva-kiir-seeks-to-extend-15-year-rule-in-south-sudan-election"
+    }
+   ]
+  },
+  {
+   "title": "Malaysia’s Anwar rules out Zahid return as deputy PM, offers new role",
+   "url": "https://www.aljazeera.com/news/2026/12/29/malaysias-anwar-rules-out-zahid-return-as-deputy-pm-offers-new-role",
+   "publisher": "The Hindu + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-29T07:52:57Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Malaysia's Anwar drops Ahmad Zahid as deputy PM, offers him new role",
+     "url": "https://www.thehindu.com/news/international/malaysias-anwar-drops-ahmad-zahid-as-deputy-pm-offers-him-new-role/article71867380.ece"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Malaysia’s Anwar rules out Zahid return as deputy PM, offers new role",
+     "url": "https://www.aljazeera.com/news/2026/12/29/malaysias-anwar-rules-out-zahid-return-as-deputy-pm-offers-new-role"
+    }
+   ]
+  },
+  {
+   "title": "Trump’s Cuba strikes defy voters’ midterm rebuke",
+   "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/trump-cuba-voter-midterm",
+   "publisher": "The Straits Times + The Japan Times",
+   "section": "World",
+   "published": "2026-12-29T04:45:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump's Cuba strikes defy voters' midterm rebuke",
+     "url": "https://www.straitstimes.com/world/trumps-cuba-strikes-defy-voters-midterm-rebuke"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump’s Cuba strikes defy voters’ midterm rebuke",
+     "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/trump-cuba-voter-midterm"
+    }
+   ]
+  },
+  {
+   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+   "url": "https://www.straitstimes.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended",
+   "publisher": "The Hindu + The Straits Times",
+   "section": "World",
+   "published": "2026-12-29T04:34:09Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Iran says no talks with U.S. unless sanctions lifted, naval blockade ended",
+     "url": "https://www.thehindu.com/news/international/iran-says-it-received-message-from-us-on-direct-talks/article71864544.ece"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+     "url": "https://www.straitstimes.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended"
     }
    ]
   },
@@ -594,6 +670,25 @@
      "publisher": "CNA",
      "title": "Experts call Cuban drones targeted by US 'small' and 'unsophisticated'",
      "url": "https://www.channelnewsasia.com/world/cuban-drones-targeted-us-strike-6740506"
+    }
+   ]
+  },
+  {
+   "title": "US prepared for Cuba retaliation that never came",
+   "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231",
+   "publisher": "The Straits Times + CNA",
+   "section": "World",
+   "published": "2026-12-29T01:41:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.straitstimes.com/world/united-states/us-prepared-for-cuba-retaliation-that-never-came"
+    },
+    {
+     "publisher": "CNA",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231"
     }
    ]
   },
@@ -636,25 +731,6 @@
    ]
   },
   {
-   "title": "One dead, five injured in ‘targeted’ attack at a Sikh temple in California",
-   "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california",
-   "publisher": "The Straits Times + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-28T20:28:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "One dead, five wounded, after shooting at Sikh temple in California",
-     "url": "https://www.straitstimes.com/world/six-people-wounded-in-shooting-at-sikh-place-of-worship-in-california"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "One dead, five injured in ‘targeted’ attack at a Sikh temple in California",
-     "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california"
-    }
-   ]
-  },
-  {
    "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
    "url": "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096",
    "publisher": "The Straits Times + CNA",
@@ -674,78 +750,21 @@
    ]
   },
   {
-   "title": "Macron calls US strikes on Cuba a violation of international law",
-   "url": "https://www.straitstimes.com/world/europe/macron-calls-us-strikes-on-cuba-a-violation-of-international-law",
-   "publisher": "RFI + The Straits Times",
+   "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
+   "url": "https://www.channelnewsasia.com/world/putin-admits-finland-missile-incursion-6740201",
+   "publisher": "The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-28T19:29:04Z",
+   "published": "2026-12-28T19:09:00Z",
    "reports": [
-    {
-     "publisher": "RFI",
-     "title": "Macron condemns US military strike on Cuba as a violation of international law",
-     "url": "https://www.rfi.fr/en/international/20261228-french-left-calls-for-action-as-trump-launches-military-strike-on-cuba"
-    },
     {
      "publisher": "The Straits Times",
-     "title": "Macron calls US strikes on Cuba a violation of international law",
-     "url": "https://www.straitstimes.com/world/europe/macron-calls-us-strikes-on-cuba-a-violation-of-international-law"
-    }
-   ]
-  },
-  {
-   "title": "Putin admits 'responsibility' for missile entering Finland",
-   "url": "https://www.hindustantimes.com/world-news/us-news/putin-admits-responsibility-for-missile-entering-finland-101798484269399.html",
-   "publisher": "The Moscow Times + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-28T18:57:48Z",
-   "reports": [
-    {
-     "publisher": "The Moscow Times",
-     "title": "Putin Blames ‘Technical Malfunction’ for Missile Entering Finland in Call With Finnish President",
-     "url": "https://www.themoscowtimes.com/2026/12/28/putin-blames-technical-malfunction-for-missile-entering-finland-in-call-with-a812625"
+     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.straitstimes.com/world/europe/russias-putin-admits-finland-missile-incursion-blames-technical-fault"
     },
     {
-     "publisher": "Hindustan Times",
-     "title": "Putin admits 'responsibility' for missile entering Finland",
-     "url": "https://www.hindustantimes.com/world-news/us-news/putin-admits-responsibility-for-missile-entering-finland-101798484269399.html"
-    }
-   ]
-  },
-  {
-   "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves and docks",
-   "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks",
-   "publisher": "Hindustan Times + The Straits Times",
-   "section": "World",
-   "published": "2026-12-28T18:41:41Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves, docks",
-     "url": "https://www.hindustantimes.com/world-news/us-news/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks-101798482847860.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves and docks",
-     "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks"
-    }
-   ]
-  },
-  {
-   "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
-   "url": "https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917",
-   "publisher": "PBS News + ABC News",
-   "section": "World",
-   "published": "2026-12-28T18:18:16Z",
-   "reports": [
-    {
-     "publisher": "PBS News",
-     "title": "Trump says U.S. has launched strikes on Cuba after months of rising tensions",
-     "url": "https://www.pbs.org/newshour/politics/trump-says-u-s-has-launched-strikes-on-cuba-after-months-of-rising-tensions"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
-     "url": "https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917"
+     "publisher": "CNA",
+     "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.channelnewsasia.com/world/putin-admits-finland-missile-incursion-6740201"
     }
    ]
   },
@@ -769,40 +788,21 @@
    ]
   },
   {
-   "title": "Sudan declares Ethiopia 'aggressor state' as thousands flee border fighting",
-   "url": "https://www.thehindu.com/news/international/sudan-declares-ethiopia-aggressor-state-as-thousands-flee-border-fighting/article71866234.ece",
-   "publisher": "RFI + The Hindu",
+   "title": "Revelers flood Miami's Little Havana neighborhood to celebrate U.S. strikes on Cuba",
+   "url": "https://www.pbs.org/newshour/nation/revelers-flood-miamis-little-havana-neighborhood-to-celebrate-u-s-strikes-on-cuba",
+   "publisher": "Euronews + PBS News",
    "section": "World",
-   "published": "2026-12-28T16:43:36Z",
+   "published": "2026-12-28T15:15:45Z",
    "reports": [
-    {
-     "publisher": "RFI",
-     "title": "Sudan declares Ethiopia 'aggressor state', calls for emergency UN meeting",
-     "url": "https://www.rfi.fr/en/africa/20261228-mon-8am-sudan-declares-ethiopia-aggressor-state-calls-for-emergency-un-meetingy"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Sudan declares Ethiopia 'aggressor state' as thousands flee border fighting",
-     "url": "https://www.thehindu.com/news/international/sudan-declares-ethiopia-aggressor-state-as-thousands-flee-border-fighting/article71866234.ece"
-    }
-   ]
-  },
-  {
-   "title": "Crowds in Miami's Little Havana celebrate US military strikes on Cuba",
-   "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba",
-   "publisher": "The Straits Times + Euronews",
-   "section": "World",
-   "published": "2026-12-28T14:54:08Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Miami's Little Havana erupts in celebration after US strikes on Cuba",
-     "url": "https://www.straitstimes.com/world/miamis-little-havana-erupts-in-celebration-after-us-strikes-on-cuba"
-    },
     {
      "publisher": "Euronews",
      "title": "Crowds in Miami's Little Havana celebrate US military strikes on Cuba",
      "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Revelers flood Miami's Little Havana neighborhood to celebrate U.S. strikes on Cuba",
+     "url": "https://www.pbs.org/newshour/nation/revelers-flood-miamis-little-havana-neighborhood-to-celebrate-u-s-strikes-on-cuba"
     }
    ]
   }

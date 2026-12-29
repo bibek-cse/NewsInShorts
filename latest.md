@@ -191,6 +191,8 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- Training Deep Networks as Teams of Reinforcement Learning Agents ([arXiv](https://arxiv.org/abs/2612.41475))
+- AGE: Aggregating Generations as Evidence for Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.41543))
 - Dedicated cryptanalysis safeguards for Gemini ([Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/))
 - GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning ([arXiv](https://arxiv.org/abs/2612.39907))
 - Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance ([arXiv](https://arxiv.org/abs/2612.40054))
@@ -201,8 +203,6 @@ More headlines:
 - MateriAl: A virtual characterization engineer for short fiber-reinforced composites ([arXiv](https://arxiv.org/abs/2612.39837))
 - Interpreting a multi-device brain foundation model with the Jacobian lens ([arXiv](https://arxiv.org/abs/2612.39959))
 - Confidence Inflation from RL Post-Training in Video Language Models ([arXiv](https://arxiv.org/abs/2612.40101))
-- Design and Analysis of Nano Medical Foundation Models ([arXiv](https://arxiv.org/abs/2612.39824))
-- Scaling Laws of Machine Learning Conference Peer Review ([arXiv](https://arxiv.org/abs/2612.39915))
 
 ## Trending on GitHub
 
@@ -251,4 +251,3 @@ Sources: [GitHub: pretrain-index: Markdown-first pre-training knowledge base & l
 More headlines:
 
 - paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it. ([GitHub](https://github.com/adaptyteam/paywall-expert))
-- LokoSpace-AI-Desktop: LokoSpace AI Desktop | Forward Deployed Engineering (FDE), multi-agent collaboration, Agent Harness & AI plugin marketplace. Build and sell plugins with Claude Code, Codex and MC ([GitHub](https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop))
