@@ -90,6 +90,8 @@ Sources: [RFI: Ukraine and Russia accuse each other of violating Christmas truce
 
 More headlines:
 
+- FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
+- Dramatic, Colorful Scene in Orion A ([NASA](https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/))
 - NASA, Artemis Accords Partners Build Momentum for Lunar Exploration ([NASA](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/))
 - FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions ([FIDE](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/))
 - WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
@@ -100,8 +102,6 @@ More headlines:
 - FIDE and Freedom Holding Corp. sign memorandum outlining €14 million in support for chess in 2027 ([FIDE](https://www.fide.com/fide-and-freedom-holding-corp-sign-memorandum-outlining-e14-million-in-support-for-chess-in-2027/))
 - Timur Turlov and Enes Efendioğlu discuss World Rapid and Blitz Championships and the rise of Turkish chess ([FIDE](https://www.fide.com/timur-turlov-and-enes-efendioglu-discuss-world-rapid-and-blitz-championships-and-the-rise-of-turkish-chess/))
 - NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere ([NASA](https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/))
-- Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars ([NASA](https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/))
-- NASA’s MoonFall Lunar Drones Taking Shape at JPL ([NASA](https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/))
 
 ## AI News
 
@@ -191,6 +191,9 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health ([arXiv](https://arxiv.org/abs/2612.41541))
+- GSAC: Guided Soft Actor Critic using Heterogeneous Demonstrations ([arXiv](https://arxiv.org/abs/2612.41519))
+- Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.41550))
 - Training Deep Networks as Teams of Reinforcement Learning Agents ([arXiv](https://arxiv.org/abs/2612.41475))
 - AGE: Aggregating Generations as Evidence for Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.41543))
 - Dedicated cryptanalysis safeguards for Gemini ([Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/))
@@ -200,9 +203,6 @@ More headlines:
 - BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition) ([arXiv](https://arxiv.org/abs/2612.39856))
 - Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning ([arXiv](https://arxiv.org/abs/2612.40043))
 - EpiFine: Learning a Metric Relative Pose Regressor from Unlabeled Image Pairs with Epipolar-Guided Multi-Constraint Supervision ([arXiv](https://arxiv.org/abs/2612.40170))
-- MateriAl: A virtual characterization engineer for short fiber-reinforced composites ([arXiv](https://arxiv.org/abs/2612.39837))
-- Interpreting a multi-device brain foundation model with the Jacobian lens ([arXiv](https://arxiv.org/abs/2612.39959))
-- Confidence Inflation from RL Post-Training in Video Language Models ([arXiv](https://arxiv.org/abs/2612.40101))
 
 ## Trending on GitHub
 

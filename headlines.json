@@ -2,6 +2,41 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "FIDE Extraordinary General Assembly 2026: List of decisions",
+   "url": "https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-29T17:09:02Z"
+  },
+  {
+   "title": "Dramatic, Colorful Scene in Orion A",
+   "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-29T15:23:02Z"
+  },
+  {
+   "title": "AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health",
+   "url": "https://arxiv.org/abs/2612.41541",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
+   "title": "GSAC: Guided Soft Actor Critic using Heterogeneous Demonstrations",
+   "url": "https://arxiv.org/abs/2612.41519",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
+   "title": "Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models",
+   "url": "https://arxiv.org/abs/2612.41550",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
    "title": "Training Deep Networks as Teams of Reinforcement Learning Agents",
    "url": "https://arxiv.org/abs/2612.41475",
    "publisher": "arXiv",
@@ -275,34 +310,6 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
-   "title": "LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models",
-   "url": "https://arxiv.org/abs/2612.38176",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "Rethinking Abstraction in AI",
-   "url": "https://arxiv.org/abs/2612.37879",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "STODA: Structured Tiling via Orthogonal Design Adapters",
-   "url": "https://arxiv.org/abs/2612.37934",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "Learning Paired Image-Text Modes for Multimodal Dataset Distillation",
-   "url": "https://arxiv.org/abs/2612.38161",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
    "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
    "url": "https://github.com/adaptyteam/paywall-expert",
    "publisher": "GitHub",
@@ -345,43 +352,16 @@
    "published": "2026-12-23T09:08:19Z"
   },
   {
-   "title": "FIDE Circuit 2026-27: Sindarov leads before the final competition of the year",
-   "url": "https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/",
-   "publisher": "FIDE",
-   "section": "World",
-   "published": "2026-12-22T16:15:11Z"
-  },
-  {
    "title": "Putin says Russian missile crossed into Finland unintentionally",
    "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border",
-   "publisher": "PBS News + The Hindu + Sky News + ABC News + NDTV + The Korea Herald + NPR + CBS News",
+   "publisher": "ABC News + The Korea Herald + NPR + CBS News",
    "section": "World",
    "published": "2026-12-29T08:19:35Z",
    "reports": [
     {
-     "publisher": "PBS News",
-     "title": "Putin calls Russian missile crossing into Finland an 'unintentional' incident",
-     "url": "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Putin confirms Russian missile crossed into Finland last week in 'unintentional' incident",
-     "url": "https://www.thehindu.com/news/international/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident/article71866471.ece"
-    },
-    {
-     "publisher": "Sky News",
-     "title": "Putin admits Russian missile crossed into Finland",
-     "url": "https://news.sky.com/story/putin-admits-russian-missile-crossed-into-finland-following-technical-malfunction-13628188"
-    },
-    {
      "publisher": "ABC News",
      "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
      "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
-     "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825"
     },
     {
      "publisher": "The Korea Herald",
@@ -401,31 +381,40 @@
    ]
   },
   {
+   "title": "U.N. Security Council to hold emergency meeting on Trump's Cuba attack",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
+   "publisher": "CNA + The Hindu + NPR",
+   "section": "World",
+   "published": "2026-12-29T11:20:54Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "UN Security Council to hold emergency meeting on Cuba",
+     "url": "https://www.channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
+     "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece"
+    },
+    {
+     "publisher": "NPR",
+     "title": "U.N. Security Council to hold emergency meeting on Trump's Cuba attack",
+     "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack"
+    }
+   ]
+  },
+  {
    "title": "Gaza war death toll reaches 75,000: Health ministry",
    "url": "https://www.channelnewsasia.com/world/gaza-war-death-toll-reaches-75000-health-ministry-6739651",
-   "publisher": "The Hindu + The Straits Times + PBS News + France 24 + NPR + CNA",
+   "publisher": "PBS News + NPR + CNA",
    "section": "World",
    "published": "2026-12-29T08:15:38Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, says Gaza's Health Ministry",
-     "url": "https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Palestinian death toll from Gaza war reaches 75,000, Gaza’s health ministry says",
-     "url": "https://www.straitstimes.com/world/middle-east/palestinian-death-toll-from-gaza-war-reaches-75000"
-    },
-    {
      "publisher": "PBS News",
      "title": "Palestinian death toll from Israel-Hamas war has reached 75,000, Gaza's Health Ministry says",
      "url": "https://www.pbs.org/newshour/world/palestinian-death-toll-from-israel-hamas-war-has-reached-75000-gazas-health-ministry-says"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
-     "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
     },
     {
      "publisher": "NPR",
@@ -440,17 +429,164 @@
    ]
   },
   {
-   "title": "US hits Cuban military plant that officials said made fuel-saving stoves, repaired fishing boats",
-   "url": "https://www.hindustantimes.com/world-news/us-hits-cuban-military-plant-that-officials-said-made-fuel-saving-stoves-repaired-fishing-boats-101798512970772.html",
-   "publisher": "The Straits Times + The Hindu + Hindustan Times",
+   "title": "U.N. Security Council holds emergency meeting today after Cuba strikes",
+   "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response",
+   "publisher": "PBS News + CBS News",
    "section": "World",
-   "published": "2026-12-29T07:11:40Z",
+   "published": "2026-12-29T18:41:56Z",
+   "reports": [
+    {
+     "publisher": "PBS News",
+     "title": "WATCH LIVE: United Nations Security Council holds emergency meeting on U.S. strike in Cuba",
+     "url": "https://www.pbs.org/newshour/world/watch-live-united-nations-security-council-holds-emergency-meeting-on-u-s-strike-in-cuba"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "U.N. Security Council holds emergency meeting today after Cuba strikes",
+     "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response"
+    }
+   ]
+  },
+  {
+   "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
+   "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei",
+   "publisher": "CNBC + The Guardian",
+   "section": "AI",
+   "published": "2026-12-29T18:11:47Z",
+   "reports": [
+    {
+     "publisher": "CNBC",
+     "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
+     "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei"
+    }
+   ]
+  },
+  {
+   "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+   "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+   "publisher": "The Decoder + The Guardian",
+   "section": "AI",
+   "published": "2026-12-29T17:50:11Z",
+   "reports": [
+    {
+     "publisher": "The Decoder",
+     "title": "Hacker steals code from two of Google's Gemini AI models",
+     "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+    }
+   ]
+  },
+  {
+   "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+   "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+   "publisher": "The Straits Times + CNBC",
+   "section": "AI",
+   "published": "2026-12-29T16:11:44Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves and docks",
-     "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks"
+     "title": "Google says attacker stole code of two Gemini AI models in data breach",
+     "url": "https://www.straitstimes.com/world/united-states/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach"
     },
+    {
+     "publisher": "CNBC",
+     "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+     "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+    }
+   ]
+  },
+  {
+   "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
+   "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations",
+   "publisher": "The Straits Times + France 24",
+   "section": "World",
+   "published": "2026-12-29T15:54:55Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Poland warns of Russian attempts to divide NATO over airspace incursions",
+     "url": "https://www.straitstimes.com/world/europe/poland-warns-of-russian-attempts-to-divide-nato-over-airspace-incursions"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
+     "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations"
+    }
+   ]
+  },
+  {
+   "title": "Ivory Coast starts sending 750 troops to fight gangs in Haiti",
+   "url": "https://abcnews.com/International/wireStory/ivory-coast-starts-sending-750-troops-fight-gangs-139233313",
+   "publisher": "The Straits Times + ABC News",
+   "section": "World",
+   "published": "2026-12-29T14:42:17Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Ivory Coast sends 750 troops to Haiti for anti-gang force",
+     "url": "https://www.straitstimes.com/world/ivory-coast-sends-750-troops-to-haiti-for-anti-gang-force"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Ivory Coast starts sending 750 troops to fight gangs in Haiti",
+     "url": "https://abcnews.com/International/wireStory/ivory-coast-starts-sending-750-troops-fight-gangs-139233313"
+    }
+   ]
+  },
+  {
+   "title": "Astronauts conduct third spacewalk to fix International Space Station cooling system",
+   "url": "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump",
+   "publisher": "France 24 + Euronews",
+   "section": "World",
+   "published": "2026-12-29T13:55:30Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Two astronauts complete third spacewalk to fix broken ISS pump",
+     "url": "https://www.france24.com/en/science/20261229-two-astronauts-complete-third-spacewalk-to-fix-broken-iss-pump"
+    },
+    {
+     "publisher": "Euronews",
+     "title": "Astronauts conduct third spacewalk to fix International Space Station cooling system",
+     "url": "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump"
+    }
+   ]
+  },
+  {
+   "title": "Ex-Cuba President Raul Castro Instructs Family To Kill Him If US Tries To Capture Him",
+   "url": "https://www.ndtv.com/world-news/ex-cuba-president-raul-castro-instructs-family-to-kill-him-if-us-tries-to-capture-him-12526510",
+   "publisher": "Hindustan Times + NDTV",
+   "section": "World",
+   "published": "2026-12-29T12:56:17Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Raul Castro, former Cuba president and Fidel Castro's brother, instructs family to kill him if US tries to take him alive: Report",
+     "url": "https://www.hindustantimes.com/world-news/raul-castro-former-cuba-president-and-fidel-castros-brother-instructs-family-to-kill-him-if-us-tries-to-take-him-alive-report-101798527072405.html"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Ex-Cuba President Raul Castro Instructs Family To Kill Him If US Tries To Capture Him",
+     "url": "https://www.ndtv.com/world-news/ex-cuba-president-raul-castro-instructs-family-to-kill-him-if-us-tries-to-capture-him-12526510"
+    }
+   ]
+  },
+  {
+   "title": "US hits Cuban military plant that officials said made fuel-saving stoves, repaired fishing boats",
+   "url": "https://www.hindustantimes.com/world-news/us-hits-cuban-military-plant-that-officials-said-made-fuel-saving-stoves-repaired-fishing-boats-101798512970772.html",
+   "publisher": "The Hindu + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-29T07:11:40Z",
+   "reports": [
     {
      "publisher": "The Hindu",
      "title": "U.S. hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats",
@@ -464,35 +600,11 @@
    ]
   },
   {
-   "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
-   "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece",
-   "publisher": "The Straits Times + CNA + The Hindu",
+   "title": "Chinese foreign minister hails 'historic' year in US ties",
+   "url": "https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846",
+   "publisher": "The Hindu + CNA",
    "section": "World",
-   "published": "2026-12-29T06:59:49Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "UN Security Council to hold emergency meeting on Cuba on Dec 29",
-     "url": "https://www.straitstimes.com/world/un-security-council-to-hold-emergency-meeting-on-cuba-on-dec-29"
-    },
-    {
-     "publisher": "CNA",
-     "title": "UN Security Council to hold emergency meeting on Cuba",
-     "url": "https://www.channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
-     "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece"
-    }
-   ]
-  },
-  {
-   "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
-   "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties",
-   "publisher": "The Hindu + CNA + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-29T06:31:25Z",
+   "published": "2026-12-29T05:58:00Z",
    "reports": [
     {
      "publisher": "The Hindu",
@@ -503,192 +615,6 @@
      "publisher": "CNA",
      "title": "Chinese foreign minister hails 'historic' year in US ties",
      "url": "https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
-     "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties"
-    }
-   ]
-  },
-  {
-   "title": "Radomir Saicic wins Serbia's presidential election, early official tally confirms",
-   "url": "https://www.pbs.org/newshour/world/radomir-saicic-wins-serbias-presidential-election-early-official-tally-confirms",
-   "publisher": "RFI + ABC News + PBS News",
-   "section": "World",
-   "published": "2026-12-28T20:36:21Z",
-   "reports": [
-    {
-     "publisher": "RFI",
-     "title": "Who is Radomir Saicic, the chemistry professor who will be Serbia's new president?",
-     "url": "https://www.rfi.fr/en/international/20261228-who-is-radomir-saicic-the-chemistry-professor-who-will-be-serbia-s-new-president"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Early official tally confirms Students List candidate Saicic won Serbia presidency",
-     "url": "https://abcnews.com/International/wireStory/early-official-tally-confirms-student-candidate-saicic-won-139205685"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Radomir Saicic wins Serbia's presidential election, early official tally confirms",
-     "url": "https://www.pbs.org/newshour/world/radomir-saicic-wins-serbias-presidential-election-early-official-tally-confirms"
-    }
-   ]
-  },
-  {
-   "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
-   "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793",
-   "publisher": "France 24 + PBS News + ABC News",
-   "section": "World",
-   "published": "2026-12-28T18:33:36Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Russian strikes on Ukraine kill at least 4, cut power in Kyiv ahead of planned holiday ceasefire",
-     "url": "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-planned-holiday-ceasefire"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of 2nd planned ceasefire",
-     "url": "https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
-     "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793"
-    }
-   ]
-  },
-  {
-   "title": "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike",
-   "url": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104",
-   "publisher": "France 24 + ABC News",
-   "section": "World",
-   "published": "2026-12-29T09:57:09Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Russia and Ukraine set to swap hundreds more POWs, Moscow lawmaker says",
-     "url": "https://www.france24.com/en/europe/20261229-russia-and-ukraine-set-to-swap-hundreds-more-pows-moscow-lawmaker-says"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike",
-     "url": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104"
-    }
-   ]
-  },
-  {
-   "title": "Salva Kiir seeks to extend 15-year rule in South Sudan election",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/salva-kiir-seeks-to-extend-15-year-rule-in-south-sudan-election",
-   "publisher": "The Straits Times + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-29T09:05:38Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "President Kiir launches campaign in South Sudan's first national election",
-     "url": "https://www.straitstimes.com/world/president-kiir-launches-campaign-in-south-sudans-first-national-election"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Salva Kiir seeks to extend 15-year rule in South Sudan election",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/salva-kiir-seeks-to-extend-15-year-rule-in-south-sudan-election"
-    }
-   ]
-  },
-  {
-   "title": "Malaysia’s Anwar rules out Zahid return as deputy PM, offers new role",
-   "url": "https://www.aljazeera.com/news/2026/12/29/malaysias-anwar-rules-out-zahid-return-as-deputy-pm-offers-new-role",
-   "publisher": "The Hindu + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-29T07:52:57Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Malaysia's Anwar drops Ahmad Zahid as deputy PM, offers him new role",
-     "url": "https://www.thehindu.com/news/international/malaysias-anwar-drops-ahmad-zahid-as-deputy-pm-offers-him-new-role/article71867380.ece"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Malaysia’s Anwar rules out Zahid return as deputy PM, offers new role",
-     "url": "https://www.aljazeera.com/news/2026/12/29/malaysias-anwar-rules-out-zahid-return-as-deputy-pm-offers-new-role"
-    }
-   ]
-  },
-  {
-   "title": "Trump’s Cuba strikes defy voters’ midterm rebuke",
-   "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/trump-cuba-voter-midterm",
-   "publisher": "The Straits Times + The Japan Times",
-   "section": "World",
-   "published": "2026-12-29T04:45:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump's Cuba strikes defy voters' midterm rebuke",
-     "url": "https://www.straitstimes.com/world/trumps-cuba-strikes-defy-voters-midterm-rebuke"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump’s Cuba strikes defy voters’ midterm rebuke",
-     "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/trump-cuba-voter-midterm"
-    }
-   ]
-  },
-  {
-   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-   "url": "https://www.straitstimes.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended",
-   "publisher": "The Hindu + The Straits Times",
-   "section": "World",
-   "published": "2026-12-29T04:34:09Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Iran says no talks with U.S. unless sanctions lifted, naval blockade ended",
-     "url": "https://www.thehindu.com/news/international/iran-says-it-received-message-from-us-on-direct-talks/article71864544.ece"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-     "url": "https://www.straitstimes.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended"
-    }
-   ]
-  },
-  {
-   "title": "Experts call Cuban drones targeted by US 'small' and 'unsophisticated'",
-   "url": "https://www.channelnewsasia.com/world/cuban-drones-targeted-us-strike-6740506",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-29T01:43:03Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Experts call Cuban drones targeted by US ‘small’ and ‘unsophisticated’",
-     "url": "https://www.straitstimes.com/world/experts-call-cuban-drones-targeted-by-us-small-and-unsophisticated"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Experts call Cuban drones targeted by US 'small' and 'unsophisticated'",
-     "url": "https://www.channelnewsasia.com/world/cuban-drones-targeted-us-strike-6740506"
-    }
-   ]
-  },
-  {
-   "title": "US prepared for Cuba retaliation that never came",
-   "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-29T01:41:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.straitstimes.com/world/united-states/us-prepared-for-cuba-retaliation-that-never-came"
-    },
-    {
-     "publisher": "CNA",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231"
     }
    ]
   },
@@ -708,101 +634,6 @@
      "publisher": "The Guardian",
      "title": "Gurney fights back to stun second seed Van Veen while Humphries sails through",
      "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace"
-    }
-   ]
-  },
-  {
-   "title": "What to know about how new U.S. chip export controls may affect China and the world",
-   "url": "https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world",
-   "publisher": "ABC News + PBS News",
-   "section": "World",
-   "published": "2026-12-28T22:56:48Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "What to know about how new US chip export curbs would impact China and the world",
-     "url": "https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "What to know about how new U.S. chip export controls may affect China and the world",
-     "url": "https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world"
-    }
-   ]
-  },
-  {
-   "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
-   "url": "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-28T19:33:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
-     "url": "https://www.straitstimes.com/world/cuba-calls-for-emergency-meeting-of-un-security-council-after-us-strikes"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Cuba calls for emergency meeting of UN Security Council after US strikes",
-     "url": "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096"
-    }
-   ]
-  },
-  {
-   "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
-   "url": "https://www.channelnewsasia.com/world/putin-admits-finland-missile-incursion-6740201",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-28T19:09:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.straitstimes.com/world/europe/russias-putin-admits-finland-missile-incursion-blames-technical-fault"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.channelnewsasia.com/world/putin-admits-finland-missile-incursion-6740201"
-    }
-   ]
-  },
-  {
-   "title": "Trump gives shifting justifications for Cuba strikes",
-   "url": "https://www.straitstimes.com/world/united-states/trump-gives-shifting-justifications-for-cuba-strikes",
-   "publisher": "France 24 + The Straits Times",
-   "section": "World",
-   "published": "2026-12-28T17:47:24Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Trump gives shifting justifications for Cuba strikes",
-     "url": "https://www.france24.com/en/americas/20261228-trump-gives-shifting-justifications-for-cuba-strikes"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump gives shifting justifications for Cuba strikes",
-     "url": "https://www.straitstimes.com/world/united-states/trump-gives-shifting-justifications-for-cuba-strikes"
-    }
-   ]
-  },
-  {
-   "title": "Revelers flood Miami's Little Havana neighborhood to celebrate U.S. strikes on Cuba",
-   "url": "https://www.pbs.org/newshour/nation/revelers-flood-miamis-little-havana-neighborhood-to-celebrate-u-s-strikes-on-cuba",
-   "publisher": "Euronews + PBS News",
-   "section": "World",
-   "published": "2026-12-28T15:15:45Z",
-   "reports": [
-    {
-     "publisher": "Euronews",
-     "title": "Crowds in Miami's Little Havana celebrate US military strikes on Cuba",
-     "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Revelers flood Miami's Little Havana neighborhood to celebrate U.S. strikes on Cuba",
-     "url": "https://www.pbs.org/newshour/nation/revelers-flood-miamis-little-havana-neighborhood-to-celebrate-u-s-strikes-on-cuba"
     }
    ]
   }
