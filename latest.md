@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Wang slams US Cuba attack, hails US ties
+29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/china-s-wang-slams-us-attack-on-cuba-but-20901e.html)
+
+China's Foreign Minister criticized a US attack on Cuba, Al Jazeera reports. Chinese Foreign Minister Wang Yi made the statement. The two largest economies navigated a shaky trade truce, CNA reports. This truce was extended by six months until July. Wang also stressed US-China relations have stabilized. High-level engagement occurred between Trump and Xi.
+
+Sources: [Al Jazeera: China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties](https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss); [CNA: Chinese foreign minister hails 'historic' year in US ties](https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846)
+
 ### US chip export controls threaten U.S.-China ties
 29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/what-to-know-about-how-new-u-s-chip-expo-dfad9e.html)
 
@@ -80,13 +87,6 @@ Sources: [Hindustan Times: South African sprinter Clarence Munyai, who left conv
 The truce began late Wednesday after missile and drone attacks. Ukraine's General Staff reported over 100 Russian violations, RFI reports. Russia's Ministry of Defence cited 3,210 Ukrainian violations, RFI reports. The US is monitoring the truce through European Command, CBS News reports.
 
 Sources: [RFI: Ukraine and Russia accuse each other of violating Christmas truce](https://www.rfi.fr/en/international/20261225-ukraine-and-russia-accuse-each-other-of-violating-christmas-truce); [CBS News: Ukraine and Russia accuse each other of violating holiday truce](https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/)
-
-### Sudan army clashes with RSF fighters crossing border
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/sudan-says-army-clashing-with-rsf-fighte-a79963.html)
-
-Sudan's army says RSF fighters crossed from Ethiopia. The SAF said RSF attacked positions in Gadarif State. Sudan's army warned RSF was amassing in Ethiopia. Sudan's government accuses Ethiopia of supporting RSF. Ethiopia accuses Sudan of backing rebel groups.
-
-Sources: [Al Jazeera: Sudan says army clashing with RSF fighters who crossed border from Ethiopia](https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss); [The Straits Times: Sudan's military says RSF crossed border from Ethiopia and fighting continues](https://www.straitstimes.com/world/sudans-military-says-rsf-crossed-border-from-ethiopia-and-fighting-continues)
 
 More headlines:
 
