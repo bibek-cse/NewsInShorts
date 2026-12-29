@@ -2,6 +2,20 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+   "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-28T20:58:44Z"
+  },
+  {
+   "title": "FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions",
+   "url": "https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-28T20:29:40Z"
+  },
+  {
    "title": "WSTC Grand Final: Kurchatov and Wisdom to play for the world title",
    "url": "https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/",
    "publisher": "FIDE",
@@ -282,20 +296,6 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
-   "title": "Reparameterizing Hybrid Markov Logic Networks to handle Covariate-Shift in Representations",
-   "url": "https://arxiv.org/abs/2612.37893",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "NullGuard: Null-Space Embedding for Driftless Invisible Image Watermarking",
-   "url": "https://arxiv.org/abs/2612.38113",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
    "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
    "url": "https://github.com/adaptyteam/paywall-expert",
    "publisher": "GitHub",
@@ -352,6 +352,113 @@
    "published": "2026-12-22T09:24:35Z"
   },
   {
+   "title": "Gaza war death toll reaches 75,000: Health ministry",
+   "url": "https://www.hindustantimes.com/world-news/gaza-war-death-toll-reaches-75-000-health-ministry-101798509516703.html",
+   "publisher": "The Hindu + The Straits Times + PBS News + The Japan Times + France 24 + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-29T02:01:31Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, says Gaza's Health Ministry",
+     "url": "https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Palestinian death toll from Gaza war reaches 75,000, Gaza’s health ministry says",
+     "url": "https://www.straitstimes.com/world/middle-east/palestinian-death-toll-from-gaza-war-reaches-75000"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Palestinian death toll from Israel-Hamas war has reached 75,000, Gaza's Health Ministry says",
+     "url": "https://www.pbs.org/newshour/world/palestinian-death-toll-from-israel-hamas-war-has-reached-75000-gazas-health-ministry-says"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Number of deaths in Gaza since start of war reaches 75,000, health ministry says",
+     "url": "https://www.japantimes.co.jp/news/2026/12/29/world/gaza-war-death-toll-75000"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
+     "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Gaza war death toll reaches 75,000: Health ministry",
+     "url": "https://www.hindustantimes.com/world-news/gaza-war-death-toll-reaches-75-000-health-ministry-101798509516703.html"
+    }
+   ]
+  },
+  {
+   "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
+   "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825",
+   "publisher": "Al Jazeera + PBS News + ABC News + The Hindu + Sky News + NDTV",
+   "section": "World",
+   "published": "2026-12-29T01:20:43Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+     "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Putin calls Russian missile crossing into Finland an 'unintentional' incident",
+     "url": "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
+     "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Putin confirms Russian missile crossed into Finland last week in 'unintentional' incident",
+     "url": "https://www.thehindu.com/news/international/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident/article71866471.ece"
+    },
+    {
+     "publisher": "Sky News",
+     "title": "Putin admits Russian missile crossed into Finland",
+     "url": "https://news.sky.com/story/putin-admits-russian-missile-crossed-into-finland-following-technical-malfunction-13628188"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
+     "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825"
+    }
+   ]
+  },
+  {
+   "title": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
+   "url": "https://www.france24.com/en/americas/20261229-live-un-security-council-to-hold-emergency-meeting-on-us-strikes-on-cuba",
+   "publisher": "The Straits Times + CNA + The Hindu + France 24",
+   "section": "World",
+   "published": "2026-12-29T02:48:54Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "UN Security Council to hold emergency meeting on Cuba on Dec 29",
+     "url": "https://www.straitstimes.com/world/un-security-council-to-hold-emergency-meeting-on-cuba-on-dec-29"
+    },
+    {
+     "publisher": "CNA",
+     "title": "UN Security Council to hold emergency meeting on Cuba",
+     "url": "https://www.channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
+     "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
+     "url": "https://www.france24.com/en/americas/20261229-live-un-security-council-to-hold-emergency-meeting-on-us-strikes-on-cuba"
+    }
+   ]
+  },
+  {
    "title": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
    "url": "https://abcnews.com/International/wireStory/russian-strikes-ukraine-kill-4-bring-new-blackouts-139205793",
    "publisher": "The Hindu + France 24 + PBS News + ABC News",
@@ -381,98 +488,169 @@
    ]
   },
   {
-   "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
-   "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568",
-   "publisher": "Al Jazeera + PBS News + ABC News",
+   "title": "US prepared for Cuba retaliation that never came",
+   "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231",
+   "publisher": "Hindustan Times + The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-28T18:26:21Z",
+   "published": "2026-12-29T01:41:00Z",
    "reports": [
     {
-     "publisher": "Al Jazeera",
-     "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-     "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+     "publisher": "Hindustan Times",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.hindustantimes.com/world-news/us-news/us-prepared-for-cuba-retaliation-that-never-came-101798485613421.html"
     },
     {
-     "publisher": "PBS News",
-     "title": "Putin calls Russian missile crossing into Finland an 'unintentional' incident",
-     "url": "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident"
+     "publisher": "The Straits Times",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.straitstimes.com/world/united-states/us-prepared-for-cuba-retaliation-that-never-came"
     },
     {
-     "publisher": "ABC News",
-     "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
-     "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
+     "publisher": "CNA",
+     "title": "US prepared for Cuba retaliation that never came",
+     "url": "https://www.channelnewsasia.com/world/us-military-preparared-cuba-retalitation-counterattack-6740231"
     }
    ]
   },
   {
-   "title": "Who is Radomir Saicic, the chemistry professor who will be Serbia's new president?",
-   "url": "https://www.rfi.fr/en/international/20261228-who-is-radomir-saicic-the-chemistry-professor-who-will-be-serbia-s-new-president",
-   "publisher": "CNA + The Hindu + RFI",
+   "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
+   "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/russia-putin-finland-missile",
+   "publisher": "The Straits Times + CNA + The Japan Times",
    "section": "World",
-   "published": "2026-12-28T15:45:15Z",
+   "published": "2026-12-29T00:12:00Z",
    "reports": [
     {
-     "publisher": "CNA",
-     "title": "Radomir Saicic, from chemistry professor to Serbia's president",
-     "url": "https://www.channelnewsasia.com/world/radomir-saici-serbia-presidential-election-6738671"
+     "publisher": "The Straits Times",
+     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.straitstimes.com/world/europe/russias-putin-admits-finland-missile-incursion-blames-technical-fault"
     },
     {
-     "publisher": "The Hindu",
-     "title": "Radomir Saicic, from chemistry professor to Serbia's President",
-     "url": "https://www.thehindu.com/news/international/radomir-saicic-from-chemistry-professor-to-serbias-president/article71863789.ece"
+     "publisher": "CNA",
+     "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.channelnewsasia.com/world/putin-admits-finland-missile-incursion-6740201"
     },
+    {
+     "publisher": "The Japan Times",
+     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
+     "url": "https://www.japantimes.co.jp/news/2026/12/29/world/politics/russia-putin-finland-missile"
+    }
+   ]
+  },
+  {
+   "title": "Radomir Saicic wins Serbia's presidential election, early official tally confirms",
+   "url": "https://www.pbs.org/newshour/world/radomir-saicic-wins-serbias-presidential-election-early-official-tally-confirms",
+   "publisher": "RFI + ABC News + PBS News",
+   "section": "World",
+   "published": "2026-12-28T20:36:21Z",
+   "reports": [
     {
      "publisher": "RFI",
      "title": "Who is Radomir Saicic, the chemistry professor who will be Serbia's new president?",
      "url": "https://www.rfi.fr/en/international/20261228-who-is-radomir-saicic-the-chemistry-professor-who-will-be-serbia-s-new-president"
-    }
-   ]
-  },
-  {
-   "title": "Cuban President rejects U.S. justification for strike, says military ready to respond",
-   "url": "https://www.thehindu.com/news/international/cuban-president-rejects-us-justification-for-strike-says-military-ready-to-respond/article71865035.ece",
-   "publisher": "CNA + The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-28T12:34:29Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Cuban President Diaz-Canel rejects US justification for strike, says military ready to respond",
-     "url": "https://www.channelnewsasia.com/world/cuba-rejects-united-states-military-strikes-respond-6739606"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Cuba’s President Diaz-Canel rejects US justification for strike, says military ready to respond",
-     "url": "https://www.straitstimes.com/world/cubas-diaz-canel-rejects-us-justification-for-strike-says-military-ready-to-respond"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Cuban President rejects U.S. justification for strike, says military ready to respond",
-     "url": "https://www.thehindu.com/news/international/cuban-president-rejects-us-justification-for-strike-says-military-ready-to-respond/article71865035.ece"
-    }
-   ]
-  },
-  {
-   "title": "Serbia's student movement says its candidate Radomir Saicic won the presidential election",
-   "url": "https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629",
-   "publisher": "DW + BBC News + ABC News",
-   "section": "World",
-   "published": "2026-12-28T08:26:14Z",
-   "reports": [
-    {
-     "publisher": "DW",
-     "title": "Serbia's student movement declares victory in presidential election",
-     "url": "https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723"
-    },
-    {
-     "publisher": "BBC News",
-     "title": "Serbia's student-led movement declares victory in presidential election",
-     "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro"
     },
     {
      "publisher": "ABC News",
-     "title": "Serbia's student movement says its candidate Radomir Saicic won the presidential election",
-     "url": "https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629"
+     "title": "Early official tally confirms Students List candidate Saicic won Serbia presidency",
+     "url": "https://abcnews.com/International/wireStory/early-official-tally-confirms-student-candidate-saicic-won-139205685"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Radomir Saicic wins Serbia's presidential election, early official tally confirms",
+     "url": "https://www.pbs.org/newshour/world/radomir-saicic-wins-serbias-presidential-election-early-official-tally-confirms"
+    }
+   ]
+  },
+  {
+   "title": "Brazil, Canada and Mexico urge US to halt further strikes on Cuba",
+   "url": "https://www.france24.com/en/americas/20261229-brazil-canada-and-mexico-urge-us-to-halt-further-strikes-on-cuba",
+   "publisher": "NDTV + France 24",
+   "section": "World",
+   "published": "2026-12-29T02:25:03Z",
+   "reports": [
+    {
+     "publisher": "NDTV",
+     "title": "Brazil, Canada, Mexico Urge US To Avoid \"Further Military Action\" Against Cuba",
+     "url": "https://www.ndtv.com/world-news/brazil-canada-mexico-urge-us-to-avoid-further-military-action-against-cuba-12524011"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Brazil, Canada and Mexico urge US to halt further strikes on Cuba",
+     "url": "https://www.france24.com/en/americas/20261229-brazil-canada-and-mexico-urge-us-to-halt-further-strikes-on-cuba"
+    }
+   ]
+  },
+  {
+   "title": "Experts call Cuban drones targeted by US 'small' and 'unsophisticated'",
+   "url": "https://www.channelnewsasia.com/world/cuban-drones-targeted-us-strike-6740506",
+   "publisher": "The Straits Times + CNA",
+   "section": "World",
+   "published": "2026-12-29T01:43:03Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Experts call Cuban drones targeted by US ‘small’ and ‘unsophisticated’",
+     "url": "https://www.straitstimes.com/world/experts-call-cuban-drones-targeted-by-us-small-and-unsophisticated"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Experts call Cuban drones targeted by US 'small' and 'unsophisticated'",
+     "url": "https://www.channelnewsasia.com/world/cuban-drones-targeted-us-strike-6740506"
+    }
+   ]
+  },
+  {
+   "title": "Gurney fights back to stun second seed Van Veen while Humphries sails through",
+   "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace",
+   "publisher": "BBC News + The Guardian",
+   "section": "World",
+   "published": "2026-12-28T23:34:11Z",
+   "reports": [
+    {
+     "publisher": "BBC News",
+     "title": "Second seed Van Veen out after superb Gurney comeback",
+     "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Gurney fights back to stun second seed Van Veen while Humphries sails through",
+     "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace"
+    }
+   ]
+  },
+  {
+   "title": "What to know about how new U.S. chip export controls may affect China and the world",
+   "url": "https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world",
+   "publisher": "ABC News + PBS News",
+   "section": "World",
+   "published": "2026-12-28T22:56:48Z",
+   "reports": [
+    {
+     "publisher": "ABC News",
+     "title": "What to know about how new US chip export curbs would impact China and the world",
+     "url": "https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "What to know about how new U.S. chip export controls may affect China and the world",
+     "url": "https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world"
+    }
+   ]
+  },
+  {
+   "title": "One dead, five injured in ‘targeted’ attack at a Sikh temple in California",
+   "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-28T20:28:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "One dead, five wounded, after shooting at Sikh temple in California",
+     "url": "https://www.straitstimes.com/world/six-people-wounded-in-shooting-at-sikh-place-of-worship-in-california"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "One dead, five injured in ‘targeted’ attack at a Sikh temple in California",
+     "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california"
     }
    ]
   },
@@ -481,7 +659,7 @@
    "url": "https://www.channelnewsasia.com/world/cuba-calls-emergency-meeting-un-security-council-after-us-strikes-6740096",
    "publisher": "The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-28T19:33:49Z",
+   "published": "2026-12-28T19:33:00Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -515,44 +693,6 @@
    ]
   },
   {
-   "title": "US prepared for Cuba retaliation that never came",
-   "url": "https://www.straitstimes.com/world/us-prepared-for-cuba-retaliation-that-never-came",
-   "publisher": "Hindustan Times + The Straits Times",
-   "section": "World",
-   "published": "2026-12-28T19:28:47Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.hindustantimes.com/world-news/us-news/us-prepared-for-cuba-retaliation-that-never-came-101798485613421.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "US prepared for Cuba retaliation that never came",
-     "url": "https://www.straitstimes.com/world/us-prepared-for-cuba-retaliation-that-never-came"
-    }
-   ]
-  },
-  {
-   "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
-   "url": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-28T19:09:10Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Russia’s Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.straitstimes.com/world/europe/russias-putin-admits-finland-missile-incursion-blames-technical-fault"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
-     "url": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201"
-    }
-   ]
-  },
-  {
    "title": "Putin admits 'responsibility' for missile entering Finland",
    "url": "https://www.hindustantimes.com/world-news/us-news/putin-admits-responsibility-for-missile-entering-finland-101798484269399.html",
    "publisher": "The Moscow Times + Hindustan Times",
@@ -572,7 +712,7 @@
    ]
   },
   {
-   "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves, docks",
+   "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves and docks",
    "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks",
    "publisher": "Hindustan Times + The Straits Times",
    "section": "World",
@@ -585,7 +725,7 @@
     },
     {
      "publisher": "The Straits Times",
-     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves, docks",
+     "title": "US hit Cuban military plant that officials said in April made fuel-saving stoves and docks",
      "url": "https://www.straitstimes.com/world/us-hit-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-docks"
     }
    ]
@@ -629,44 +769,6 @@
    ]
   },
   {
-   "title": "Dream run ends for debutant Self as Anderson progresses in world championship",
-   "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace",
-   "publisher": "BBC News + The Guardian",
-   "section": "World",
-   "published": "2026-12-28T17:40:01Z",
-   "reports": [
-    {
-     "publisher": "BBC News",
-     "title": "Anderson through but Self's dream run ends",
-     "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Dream run ends for debutant Self as Anderson progresses in world championship",
-     "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace"
-    }
-   ]
-  },
-  {
-   "title": "Palestinian death toll from Gaza war reaches 75,000, Gaza’s health ministry says",
-   "url": "https://www.straitstimes.com/world/middle-east/palestinian-death-toll-from-gaza-war-reaches-75000",
-   "publisher": "The Hindu + The Straits Times",
-   "section": "World",
-   "published": "2026-12-28T17:07:52Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, says Gaza's Health Ministry",
-     "url": "https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Palestinian death toll from Gaza war reaches 75,000, Gaza’s health ministry says",
-     "url": "https://www.straitstimes.com/world/middle-east/palestinian-death-toll-from-gaza-war-reaches-75000"
-    }
-   ]
-  },
-  {
    "title": "Sudan declares Ethiopia 'aggressor state' as thousands flee border fighting",
    "url": "https://www.thehindu.com/news/international/sudan-declares-ethiopia-aggressor-state-as-thousands-flee-border-fighting/article71866234.ece",
    "publisher": "RFI + The Hindu",
@@ -701,63 +803,6 @@
      "publisher": "Euronews",
      "title": "Crowds in Miami's Little Havana celebrate US military strikes on Cuba",
      "url": "https://www.euronews.com/video/2026/12/28/crowds-in-miamis-little-havana-celebrate-us-military-strikes-on-cuba"
-    }
-   ]
-  },
-  {
-   "title": "Sikh temple shooting in California leaves multiple injured",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sikh-temple-shooting-in-california-leaves-multiple-injured",
-   "publisher": "The Straits Times + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-28T14:19:38Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Six wounded in shooting at Sikh temple in California",
-     "url": "https://www.straitstimes.com/world/six-people-wounded-in-shooting-at-sikh-place-of-worship-in-california"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Sikh temple shooting in California leaves multiple injured",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sikh-temple-shooting-in-california-leaves-multiple-injured"
-    }
-   ]
-  },
-  {
-   "title": "US strikes Cuba, warns against retaliation",
-   "url": "https://www.france24.com/en/video/20261228-us-strikes-cuba-warns-against-retaliation",
-   "publisher": "The Korea Herald + France 24",
-   "section": "World",
-   "published": "2026-12-28T13:33:07Z",
-   "reports": [
-    {
-     "publisher": "The Korea Herald",
-     "title": "Trump announces US strike on Cuba, warns against retaliation",
-     "url": "https://www.koreaherald.com/article/10982157"
-    },
-    {
-     "publisher": "France 24",
-     "title": "US strikes Cuba, warns against retaliation",
-     "url": "https://www.france24.com/en/video/20261228-us-strikes-cuba-warns-against-retaliation"
-    }
-   ]
-  },
-  {
-   "title": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
-   "url": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh",
-   "publisher": "ABC News + The Guardian",
-   "section": "World",
-   "published": "2026-12-28T13:06:30Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts",
-     "url": "https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
-     "url": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh"
     }
    ]
   }

@@ -90,6 +90,8 @@ Sources: [The Straits Times: China says US should ‘cease threats of force’ a
 
 More headlines:
 
+- NASA, Artemis Accords Partners Build Momentum for Lunar Exploration ([NASA](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/))
+- FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions ([FIDE](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/))
 - WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
 - From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data ([NASA](https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/))
 - Webb Telescope Brings Hidden Stars to Light ([NASA](https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/))
@@ -100,8 +102,6 @@ More headlines:
 - NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere ([NASA](https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/))
 - Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars ([NASA](https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/))
 - NASA’s MoonFall Lunar Drones Taking Shape at JPL ([NASA](https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/))
-- NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission ([NASA](https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/))
-- Christmas in Low Earth Orbit ([NASA](https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/))
 
 ## AI News
 
