@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### US chip export controls threaten U.S.-China ties
+29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/what-to-know-about-how-new-u-s-chip-expo-dfad9e.html)
+
+New U.S. chip export controls are set to become law in January. These measures affect U.S. chipmakers and leaders in Japan and South Korea. The package includes the MATCH Act, AI Overwatch Act, and Chip Security Act. Restrictions tighten on advanced chipmaking equipment exports to China.
+
+Sources: [PBS News: What to know about how new U.S. chip export controls may affect China and the world](https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world); [ABC News: What to know about how new US chip export curbs would impact China and the world](https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989)
+
 ### Bangladesh bars former PM Hasina’s return.
 28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html)
 
@@ -80,13 +87,6 @@ Sources: [RFI: Ukraine and Russia accuse each other of violating Christmas truce
 Sudan's army says RSF fighters crossed from Ethiopia. The SAF said RSF attacked positions in Gadarif State. Sudan's army warned RSF was amassing in Ethiopia. Sudan's government accuses Ethiopia of supporting RSF. Ethiopia accuses Sudan of backing rebel groups.
 
 Sources: [Al Jazeera: Sudan says army clashing with RSF fighters who crossed border from Ethiopia](https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss); [The Straits Times: Sudan's military says RSF crossed border from Ethiopia and fighting continues](https://www.straitstimes.com/world/sudans-military-says-rsf-crossed-border-from-ethiopia-and-fighting-continues)
-
-### China tells US to stop force threats against Cuba
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-should-cease-threats-of-force-chin-9c4417.html)
-
-China stated it would firmly support Cuba's sovereignty. US President Trump weighed military operations in Cuba. US has imposed sanctions and an oil blockade since January. The US sanctions crippled Cuba's economy and caused shortages. A November US sanction wave included Chinese companies. China called these sanctions illegal and accused Washington.
-
-Sources: [The Straits Times: China says US should ‘cease threats of force’ against Cuba](https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba); [France 24: China urges US to 'cease threats of force' against Cuba as Trump weighs military action](https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action); [Hindustan Times: ‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US](https://www.hindustantimes.com/world-news/cease-threats-of-force-china-expressed-firm-support-for-cuba-against-usa-president-donald-trump-101798185470337.html)
 
 More headlines:
 

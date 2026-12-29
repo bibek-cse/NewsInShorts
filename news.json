@@ -12,6 +12,69 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/what-to-know-about-how-new-u-s-chip-expo-dfad9e.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/what-to-know-about-how-new-u-s-chip-expo-dfad9e.html",
+   "title": "US chip export controls threaten U.S.-China ties",
+   "content_text": "New U.S. chip export controls are set to become law in January. These measures affect U.S. chipmakers and leaders in Japan and South Korea. The package includes the MATCH Act, AI Overwatch Act, and Chip Security Act. Restrictions tighten on advanced chipmaking equipment exports to China.",
+   "summary": "New U.S. chip export controls are set to become law in January. These measures affect U.S. chipmakers and leaders in Japan and South Korea. The package…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/what-to-know-about-how-new-u-s-chip-expo-dfad9e-post.jpg",
+   "date_published": "2026-12-29T03:28:21Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "economy",
+    "people",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/what-to-know-about-how-new-u-s-chip-expo-dfad9e.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 34
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "what-to-know-about-how-new-u-s-chip-expo-dfad9e",
+    "sources": [
+     {
+      "publisher": "PBS News",
+      "title": "What to know about how new U.S. chip export controls may affect China and the world",
+      "url": "https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world",
+      "date": "28 Dec 2026"
+     },
+     {
+      "publisher": "ABC News",
+      "title": "What to know about how new US chip export curbs would impact China and the world",
+      "url": "https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989",
+      "date": "28 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "The new measures are set to become law on Jan."
+     },
+     {
+      "source": 0,
+      "quote": "The measures cover U.S. chipmakers as well as leading advanced chipmaking machine maker ASML in the Netherlands, and major suppliers of artificial intelligence hardware in South Korea and Japan."
+     },
+     {
+      "source": 0,
+      "quote": "The wide-ranging legislative package comprises three main measures: the MATCH Act, the AI Overwatch Act and the Chip Security Act."
+     },
+     {
+      "source": 0,
+      "quote": "They introduce tracking mechanisms for advanced chips and toughen limits on exports of chipmaking equipment and services to China."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html",
    "title": "Bangladesh bars former PM Hasina’s return.",
