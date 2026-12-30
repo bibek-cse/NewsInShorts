@@ -191,6 +191,8 @@ Sources: [arXiv: TraceConf: Visually Traceable and Calibrated Confidence in Mult
 
 More headlines:
 
+- Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
+- GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction ([arXiv](https://arxiv.org/abs/2612.45408))
 - Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework ([arXiv](https://arxiv.org/abs/2612.41563))
 - What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights ([arXiv](https://arxiv.org/abs/2612.41547))
 - Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation ([arXiv](https://arxiv.org/abs/2612.41567))
@@ -201,8 +203,6 @@ More headlines:
 - AGE: Aggregating Generations as Evidence for Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.41543))
 - Dedicated cryptanalysis safeguards for Gemini ([Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/))
 - GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning ([arXiv](https://arxiv.org/abs/2612.39907))
-- Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance ([arXiv](https://arxiv.org/abs/2612.40054))
-- Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers ([arXiv](https://arxiv.org/abs/2612.40216))
 
 ## Trending on GitHub
 

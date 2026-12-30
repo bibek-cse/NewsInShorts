@@ -2,6 +2,20 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+   "url": "https://arxiv.org/abs/2612.45397",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-30T05:00:00Z"
+  },
+  {
+   "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+   "url": "https://arxiv.org/abs/2612.45408",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-30T05:00:00Z"
+  },
+  {
    "title": "NASA Awards Program Analysis, Support Services Contract",
    "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
    "publisher": "NASA",
@@ -296,20 +310,6 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
-   "title": "AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis",
-   "url": "https://arxiv.org/abs/2612.38049",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction",
-   "url": "https://arxiv.org/abs/2612.38240",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
    "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
    "url": "https://github.com/adaptyteam/paywall-expert",
    "publisher": "GitHub",
@@ -352,21 +352,93 @@
    "published": "2026-12-23T09:08:19Z"
   },
   {
+   "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+   "url": "https://abcnews.com/International/wireStory/us-cuban-diplomats-spar-united-nations-airstrikes-139230720",
+   "publisher": "PBS News + The Hindu + The Korea Herald + ABC News",
+   "section": "World",
+   "published": "2026-12-30T06:54:31Z",
+   "reports": [
+    {
+     "publisher": "PBS News",
+     "title": "WATCH: U.S. and Cuban diplomats spar at emergency United Nations Security Council meeting",
+     "url": "https://www.pbs.org/newshour/world/watch-live-united-nations-security-council-holds-emergency-meeting-on-u-s-strike-in-cuba"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "U.S. and Cuban diplomats spar at United Nations over airstrikes",
+     "url": "https://www.thehindu.com/news/international/us-and-cuban-diplomats-spar-at-united-nations-over-airstrikes/article71870263.ece"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+     "url": "https://www.koreaherald.com/article/10984245"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+     "url": "https://abcnews.com/International/wireStory/us-cuban-diplomats-spar-united-nations-airstrikes-139230720"
+    }
+   ]
+  },
+  {
+   "title": "Trump hails ‘extremely good’ Cuba talks as world warns against more strikes",
+   "url": "https://www.straitstimes.com/world/united-states/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+   "publisher": "The Japan Times + CNA + The Straits Times",
+   "section": "World",
+   "published": "2026-12-30T05:17:00Z",
+   "reports": [
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump hails ‘extremely good’ Cuba talks as world warns against more strikes",
+     "url": "https://www.japantimes.co.jp/news/2026/12/30/world/politics/trump-cuba-talks-strikes"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Trump hails 'extremely good' Cuba talks as world warns against more strikes",
+     "url": "https://www.channelnewsasia.com/world/united-states-cuba-trump-good-talks-strikes-6742406"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump hails ‘extremely good’ Cuba talks as world warns against more strikes",
+     "url": "https://www.straitstimes.com/world/united-states/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes"
+    }
+   ]
+  },
+  {
+   "title": "Live: Trump says Washington is having 'extremely good talks' with Cuba",
+   "url": "https://www.france24.com/en/americas/20261230-live-trump-says-washington-is-having-extremely-good-talks-with-cuba",
+   "publisher": "The Hindu + CBS News + France 24",
+   "section": "World",
+   "published": "2026-12-30T03:20:20Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "U.S. President Donald Trump says Rubio having ‘extremely good talks’ with Cuba",
+     "url": "https://www.thehindu.com/news/international/us-strikes-on-cuba-donald-trump-marco-rubio/article71871118.ece"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "Trump says U.S. is having \"extremely good talks\" with Cuba",
+     "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Live: Trump says Washington is having 'extremely good talks' with Cuba",
+     "url": "https://www.france24.com/en/americas/20261230-live-trump-says-washington-is-having-extremely-good-talks-with-cuba"
+    }
+   ]
+  },
+  {
    "title": "Google says hacker stole code of two Gemini AI models in data breach",
    "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach",
-   "publisher": "The Straits Times + The Decoder + CNBC + The Japan Times",
+   "publisher": "The Guardian + CNBC + The Japan Times",
    "section": "AI",
    "published": "2026-12-30T00:31:00Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "Google says attacker stole code of two Gemini AI models in data breach",
-     "url": "https://www.straitstimes.com/world/united-states/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach"
-    },
-    {
-     "publisher": "The Decoder",
-     "title": "Hacker steals code from two of Google's Gemini AI models",
-     "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models"
+     "publisher": "The Guardian",
+     "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
     },
     {
      "publisher": "CNBC",
@@ -405,50 +477,173 @@
    ]
   },
   {
-   "title": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
-   "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811",
-   "publisher": "The Straits Times + NDTV + CNA",
+   "title": "US envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue",
+   "url": "https://abcnews.com/International/wireStory/us-envoy-date-syria-israel-talks-pushes-constructive-139253776",
+   "publisher": "The Hindu + ABC News",
    "section": "World",
-   "published": "2026-12-29T19:48:00Z",
+   "published": "2026-12-30T06:52:00Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "Russia, Ukraine to exchange 1,400 prisoners of war on December 30 to 31",
-     "url": "https://www.straitstimes.com/world/europe/russia-ukraine-to-exchange-1400-prisoners-of-war-on-december-30-to-31"
+     "publisher": "The Hindu",
+     "title": "U.S. envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue",
+     "url": "https://www.thehindu.com/news/international/us-envoy-says-theres-no-date-yet-for-next-syria-israel-talks-as-he-pushes-for-constructive-dialogue/article71871531.ece"
     },
     {
-     "publisher": "NDTV",
-     "title": "Russia, Ukraine To Exchange 1,400 Prisoners Before New Year, Trump Says",
-     "url": "https://www.ndtv.com/world-news/russia-ukraine-to-exchange-1-400-prisoners-before-new-year-trump-says-12528026"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
-     "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811"
+     "publisher": "ABC News",
+     "title": "US envoy says there's no date yet for next Syria-Israel talks as he pushes for constructive dialogue",
+     "url": "https://abcnews.com/International/wireStory/us-envoy-date-syria-israel-talks-pushes-constructive-139253776"
     }
    ]
   },
   {
-   "title": "Putin says Russian missile crossed into Finland unintentionally",
-   "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border",
-   "publisher": "ABC News + The Korea Herald + CBS News",
+   "title": "China blames Taiwan for betraying its own interests over US chip Bill",
+   "url": "https://www.channelnewsasia.com/east-asia/china-blames-taiwan-over-us-semiconductor-chip-bill-6742456",
+   "publisher": "The Hindu + CNA",
    "section": "World",
-   "published": "2026-12-29T08:19:35Z",
+   "published": "2026-12-30T06:13:00Z",
    "reports": [
     {
-     "publisher": "ABC News",
-     "title": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
-     "url": "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568"
+     "publisher": "The Hindu",
+     "title": "China blames Taiwan for betraying its own interests over U.S. chip bill",
+     "url": "https://www.thehindu.com/news/international/china-blames-taiwan-for-betraying-its-own-interests-over-us-chip-bill/article71871361.ece"
+    },
+    {
+     "publisher": "CNA",
+     "title": "China blames Taiwan for betraying its own interests over US chip Bill",
+     "url": "https://www.channelnewsasia.com/east-asia/china-blames-taiwan-over-us-semiconductor-chip-bill-6742456"
+    }
+   ]
+  },
+  {
+   "title": "North Korea’s Kim Jong-Un condemns US over Cuba strikes, says nuclear weapons expansion protects his country",
+   "url": "https://www.hindustantimes.com/world-news/north-korea-kim-jong-un-condemns-us-over-cuba-says-nuclear-weapons-expansion-protects-his-country-101798608762077.html",
+   "publisher": "The Hindu + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-30T05:55:03Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "North Korean leader vows to expand nuclear arsenal and condemns U.S. over Cuba strike",
+     "url": "https://www.thehindu.com/news/international/north-korean-leader-vows-to-expand-nuclear-arsenal-and-condemns-us-over-cuba-strike/article71871108.ece"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "North Korea’s Kim Jong-Un condemns US over Cuba strikes, says nuclear weapons expansion protects his country",
+     "url": "https://www.hindustantimes.com/world-news/north-korea-kim-jong-un-condemns-us-over-cuba-says-nuclear-weapons-expansion-protects-his-country-101798608762077.html"
+    }
+   ]
+  },
+  {
+   "title": "Anthony Davis heading to Warriors in blockbuster Wizards trade – reports",
+   "url": "https://www.aljazeera.com/sports/2026/12/30/anthony-davis-golden-state-warriors-trade-washington-wizards-nba",
+   "publisher": "The Japan Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-30T05:31:31Z",
+   "reports": [
+    {
+     "publisher": "The Japan Times",
+     "title": "Davis heading to Warriors in blockbuster Wizards trade",
+     "url": "https://www.japantimes.co.jp/sports/2026/12/30/basketball/nba/davis-warriors-trade"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Anthony Davis heading to Warriors in blockbuster Wizards trade – reports",
+     "url": "https://www.aljazeera.com/sports/2026/12/30/anthony-davis-golden-state-warriors-trade-washington-wizards-nba"
+    }
+   ]
+  },
+  {
+   "title": "2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport",
+   "url": "https://www.thehindu.com/news/international/two-military-jets-catch-fire-after-colliding-on-ground-at-tucson-international-airport/article71871099.ece",
+   "publisher": "The Straits Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-30T04:37:22Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport",
+     "url": "https://www.straitstimes.com/world/united-states/2-taiwanese-military-jets-catch-fire-after-colliding-on-the-ground-at-tucson-international-airport"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport",
+     "url": "https://www.thehindu.com/news/international/two-military-jets-catch-fire-after-colliding-on-ground-at-tucson-international-airport/article71871099.ece"
+    }
+   ]
+  },
+  {
+   "title": "Nigeria presidential hopeful vows to restore fuel subsidies",
+   "url": "https://www.koreaherald.com/article/10984011",
+   "publisher": "Al Jazeera + The Korea Herald",
+   "section": "World",
+   "published": "2026-12-30T02:31:44Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Nigerian presidential candidate pledges to restore fuel subsidies",
+     "url": "https://www.aljazeera.com/news/2026/12/30/nigerian-presidential-candidate-pledges-to-restore-fuel-subsidies"
     },
     {
      "publisher": "The Korea Herald",
-     "title": "Putin admits Russian missile crossed into Finland in ‘unintentional’ incident",
-     "url": "https://www.koreaherald.com/article/10983005"
+     "title": "Nigeria presidential hopeful vows to restore fuel subsidies",
+     "url": "https://www.koreaherald.com/article/10984011"
+    }
+   ]
+  },
+  {
+   "title": "For most Cubans, day-to-day survival remains the priority",
+   "url": "https://www.koreaherald.com/article/10983998",
+   "publisher": "The Straits Times + The Korea Herald",
+   "section": "World",
+   "published": "2026-12-30T02:28:51Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "For most Cubans, day-to-day survival remains the priority",
+     "url": "https://www.straitstimes.com/world/for-most-cubans-day-to-day-survival-remains-the-priority"
     },
     {
-     "publisher": "CBS News",
-     "title": "Putin says Russian missile crossed into Finland unintentionally",
-     "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border"
+     "publisher": "The Korea Herald",
+     "title": "For most Cubans, day-to-day survival remains the priority",
+     "url": "https://www.koreaherald.com/article/10983998"
+    }
+   ]
+  },
+  {
+   "title": "U.S. eases some restrictions on flights over Cuba but flight disruptions persist",
+   "url": "https://www.thehindu.com/news/international/us-eases-some-restrictions-on-flights-over-cuba-but-flight-disruptions-persist/article71871125.ece",
+   "publisher": "Hindustan Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-30T01:34:29Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "US eases Cuba airspace restrictions as flight disruptions persist",
+     "url": "https://www.hindustantimes.com/world-news/us-news/us-eases-cuba-airspace-restrictions-as-flight-disruptions-persist-101798589937503.html"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "U.S. eases some restrictions on flights over Cuba but flight disruptions persist",
+     "url": "https://www.thehindu.com/news/international/us-eases-some-restrictions-on-flights-over-cuba-but-flight-disruptions-persist/article71871125.ece"
+    }
+   ]
+  },
+  {
+   "title": "Poland warns of Russian attempts to divide NATO over airspace incursions",
+   "url": "https://www.japantimes.co.jp/news/2026/12/30/world/politics/poland-russia-nato-airspace",
+   "publisher": "France 24 + The Japan Times",
+   "section": "World",
+   "published": "2026-12-30T00:50:00Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
+     "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Poland warns of Russian attempts to divide NATO over airspace incursions",
+     "url": "https://www.japantimes.co.jp/news/2026/12/30/world/politics/poland-russia-nato-airspace"
     }
    ]
   },
@@ -510,40 +705,21 @@
    ]
   },
   {
-   "title": "Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival",
-   "url": "https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival",
-   "publisher": "ABC News + Euronews",
+   "title": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
+   "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811",
+   "publisher": "The Straits Times + CNA",
    "section": "World",
-   "published": "2026-12-29T21:01:34Z",
+   "published": "2026-12-29T19:48:00Z",
    "reports": [
     {
-     "publisher": "ABC News",
-     "title": "Romania’s dancing bears pound the streets as ancient ritual returns for New Year",
-     "url": "https://abcnews.com/International/wireStory/romanias-dancing-bears-pound-streets-ancient-ritual-returns-139228599"
+     "publisher": "The Straits Times",
+     "title": "Russia, Ukraine to exchange 1,400 prisoners of war on December 30 to 31",
+     "url": "https://www.straitstimes.com/world/europe/russia-ukraine-to-exchange-1400-prisoners-of-war-on-december-30-to-31"
     },
     {
-     "publisher": "Euronews",
-     "title": "Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival",
-     "url": "https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival"
-    }
-   ]
-  },
-  {
-   "title": "NASA Astronauts Successfully Replace Cooling Pump On Space Station",
-   "url": "https://www.ndtv.com/world-news/nasa-astronauts-successfully-replace-cooling-pump-on-space-station-12528210",
-   "publisher": "Euronews + NDTV",
-   "section": "World",
-   "published": "2026-12-29T20:36:01Z",
-   "reports": [
-    {
-     "publisher": "Euronews",
-     "title": "Two astronauts successfully replace International Space Station cooling pump",
-     "url": "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "NASA Astronauts Successfully Replace Cooling Pump On Space Station",
-     "url": "https://www.ndtv.com/world-news/nasa-astronauts-successfully-replace-cooling-pump-on-space-station-12528210"
+     "publisher": "CNA",
+     "title": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
+     "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811"
     }
    ]
   },
@@ -563,63 +739,6 @@
      "publisher": "PBS News",
      "title": "Taiwan pushes back against Trump's suggestions the island is part of China",
      "url": "https://www.pbs.org/newshour/world/taiwan-pushes-back-against-trumps-suggestions-the-island-is-part-of-china"
-    }
-   ]
-  },
-  {
-   "title": "New Greece law bans social media for children under 15",
-   "url": "https://www.channelnewsasia.com/world/greece-social-media-new-law-ban-children-under-15-6741926",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-29T19:28:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Greece to enforce social media ban for children from Jan 1",
-     "url": "https://www.straitstimes.com/world/europe/greece-to-enforce-social-media-ban-for-children-from-jan-1"
-    },
-    {
-     "publisher": "CNA",
-     "title": "New Greece law bans social media for children under 15",
-     "url": "https://www.channelnewsasia.com/world/greece-social-media-new-law-ban-children-under-15-6741926"
-    }
-   ]
-  },
-  {
-   "title": "Strikes 'significantly reduced' Russian military use of Crimea, Ukraine's drone forces chief says",
-   "url": "https://www.hindustantimes.com/world-news/us-news/strikes-significantly-reduced-russian-military-use-of-crimea-ukraine-s-drone-forces-chief-says-101798570821592.html",
-   "publisher": "The Straits Times + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-29T19:00:21Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Ukraine has ‘significantly reduced’ Russia’s military use of Crimea, Kyiv says",
-     "url": "https://www.straitstimes.com/world/europe/ukraine-significantly-reduced-russian-military-use-of-crimea-kyiv-says"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Strikes 'significantly reduced' Russian military use of Crimea, Ukraine's drone forces chief says",
-     "url": "https://www.hindustantimes.com/world-news/us-news/strikes-significantly-reduced-russian-military-use-of-crimea-ukraine-s-drone-forces-chief-says-101798570821592.html"
-    }
-   ]
-  },
-  {
-   "title": "Chinese foreign minister hails 'historic' year in US ties",
-   "url": "https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846",
-   "publisher": "The Hindu + CNA",
-   "section": "World",
-   "published": "2026-12-29T05:58:00Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Chinese Foreign Minister hails ‘historic’ year in U.S. ties",
-     "url": "https://www.thehindu.com/news/international/chinese-foreign-minister-hails-historic-year-in-us-ties/article71867431.ece"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Chinese foreign minister hails 'historic' year in US ties",
-     "url": "https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846"
     }
    ]
   }
