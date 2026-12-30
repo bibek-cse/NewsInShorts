@@ -90,6 +90,8 @@ Sources: [RFI: Ukraine and Russia accuse each other of violating Christmas truce
 
 More headlines:
 
+- NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
+- FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
 - Dramatic, Colorful Scene in Orion A ([NASA](https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/))
 - NASA, Artemis Accords Partners Build Momentum for Lunar Exploration ([NASA](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/))
@@ -100,8 +102,6 @@ More headlines:
 - Astana to host the 2030 FIDE Chess Olympiad ([FIDE](https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/))
 - WSTC Grand Final: Eight teams qualify for the quarterfinals ([FIDE](https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/))
 - FIDE and Freedom Holding Corp. sign memorandum outlining €14 million in support for chess in 2027 ([FIDE](https://www.fide.com/fide-and-freedom-holding-corp-sign-memorandum-outlining-e14-million-in-support-for-chess-in-2027/))
-- Timur Turlov and Enes Efendioğlu discuss World Rapid and Blitz Championships and the rise of Turkish chess ([FIDE](https://www.fide.com/timur-turlov-and-enes-efendioglu-discuss-world-rapid-and-blitz-championships-and-the-rise-of-turkish-chess/))
-- NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere ([NASA](https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/))
 
 ## AI News
 
@@ -191,6 +191,9 @@ Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/ind
 
 More headlines:
 
+- Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework ([arXiv](https://arxiv.org/abs/2612.41563))
+- What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights ([arXiv](https://arxiv.org/abs/2612.41547))
+- Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation ([arXiv](https://arxiv.org/abs/2612.41567))
 - AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health ([arXiv](https://arxiv.org/abs/2612.41541))
 - GSAC: Guided Soft Actor Critic using Heterogeneous Demonstrations ([arXiv](https://arxiv.org/abs/2612.41519))
 - Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.41550))
@@ -200,9 +203,6 @@ More headlines:
 - GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning ([arXiv](https://arxiv.org/abs/2612.39907))
 - Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance ([arXiv](https://arxiv.org/abs/2612.40054))
 - Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers ([arXiv](https://arxiv.org/abs/2612.40216))
-- BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition) ([arXiv](https://arxiv.org/abs/2612.39856))
-- Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning ([arXiv](https://arxiv.org/abs/2612.40043))
-- EpiFine: Learning a Metric Relative Pose Regressor from Unlabeled Image Pairs with Epipolar-Guided Multi-Constraint Supervision ([arXiv](https://arxiv.org/abs/2612.40170))
 
 ## Trending on GitHub
 

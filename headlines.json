@@ -2,6 +2,20 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "NASA Awards Program Analysis, Support Services Contract",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-29T21:05:59Z"
+  },
+  {
+   "title": "FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders",
+   "url": "https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2026-12-29T21:01:14Z"
+  },
+  {
    "title": "FIDE Extraordinary General Assembly 2026: List of decisions",
    "url": "https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/",
    "publisher": "FIDE",
@@ -14,6 +28,27 @@
    "publisher": "NASA",
    "section": "World",
    "published": "2026-12-29T15:23:02Z"
+  },
+  {
+   "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
+   "url": "https://arxiv.org/abs/2612.41563",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
+   "title": "What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights",
+   "url": "https://arxiv.org/abs/2612.41547",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
+  },
+  {
+   "title": "Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation",
+   "url": "https://arxiv.org/abs/2612.41567",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-29T05:00:00Z"
   },
   {
    "title": "AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health",
@@ -275,41 +310,6 @@
    "published": "2026-12-24T05:00:00Z"
   },
   {
-   "title": "Coordinate-Free Hidden-State Diagnostics Measure In-Context Meaning Override",
-   "url": "https://arxiv.org/abs/2612.37899",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding",
-   "url": "https://arxiv.org/abs/2612.38014",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "SkillCIR: Intent-Guided Skill Composition for Training-Free Composed Image Retrieval",
-   "url": "https://arxiv.org/abs/2612.38192",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models",
-   "url": "https://arxiv.org/abs/2612.37882",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
-   "title": "Higher-order Lie group solvers for protein backbone generative models",
-   "url": "https://arxiv.org/abs/2612.37989",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-24T05:00:00Z"
-  },
-  {
    "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
    "url": "https://github.com/adaptyteam/paywall-expert",
    "publisher": "GitHub",
@@ -352,9 +352,86 @@
    "published": "2026-12-23T09:08:19Z"
   },
   {
+   "title": "Google says hacker stole code of two Gemini AI models in data breach",
+   "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach",
+   "publisher": "The Straits Times + The Decoder + CNBC + The Japan Times",
+   "section": "AI",
+   "published": "2026-12-30T00:31:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Google says attacker stole code of two Gemini AI models in data breach",
+     "url": "https://www.straitstimes.com/world/united-states/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach"
+    },
+    {
+     "publisher": "The Decoder",
+     "title": "Hacker steals code from two of Google's Gemini AI models",
+     "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models"
+    },
+    {
+     "publisher": "CNBC",
+     "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+     "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Google says hacker stole code of two Gemini AI models in data breach",
+     "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach"
+    }
+   ]
+  },
+  {
+   "title": "Astronauts complete spacewalk to repair ISS cooling system",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system",
+   "publisher": "France 24 + The Guardian + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-29T23:58:34Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Two astronauts complete third spacewalk to fix broken ISS pump",
+     "url": "https://www.france24.com/en/science/20261229-two-astronauts-complete-third-spacewalk-to-fix-broken-iss-pump"
+    },
+    {
+     "publisher": "The Guardian",
+     "title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system",
+     "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Astronauts complete spacewalk to repair ISS cooling system",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system"
+    }
+   ]
+  },
+  {
+   "title": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
+   "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811",
+   "publisher": "The Straits Times + NDTV + CNA",
+   "section": "World",
+   "published": "2026-12-29T19:48:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Russia, Ukraine to exchange 1,400 prisoners of war on December 30 to 31",
+     "url": "https://www.straitstimes.com/world/europe/russia-ukraine-to-exchange-1400-prisoners-of-war-on-december-30-to-31"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Russia, Ukraine To Exchange 1,400 Prisoners Before New Year, Trump Says",
+     "url": "https://www.ndtv.com/world-news/russia-ukraine-to-exchange-1-400-prisoners-before-new-year-trump-says-12528026"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
+     "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811"
+    }
+   ]
+  },
+  {
    "title": "Putin says Russian missile crossed into Finland unintentionally",
    "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border",
-   "publisher": "ABC News + The Korea Herald + NPR + CBS News",
+   "publisher": "ABC News + The Korea Herald + CBS News",
    "section": "World",
    "published": "2026-12-29T08:19:35Z",
    "reports": [
@@ -369,11 +446,6 @@
      "url": "https://www.koreaherald.com/article/10983005"
     },
     {
-     "publisher": "NPR",
-     "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-     "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile"
-    },
-    {
      "publisher": "CBS News",
      "title": "Putin says Russian missile crossed into Finland unintentionally",
      "url": "https://www.cbsnews.com/news/russia-finland-vladimir-putin-missile-crossed-border"
@@ -381,221 +453,154 @@
    ]
   },
   {
-   "title": "U.N. Security Council to hold emergency meeting on Trump's Cuba attack",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
-   "publisher": "CNA + The Hindu + NPR",
+   "title": "Cross ends Greaves' dream run as Littler marches on",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo",
+   "publisher": "Sky Sports + BBC News",
    "section": "World",
-   "published": "2026-12-29T11:20:54Z",
+   "published": "2026-12-29T23:45:50Z",
    "reports": [
     {
-     "publisher": "CNA",
-     "title": "UN Security Council to hold emergency meeting on Cuba",
-     "url": "https://www.channelnewsasia.com/world/un-security-council-emergency-meeting-cuba-6740361"
+     "publisher": "Sky Sports",
+     "title": "Cross ends Greaves' historic Ally Pally run to book Littler showdown",
+     "url": "https://www.skysports.com/darts/news/12040/13628352/world-darts-championship-rob-cross-ends-beau-greaves-historic-run-and-sets-up-luke-littler-quarter-final-at-alexandra-palace"
     },
     {
-     "publisher": "The Hindu",
-     "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
-     "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece"
-    },
-    {
-     "publisher": "NPR",
-     "title": "U.N. Security Council to hold emergency meeting on Trump's Cuba attack",
-     "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack"
+     "publisher": "BBC News",
+     "title": "Cross ends Greaves' dream run as Littler marches on",
+     "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo"
     }
    ]
   },
   {
-   "title": "Gaza war death toll reaches 75,000: Health ministry",
-   "url": "https://www.channelnewsasia.com/world/gaza-war-death-toll-reaches-75000-health-ministry-6739651",
-   "publisher": "PBS News + NPR + CNA",
+   "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+   "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike",
+   "publisher": "Euronews + Al Jazeera",
    "section": "World",
-   "published": "2026-12-29T08:15:38Z",
+   "published": "2026-12-29T23:24:49Z",
    "reports": [
     {
-     "publisher": "PBS News",
-     "title": "Palestinian death toll from Israel-Hamas war has reached 75,000, Gaza's Health Ministry says",
-     "url": "https://www.pbs.org/newshour/world/palestinian-death-toll-from-israel-hamas-war-has-reached-75000-gazas-health-ministry-says"
+     "publisher": "Euronews",
+     "title": "Russia planning massive attack before New Year truce, Zelenskyy warns",
+     "url": "https://www.euronews.com/2026/12/29/russia-planning-massive-attack-before-new-year-truce-zelenskyy-warns"
     },
     {
-     "publisher": "NPR",
-     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
-     "url": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Gaza war death toll reaches 75,000: Health ministry",
-     "url": "https://www.channelnewsasia.com/world/gaza-war-death-toll-reaches-75000-health-ministry-6739651"
+     "publisher": "Al Jazeera",
+     "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+     "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike"
     }
    ]
   },
   {
-   "title": "U.N. Security Council holds emergency meeting today after Cuba strikes",
-   "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response",
-   "publisher": "PBS News + CBS News",
-   "section": "World",
-   "published": "2026-12-29T18:41:56Z",
-   "reports": [
-    {
-     "publisher": "PBS News",
-     "title": "WATCH LIVE: United Nations Security Council holds emergency meeting on U.S. strike in Cuba",
-     "url": "https://www.pbs.org/newshour/world/watch-live-united-nations-security-council-holds-emergency-meeting-on-u-s-strike-in-cuba"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "U.N. Security Council holds emergency meeting today after Cuba strikes",
-     "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response"
-    }
-   ]
-  },
-  {
-   "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
-   "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei",
-   "publisher": "CNBC + The Guardian",
+   "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+   "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+   "publisher": "The Guardian + CNBC",
    "section": "AI",
-   "published": "2026-12-29T18:11:47Z",
+   "published": "2026-12-29T21:53:43Z",
    "reports": [
-    {
-     "publisher": "CNBC",
-     "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
-    },
     {
      "publisher": "The Guardian",
      "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
      "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei"
-    }
-   ]
-  },
-  {
-   "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
-   "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
-   "publisher": "The Decoder + The Guardian",
-   "section": "AI",
-   "published": "2026-12-29T17:50:11Z",
-   "reports": [
-    {
-     "publisher": "The Decoder",
-     "title": "Hacker steals code from two of Google's Gemini AI models",
-     "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
-     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
-    }
-   ]
-  },
-  {
-   "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-   "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-   "publisher": "The Straits Times + CNBC",
-   "section": "AI",
-   "published": "2026-12-29T16:11:44Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Google says attacker stole code of two Gemini AI models in data breach",
-     "url": "https://www.straitstimes.com/world/united-states/google-says-attacker-stole-code-of-two-gemini-ai-models-in-data-breach"
     },
     {
      "publisher": "CNBC",
-     "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-     "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+     "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
     }
    ]
   },
   {
-   "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
-   "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations",
-   "publisher": "The Straits Times + France 24",
+   "title": "Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival",
+   "url": "https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival",
+   "publisher": "ABC News + Euronews",
    "section": "World",
-   "published": "2026-12-29T15:54:55Z",
+   "published": "2026-12-29T21:01:34Z",
    "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Poland warns of Russian attempts to divide NATO over airspace incursions",
-     "url": "https://www.straitstimes.com/world/europe/poland-warns-of-russian-attempts-to-divide-nato-over-airspace-incursions"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Poland's Tusk warns of Russian attempts to divide NATO with airspace violations",
-     "url": "https://www.france24.com/en/europe/20261229-poland-tusk-warns-russian-attempts-divide-nato-airspace-violations"
-    }
-   ]
-  },
-  {
-   "title": "Ivory Coast starts sending 750 troops to fight gangs in Haiti",
-   "url": "https://abcnews.com/International/wireStory/ivory-coast-starts-sending-750-troops-fight-gangs-139233313",
-   "publisher": "The Straits Times + ABC News",
-   "section": "World",
-   "published": "2026-12-29T14:42:17Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Ivory Coast sends 750 troops to Haiti for anti-gang force",
-     "url": "https://www.straitstimes.com/world/ivory-coast-sends-750-troops-to-haiti-for-anti-gang-force"
-    },
     {
      "publisher": "ABC News",
-     "title": "Ivory Coast starts sending 750 troops to fight gangs in Haiti",
-     "url": "https://abcnews.com/International/wireStory/ivory-coast-starts-sending-750-troops-fight-gangs-139233313"
-    }
-   ]
-  },
-  {
-   "title": "Astronauts conduct third spacewalk to fix International Space Station cooling system",
-   "url": "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump",
-   "publisher": "France 24 + Euronews",
-   "section": "World",
-   "published": "2026-12-29T13:55:30Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Two astronauts complete third spacewalk to fix broken ISS pump",
-     "url": "https://www.france24.com/en/science/20261229-two-astronauts-complete-third-spacewalk-to-fix-broken-iss-pump"
+     "title": "Romania’s dancing bears pound the streets as ancient ritual returns for New Year",
+     "url": "https://abcnews.com/International/wireStory/romanias-dancing-bears-pound-streets-ancient-ritual-returns-139228599"
     },
     {
      "publisher": "Euronews",
-     "title": "Astronauts conduct third spacewalk to fix International Space Station cooling system",
-     "url": "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump"
+     "title": "Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival",
+     "url": "https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival"
     }
    ]
   },
   {
-   "title": "Ex-Cuba President Raul Castro Instructs Family To Kill Him If US Tries To Capture Him",
-   "url": "https://www.ndtv.com/world-news/ex-cuba-president-raul-castro-instructs-family-to-kill-him-if-us-tries-to-capture-him-12526510",
-   "publisher": "Hindustan Times + NDTV",
+   "title": "NASA Astronauts Successfully Replace Cooling Pump On Space Station",
+   "url": "https://www.ndtv.com/world-news/nasa-astronauts-successfully-replace-cooling-pump-on-space-station-12528210",
+   "publisher": "Euronews + NDTV",
    "section": "World",
-   "published": "2026-12-29T12:56:17Z",
+   "published": "2026-12-29T20:36:01Z",
    "reports": [
     {
-     "publisher": "Hindustan Times",
-     "title": "Raul Castro, former Cuba president and Fidel Castro's brother, instructs family to kill him if US tries to take him alive: Report",
-     "url": "https://www.hindustantimes.com/world-news/raul-castro-former-cuba-president-and-fidel-castros-brother-instructs-family-to-kill-him-if-us-tries-to-take-him-alive-report-101798527072405.html"
+     "publisher": "Euronews",
+     "title": "Two astronauts successfully replace International Space Station cooling pump",
+     "url": "https://www.euronews.com/2026/12/29/astronauts-conduct-third-spacewalk-to-fix-international-space-station-pump"
     },
     {
      "publisher": "NDTV",
-     "title": "Ex-Cuba President Raul Castro Instructs Family To Kill Him If US Tries To Capture Him",
-     "url": "https://www.ndtv.com/world-news/ex-cuba-president-raul-castro-instructs-family-to-kill-him-if-us-tries-to-capture-him-12526510"
+     "title": "NASA Astronauts Successfully Replace Cooling Pump On Space Station",
+     "url": "https://www.ndtv.com/world-news/nasa-astronauts-successfully-replace-cooling-pump-on-space-station-12528210"
     }
    ]
   },
   {
-   "title": "US hits Cuban military plant that officials said made fuel-saving stoves, repaired fishing boats",
-   "url": "https://www.hindustantimes.com/world-news/us-hits-cuban-military-plant-that-officials-said-made-fuel-saving-stoves-repaired-fishing-boats-101798512970772.html",
-   "publisher": "The Hindu + Hindustan Times",
+   "title": "Taiwan pushes back against Trump's suggestions the island is part of China",
+   "url": "https://www.pbs.org/newshour/world/taiwan-pushes-back-against-trumps-suggestions-the-island-is-part-of-china",
+   "publisher": "ABC News + PBS News",
    "section": "World",
-   "published": "2026-12-29T07:11:40Z",
+   "published": "2026-12-29T19:46:53Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "U.S. hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats",
-     "url": "https://www.thehindu.com/news/international/us-hits-cuban-military-plant-that-officials-said-in-april-made-fuel-saving-stoves-repaired-fishing-boats/article71867367.ece"
+     "publisher": "ABC News",
+     "title": "Taiwan pushes back against Trump’s repeated suggestions the island is part of China",
+     "url": "https://abcnews.com/International/wireStory/taiwan-pushes-back-trumps-repeated-suggestions-island-part-139228994"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Taiwan pushes back against Trump's suggestions the island is part of China",
+     "url": "https://www.pbs.org/newshour/world/taiwan-pushes-back-against-trumps-suggestions-the-island-is-part-of-china"
+    }
+   ]
+  },
+  {
+   "title": "New Greece law bans social media for children under 15",
+   "url": "https://www.channelnewsasia.com/world/greece-social-media-new-law-ban-children-under-15-6741926",
+   "publisher": "The Straits Times + CNA",
+   "section": "World",
+   "published": "2026-12-29T19:28:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Greece to enforce social media ban for children from Jan 1",
+     "url": "https://www.straitstimes.com/world/europe/greece-to-enforce-social-media-ban-for-children-from-jan-1"
+    },
+    {
+     "publisher": "CNA",
+     "title": "New Greece law bans social media for children under 15",
+     "url": "https://www.channelnewsasia.com/world/greece-social-media-new-law-ban-children-under-15-6741926"
+    }
+   ]
+  },
+  {
+   "title": "Strikes 'significantly reduced' Russian military use of Crimea, Ukraine's drone forces chief says",
+   "url": "https://www.hindustantimes.com/world-news/us-news/strikes-significantly-reduced-russian-military-use-of-crimea-ukraine-s-drone-forces-chief-says-101798570821592.html",
+   "publisher": "The Straits Times + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-29T19:00:21Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Ukraine has ‘significantly reduced’ Russia’s military use of Crimea, Kyiv says",
+     "url": "https://www.straitstimes.com/world/europe/ukraine-significantly-reduced-russian-military-use-of-crimea-kyiv-says"
     },
     {
      "publisher": "Hindustan Times",
-     "title": "US hits Cuban military plant that officials said made fuel-saving stoves, repaired fishing boats",
-     "url": "https://www.hindustantimes.com/world-news/us-hits-cuban-military-plant-that-officials-said-made-fuel-saving-stoves-repaired-fishing-boats-101798512970772.html"
+     "title": "Strikes 'significantly reduced' Russian military use of Crimea, Ukraine's drone forces chief says",
+     "url": "https://www.hindustantimes.com/world-news/us-news/strikes-significantly-reduced-russian-military-use-of-crimea-ukraine-s-drone-forces-chief-says-101798570821592.html"
     }
    ]
   },
@@ -615,25 +620,6 @@
      "publisher": "CNA",
      "title": "Chinese foreign minister hails 'historic' year in US ties",
      "url": "https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846"
-    }
-   ]
-  },
-  {
-   "title": "Gurney fights back to stun second seed Van Veen while Humphries sails through",
-   "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace",
-   "publisher": "BBC News + The Guardian",
-   "section": "World",
-   "published": "2026-12-28T23:34:11Z",
-   "reports": [
-    {
-     "publisher": "BBC News",
-     "title": "Second seed Van Veen out after superb Gurney comeback",
-     "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Gurney fights back to stun second seed Van Veen while Humphries sails through",
-     "url": "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace"
     }
    ]
   }
