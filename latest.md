@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Kremlin says US peace talks possible in January
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/new-ukraine-peace-talks-possible-in-janu-5025cd.html)
+
+Kremlin says new US-coordinated talks may happen next month. US envoys Witkoff and Kushner aim for talks in Abu Dhabi. Putin told Trump Russia seeks a comprehensive settlement, not pause. Moscow and Kyiv exchanged 350 prisoners each recently.
+
+Sources: [Al Jazeera: New Ukraine peace talks possible in January, Kremlin says](https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says?traffic_source=rss); [CNA: US working on new round of Russia-Ukraine peace talks in January, Kremlin says](https://www.channelnewsasia.com/world/us-working-new-round-russia-ukraine-peace-talks-in-january-kremlin-says-6743546); [The Hindu: U.S. working on new round of Russia-Ukraine peace talks in January, Kremlin says](https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece)
+
 ### FIDE Rapid: Pranav V and Lei Tingjie win championships
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/pranav-venkatesh-crowned-world-rapid-cha-71a251.html)
 
@@ -80,13 +87,6 @@ Sources: [The Hindu: Attack by Boko Haram killed 56 Chadian soldiers; some 200 m
 Trump announced he will sign chip export legislation. The US Congress unanimously approved the bill. The truce extends through July 2027, The Korea Herald reports. Beijing called the bill a serious departure from understanding, The Korea Herald reports.
 
 Sources: [Al Jazeera: Can the US block China’s access to AI chips?](https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss); [The Korea Herald: Trump says he will sign a bill curbing China's access to advanced US computing chips](https://www.koreaherald.com/article/10980280)
-
-### Congo Ebola death toll surpasses 7,000 people
-26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/death-toll-in-congo-s-ebola-outbreak-sur-0ac7d0.html)
-
-Congo's Ebola outbreak has claimed over 7,000 lives. 7,021 people died out of 13,946 confirmed cases. Government forces fight rebels near health workers.
-
-Sources: [ABC News: Death toll in Congo's Ebola outbreak surpasses 7,000 people](https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347); [Al Jazeera: Ebola death toll surpasses 7,000 in DR Congo](https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo?traffic_source=rss); [DW: DR Congo: Ebola outbreak death toll tops 7,000](https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7000/a-80297642?maca=en-rss-en-world-4025-rdf)
 
 More headlines:
 
