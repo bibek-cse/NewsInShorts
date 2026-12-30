@@ -12,6 +12,63 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/hundreds-dance-in-real-bearskins-at-roma-212d7d.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/hundreds-dance-in-real-bearskins-at-roma-212d7d.html",
+   "title": "Romania's bears dance in ancient festival tradition.",
+   "content_text": "The festival is an ancient pre-Christian ritual. The tradition has drawn criticism from animal rights groups. The celebrations culminate in Comanesti on December 30, Euronews reports.",
+   "summary": "The festival is an ancient pre-Christian ritual. The tradition has drawn criticism from animal rights groups. The celebrations culminate in Comanesti on…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/hundreds-dance-in-real-bearskins-at-roma-212d7d-post.jpg",
+   "date_published": "2026-12-30T09:01:03Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "culture",
+    "discovery"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/hundreds-dance-in-real-bearskins-at-roma-212d7d.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 27
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "hundreds-dance-in-real-bearskins-at-roma-212d7d",
+    "sources": [
+     {
+      "publisher": "Euronews",
+      "title": "Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival",
+      "url": "https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival",
+      "date": "29 Dec 2026"
+     },
+     {
+      "publisher": "ABC News",
+      "title": "Romania’s dancing bears pound the streets as ancient ritual returns for New Year",
+      "url": "https://abcnews.com/International/wireStory/romanias-dancing-bears-pound-streets-ancient-ritual-returns-139228599",
+      "date": "28 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "The ancient pre-Christian ritual is believed to ward off evil spirits and bring good luck for the coming year."
+     },
+     {
+      "source": 0,
+      "quote": "The tradition has previously drawn criticism from animal rights groups."
+     },
+     {
+      "source": 0,
+      "quote": "The celebrations culminate in Comanesti on 30 December, attracting visitors from around the world."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059.html",
    "title": "Should you ship or hold your new price?",
@@ -6250,68 +6307,6 @@
      {
       "source": 0,
       "quote": "Across six multimodal benchmarks, \\textsc{TraceConf} improves confidence calibration on average"
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e.html",
-   "title": "ChatGPT now builds custom interfaces for answers.",
-   "content_text": "ChatGPT can now answer questions using a new system with a user interface built just for that answer. To make this system work, they had to build a client runtime, a new server-side compiler, and platform-native renderers. This is one of the biggest updates to how ChatGPT responds since it first launched. Previously, the default response format for ChatGPT’s first few years was Markdown. For text-only responses, Markdown only allowed basic formatting, such as tables and headings. HTML worked really well for building mini apps, websites, and even some diagrams right inside.",
-   "summary": "ChatGPT can now answer questions using a new system with a user interface built just for that answer. To make this system work, they had to build a client…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-post.jpg",
-   "date_published": "2026-12-20T19:57:11Z",
-   "language": "en",
-   "tags": [
-    "AI News",
-    "models",
-    "technology"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 49
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": "https://www.youtube.com/shorts/slKwvme6LTQ",
-    "story": "how-we-built-intelligent-ui-in-chatgpt-44630e",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "How we built Intelligent UI in ChatGPT",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
-      "date": "18 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "a system that allows ChatGPT to answer questions with a user interface designed just for that answer."
-     },
-     {
-      "source": 0,
-      "quote": "Supporting this format required our team to build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT’s response stack."
-     },
-     {
-      "source": 0,
-      "quote": "These changes make up some of the largest updates to ChatGPT’s response system since its original launch."
-     },
-     {
-      "source": 0,
-      "quote": "For ChatGPT’s first few years, Markdown worked well as the default response format."
-     },
-     {
-      "source": 0,
-      "quote": "However, Markdown is limited to text-only responses and basic formatting, like tables and headings."
-     },
-     {
-      "source": 0,
-      "quote": "HTML turned out to be excellent for one-off mini apps, site building, and even some inline diagrams."
      }
     ]
    }

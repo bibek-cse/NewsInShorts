@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Romania's bears dance in ancient festival tradition.
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/hundreds-dance-in-real-bearskins-at-roma-212d7d.html)
+
+The festival is an ancient pre-Christian ritual. The tradition has drawn criticism from animal rights groups. The celebrations culminate in Comanesti on December 30, Euronews reports.
+
+Sources: [Euronews: Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival](https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival); [ABC News: Romania’s dancing bears pound the streets as ancient ritual returns for New Year](https://abcnews.com/International/wireStory/romanias-dancing-bears-pound-streets-ancient-ritual-returns-139228599)
+
 ### Wang slams US Cuba attack, hails US ties
 29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/china-s-wang-slams-us-attack-on-cuba-but-20901e.html)
 
@@ -80,13 +87,6 @@ Sources: [CNA: Finland says object it shot down was 'highly likely' Russian crui
 Munyai held South Africa's national 200 metres record. He set the record in 2018 in Pretoria, The Guardian reports. Munyai competed in the 2016 Rio Games, The Guardian reports. He later competed at the Tokyo 2020 Olympics, The Guardian reports. He left traditional athletics for Enhanced Games, The Guardian reports. His team lost gold at 2021 World Athletics Relays, The Guardian reports.
 
 Sources: [Hindustan Times: South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28](https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html); [The Guardian: Clarence Munyai, South Africa’s 200m record holder, dies aged 28](https://www.theguardian.com/sport/2026/dec/25/clarence-munyai-south-africa-200m-record-holder-dies-aged-28)
-
-### Ukraine and Russia accuse each other of truce violations
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/ukraine-and-russia-accuse-each-other-of-c7d49a.html)
-
-The truce began late Wednesday after missile and drone attacks. Ukraine's General Staff reported over 100 Russian violations, RFI reports. Russia's Ministry of Defence cited 3,210 Ukrainian violations, RFI reports. The US is monitoring the truce through European Command, CBS News reports.
-
-Sources: [RFI: Ukraine and Russia accuse each other of violating Christmas truce](https://www.rfi.fr/en/international/20261225-ukraine-and-russia-accuse-each-other-of-violating-christmas-truce); [CBS News: Ukraine and Russia accuse each other of violating holiday truce](https://www.cbsnews.com/news/us-brokered-holiday-truce-begins-ukraine-and-russia/)
 
 More headlines:
 
