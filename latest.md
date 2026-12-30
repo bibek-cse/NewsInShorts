@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### How does a computer actually work?
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467.html)
+
+A modern computer generally has a processing element, like a CPU, and memory chips. The processing element carries out arithmetic and logical operations for the computer. Stored-program computers can hold instructions in memory, detailing the computation. The Manchester Baby was the world's first stored-program computer, running its first program in 1948. These machines have seen dramatic increases in speed and computing power over time. Today, computers are everywhere, from simple key fobs to large supercomputers.
+
+Sources: [Wikipedia: Computer](https://en.wikipedia.org/wiki/Computer)
+
 ### Hacker stole code from two Google AI models
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779.html)
 
@@ -182,13 +189,6 @@ An arXiv preprint looks at changing the order of multiple-choice answers. The au
 
 Sources: [arXiv: Which Answers does Option Rotation fix? Reference-dependent Gains after Medical VLM Fine-tuning](https://arxiv.org/abs/2612.29955)
 
-### AI can sound confident without showing evidence
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/traceconf-visual-evidence.html)
-
-An AI model can give an answer without showing the visual evidence behind it. In a preprint, researchers present a training method called TraceConf. The model gives an answer, a confidence level and the image regions it used. The researchers then remove those regions, or keep only those regions. Taking the selected regions away caused a bigger drop in confidence. Across 6 benchmarks, the authors report better confidence calibration on average.
-
-Sources: [arXiv: TraceConf: Visually Traceable and Calibrated Confidence in Multimodal Large Language Models](https://arxiv.org/abs/2612.30194)
-
 More headlines:
 
 - Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
@@ -205,6 +205,13 @@ More headlines:
 - GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning ([arXiv](https://arxiv.org/abs/2612.39907))
 
 ## Trending on GitHub
+
+### Should you ship or hold your new price?
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059.html)
+
+Paywall-Expert is a Claude Code skill that guides paywall and pricing decisions for subscription apps, showing the money behind them. For Codex, Cursor, and other agents, you use it as a plain skill, or as a plugin with the command .. Its README says that small samples get a HOLD, even if the initial results look positive. The calculator needs Python 3.8+ and requires no external packages to run. It answers in the language you write in, and its advice is backed by A/B tests.
+
+Sources: [GitHub: paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.](https://github.com/adaptyteam/paywall-expert)
 
 ### Superdesk: See tokenized stocks next to real prices.
 29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/superdesk-tokenized-stocks-next-to-the-r-8165fe.html)

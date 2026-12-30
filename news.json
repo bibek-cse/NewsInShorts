@@ -12,6 +12,369 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059.html",
+   "title": "Should you ship or hold your new price?",
+   "content_text": "Paywall-Expert is a Claude Code skill that guides paywall and pricing decisions for subscription apps, showing the money behind them. For Codex, Cursor, and other agents, you use it as a plain skill, or as a plugin with the command .. Its README says that small samples get a HOLD, even if the initial results look positive. The calculator needs Python 3.8+ and requires no external packages to run. It answers in the language you write in, and its advice is backed by A/B tests.",
+   "summary": "Paywall-Expert is a Claude Code skill that guides paywall and pricing decisions for subscription apps, showing the money behind them. For Codex, Cursor,…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/paywall-expert-claude-code-skill-for-pay-418059-post.jpg",
+   "date_published": "2026-12-30T08:19:36Z",
+   "language": "en",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/paywall-expert-claude-code-skill-for-pay-418059.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 49
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "paywall-expert-claude-code-skill-for-pay-418059",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
+      "url": "https://github.com/adaptyteam/paywall-expert",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A Claude Code skill that makes paywall and pricing decisions for subscription apps, and shows the money behind them."
+     },
+     {
+      "source": 0,
+      "quote": "For Codex, Cursor and other agents:"
+     },
+     {
+      "source": 0,
+      "quote": "Small samples get a HOLD, however good they look."
+     },
+     {
+      "source": 0,
+      "quote": "The calculator needs Python 3.8+ and no packages."
+     },
+     {
+      "source": 0,
+      "quote": "It answers in the language you write in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059-hi.html",
+   "title": "क्या आपको अपनी नई कीमत तुरंत लागू करनी चाहिए या इसे कुछ समय के लिए स्थगित रखना चाहिए?",
+   "content_text": "\"पेयवॉल-एक्सपर्ट\" एक क्लाउड कोड कौशल है जो सदस्यता-आधारित ऐप्स के लिए पेयवॉल (भुगतान की आवश्यकता वाले सामग्री) और मूल्य निर्धारण संबंधी निर्णयों में मार्गदर्शन करता है, और यह दिखाता है कि इन निर्णयों के पीछे क्या वित्तीय पहलू हैं। कोडेक्स, कर्सर और अन्य एजेंटों के लिए, आप इसे एक सामान्य कौशल के रूप में या एक प्लगइन के रूप में उपयोग कर सकते हैं, जिसके लिए आपको \"..\" कमांड का उपयोग करना होगा। इसके README में लिखा है कि छोटे नमूनों के मामले में, शुरुआती परिणाम सकारात्मक दिखते हुए भी, 'होल्ड' (अवरोध) लागू किया जा सकता है। यह कैलकुलेटर पाइथन 3.8 या उसके बाद के संस्करण की आवश्यकता है, और इसे चलाने के लिए किसी भी बाहरी पैकेज की आवश्यकता नहीं है। यह आपके द्वारा उपयोग की जाने वाली भाषा में उत्तर देता है, और इसके द्वारा दिए गए सुझावों का समर्थन 'ए/बी' परीक्षणों से किया जाता है।",
+   "summary": "\"पेयवॉल-एक्सपर्ट\" एक क्लाउड कोड कौशल है जो सदस्यता-आधारित ऐप्स के लिए पेयवॉल (भुगतान की आवश्यकता वाले सामग्री) और मूल्य निर्धारण संबंधी निर्णयों में…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/paywall-expert-claude-code-skill-for-pay-418059-hi-post.jpg",
+   "date_published": "2026-12-30T08:19:12Z",
+   "language": "hi",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/paywall-expert-claude-code-skill-for-pay-418059-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 90
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "paywall-expert-claude-code-skill-for-pay-418059",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
+      "url": "https://github.com/adaptyteam/paywall-expert",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A Claude Code skill that makes paywall and pricing decisions for subscription apps, and shows the money behind them."
+     },
+     {
+      "source": 0,
+      "quote": "For Codex, Cursor and other agents:"
+     },
+     {
+      "source": 0,
+      "quote": "Small samples get a HOLD, however good they look."
+     },
+     {
+      "source": 0,
+      "quote": "The calculator needs Python 3.8+ and no packages."
+     },
+     {
+      "source": 0,
+      "quote": "It answers in the language you write in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059-bn.html",
+   "title": "আপনার কি নতুন মূল্য তালিকা অবিলম্বে চালু করা উচিত, নাকি তা স্থগিত রাখা উচিত?",
+   "content_text": "\"পেওয়াল-এক্সপার্ট\" হলো ক্লড কোড-এর একটি বিশেষ বৈশিষ্ট্য, যা সাবস্ক্রিপশন-ভিত্তিক অ্যাপ্লিকেশনের জন্য মূল্য নির্ধারণ এবং পেওয়াল (পেইড কনটেন্ট)-এর ব্যবহার সংক্রান্ত সিদ্ধান্ত নিতে সাহায্য করে এবং এর মাধ্যমে অ্যাপ্লিকেশনের আর্থিক দিকগুলো সম্পর্কে ধারণা দেওয়া হয়। কোডেক্স, কার্সর এবং অন্যান্য এজেন্টের জন্য, আপনি এটিকে একটি সাধারণ দক্ষতা হিসেবে অথবা কমান্ড '..' সহ একটি প্লাগইন হিসেবে ব্যবহার করতে পারেন। এর README অংশে বলা হয়েছে যে, ছোট আকারের নমুনার ক্ষেত্রেও, এমনকি যদি প্রাথমিক ফলাফল ইতিবাচক মনে হয়, তবুও একটি \"হোল্ড\" (অস্থায়ী স্থগিতাদেশ) জারি করা হতে পারে। এই ক্যালকুলেটরটি চালানোর জন্য পাইথন ৩.৮ বা তার চেয়ে নতুন সংস্করণের প্রয়োজন, এবং এটি চালানোর জন্য কোনো অতিরিক্ত প্যাকেজের প্রয়োজন নেই। এটি সেই ভাষায় উত্তর দেয় যে ভাষায় আপনি প্রশ্ন করেন, এবং এর দেওয়া পরামর্শগুলো এ/বি পরীক্ষার মাধ্যমে যাচাই করা হয়েছে।",
+   "summary": "\"পেওয়াল-এক্সপার্ট\" হলো ক্লড কোড-এর একটি বিশেষ বৈশিষ্ট্য, যা সাবস্ক্রিপশন-ভিত্তিক অ্যাপ্লিকেশনের জন্য মূল্য নির্ধারণ এবং পেওয়াল (পেইড কনটেন্ট)-এর ব্যবহার…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/paywall-expert-claude-code-skill-for-pay-418059-bn-post.jpg",
+   "date_published": "2026-12-30T08:18:31Z",
+   "language": "bn",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/paywall-expert-claude-code-skill-for-pay-418059-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 83
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "paywall-expert-claude-code-skill-for-pay-418059",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.",
+      "url": "https://github.com/adaptyteam/paywall-expert",
+      "date": "24 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A Claude Code skill that makes paywall and pricing decisions for subscription apps, and shows the money behind them."
+     },
+     {
+      "source": 0,
+      "quote": "For Codex, Cursor and other agents:"
+     },
+     {
+      "source": 0,
+      "quote": "Small samples get a HOLD, however good they look."
+     },
+     {
+      "source": 0,
+      "quote": "The calculator needs Python 3.8+ and no packages."
+     },
+     {
+      "source": 0,
+      "quote": "It answers in the language you write in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467.html",
+   "title": "How does a computer actually work?",
+   "content_text": "A modern computer generally has a processing element, like a CPU, and memory chips. The processing element carries out arithmetic and logical operations for the computer. Stored-program computers can hold instructions in memory, detailing the computation. The Manchester Baby was the world's first stored-program computer, running its first program in 1948. These machines have seen dramatic increases in speed and computing power over time. Today, computers are everywhere, from simple key fobs to large supercomputers.",
+   "summary": "A modern computer generally has a processing element, like a CPU, and memory chips. The processing element carries out arithmetic and logical operations…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-computer-actually-work-6df467-post.jpg",
+   "date_published": "2026-12-30T07:53:49Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "learn",
+    "computers"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-computer-actually-work-6df467.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 52
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-does-a-computer-actually-work-6df467",
+    "sources": [
+     {
+      "publisher": "Wikipedia",
+      "title": "Computer",
+      "url": "https://en.wikipedia.org/wiki/Computer",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Conventionally, a modern computer consists of at least one processing element, typically a central processing unit (CPU) in the form of a microprocessor,"
+     },
+     {
+      "source": 0,
+      "quote": "The processing element carries out arithmetic and logical operations, and a sequencing a"
+     },
+     {
+      "source": 0,
+      "quote": "A stored-program computer includes by design an instruction set and can store in memory a set of instructions (a program) that details the computation."
+     },
+     {
+      "source": 0,
+      "quote": "It was built at the University of Manchester in England by Frederic C. Williams, Tom Kilburn and Geoff Tootill, and ran its first program on 21 June 1948."
+     },
+     {
+      "source": 0,
+      "quote": "Since then the speed, computing power,"
+     },
+     {
+      "source": 0,
+      "quote": "The price, size, and complexity of computers can range from simple single-purpose devices like key fobs, microwave ovens, and remote controls up to supercomputers and factories using industrial robots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467-hi.html",
+   "title": "एक कंप्यूटर वास्तव में कैसे काम करता है?",
+   "content_text": "एक आधुनिक कंप्यूटर में आमतौर पर एक प्रसंस्करण इकाई (प्रोसेसिंग एलिमेंट) होती है, जैसे कि सीपीयू (CPU), और मेमोरी चिप्स भी होते हैं। यह प्रोसेसिंग इकाई कंप्यूटर के लिए गणितीय और तार्किक क्रियाएं करती है। संग्रहित-प्रोग्राम वाले कंप्यूटर मेमोरी में निर्देशों को संग्रहीत कर सकते हैं, जो गणना की प्रक्रिया का विवरण देते हैं। मैनचेस्टर बेबी दुनिया का पहला स्टोर्ड-प्रोग्राम कंप्यूटर था, जिसने 1948 में अपना पहला प्रोग्राम चलाया। इन मशीनों की गति और कंप्यूटिंग क्षमता में समय के साथ अभूतपूर्व वृद्धि हुई है। आजकल, कंप्यूटर हर जगह मौजूद हैं, चाहे वे साधारण चाबी वाले उपकरण हों या फिर विशाल सुपरकंप्यूटर।",
+   "summary": "एक आधुनिक कंप्यूटर में आमतौर पर एक प्रसंस्करण इकाई (प्रोसेसिंग एलिमेंट) होती है, जैसे कि सीपीयू (CPU), और मेमोरी चिप्स भी होते हैं। यह प्रोसेसिंग इकाई…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-computer-actually-work-6df467-hi-post.jpg",
+   "date_published": "2026-12-30T07:53:22Z",
+   "language": "hi",
+   "tags": [
+    "AI News",
+    "learn",
+    "computers"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-computer-actually-work-6df467-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 69
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-does-a-computer-actually-work-6df467",
+    "sources": [
+     {
+      "publisher": "Wikipedia",
+      "title": "Computer",
+      "url": "https://en.wikipedia.org/wiki/Computer",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Conventionally, a modern computer consists of at least one processing element, typically a central processing unit (CPU) in the form of a microprocessor,"
+     },
+     {
+      "source": 0,
+      "quote": "The processing element carries out arithmetic and logical operations, and a sequencing a"
+     },
+     {
+      "source": 0,
+      "quote": "A stored-program computer includes by design an instruction set and can store in memory a set of instructions (a program) that details the computation."
+     },
+     {
+      "source": 0,
+      "quote": "It was built at the University of Manchester in England by Frederic C. Williams, Tom Kilburn and Geoff Tootill, and ran its first program on 21 June 1948."
+     },
+     {
+      "source": 0,
+      "quote": "Since then the speed, computing power,"
+     },
+     {
+      "source": 0,
+      "quote": "The price, size, and complexity of computers can range from simple single-purpose devices like key fobs, microwave ovens, and remote controls up to supercomputers and factories using industrial robots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467-bn.html",
+   "title": "একটি কম্পিউটার আসলে কীভাবে কাজ করে?",
+   "content_text": "একটি আধুনিক কম্পিউটারে সাধারণত একটি প্রক্রিয়াকরণ ইউনিট (যেমন সিপিইউ) এবং মেমরি চিপ থাকে। প্রসেসিং এলিমেন্ট কম্পিউটারের জন্য গাণিতিক এবং লজিক্যাল কার্যক্রম সম্পাদন করে। স্টোরেজ-প্রোগ্রাম কম্পিউটারগুলো মেমরিতে নির্দেশাবলী সংরক্ষণ করতে পারে, যা গণনা প্রক্রিয়া সম্পর্কে বিস্তারিত তথ্য প্রদান করে। \"ম্যানচেস্টার বেবি\" ছিল বিশ্বের প্রথম স্টোরড-প্রোগ্রাম কম্পিউটার, যা ১৯৪৮ সালে তার প্রথম প্রোগ্রামটি চালায়। এই যন্ত্রগুলো সময়ের সাথে সাথে গতি এবং কম্পিউটিং ক্ষমতাতে উল্লেখযোগ্য উন্নতি লাভ করেছে। আজকাল, কম্পিউটার সর্বত্র বিদ্যমান, ছোট আকারের কী-চেইন থেকে শুরু করে বিশাল সুপারকম্পিউটার পর্যন্ত।",
+   "summary": "একটি আধুনিক কম্পিউটারে সাধারণত একটি প্রক্রিয়াকরণ ইউনিট (যেমন সিপিইউ) এবং মেমরি চিপ থাকে। প্রসেসিং এলিমেন্ট কম্পিউটারের জন্য গাণিতিক এবং লজিক্যাল…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-computer-actually-work-6df467-bn-post.jpg",
+   "date_published": "2026-12-30T07:52:48Z",
+   "language": "bn",
+   "tags": [
+    "AI News",
+    "learn",
+    "computers"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-computer-actually-work-6df467-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 63
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-does-a-computer-actually-work-6df467",
+    "sources": [
+     {
+      "publisher": "Wikipedia",
+      "title": "Computer",
+      "url": "https://en.wikipedia.org/wiki/Computer",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Conventionally, a modern computer consists of at least one processing element, typically a central processing unit (CPU) in the form of a microprocessor,"
+     },
+     {
+      "source": 0,
+      "quote": "The processing element carries out arithmetic and logical operations, and a sequencing a"
+     },
+     {
+      "source": 0,
+      "quote": "A stored-program computer includes by design an instruction set and can store in memory a set of instructions (a program) that details the computation."
+     },
+     {
+      "source": 0,
+      "quote": "It was built at the University of Manchester in England by Frederic C. Williams, Tom Kilburn and Geoff Tootill, and ran its first program on 21 June 1948."
+     },
+     {
+      "source": 0,
+      "quote": "Since then the speed, computing power,"
+     },
+     {
+      "source": 0,
+      "quote": "The price, size, and complexity of computers can range from simple single-purpose devices like key fobs, microwave ovens, and remote controls up to supercomputers and factories using industrial robots."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779.html",
    "title": "Hacker stole code from two Google AI models",
@@ -5916,130 +6279,6 @@
     "section": "AI",
     "preprint": false,
     "youtube": "https://www.youtube.com/shorts/slKwvme6LTQ",
-    "story": "how-we-built-intelligent-ui-in-chatgpt-44630e",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "How we built Intelligent UI in ChatGPT",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
-      "date": "18 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "a system that allows ChatGPT to answer questions with a user interface designed just for that answer."
-     },
-     {
-      "source": 0,
-      "quote": "Supporting this format required our team to build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT’s response stack."
-     },
-     {
-      "source": 0,
-      "quote": "These changes make up some of the largest updates to ChatGPT’s response system since its original launch."
-     },
-     {
-      "source": 0,
-      "quote": "For ChatGPT’s first few years, Markdown worked well as the default response format."
-     },
-     {
-      "source": 0,
-      "quote": "However, Markdown is limited to text-only responses and basic formatting, like tables and headings."
-     },
-     {
-      "source": 0,
-      "quote": "HTML turned out to be excellent for one-off mini apps, site building, and even some inline diagrams."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e-hi.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e-hi.html",
-   "title": "चैटजीपीटी अब उत्तरों के लिए अनुकूलित इंटरफेस बनाता है।",
-   "content_text": "चैटजीपीटी अब एक नए सिस्टम का उपयोग करके सवालों के जवाब दे सकता है, जिसमें एक ऐसा यूजर इंटरफेस है जो विशेष रूप से उन जवाबों के लिए बनाया गया है। इस सिस्टम को काम करने लायक बनाने के लिए, उन्हें एक क्लाइंट-साइड रनटाइम, एक नया सर्वर-साइड कंपाइलर, और प्लेटफॉर्म के हिसाब से रेंडरर बनाने पड़े। यह चैटजीपीटी के लॉन्च होने के बाद से उसके प्रतिक्रिया देने के तरीके में किए गए सबसे महत्वपूर्ण बदलावों में से एक है। पहले, चैटजीपीटी के शुरुआती कुछ वर्षों में, डिफ़ॉल्ट प्रतिक्रिया प्रारूप मार्कडाउन (Markdown) था। केवल टेक्स्ट वाले उत्तरों के लिए, मार्कडाउन केवल बुनियादी फ़ॉर्मेटिंग की अनुमति देता था, जैसे कि टेबल और हेडिंग। एचटीएमएल छोटे एप्लिकेशन, वेबसाइटें और यहां तक कि कुछ आरेख बनाने के लिए बहुत उपयोगी था, और यह सब सीधे इसके अंदर ही किया जा सकता था।",
-   "summary": "चैटजीपीटी अब एक नए सिस्टम का उपयोग करके सवालों के जवाब दे सकता है, जिसमें एक ऐसा यूजर इंटरफेस है जो विशेष रूप से उन जवाबों के लिए बनाया गया है। इस सिस्टम…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-hi-post.jpg",
-   "date_published": "2026-12-20T19:56:58Z",
-   "language": "hi",
-   "tags": [
-    "AI News",
-    "models",
-    "technology"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-hi.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 70
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": null,
-    "story": "how-we-built-intelligent-ui-in-chatgpt-44630e",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "How we built Intelligent UI in ChatGPT",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
-      "date": "18 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "a system that allows ChatGPT to answer questions with a user interface designed just for that answer."
-     },
-     {
-      "source": 0,
-      "quote": "Supporting this format required our team to build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT’s response stack."
-     },
-     {
-      "source": 0,
-      "quote": "These changes make up some of the largest updates to ChatGPT’s response system since its original launch."
-     },
-     {
-      "source": 0,
-      "quote": "For ChatGPT’s first few years, Markdown worked well as the default response format."
-     },
-     {
-      "source": 0,
-      "quote": "However, Markdown is limited to text-only responses and basic formatting, like tables and headings."
-     },
-     {
-      "source": 0,
-      "quote": "HTML turned out to be excellent for one-off mini apps, site building, and even some inline diagrams."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e-bn.html",
-   "title": "ChatGPT এখন উত্তরের জন্য কাস্টম ইন্টারফেস তৈরি করে।",
-   "content_text": "ChatGPT এখন একটি নতুন সিস্টেম ব্যবহার করে প্রশ্নগুলির উত্তর দিতে পারে, যার জন্য শুধুমাত্র সেই উত্তরের জন্য একটি ইউজার ইন্টারফেস তৈরি করা হয়েছে। এই সিস্টেমটি কাজ করার জন্য, তাদের একটি ক্লায়েন্ট রানটাইম, একটি নতুন সার্ভার-সাইড কম্পাইলার এবং প্ল্যাটফর্ম-নেটিভ রেন্ডারার তৈরি করতে হয়েছিল। এটি ChatGPT-এর প্রথম লঞ্চের পর থেকে এর প্রতিক্রিয়া জানানোর পদ্ধতিতে সবচেয়ে বড় আপডেটের মধ্যে একটি। আগে, ChatGPT-এর প্রথম কয়েক বছরের জন্য ডিফল্ট প্রতিক্রিয়া বিন্যাস ছিল Markdown। শুধুমাত্র টেক্সট-ভিত্তিক প্রতিক্রিয়ার জন্য, Markdown শুধুমাত্র মৌলিক বিন্যাস যেমন টেবিল এবং হেডিং অনুমোদন করত। HTML ছোট অ্যাপ, ওয়েবসাইট এবং এমনকি কিছু ডায়াগ্রাম সরাসরি এর ভেতরে তৈরি করার জন্য খুব ভালোভাবে কাজ করত।",
-   "summary": "ChatGPT এখন একটি নতুন সিস্টেম ব্যবহার করে প্রশ্নগুলির উত্তর দিতে পারে, যার জন্য শুধুমাত্র সেই উত্তরের জন্য একটি ইউজার ইন্টারফেস তৈরি করা হয়েছে। এই…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-bn-post.jpg",
-   "date_published": "2026-12-20T19:56:42Z",
-   "language": "bn",
-   "tags": [
-    "AI News",
-    "models",
-    "technology"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-we-built-intelligent-ui-in-chatgpt-44630e-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 57
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": null,
     "story": "how-we-built-intelligent-ui-in-chatgpt-44630e",
     "sources": [
      {
