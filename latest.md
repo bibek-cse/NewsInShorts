@@ -170,6 +170,9 @@ Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6
 
 More headlines:
 
+- The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents ([arXiv](https://arxiv.org/abs/2612.45506))
+- Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges ([arXiv](https://arxiv.org/abs/2612.45402))
+- Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation ([arXiv](https://arxiv.org/abs/2612.45446))
 - How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System ([arXiv](https://arxiv.org/abs/2612.45484))
 - HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors ([arXiv](https://arxiv.org/abs/2612.45443))
 - Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
@@ -179,9 +182,6 @@ More headlines:
 - Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation ([arXiv](https://arxiv.org/abs/2612.41567))
 - AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health ([arXiv](https://arxiv.org/abs/2612.41541))
 - GSAC: Guided Soft Actor Critic using Heterogeneous Demonstrations ([arXiv](https://arxiv.org/abs/2612.41519))
-- Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.41550))
-- Training Deep Networks as Teams of Reinforcement Learning Agents ([arXiv](https://arxiv.org/abs/2612.41475))
-- AGE: Aggregating Generations as Evidence for Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.41543))
 
 ## Trending on GitHub
 
