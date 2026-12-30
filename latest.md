@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Pentagon notes China's advanced military capabilities near Taiwan.
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/pentagon-says-china-has-advanced-its-mil-75087d.html)
+
+China's military increased operations around Taiwan last year. This activity intensified potential crises involving the U.S. and allies. The People’s Liberation Army increased air and sea patrols. The army also conducted ballistic-missile live-fire drills. Beijing seeks to improve unification ability on its own timeline. The U.S. provides Taiwan with means to defend itself.
+
+Sources: [The Hindu: Pentagon says China has advanced its military capabilities as concerns grow over Taiwan](https://www.thehindu.com/news/international/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan/article71873582.ece); [PBS News: Pentagon says China has advanced its military capabilities as concerns grow over Taiwan](https://www.pbs.org/newshour/world/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan); [ABC News: Pentagon says China has advanced its military capabilities as Taiwan concerns grow](https://abcnews.com/International/wireStory/pentagon-china-advanced-military-capabilities-concerns-grow-taiwan-139255929)
+
 ### Romania's bears dance in ancient festival tradition.
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/hundreds-dance-in-real-bearskins-at-roma-212d7d.html)
 
@@ -80,13 +87,6 @@ Sources: [ABC News: Death toll in Congo's Ebola outbreak surpasses 7,000 people]
 Finland shot down an object in its airspace. President Stubb said the object was highly likely Russian. The missile was identified as a Kh-101 weapon. Officials tracked the object near Finland's eastern border. Finland's foreign minister demanded an explanation from Moscow.
 
 Sources: [CNA: Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation](https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951); [PBS News: Finnish president says it's 'highly likley' downed object was a Russian cruise missile](https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile); [CBS News: Finnish president says downed object was likely a Russian missile](https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/)
-
-### South African sprinter Clarence Munyai dies at 28.
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/south-african-sprinter-clarence-munyai-w-f5d792.html)
-
-Munyai held South Africa's national 200 metres record. He set the record in 2018 in Pretoria, The Guardian reports. Munyai competed in the 2016 Rio Games, The Guardian reports. He later competed at the Tokyo 2020 Olympics, The Guardian reports. He left traditional athletics for Enhanced Games, The Guardian reports. His team lost gold at 2021 World Athletics Relays, The Guardian reports.
-
-Sources: [Hindustan Times: South African sprinter Clarence Munyai, who left conventional athletics for Enhanced Games, dies at 28](https://www.hindustantimes.com/world-news/south-african-sprinter-clarence-munyai-who-left-conventional-athletics-for-enhanced-games-dies-at-28-101798220164213.html); [The Guardian: Clarence Munyai, South Africa’s 200m record holder, dies aged 28](https://www.theguardian.com/sport/2026/dec/25/clarence-munyai-south-africa-200m-record-holder-dies-aged-28)
 
 More headlines:
 
@@ -174,20 +174,6 @@ Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6
 Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes extra dimensions that could be tiny. How could those dimensions stay small while the familiar ones expand faster? The model combined ideas from decades of earlier research. The physicists then worked with it to test whether the result was stable. Explaining the expansion of our own universe is still the goal.
 
 Sources: [OpenAI: GPT-Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/)
-
-### Claude Opus 5.6 built a computer inside a browser
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/claude-opus-browser-test.html)
-
-Anthropic gave two versions of Claude the same challenge. Build a virtual computer that runs a Linux desktop in a browser tab. The time limit? Just 10 minutes. Opus 5.5 said it needed more time and didn’t finish. Anthropic says Opus 5.6 got it working in 3 of 5 attempts, though it ran slowly. But give the models 12 hours, and both succeeded. The difference then was startup time. 35 seconds for the newer version versus two minutes for the older one.
-
-Sources: [Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
-
-### Better AI test scores can hide new mistakes
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/medical-vlm-option-rotation.html)
-
-An arXiv preprint looks at changing the order of multiple-choice answers. The author tracked a vision-language model across 2,000 medical benchmark questions. The experiment combined the model’s answers across 5 different orderings. That fixed 174 mistakes. It also created 128 new ones. Overall, the test score rose by 2.30 percentage points. On a smaller medical test with 4 choices, the comparison was uncertain. The author recommends reporting the individual gains and losses alongside both comparisons.
-
-Sources: [arXiv: Which Answers does Option Rotation fix? Reference-dependent Gains after Medical VLM Fine-tuning](https://arxiv.org/abs/2612.29955)
 
 More headlines:
 
