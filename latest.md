@@ -90,6 +90,7 @@ Sources: [Hindustan Times: South African sprinter Clarence Munyai, who left conv
 
 More headlines:
 
+- FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions-2/))
 - NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
 - FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
@@ -101,7 +102,6 @@ More headlines:
 - Webb Telescope Brings Hidden Stars to Light ([NASA](https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/))
 - Astana to host the 2030 FIDE Chess Olympiad ([FIDE](https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/))
 - WSTC Grand Final: Eight teams qualify for the quarterfinals ([FIDE](https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/))
-- FIDE and Freedom Holding Corp. sign memorandum outlining €14 million in support for chess in 2027 ([FIDE](https://www.fide.com/fide-and-freedom-holding-corp-sign-memorandum-outlining-e14-million-in-support-for-chess-in-2027/))
 
 ## AI News
 
@@ -191,6 +191,8 @@ Sources: [arXiv: Which Answers does Option Rotation fix? Reference-dependent Gai
 
 More headlines:
 
+- How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System ([arXiv](https://arxiv.org/abs/2612.45484))
+- HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors ([arXiv](https://arxiv.org/abs/2612.45443))
 - Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
 - GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction ([arXiv](https://arxiv.org/abs/2612.45408))
 - Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework ([arXiv](https://arxiv.org/abs/2612.41563))
@@ -201,8 +203,6 @@ More headlines:
 - Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.41550))
 - Training Deep Networks as Teams of Reinforcement Learning Agents ([arXiv](https://arxiv.org/abs/2612.41475))
 - AGE: Aggregating Generations as Evidence for Composed Image Retrieval ([arXiv](https://arxiv.org/abs/2612.41543))
-- Dedicated cryptanalysis safeguards for Gemini ([Google DeepMind](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/))
-- GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning ([arXiv](https://arxiv.org/abs/2612.39907))
 
 ## Trending on GitHub
 
