@@ -12,6 +12,146 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779.html",
+   "title": "Hacker stole code from two Google AI models",
+   "content_text": "A hacker stole software code from two Gemini AI models. The theft involved Gemini 4 Hydrogen and Gemini 4 Carbon. The breach occurred in a cloud testing environment. The actor exploited a vulnerability involving an employee credential. Google stated there is no sign of model tampering.",
+   "summary": "A hacker stole software code from two Gemini AI models. The theft involved Gemini 4 Hydrogen and Gemini 4 Carbon. The breach occurred in a cloud testing…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/google-says-hacker-stole-code-of-two-gem-046779-post.jpg",
+   "date_published": "2026-12-30T00:54:12Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "models",
+    "technology"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/google-says-hacker-stole-code-of-two-gem-046779.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 33
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "google-says-hacker-stole-code-of-two-gem-046779",
+    "sources": [
+     {
+      "publisher": "The Japan Times",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
+      "date": "30 Dec 2026"
+     },
+     {
+      "publisher": "CNBC",
+      "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+      "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "date": "29 Dec 2026"
+     },
+     {
+      "publisher": "The Guardian",
+      "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+      "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+      "date": "29 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "WASHINGTON – A hacker stole software code from two of Google’s recently released artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon,"
+     },
+     {
+      "source": 0,
+      "quote": "WASHINGTON – A hacker stole software code from two of Google’s recently released artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon,"
+     },
+     {
+      "source": 0,
+      "quote": "In a blog post, Google said the rogue actor exploited a vulnerability “involving an employee credential” to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday."
+     },
+     {
+      "source": 0,
+      "quote": "In a blog post, Google said the rogue actor exploited a vulnerability “involving an employee credential” to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday."
+     },
+     {
+      "source": 1,
+      "quote": "\"There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779-hi.html",
+   "title": "एक हैकर ने गूगल के दो आर्टिफिशियल इंटेलिजेंस (एआई) मॉडलों से कोड चुरा लिया।",
+   "content_text": "एक हैकर ने जेमिनी एआई के दो मॉडलों से सॉफ्टवेयर कोड चुरा लिया। चोरी में \"जेमिनी 4\" हाइड्रोजन और \"जेमिनी 4\" कार्बन शामिल थे। यह उल्लंघन एक क्लाउड परीक्षण वातावरण में हुआ था। अभिनेता ने एक कर्मचारी के क्रेडेंशियल से जुड़ी एक कमजोरी का फायदा उठाया। गूगल ने कहा कि मॉडल में किसी तरह के छेड़छाड़ के कोई संकेत नहीं मिले हैं।",
+   "summary": "एक हैकर ने जेमिनी एआई के दो मॉडलों से सॉफ्टवेयर कोड चुरा लिया। चोरी में \"जेमिनी 4\" हाइड्रोजन और \"जेमिनी 4\" कार्बन शामिल थे। यह उल्लंघन एक क्लाउड परीक्षण…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/google-says-hacker-stole-code-of-two-gem-046779-hi-post.jpg",
+   "date_published": "2026-12-30T00:54:01Z",
+   "language": "hi",
+   "tags": [
+    "AI News",
+    "models",
+    "technology"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/google-says-hacker-stole-code-of-two-gem-046779-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 47
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "google-says-hacker-stole-code-of-two-gem-046779",
+    "sources": [
+     {
+      "publisher": "The Japan Times",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
+      "date": "30 Dec 2026"
+     },
+     {
+      "publisher": "CNBC",
+      "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+      "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+      "date": "29 Dec 2026"
+     },
+     {
+      "publisher": "The Guardian",
+      "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+      "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+      "date": "29 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "WASHINGTON – A hacker stole software code from two of Google’s recently released artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon,"
+     },
+     {
+      "source": 0,
+      "quote": "WASHINGTON – A hacker stole software code from two of Google’s recently released artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon,"
+     },
+     {
+      "source": 0,
+      "quote": "In a blog post, Google said the rogue actor exploited a vulnerability “involving an employee credential” to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday."
+     },
+     {
+      "source": 0,
+      "quote": "In a blog post, Google said the rogue actor exploited a vulnerability “involving an employee credential” to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday."
+     },
+     {
+      "source": 1,
+      "quote": "\"There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.\""
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/superdesk-tokenized-stocks-next-to-the-r-8165fe.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/superdesk-tokenized-stocks-next-to-the-r-8165fe.html",
    "title": "Superdesk: See tokenized stocks next to real prices.",

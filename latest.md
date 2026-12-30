@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### Hacker stole code from two Google AI models
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/google-says-hacker-stole-code-of-two-gem-046779.html)
+
+A hacker stole software code from two Gemini AI models. The theft involved Gemini 4 Hydrogen and Gemini 4 Carbon. The breach occurred in a cloud testing environment. The actor exploited a vulnerability involving an employee credential. Google stated there is no sign of model tampering.
+
+Sources: [The Japan Times: Google says hacker stole code of two Gemini AI models in data breach](https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/); [CNBC: Google says attacker stole code of Gemini AI models in cyber breach](https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html); [The Guardian: Cyber-attackers steal code linked to Google’s Gemini AI models](https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas)
+
 ### How is an AI chip made?
 28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-is-an-ai-chip-made-89c2fc.html)
 
@@ -181,13 +188,6 @@ Sources: [arXiv: Which Answers does Option Rotation fix? Reference-dependent Gai
 An AI model can give an answer without showing the visual evidence behind it. In a preprint, researchers present a training method called TraceConf. The model gives an answer, a confidence level and the image regions it used. The researchers then remove those regions, or keep only those regions. Taking the selected regions away caused a bigger drop in confidence. Across 6 benchmarks, the authors report better confidence calibration on average.
 
 Sources: [arXiv: TraceConf: Visually Traceable and Calibrated Confidence in Multimodal Large Language Models](https://arxiv.org/abs/2612.30194)
-
-### ChatGPT now builds custom interfaces for answers.
-20 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-we-built-intelligent-ui-in-chatgpt-44630e.html)
-
-ChatGPT can now answer questions using a new system with a user interface built just for that answer. To make this system work, they had to build a client runtime, a new server-side compiler, and platform-native renderers. This is one of the biggest updates to how ChatGPT responds since it first launched. Previously, the default response format for ChatGPT’s first few years was Markdown. For text-only responses, Markdown only allowed basic formatting, such as tables and headings. HTML worked really well for building mini apps, websites, and even some diagrams right inside.
-
-Sources: [OpenAI: How we built Intelligent UI in ChatGPT](https://openai.com/index/how-we-built-intelligent-ui/)
 
 More headlines:
 
