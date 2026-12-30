@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### FIDE Rapid: Pranav V and Lei Tingjie win championships
+30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/pranav-venkatesh-crowned-world-rapid-cha-71a251.html)
+
+Pranav Venkatesh captured the 2026 FIDE World Rapid Championship in Istanbul. He remained undefeated, achieving seven victories and six draws in the competition. Lei Tingjie, from China, won the 2026 FIDE World Rapid Championship in the Women’s event. Nodirbek Abdusattorov, Fabiano Caruana, Levon Aronian, and Anish Giri share second place.
+
+Sources: [FIDE: FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/)
+
 ### Pentagon notes China's advanced military capabilities near Taiwan.
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/pentagon-says-china-has-advanced-its-mil-75087d.html)
 
@@ -80,13 +87,6 @@ Sources: [Al Jazeera: Can the US block China’s access to AI chips?](https://ww
 Congo's Ebola outbreak has claimed over 7,000 lives. 7,021 people died out of 13,946 confirmed cases. Government forces fight rebels near health workers.
 
 Sources: [ABC News: Death toll in Congo's Ebola outbreak surpasses 7,000 people](https://abcnews.com/International/wireStory/death-toll-congos-ebola-outbreak-surpasses-7000-people-139184347); [Al Jazeera: Ebola death toll surpasses 7,000 in DR Congo](https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo?traffic_source=rss); [DW: DR Congo: Ebola outbreak death toll tops 7,000](https://www.dw.com/en/dr-congo-ebola-outbreak-death-toll-tops-7000/a-80297642?maca=en-rss-en-world-4025-rdf)
-
-### Finland shot down object likely Russian cruise missile
-26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/finland-says-object-it-shot-down-was-hig-650bff.html)
-
-Finland shot down an object in its airspace. President Stubb said the object was highly likely Russian. The missile was identified as a Kh-101 weapon. Officials tracked the object near Finland's eastern border. Finland's foreign minister demanded an explanation from Moscow.
-
-Sources: [CNA: Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation](https://www.channelnewsasia.com/world/finland-russian-cruise-missile-airspace-violation-6736951); [PBS News: Finnish president says it's 'highly likley' downed object was a Russian cruise missile](https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile); [CBS News: Finnish president says downed object was likely a Russian missile](https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/)
 
 More headlines:
 
@@ -167,13 +167,6 @@ Sources: [arXiv: Big Agent is Watching You: An Empirical Study of Things That Sh
 GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let investors filter companies by criteria. GPT-6.3 Astra also scored higher on two external benchmarks.
 
 Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](https://openai.com/index/chatgpt-financial-services-updates/)
-
-### How GPT-Ada helped model an accelerating universe
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/gpt-ada-cosmic-expansion.html)
-
-Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes extra dimensions that could be tiny. How could those dimensions stay small while the familiar ones expand faster? The model combined ideas from decades of earlier research. The physicists then worked with it to test whether the result was stable. Explaining the expansion of our own universe is still the goal.
-
-Sources: [OpenAI: GPT-Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/)
 
 More headlines:
 

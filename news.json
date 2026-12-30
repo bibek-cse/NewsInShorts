@@ -12,6 +12,60 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/pranav-venkatesh-crowned-world-rapid-cha-71a251.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/pranav-venkatesh-crowned-world-rapid-cha-71a251.html",
+   "title": "FIDE Rapid: Pranav V and Lei Tingjie win championships",
+   "content_text": "Pranav Venkatesh captured the 2026 FIDE World Rapid Championship in Istanbul. He remained undefeated, achieving seven victories and six draws in the competition. Lei Tingjie, from China, won the 2026 FIDE World Rapid Championship in the Women’s event. Nodirbek Abdusattorov, Fabiano Caruana, Levon Aronian, and Anish Giri share second place.",
+   "summary": "Pranav Venkatesh captured the 2026 FIDE World Rapid Championship in Istanbul. He remained undefeated, achieving seven victories and six draws in the…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pranav-venkatesh-crowned-world-rapid-cha-71a251-post.jpg",
+   "date_published": "2026-12-30T16:37:03Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "sports"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pranav-venkatesh-crowned-world-rapid-cha-71a251.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 41
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "pranav-venkatesh-crowned-world-rapid-cha-71a251",
+    "sources": [
+     {
+      "publisher": "FIDE",
+      "title": "FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions",
+      "url": "https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/",
+      "date": "28 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "This afternoon in Istanbul, twenty-year-old Pranav Venkatesh completed a remarkable fairy-tale journey, capturing the 2026 FIDE World Rapid Championship."
+     },
+     {
+      "source": 0,
+      "quote": "His scorecard featured seven victories and six draws, meaning he remained undefeated throughout the competition."
+     },
+     {
+      "source": 0,
+      "quote": "In the Women’s event, with a decisive streak of four wins in a row, seed number three Lei Tingjie, from China, took down the 2026 FIDE World Rapid Championship."
+     },
+     {
+      "source": 0,
+      "quote": "Nodirbek Abdusattorov, Fabiano Caruana, Levon Aronian and Anish Giri also finished tied for second place, sharing the substantial prize money that comes with a place among the tournament’s leading contenders."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/pentagon-says-china-has-advanced-its-mil-75087d.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/pentagon-says-china-has-advanced-its-mil-75087d.html",
    "title": "Pentagon notes China's advanced military capabilities near Taiwan.",
@@ -6228,73 +6282,6 @@
      "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion-hi.mp4",
      "mime_type": "video/mp4",
      "duration_in_seconds": 47
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": null,
-    "story": "gpt-ada-cosmic-expansion",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "url": "https://openai.com/index/gpt-ada-physics/",
-      "date": "21 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "In two new preprints, physicists describe how they used GPT‑Ada"
-     },
-     {
-      "source": 0,
-      "quote": "discovered that the expansion of our universe is speeding up."
-     },
-     {
-      "source": 0,
-      "quote": "includes extra dimensions of space that could be curled up too tightly for us to notice"
-     },
-     {
-      "source": 0,
-      "quote": "keep those dimensions small while the three familiar dimensions expand faster and faster"
-     },
-     {
-      "source": 0,
-      "quote": "the model combined their approach with ideas developed over decades by several other groups of physicists"
-     },
-     {
-      "source": 0,
-      "quote": "The three physicists worked with the model to devise a series of checks on the model’s stability"
-     },
-     {
-      "source": 0,
-      "quote": "The goal is to move closer to a model that explains the accelerating expansion of our own universe."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/gpt-ada-cosmic-expansion.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/gpt-ada-cosmic-expansion.html",
-   "title": "How GPT-Ada helped model an accelerating universe",
-   "content_text": "Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes extra dimensions that could be tiny. How could those dimensions stay small while the familiar ones expand faster? The model combined ideas from decades of earlier research. The physicists then worked with it to test whether the result was stable. Explaining the expansion of our own universe is still the goal.",
-   "summary": "Physicists describe working with GPT-Ada in two new preprints. Here’s the puzzle. The universe is expanding faster and faster. One theory also includes…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion-post.jpg",
-   "date_published": "2026-12-22T04:46:58Z",
-   "language": "en",
-   "tags": [
-    "AI News",
-    "science",
-    "models",
-    "research"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/gpt-ada-cosmic-expansion.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 38
     }
    ],
    "_newsinshorts": {
