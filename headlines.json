@@ -2,6 +2,27 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+   "url": "https://arxiv.org/abs/2612.47202",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
+   "title": "Rotary Transformers Recognize No New Regular Languages",
+   "url": "https://arxiv.org/abs/2612.47198",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
+   "title": "SITEdit: Towards Interactive Fine-grained Multi-target Editing via Space Tokens",
+   "url": "https://arxiv.org/abs/2612.47205",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
    "title": "2026 NASA Engineering & Safety Center Honor Awards",
    "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
    "publisher": "NASA",
@@ -21,6 +42,13 @@
    "publisher": "NASA",
    "section": "World",
    "published": "2026-12-30T19:07:59Z"
+  },
+  {
+   "title": "Snowy Chicago",
+   "url": "https://www.nasa.gov/image-article/snowy-chicago/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-30T16:33:12Z"
   },
   {
    "title": "FIDE Extraordinary General Assembly 2026: List of decisions",
@@ -317,34 +345,6 @@
    "published": "2026-12-25T05:00:00Z"
   },
   {
-   "title": "Scaling Laws of Machine Learning Conference Peer Review",
-   "url": "https://arxiv.org/abs/2612.39915",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "\"Draw Me the Moon that Looks Like a Boat\": Evaluating Visual Simile Canonicity in Text-to-Image Models",
-   "url": "https://arxiv.org/abs/2612.39991",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "Safe Automated Research",
-   "url": "https://arxiv.org/abs/2612.39815",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
-   "url": "https://arxiv.org/abs/2612.39913",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
    "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
    "publisher": "NASA",
@@ -352,9 +352,91 @@
    "published": "2026-12-24T10:00:00Z"
   },
   {
+   "title": "U.S. intelligence has not found Cuba is developing missiles cited by Trump, sources say",
+   "url": "https://www.japantimes.co.jp/news/2026/12/31/world/us-intelligence-no-cuba-missiles",
+   "publisher": "The Straits Times + Hindustan Times + The Hindu + The Japan Times",
+   "section": "World",
+   "published": "2026-12-31T08:10:00Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+     "url": "https://www.straitstimes.com/world/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "US intelligence has not found that Cuba is developing missiles cited by President Trump: Report",
+     "url": "https://www.hindustantimes.com/world-news/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-president-donald-trump-report-101798697172779.html"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report",
+     "url": "https://www.thehindu.com/news/international/us-intelligence-has-not-found-cuba-developing-missiles-cited-by-trump-report/article71875622.ece"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "U.S. intelligence has not found Cuba is developing missiles cited by Trump, sources say",
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/us-intelligence-no-cuba-missiles"
+    }
+   ]
+  },
+  {
+   "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+   "publisher": "The Straits Times + The Japan Times + Sky News + BBC News",
+   "section": "World",
+   "published": "2026-12-31T06:49:42Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
+     "url": "https://www.straitstimes.com/world/europe/new-year-ceasefire-between-russia-and-ukraine-begins-after-deadly-strikes"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine"
+    },
+    {
+     "publisher": "Sky News",
+     "title": "New Year ceasefire between Russia and Ukraine takes effect",
+     "url": "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815"
+    },
+    {
+     "publisher": "BBC News",
+     "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+     "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo"
+    }
+   ]
+  },
+  {
+   "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+   "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
+   "publisher": "CNA + Hindustan Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-31T04:16:21Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece"
+    }
+   ]
+  },
+  {
    "title": "Cuba vows never to ‘kneel’ before U.S. in wake of airstrike",
    "url": "https://www.japantimes.co.jp/news/2026/12/31/world/cuba-us-airstrike",
-   "publisher": "The Hindu + CNA + NDTV + The Japan Times",
+   "publisher": "The Hindu + CNA + The Japan Times",
    "section": "World",
    "published": "2026-12-31T01:21:00Z",
    "reports": [
@@ -369,11 +451,6 @@
      "url": "https://www.channelnewsasia.com/world/cuba-never-kneel-us-airstrike-6743576"
     },
     {
-     "publisher": "NDTV",
-     "title": "Cuba Vows Never To \"Kneel\" Before US In Wake Of Airstrike\"",
-     "url": "https://www.ndtv.com/world-news/cuba-vows-never-to-kneel-before-us-in-wake-of-airstrike-12532716"
-    },
-    {
      "publisher": "The Japan Times",
      "title": "Cuba vows never to ‘kneel’ before U.S. in wake of airstrike",
      "url": "https://www.japantimes.co.jp/news/2026/12/31/world/cuba-us-airstrike"
@@ -381,132 +458,254 @@
    ]
   },
   {
-   "title": "Russia, Ukraine exchange 700 prisoners of war ahead of New Year ceasefire",
-   "url": "https://www.hindustantimes.com/world-news/russia-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-ceasefire-101798659097118.html",
-   "publisher": "Sky News + France 24 + PBS News + Hindustan Times",
+   "title": "Pope calls for talks between Cuba and U.S.",
+   "url": "https://www.cbsnews.com/news/pope-leo-cuba-u-s-talks",
+   "publisher": "ABC News + PBS News + CBS News",
    "section": "World",
-   "published": "2026-12-30T21:47:10Z",
+   "published": "2026-12-31T00:01:35Z",
    "reports": [
     {
-     "publisher": "Sky News",
-     "title": "Russia and Ukraine exchange prisoners ahead of New Year ceasefires",
-     "url": "https://news.sky.com/story/russia-and-ukraine-exchange-prisoners-ahead-of-new-year-ceasefires-13628635"
+     "publisher": "ABC News",
+     "title": "Pope urges urgent talks between US and Cuba and affirms respect of Cuban sovereignty",
+     "url": "https://abcnews.com/International/wireStory/pope-urges-urgent-talks-us-cuba-affirms-respect-139255588"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Pope calls for urgent U.S.-Cuba talks and respect for Cuban sovereignty",
+     "url": "https://www.pbs.org/newshour/world/pope-calls-for-urgent-u-s-cuba-talks-and-respect-for-cuban-sovereignty"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "Pope calls for talks between Cuba and U.S.",
+     "url": "https://www.cbsnews.com/news/pope-leo-cuba-u-s-talks"
+    }
+   ]
+  },
+  {
+   "title": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+   "url": "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece",
+   "publisher": "The Guardian + The Hindu",
+   "section": "World",
+   "published": "2026-12-31T08:43:16Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "Trump signs bill banning Chinese car sales in US until at least 2042",
+     "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+     "url": "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece"
+    }
+   ]
+  },
+  {
+   "title": "Premier League: Arsenal extend lead with victory at Fulham",
+   "url": "https://www.france24.com/en/tv-shows/sports/20261231-premier-league-arsenal-extend-their-lead-with-victory-at-fulham",
+   "publisher": "BBC News + France 24",
+   "section": "World",
+   "published": "2026-12-31T06:24:39Z",
+   "reports": [
+    {
+     "publisher": "BBC News",
+     "title": "Arsenal extend lead at the top after fighting back to beat Fulham",
+     "url": "https://www.bbc.co.uk/sport/football/videos/c5gm3eeepypro"
     },
     {
      "publisher": "France 24",
-     "title": "Russia and Ukraine swap 350 POWs each ahead of brief New Year ceasefire",
-     "url": "https://www.france24.com/en/europe/20261230-russia-and-ukraine-swap-350-pows-each-ahead-brief-new-year-ceasefire"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Russia and Ukraine swap more prisoners before brief holiday ceasefire begins",
-     "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-begin-prisoner-swap-before-brief-holiday-ceasefire-begins"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Russia, Ukraine exchange 700 prisoners of war ahead of New Year ceasefire",
-     "url": "https://www.hindustantimes.com/world-news/russia-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-ceasefire-101798659097118.html"
+     "title": "Premier League: Arsenal extend lead with victory at Fulham",
+     "url": "https://www.france24.com/en/tv-shows/sports/20261231-premier-league-arsenal-extend-their-lead-with-victory-at-fulham"
     }
    ]
   },
   {
-   "title": "New Ukraine peace talks possible in January, Kremlin says",
-   "url": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says",
-   "publisher": "The Straits Times + The Hindu + CNA + Al Jazeera",
+   "title": "UN enters 2027 in uncharted waters with caretaker chief and deeply divided major powers",
+   "url": "https://www.koreaherald.com/article/10985507",
+   "publisher": "PBS News + The Korea Herald",
    "section": "World",
-   "published": "2026-12-30T20:26:15Z",
+   "published": "2026-12-31T06:21:32Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
-     "url": "https://www.straitstimes.com/world/europe/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says"
+     "publisher": "PBS News",
+     "title": "UN enters 2027 in uncharted waters with a caretaker chief and deeply divided major powers",
+     "url": "https://www.pbs.org/newshour/world/un-enters-2027-in-uncharted-waters-with-a-caretaker-chief-and-deeply-divided-major-powers"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "UN enters 2027 in uncharted waters with caretaker chief and deeply divided major powers",
+     "url": "https://www.koreaherald.com/article/10985507"
+    }
+   ]
+  },
+  {
+   "title": "New Year truce goes into effect after Kyiv, Moscow swap POWs",
+   "url": "https://www.koreaherald.com/article/10985504",
+   "publisher": "CNA + The Korea Herald",
+   "section": "World",
+   "published": "2026-12-31T06:18:06Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "New Year truce goes into effect after Kyiv, Moscow swap POWs",
+     "url": "https://www.channelnewsasia.com/world/ukraine-russia-pow-swap-new-year-truce-6743751"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "title": "New Year truce goes into effect after Kyiv, Moscow swap POWs",
+     "url": "https://www.koreaherald.com/article/10985504"
+    }
+   ]
+  },
+  {
+   "title": "Kering CEO apologises for saying Gucci's biggest spenders were milked 'like cows'",
+   "url": "https://www.thehindu.com/news/international/kering-ceo-apologises-for-saying-guccis-biggest-spenders-were-milked-like-cows/article71875380.ece",
+   "publisher": "The Guardian + The Hindu",
+   "section": "World",
+   "published": "2026-12-31T05:57:21Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "Gucci boss apologises after saying top customers ‘milked like cows’ – video",
+     "url": "https://www.theguardian.com/business/video/2026/dec/31/gucci-boss-luca-de-meo-apologises-after-saying-top-customers-milked-like-cows-kering-video"
     },
     {
      "publisher": "The Hindu",
-     "title": "U.S. working on new round of Russia-Ukraine peace talks in January, Kremlin says",
-     "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece"
+     "title": "Kering CEO apologises for saying Gucci's biggest spenders were milked 'like cows'",
+     "url": "https://www.thehindu.com/news/international/kering-ceo-apologises-for-saying-guccis-biggest-spenders-were-milked-like-cows/article71875380.ece"
+    }
+   ]
+  },
+  {
+   "title": "US embassy says Americans in Cuba should consider departing the island",
+   "url": "https://www.channelnewsasia.com/world/us-embassy-says-americans-cuba-should-consider-leaving-6744226",
+   "publisher": "The Straits Times + CNA",
+   "section": "World",
+   "published": "2026-12-31T05:28:28Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "US embassy says Americans in Cuba should consider departing the island",
+     "url": "https://www.straitstimes.com/world/us-embassy-says-americans-in-cuba-should-consider-departing-the-island"
     },
     {
      "publisher": "CNA",
-     "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
-     "url": "https://www.channelnewsasia.com/world/us-new-round-russia-ukraine-peace-talks-january-6743546"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "New Ukraine peace talks possible in January, Kremlin says",
-     "url": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says"
+     "title": "US embassy says Americans in Cuba should consider departing the island",
+     "url": "https://www.channelnewsasia.com/world/us-embassy-says-americans-cuba-should-consider-leaving-6744226"
     }
    ]
   },
   {
-   "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-   "url": "https://www.thehindu.com/news/international/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan/article71873582.ece",
-   "publisher": "The Korea Herald + ABC News + PBS News + The Hindu",
+   "title": "World bids farewell to year of war, AI fears and climate devastation",
+   "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196",
+   "publisher": "The Japan Times + CNA",
    "section": "World",
-   "published": "2026-12-30T15:24:47Z",
+   "published": "2026-12-31T04:52:27Z",
    "reports": [
     {
-     "publisher": "The Korea Herald",
-     "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-     "url": "https://www.koreaherald.com/article/10984625"
+     "publisher": "The Japan Times",
+     "title": "World bids farewell to year of war, AI fears and climate devastation",
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/world-year-war-ai-climate"
+    },
+    {
+     "publisher": "CNA",
+     "title": "World bids farewell to year of war, AI fears and climate devastation",
+     "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196"
+    }
+   ]
+  },
+  {
+   "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
+   "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589",
+   "publisher": "The Straits Times + ABC News",
+   "section": "World",
+   "published": "2026-12-31T04:04:12Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Panama sentences ex-president Martinelli to 10 years in prison for Odebrecht case",
+     "url": "https://www.straitstimes.com/world/panama-sentences-ex-president-martinelli-to-10-years-in-prison-for-odebrecht-case"
     },
     {
      "publisher": "ABC News",
-     "title": "Pentagon says China has advanced its military capabilities as Taiwan concerns grow",
-     "url": "https://abcnews.com/International/wireStory/pentagon-china-advanced-military-capabilities-concerns-grow-taiwan-139255929"
-    },
+     "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
+     "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589"
+    }
+   ]
+  },
+  {
+   "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+   "url": "https://www.thehindu.com/news/international/flood-avalanche-warnings-posted-as-california-braces-for-year-end-storms/article71875238.ece",
+   "publisher": "The Straits Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-31T04:01:04Z",
+   "reports": [
     {
-     "publisher": "PBS News",
-     "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-     "url": "https://www.pbs.org/newshour/world/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan"
+     "publisher": "The Straits Times",
+     "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+     "url": "https://www.straitstimes.com/world/flash-floods-and-avalanches-possible-as-california-braces-for-multi-day-storm-system-through-new"
     },
     {
      "publisher": "The Hindu",
-     "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
-     "url": "https://www.thehindu.com/news/international/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan/article71873582.ece"
+     "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+     "url": "https://www.thehindu.com/news/international/flood-avalanche-warnings-posted-as-california-braces-for-year-end-storms/article71875238.ece"
     }
    ]
   },
   {
-   "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-   "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine",
-   "publisher": "NDTV + The Straits Times + The Japan Times",
+   "title": "Xi tells Putin will 'maintain close exchanges' in 2027",
+   "url": "https://www.channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166",
+   "publisher": "The Hindu + CNA",
    "section": "World",
-   "published": "2026-12-31T01:26:00Z",
+   "published": "2026-12-31T03:58:14Z",
    "reports": [
     {
-     "publisher": "NDTV",
-     "title": "New Year Ceasefire Between Russia And Ukraine Begins",
-     "url": "https://www.ndtv.com/world-news/new-year-ceasefire-between-russia-and-ukraine-begins-12532622"
+     "publisher": "The Hindu",
+     "title": "Xi Jinping tells Vladimir Putin will ‘maintain close exchanges’ in 2027: state media",
+     "url": "https://www.thehindu.com/news/international/xi-jinping-tells-vladimir-putin-will-maintain-close-exchanges-in-2027-state-media/article71875178.ece"
     },
     {
-     "publisher": "The Straits Times",
-     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-     "url": "https://www.straitstimes.com/world/europe/new-year-ceasefire-between-russia-and-ukraine-begins-after-deadly-strikes"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine"
+     "publisher": "CNA",
+     "title": "Xi tells Putin will 'maintain close exchanges' in 2027",
+     "url": "https://www.channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166"
     }
    ]
   },
   {
-   "title": "Trump has formally notified Congress of Cuba strikes; calls attack ‘limited, measured, planned’",
-   "url": "https://www.thehindu.com/news/international/trump-has-formally-notified-congress-of-cuba-strikes-calls-attack-limited-measured-planned/article71874357.ece",
-   "publisher": "NDTV + The Hindu",
+   "title": "Trump Notifies Congress Of Cuba Strikes, Calls Attack \"Limited, Planned\"",
+   "url": "https://www.ndtv.com/world-news/donald-trump-notifies-congress-of-cuba-strikes-calls-attack-limited-planned-12532697",
+   "publisher": "The Hindu + NDTV",
    "section": "World",
-   "published": "2026-12-31T01:19:49Z",
+   "published": "2026-12-31T03:29:57Z",
    "reports": [
-    {
-     "publisher": "NDTV",
-     "title": "Trump Notifies Congress Of Cuba Strikes, Calls Attack \"Limited, Planned\"",
-     "url": "https://www.ndtv.com/world-news/donakd-trump-notifies-congress-of-cuba-strikes-calls-attack-limited-planned-12532697"
-    },
     {
      "publisher": "The Hindu",
      "title": "Trump has formally notified Congress of Cuba strikes; calls attack ‘limited, measured, planned’",
      "url": "https://www.thehindu.com/news/international/trump-has-formally-notified-congress-of-cuba-strikes-calls-attack-limited-measured-planned/article71874357.ece"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Trump Notifies Congress Of Cuba Strikes, Calls Attack \"Limited, Planned\"",
+     "url": "https://www.ndtv.com/world-news/donald-trump-notifies-congress-of-cuba-strikes-calls-attack-limited-planned-12532697"
+    }
+   ]
+  },
+  {
+   "title": "Israeli president condemns racist attacks against Arab minority",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/israeli-president-condemns-racist-attacks-against-arab-minority",
+   "publisher": "The Straits Times + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-31T03:05:58Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Israeli President condemns racism after attacks on Arab minority",
+     "url": "https://www.straitstimes.com/world/middle-east/israeli-president-condemns-racism-after-attacks-on-arab-minority"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Israeli president condemns racist attacks against Arab minority",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/israeli-president-condemns-racist-attacks-against-arab-minority"
     }
    ]
   },
@@ -549,230 +748,21 @@
    ]
   },
   {
-   "title": "Israeli president condemns racism after attacks on Palestinian citizens",
-   "url": "https://www.aljazeera.com/news/2026/12/30/israeli-president-condemns-racism-after-attacks-on-palestinian-citizens",
-   "publisher": "The Straits Times + Al Jazeera",
+   "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+   "url": "https://www.channelnewsasia.com/world/us-new-round-russia-ukraine-peace-talks-january-6743546",
+   "publisher": "The Hindu + CNA",
    "section": "World",
-   "published": "2026-12-30T23:29:19Z",
+   "published": "2026-12-30T19:51:00Z",
    "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Israeli president condemns racism after attacks on Arab minority",
-     "url": "https://www.straitstimes.com/world/middle-east/israeli-president-condemns-racism-after-attacks-on-arab-minority"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Israeli president condemns racism after attacks on Palestinian citizens",
-     "url": "https://www.aljazeera.com/news/2026/12/30/israeli-president-condemns-racism-after-attacks-on-palestinian-citizens"
-    }
-   ]
-  },
-  {
-   "title": "Israeli military says it struck weapons shipment in Lebanon intended for Hezbollah",
-   "url": "https://www.channelnewsasia.com/world/israeli-military-says-it-struck-weapons-shipment-in-lebanon-intended-hezbollah-6743496",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-30T20:14:50Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Israeli military says it struck weapons shipment in Lebanon intended for Hezbollah",
-     "url": "https://www.straitstimes.com/world/middle-east/israeli-military-says-it-struck-weapons-shipment-in-lebanon-intended-for-hezbollah"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Israeli military says it struck weapons shipment in Lebanon intended for Hezbollah",
-     "url": "https://www.channelnewsasia.com/world/israeli-military-says-it-struck-weapons-shipment-in-lebanon-intended-hezbollah-6743496"
-    }
-   ]
-  },
-  {
-   "title": "Ukraine prisoner of war proposes to girlfriend on camera after release",
-   "url": "https://www.straitstimes.com/world/europe/ukrainian-prisoner-of-war-proposes-to-girlfriend-on-camera-after-release",
-   "publisher": "Hindustan Times + The Straits Times",
-   "section": "World",
-   "published": "2026-12-30T19:25:34Z",
-   "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Ukrainian prisoner of war proposes to girlfriend on camera after release",
-     "url": "https://www.hindustantimes.com/world-news/us-news/ukrainian-prisoner-of-war-proposes-to-girlfriend-on-camera-after-release-101798657896914.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Ukraine prisoner of war proposes to girlfriend on camera after release",
-     "url": "https://www.straitstimes.com/world/europe/ukrainian-prisoner-of-war-proposes-to-girlfriend-on-camera-after-release"
-    }
-   ]
-  },
-  {
-   "title": "French PM blames AI for 'wave' of hacks after parliament site hit",
-   "url": "https://www.channelnewsasia.com/world/france-ai-hacks-parliament-site-6743641",
-   "publisher": "France 24 + CNA",
-   "section": "World",
-   "published": "2026-12-30T19:23:00Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "French PM Lecornu blames AI for 'wave' of cyberattacks as parliament site goes offline",
-     "url": "https://www.france24.com/en/france/20261230-french-pm-lecornu-blames-ai-wave-cyberattacks-after-parliament-site-hit"
-    },
-    {
-     "publisher": "CNA",
-     "title": "French PM blames AI for 'wave' of hacks after parliament site hit",
-     "url": "https://www.channelnewsasia.com/world/france-ai-hacks-parliament-site-6743641"
-    }
-   ]
-  },
-  {
-   "title": "Deadly Strikes Rock Russia, Ukraine Ahead Of US-Brokered New Year Truce",
-   "url": "https://www.ndtv.com/world-news/deadly-strikes-rock-russia-ukraine-ahead-of-us-brokered-new-year-truce-12532284",
-   "publisher": "CNA + NDTV",
-   "section": "World",
-   "published": "2026-12-30T17:33:19Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Russia, Ukraine exchange deadly strikes hours before New Year truce",
-     "url": "https://www.channelnewsasia.com/world/ukraine-russia-war-exchange-strikes-new-year-truce-6742761"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "Deadly Strikes Rock Russia, Ukraine Ahead Of US-Brokered New Year Truce",
-     "url": "https://www.ndtv.com/world-news/deadly-strikes-rock-russia-ukraine-ahead-of-us-brokered-new-year-truce-12532284"
-    }
-   ]
-  },
-  {
-   "title": "Largest Russia-Ukraine POW swap since start of war enters final stage",
-   "url": "https://www.france24.com/en/video/20261230-largest-russia-ukraine-pow-swap-since-start-of-war-enters-final-stage",
-   "publisher": "ABC News + France 24",
-   "section": "World",
-   "published": "2026-12-30T16:20:24Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Russia hits Ukrainian military and energy sites ahead of POW swap and brief ceasefire",
-     "url": "https://abcnews.com/International/wireStory/russia-hits-ukrainian-military-energy-sites-ahead-pow-139255185"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Largest Russia-Ukraine POW swap since start of war enters final stage",
-     "url": "https://www.france24.com/en/video/20261230-largest-russia-ukraine-pow-swap-since-start-of-war-enters-final-stage"
-    }
-   ]
-  },
-  {
-   "title": "Trump says 'strong feeling' Putin wants to end Ukraine war",
-   "url": "https://www.hindustantimes.com/world-news/trump-says-strong-feeling-putin-wants-to-end-ukraine-war-101798642891096.html",
-   "publisher": "The Moscow Times + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-30T15:06:46Z",
-   "reports": [
-    {
-     "publisher": "The Moscow Times",
-     "title": "Trump and Putin Discuss Ukraine War, Attack on Cuba in Latest Phone Call",
-     "url": "https://www.themoscowtimes.com/2026/12/30/trump-and-putin-discuss-ukraine-war-attack-on-cuba-in-latest-phone-call-a812644"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Trump says 'strong feeling' Putin wants to end Ukraine war",
-     "url": "https://www.hindustantimes.com/world-news/trump-says-strong-feeling-putin-wants-to-end-ukraine-war-101798642891096.html"
-    }
-   ]
-  },
-  {
-   "title": "Russia, Ukraine swap 350 prisoners of war each in U.S.-brokered exchange: Moscow",
-   "url": "https://www.thehindu.com/news/international/russia-ukraine-final-stage-prisoner-of-war-swap/article71873195.ece",
-   "publisher": "CNA + The Hindu",
-   "section": "World",
-   "published": "2026-12-30T14:25:11Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Russia, Ukraine swap 350 POWs each in US-brokered exchange: Moscow",
-     "url": "https://www.channelnewsasia.com/world/russia-ukraine-prisoner-swap-us-brokered-6743301"
-    },
     {
      "publisher": "The Hindu",
-     "title": "Russia, Ukraine swap 350 prisoners of war each in U.S.-brokered exchange: Moscow",
-     "url": "https://www.thehindu.com/news/international/russia-ukraine-final-stage-prisoner-of-war-swap/article71873195.ece"
-    }
-   ]
-  },
-  {
-   "title": "Philomena Lee, whose search for her son inspired Oscar-nominated film, dies aged 93",
-   "url": "https://www.theguardian.com/society/2026/dec/30/philomena-lee-whose-search-for-her-son-inspired-oscar-nominated-film-dies-aged-93",
-   "publisher": "Sky News + The Guardian",
-   "section": "World",
-   "published": "2026-12-30T14:12:45Z",
-   "reports": [
-    {
-     "publisher": "Sky News",
-     "title": "Philomena Lee, whose search for son inspired Oscar-nominated film, dies",
-     "url": "https://news.sky.com/story/philomena-lee-whose-search-for-son-inspired-oscar-nominated-film-dies-aged-93-13628620"
+     "title": "U.S. working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+     "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece"
     },
-    {
-     "publisher": "The Guardian",
-     "title": "Philomena Lee, whose search for her son inspired Oscar-nominated film, dies aged 93",
-     "url": "https://www.theguardian.com/society/2026/dec/30/philomena-lee-whose-search-for-her-son-inspired-oscar-nominated-film-dies-aged-93"
-    }
-   ]
-  },
-  {
-   "title": "Pope calls for urgent U.S.-Cuba talks and respect for Cuban sovereignty",
-   "url": "https://www.pbs.org/newshour/world/pope-calls-for-urgent-u-s-cuba-talks-and-respect-for-cuban-sovereignty",
-   "publisher": "ABC News + PBS News",
-   "section": "World",
-   "published": "2026-12-30T13:40:28Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Pope urges urgent talks between US and Cuba and affirms respect of Cuban sovereignty",
-     "url": "https://abcnews.com/International/wireStory/pope-urges-urgent-talks-us-cuba-affirms-respect-139255588"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Pope calls for urgent U.S.-Cuba talks and respect for Cuban sovereignty",
-     "url": "https://www.pbs.org/newshour/world/pope-calls-for-urgent-u-s-cuba-talks-and-respect-for-cuban-sovereignty"
-    }
-   ]
-  },
-  {
-   "title": "Who's who among Cuba's most powerful figures",
-   "url": "https://www.hindustantimes.com/world-news/whos-who-among-cubas-most-powerful-figures-101798623466002.html",
-   "publisher": "CNA + Hindustan Times",
-   "section": "World",
-   "published": "2026-12-30T11:13:42Z",
-   "reports": [
     {
      "publisher": "CNA",
-     "title": "Who’s who among Cuba’s most powerful figures",
-     "url": "https://www.channelnewsasia.com/world/cuba-powerful-figures-us-military-strike-castro-brothers-son-grandson-diaz-canel-6742416"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Who's who among Cuba's most powerful figures",
-     "url": "https://www.hindustantimes.com/world-news/whos-who-among-cubas-most-powerful-figures-101798623466002.html"
-    }
-   ]
-  },
-  {
-   "title": "Trump hails 'extremely good' Cuba talks, suggests Iran could have supplied some weaponry",
-   "url": "https://www.euronews.com/2026/12/30/trump-hails-extremely-good-cuba-talks-suggests-iran-could-have-supplied-some-weaponry",
-   "publisher": "CNA + Euronews",
-   "section": "World",
-   "published": "2026-12-30T07:55:19Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Trump hails 'extremely good' Cuba talks as world warns against more strikes",
-     "url": "https://www.channelnewsasia.com/world/united-states-cuba-trump-good-talks-strikes-6742406"
-    },
-    {
-     "publisher": "Euronews",
-     "title": "Trump hails 'extremely good' Cuba talks, suggests Iran could have supplied some weaponry",
-     "url": "https://www.euronews.com/2026/12/30/trump-hails-extremely-good-cuba-talks-suggests-iran-could-have-supplied-some-weaponry"
+     "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+     "url": "https://www.channelnewsasia.com/world/us-new-round-russia-ukraine-peace-talks-january-6743546"
     }
    ]
   }

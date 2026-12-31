@@ -93,6 +93,7 @@ More headlines:
 - 2026 NASA Engineering & Safety Center Honor Awards ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/))
 - NASA’s Artemis III Short Stack Tanking Test Countdown Explained ([NASA](https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/))
 - TB 26-11: Woven Fabric for Use in a High Oxygen Environment ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/))
+- Snowy Chicago ([NASA](https://www.nasa.gov/image-article/snowy-chicago/))
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions-2/))
 - NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
 - FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
@@ -101,7 +102,6 @@ More headlines:
 - NASA, Artemis Accords Partners Build Momentum for Lunar Exploration ([NASA](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/))
 - FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions ([FIDE](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/))
 - WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
-- From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data ([NASA](https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/))
 
 ## AI News
 
@@ -177,6 +177,9 @@ Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6
 
 More headlines:
 
+- Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations ([arXiv](https://arxiv.org/abs/2612.47202))
+- Rotary Transformers Recognize No New Regular Languages ([arXiv](https://arxiv.org/abs/2612.47198))
+- SITEdit: Towards Interactive Fine-grained Multi-target Editing via Space Tokens ([arXiv](https://arxiv.org/abs/2612.47205))
 - ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design ([arXiv](https://arxiv.org/abs/2612.45519))
 - Machine Learning-Based Radon Monitoring System ([arXiv](https://arxiv.org/abs/2612.45478))
 - From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer ([arXiv](https://arxiv.org/abs/2612.45585))
@@ -186,9 +189,6 @@ More headlines:
 - How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System ([arXiv](https://arxiv.org/abs/2612.45484))
 - HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors ([arXiv](https://arxiv.org/abs/2612.45443))
 - Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
-- GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction ([arXiv](https://arxiv.org/abs/2612.45408))
-- Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework ([arXiv](https://arxiv.org/abs/2612.41563))
-- What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights ([arXiv](https://arxiv.org/abs/2612.41547))
 
 ## Trending on GitHub
 
