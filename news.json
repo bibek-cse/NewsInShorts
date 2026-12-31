@@ -12,6 +12,585 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829.html",
+   "title": "Trump signs ban on Chinese cars through 2042.",
+   "content_text": "Trump signed legislation banning Chinese cars through at least 2042, Hindustan Times reports. US lawmakers cited national security and job concerns. The measure allows Commerce Department to extend the ban indefinitely, CNA reports. China has strongly objected to this new measure. The ban also extends prohibitions on heavy-duty trucks to 2032. American automakers lobbied heavily for the Chinese car ban.",
+   "summary": "Trump signed legislation banning Chinese cars through at least 2042, Hindustan Times reports. US lawmakers cited national security and job concerns. The…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-signs-legislation-to-ban-chinese-c-53d829-post.jpg",
+   "date_published": "2026-12-31T10:05:29Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "business",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-signs-legislation-to-ban-chinese-c-53d829.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 45
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-signs-legislation-to-ban-chinese-c-53d829",
+    "sources": [
+     {
+      "publisher": "Hindustan Times",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html",
+      "date": "31 Dec 2026"
+     },
+     {
+      "publisher": "CNA",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106",
+      "date": "31 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Trump signs legislation to ban Chinese cars through at least 2042"
+     },
+     {
+      "source": 0,
+      "quote": "President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after US lawmakers sounded the alarm on national security and job concerns,"
+     },
+     {
+      "source": 1,
+      "quote": "will allow the Commerce Department to extend the ban indefinitely and could effectively keep Chinese vehicles out of the US market,"
+     },
+     {
+      "source": 1,
+      "quote": "The move drew strong opposition from Beijing."
+     },
+     {
+      "source": 1,
+      "quote": "It will also extend the prohibitions on Chinese heavy-duty trucks and buses to 2032."
+     },
+     {
+      "source": 1,
+      "quote": "American automakers have sounded the alarm about the massive gains in market share for Chinese vehicles in Europe, Mexico and other markets and heavily lobbied for the Chinese car ban."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829-hi.html",
+   "title": "ट्रम्प ने 2042 तक चीनी कारों के आयात पर प्रतिबंध लगाने के लिए हस्ताक्षर किए।",
+   "content_text": "हिंदुस्तान टाइम्स के अनुसार, ट्रंप ने एक ऐसे कानून पर हस्ताक्षर किए हैं जो कम से कम 2042 तक चीनी कारों के आयात पर रोक लगाता है। अमेरिकी सांसदों ने राष्ट्रीय सुरक्षा और रोजगार संबंधी चिंताओं का हवाला दिया। सीएनए की रिपोर्ट के अनुसार, इस कदम से वाणिज्य विभाग को प्रतिबंध को अनिश्चित काल के लिए बढ़ाने की अनुमति मिल जाएगी। चीन ने इस नए कदम का कड़ा विरोध किया है। इस प्रतिबंध में भारी मालवाहक ट्रकों पर लगी रोक को भी 2032 तक विस्तारित किया गया है। अमेरिकी ऑटोमोबाइल निर्माताओं ने चीनी कारों पर प्रतिबंध लगाने के लिए ज़ोरदार पैरवी की।",
+   "summary": "हिंदुस्तान टाइम्स के अनुसार, ट्रंप ने एक ऐसे कानून पर हस्ताक्षर किए हैं जो कम से कम 2042 तक चीनी कारों के आयात पर रोक लगाता है। अमेरिकी सांसदों ने…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-signs-legislation-to-ban-chinese-c-53d829-hi-post.jpg",
+   "date_published": "2026-12-31T10:05:13Z",
+   "language": "hi",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "business",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-signs-legislation-to-ban-chinese-c-53d829-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 68
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-signs-legislation-to-ban-chinese-c-53d829",
+    "sources": [
+     {
+      "publisher": "Hindustan Times",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html",
+      "date": "31 Dec 2026"
+     },
+     {
+      "publisher": "CNA",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106",
+      "date": "31 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Trump signs legislation to ban Chinese cars through at least 2042"
+     },
+     {
+      "source": 0,
+      "quote": "President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after US lawmakers sounded the alarm on national security and job concerns,"
+     },
+     {
+      "source": 1,
+      "quote": "will allow the Commerce Department to extend the ban indefinitely and could effectively keep Chinese vehicles out of the US market,"
+     },
+     {
+      "source": 1,
+      "quote": "The move drew strong opposition from Beijing."
+     },
+     {
+      "source": 1,
+      "quote": "It will also extend the prohibitions on Chinese heavy-duty trucks and buses to 2032."
+     },
+     {
+      "source": 1,
+      "quote": "American automakers have sounded the alarm about the massive gains in market share for Chinese vehicles in Europe, Mexico and other markets and heavily lobbied for the Chinese car ban."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829-bn.html",
+   "title": "ট্রাম্প ২০৪২ সাল পর্যন্ত চীনা автомобилей ওপর নিষেধাজ্ঞা জারি করেছেন।",
+   "content_text": "হিন্দুস্তান টাইমস-এর খবর অনুযায়ী, ট্রাম্প একটি আইন স্বাক্ষর করেছেন, যার মাধ্যমে চীনা автомобилей আমদানি অন্তত ২০৪২ সাল পর্যন্ত নিষিদ্ধ করা হয়েছে। মার্কিন যুক্তরাষ্ট্রের আইনপ্রণেতারা জাতীয় নিরাপত্তা এবং কর্মসংস্থান সংক্রান্ত উদ্বেগের কথা উল্লেখ করেছেন। সিএনএ জানিয়েছে, এই ব্যবস্থা বাণিজ্য বিভাগকে নিষেধাজ্ঞাটি অনির্দিষ্টকালের জন্য বাড়ানোর সুযোগ দেবে। চীন এই নতুন পদক্ষেপের তীব্র বিরোধিতা করেছে। এই বিধিনিষেধের অধীনে, ভারী পণ্যবাহী ট্রাকের চলাচল নিষিদ্ধ করার সময়সীমা ২০৩২ সাল পর্যন্ত বাড়ানো হয়েছে। আমেরিকান গাড়ি উৎপাদনকারী কোম্পানিগুলো চীনের গাড়ি আমদানির উপর নিষেধাজ্ঞা জারির জন্য ব্যাপক তদবির চালিয়েছিল।",
+   "summary": "হিন্দুস্তান টাইমস-এর খবর অনুযায়ী, ট্রাম্প একটি আইন স্বাক্ষর করেছেন, যার মাধ্যমে চীনা автомобилей আমদানি অন্তত ২০৪২ সাল পর্যন্ত নিষিদ্ধ করা হয়েছে। মার্কিন…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-signs-legislation-to-ban-chinese-c-53d829-bn-post.jpg",
+   "date_published": "2026-12-31T10:04:51Z",
+   "language": "bn",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "business",
+    "usa",
+    "china"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-signs-legislation-to-ban-chinese-c-53d829-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 68
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": null,
+    "story": "trump-signs-legislation-to-ban-chinese-c-53d829",
+    "sources": [
+     {
+      "publisher": "Hindustan Times",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html",
+      "date": "31 Dec 2026"
+     },
+     {
+      "publisher": "CNA",
+      "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+      "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106",
+      "date": "31 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Trump signs legislation to ban Chinese cars through at least 2042"
+     },
+     {
+      "source": 0,
+      "quote": "President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after US lawmakers sounded the alarm on national security and job concerns,"
+     },
+     {
+      "source": 1,
+      "quote": "will allow the Commerce Department to extend the ban indefinitely and could effectively keep Chinese vehicles out of the US market,"
+     },
+     {
+      "source": 1,
+      "quote": "The move drew strong opposition from Beijing."
+     },
+     {
+      "source": 1,
+      "quote": "It will also extend the prohibitions on Chinese heavy-duty trucks and buses to 2032."
+     },
+     {
+      "source": 1,
+      "quote": "American automakers have sounded the alarm about the massive gains in market share for Chinese vehicles in Europe, Mexico and other markets and heavily lobbied for the Chinese car ban."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943.html",
+   "title": "BUA Dive agent works while you speak across platforms",
+   "content_text": "BUA Dive is an ultra fast computer use agent available for Windows, macOS, and Linux, built using Rust. This agent lets you speak while it works, and you can change your mind mid-task. You can interact by pressing Alt+Shift+Space to talk, or by typing into the companion app. It connects to services like ChatGPT via Codex, Claude Code, and others, using your existing subscriptions. The agent is completely free to use, adding no subscription fee or per-task charge. You can use your existing model access, quotas, and charges from your provider.",
+   "summary": "BUA Dive is an ultra fast computer use agent available for Windows, macOS, and Linux, built using Rust. This agent lets you speak while it works, and you…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/buadive-ultra-fast-computer-use-agent-bu-3a9943-post.jpg",
+   "date_published": "2026-12-31T09:51:21Z",
+   "language": "en",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "agents",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/buadive-ultra-fast-computer-use-agent-bu-3a9943.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 55
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "buadive-ultra-fast-computer-use-agent-bu-3a9943",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+      "url": "https://github.com/AliSharjeell/BUADive",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A Ultra Fast Computer Use Agent for Windows, macOS and Linux, built in Rust."
+     },
+     {
+      "source": 0,
+      "quote": "Speak while it works."
+     },
+     {
+      "source": 0,
+      "quote": "Press Alt+Shift+Space to talk, or type in the companion app."
+     },
+     {
+      "source": 0,
+      "quote": "BUA Dive connects to ChatGPT via Codex, Claude Code, Antigravity, Cursor, OpenCode, Grok, Kiro and Pi."
+     },
+     {
+      "source": 0,
+      "quote": "BUA Dive adds no subscription fee or per-task charge."
+     },
+     {
+      "source": 0,
+      "quote": "Your provider’s model access, quotas and charges still apply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943-hi.html",
+   "title": "BUA Dive एजेंट आपके द्वारा बोले गए शब्दों को विभिन्न माध्यमों पर सुनता है और काम करता है।",
+   "content_text": "BUA Dive एक अत्यंत तेज़ कंप्यूटर उपयोग सहायक उपकरण है, जो विंडोज, macOS और लिनक्स के लिए उपलब्ध है और इसे Rust नामक प्रोग्रामिंग भाषा का उपयोग करके बनाया गया है। यह उपकरण आपको काम करते समय बात करने की अनुमति देता है, और आप किसी भी कार्य के बीच में भी अपना मन बदल सकते हैं। आप \"Alt+Shift+Space\" दबाकर बात कर सकते हैं, या फिर आप साथी एप्लिकेशन में लिखकर भी संवाद कर सकते हैं। यह चैटजीपीटी (ChatGPT) जैसी सेवाओं से कोडेक्स (Codex), क्लाउड कोड (Claude Code) और अन्य माध्यमों से जुड़ता है, और इसके लिए आप अपने मौजूदा सब्सक्रिप्शन का उपयोग कर सकते हैं। यह उपकरण पूरी तरह से मुफ्त है, और इसके उपयोग के लिए कोई सदस्यता शुल्क या प्रति-कार्य शुल्क नहीं है। आप अपने मौजूदा मॉडल तक पहुंच, आवंटित सीमाएं (कोटा), और शुल्क, जो आपके प्रदाता से संबंधित हैं, का उपयोग कर सकते हैं।",
+   "summary": "BUA Dive एक अत्यंत तेज़ कंप्यूटर उपयोग सहायक उपकरण है, जो विंडोज, macOS और लिनक्स के लिए उपलब्ध है और इसे Rust नामक प्रोग्रामिंग भाषा का उपयोग करके बनाया…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/buadive-ultra-fast-computer-use-agent-bu-3a9943-hi-post.jpg",
+   "date_published": "2026-12-31T09:51:04Z",
+   "language": "hi",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "agents",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/buadive-ultra-fast-computer-use-agent-bu-3a9943-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 91
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "buadive-ultra-fast-computer-use-agent-bu-3a9943",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+      "url": "https://github.com/AliSharjeell/BUADive",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A Ultra Fast Computer Use Agent for Windows, macOS and Linux, built in Rust."
+     },
+     {
+      "source": 0,
+      "quote": "Speak while it works."
+     },
+     {
+      "source": 0,
+      "quote": "Press Alt+Shift+Space to talk, or type in the companion app."
+     },
+     {
+      "source": 0,
+      "quote": "BUA Dive connects to ChatGPT via Codex, Claude Code, Antigravity, Cursor, OpenCode, Grok, Kiro and Pi."
+     },
+     {
+      "source": 0,
+      "quote": "BUA Dive adds no subscription fee or per-task charge."
+     },
+     {
+      "source": 0,
+      "quote": "Your provider’s model access, quotas and charges still apply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943-bn.html",
+   "title": "বিইউএ ডাইভ এজেন্ট আপনার কথা বলার সময় বিভিন্ন প্ল্যাটফর্মে কাজ করে।",
+   "content_text": "BUA Dive হলো একটি অতি দ্রুত কম্পিউটার ইউটিলিটি প্রোগ্রাম যা উইন্ডোজ, ম্যাকওএস এবং লিনাক্সের জন্য উপলব্ধ এবং এটি Rust ব্যবহার করে তৈরি করা হয়েছে। এই প্রোগ্রামটি আপনাকে কাজ করার সময় কথা বলতে দেয়, এবং আপনি কাজ চলাকালীন সময়েও আপনার সিদ্ধান্ত পরিবর্তন করতে পারেন। আপনি অল্ট+শিফট+স্পেস কী চেপে কথা বলতে পারেন, অথবা সংশ্লিষ্ট অ্যাপে টাইপ করে যোগাযোগ করতে পারেন। এটি কোডেক্স, ক্লড কোড এবং অন্যান্য প্ল্যাটফর্মের মাধ্যমে চ্যাটজিপিটি-এর মতো পরিষেবাগুলোর সাথে সংযোগ স্থাপন করে, এবং এক্ষেত্রে আপনার বর্তমান সাবস্ক্রিপশনগুলো ব্যবহার করা হয়। এই প্রোগ্রামটি ব্যবহারের জন্য কোনো সাবস্ক্রিপশন ফি বা প্রতি কাজের জন্য কোনো অতিরিক্ত চার্জ নেই; এটি সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়। আপনি আপনার প্রদানকারীর কাছ থেকে আপনার বর্তমান মডেল ব্যবহারের সুযোগ, বরাদ্দ এবং চার্জগুলি ব্যবহার করতে পারেন।",
+   "summary": "BUA Dive হলো একটি অতি দ্রুত কম্পিউটার ইউটিলিটি প্রোগ্রাম যা উইন্ডোজ, ম্যাকওএস এবং লিনাক্সের জন্য উপলব্ধ এবং এটি Rust ব্যবহার করে তৈরি করা হয়েছে। এই…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/buadive-ultra-fast-computer-use-agent-bu-3a9943-bn-post.jpg",
+   "date_published": "2026-12-31T09:50:36Z",
+   "language": "bn",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "agents",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/buadive-ultra-fast-computer-use-agent-bu-3a9943-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 78
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "buadive-ultra-fast-computer-use-agent-bu-3a9943",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+      "url": "https://github.com/AliSharjeell/BUADive",
+      "date": "25 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "A Ultra Fast Computer Use Agent for Windows, macOS and Linux, built in Rust."
+     },
+     {
+      "source": 0,
+      "quote": "Speak while it works."
+     },
+     {
+      "source": 0,
+      "quote": "Press Alt+Shift+Space to talk, or type in the companion app."
+     },
+     {
+      "source": 0,
+      "quote": "BUA Dive connects to ChatGPT via Codex, Claude Code, Antigravity, Cursor, OpenCode, Grok, Kiro and Pi."
+     },
+     {
+      "source": 0,
+      "quote": "BUA Dive adds no subscription fee or per-task charge."
+     },
+     {
+      "source": 0,
+      "quote": "Your provider’s model access, quotas and charges still apply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5.html",
+   "title": "How does a jet engine work?",
+   "content_text": "The engine works by ingesting an external fluid, typically air, and expelling it faster. Air-breathing engines usually feature a rotating air compressor powered by a turbine. The leftover power from this process provides thrust through the propelling nozzle. This entire process is known as the Brayton thermodynamic cycle. The thrust of a typical jetliner engine grew from 5,000 lbf to 115,000 lbf.",
+   "summary": "The engine works by ingesting an external fluid, typically air, and expelling it faster. Air-breathing engines usually feature a rotating air compressor…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-jet-engine-work-7473b5-post.jpg",
+   "date_published": "2026-12-31T09:34:33Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "learn",
+    "machines"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-jet-engine-work-7473b5.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 43
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-does-a-jet-engine-work-7473b5",
+    "sources": [
+     {
+      "publisher": "Wikipedia",
+      "title": "Jet engine",
+      "url": "https://en.wikipedia.org/wiki/Jet_engine",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Jet engines make their jet from propellant stored in tanks that are attached to the engine (as in a 'rocket') as well as in duct engines (those commonly used on aircraft) by ingesting an external fluid (very typically air) and expelling it at higher speed."
+     },
+     {
+      "source": 0,
+      "quote": "Air-breathing jet engines typically feature a rotating air compressor powered by a turbine,"
+     },
+     {
+      "source": 0,
+      "quote": "with the leftover power providing thrust through the propelling nozzle—this process is known as the Brayton thermodynamic cycle."
+     },
+     {
+      "source": 0,
+      "quote": "with the leftover power providing thrust through the propelling nozzle—this process is known as the Brayton thermodynamic cycle."
+     },
+     {
+      "source": 0,
+      "quote": "The thrust of a typical jetliner engine went from 5,000 lbf (22 kN) (de Havilland Ghost turbojet) in the 1950s to 115,000 lbf (510 kN) (General Electric GE90 turbofan) in the 1990s,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5-hi.html",
+   "title": "एक जेट इंजन कैसे काम करता है?",
+   "content_text": "यह इंजन एक बाहरी तरल पदार्थ, आमतौर पर हवा, को अंदर लेता है और उसे अधिक तेजी से बाहर निकालता है। हवा से चलने वाले इंजन आमतौर पर एक घूमने वाले वायु संपीड़क (एयर कंप्रेसर) से लैस होते हैं, जो एक टर्बाइन द्वारा संचालित होता है। इस प्रक्रिया से उत्पन्न अतिरिक्त ऊर्जा, प्रणोदन नोजल के माध्यम से आगे बढ़ने के लिए बल प्रदान करती है। यह पूरी प्रक्रिया \"ब्रेटन थर्मोडायनामिक चक्र\" के रूप में जानी जाती है। एक सामान्य जेटलाइनर इंजन का थ्रस्ट 5,000 lbf से बढ़कर 115,000 lbf हो गया।",
+   "summary": "यह इंजन एक बाहरी तरल पदार्थ, आमतौर पर हवा, को अंदर लेता है और उसे अधिक तेजी से बाहर निकालता है। हवा से चलने वाले इंजन आमतौर पर एक घूमने वाले वायु संपीड़क…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-jet-engine-work-7473b5-hi-post.jpg",
+   "date_published": "2026-12-31T09:34:19Z",
+   "language": "hi",
+   "tags": [
+    "AI News",
+    "learn",
+    "machines"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-jet-engine-work-7473b5-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 60
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-does-a-jet-engine-work-7473b5",
+    "sources": [
+     {
+      "publisher": "Wikipedia",
+      "title": "Jet engine",
+      "url": "https://en.wikipedia.org/wiki/Jet_engine",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Jet engines make their jet from propellant stored in tanks that are attached to the engine (as in a 'rocket') as well as in duct engines (those commonly used on aircraft) by ingesting an external fluid (very typically air) and expelling it at higher speed."
+     },
+     {
+      "source": 0,
+      "quote": "Air-breathing jet engines typically feature a rotating air compressor powered by a turbine,"
+     },
+     {
+      "source": 0,
+      "quote": "with the leftover power providing thrust through the propelling nozzle—this process is known as the Brayton thermodynamic cycle."
+     },
+     {
+      "source": 0,
+      "quote": "with the leftover power providing thrust through the propelling nozzle—this process is known as the Brayton thermodynamic cycle."
+     },
+     {
+      "source": 0,
+      "quote": "The thrust of a typical jetliner engine went from 5,000 lbf (22 kN) (de Havilland Ghost turbojet) in the 1950s to 115,000 lbf (510 kN) (General Electric GE90 turbofan) in the 1990s,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5-bn.html",
+   "title": "একটি জেট ইঞ্জিন কীভাবে কাজ করে?",
+   "content_text": "এই ইঞ্জিনটি কাজ করে একটি বাহ্যিক তরল, সাধারণত বাতাস, গ্রহণ করে এবং এটিকে দ্রুত নির্গত করে। সাধারণত, বায়ুচালিত ইঞ্জিনগুলোতে একটি ঘূর্ণায়মান বায়ু সং compressor থাকে, যা একটি টারবাইনের মাধ্যমে চালিত হয়। এই প্রক্রিয়ার অবশিষ্ট শক্তি প্রোপেলিং নোজলের মাধ্যমে ধাক্কা তৈরি করে। এই সম্পূর্ণ প্রক্রিয়াকে ব্রেইটন তাপগতিবিদ্যা চক্র বলা হয়। একটি সাধারণ জেট বিমানের ইঞ্জিনের ধাক্কা দেওয়ার ক্ষমতা ৫,০০০ পাউন্ড-ফোর্স থেকে বেড়ে ১১৫,০০০ পাউন্ড-ফোর্স হয়েছে।",
+   "summary": "এই ইঞ্জিনটি কাজ করে একটি বাহ্যিক তরল, সাধারণত বাতাস, গ্রহণ করে এবং এটিকে দ্রুত নির্গত করে। সাধারণত, বায়ুচালিত ইঞ্জিনগুলোতে একটি ঘূর্ণায়মান বায়ু সং…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-jet-engine-work-7473b5-bn-post.jpg",
+   "date_published": "2026-12-31T09:33:59Z",
+   "language": "bn",
+   "tags": [
+    "AI News",
+    "learn",
+    "machines"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/how-does-a-jet-engine-work-7473b5-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 52
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": null,
+    "story": "how-does-a-jet-engine-work-7473b5",
+    "sources": [
+     {
+      "publisher": "Wikipedia",
+      "title": "Jet engine",
+      "url": "https://en.wikipedia.org/wiki/Jet_engine",
+      "date": ""
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Jet engines make their jet from propellant stored in tanks that are attached to the engine (as in a 'rocket') as well as in duct engines (those commonly used on aircraft) by ingesting an external fluid (very typically air) and expelling it at higher speed."
+     },
+     {
+      "source": 0,
+      "quote": "Air-breathing jet engines typically feature a rotating air compressor powered by a turbine,"
+     },
+     {
+      "source": 0,
+      "quote": "with the leftover power providing thrust through the propelling nozzle—this process is known as the Brayton thermodynamic cycle."
+     },
+     {
+      "source": 0,
+      "quote": "with the leftover power providing thrust through the propelling nozzle—this process is known as the Brayton thermodynamic cycle."
+     },
+     {
+      "source": 0,
+      "quote": "The thrust of a typical jetliner engine went from 5,000 lbf (22 kN) (de Havilland Ghost turbojet) in the 1950s to 115,000 lbf (510 kN) (General Electric GE90 turbofan) in the 1990s,"
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856.html",
    "title": "AI assistance improves quality but lowers retention",
@@ -5831,523 +6410,6 @@
      {
       "source": 0,
       "quote": "RoboTwin 2.0 (bimanual coordination), RoboCasa365 (household long-horizon), and RoboDojo (generalization, memory, open instructions) while balancing spatial perception, embodied QA, and general VQA data mixes."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136-bn.html",
-   "title": "GPT-6.3 Astra, Claude Fable 5.2-কে ছাড়িয়ে গেল।",
-   "content_text": "GPT-6.3 Astra, Claude Fable 5.2-এর চেয়ে শক্তিশালী যুক্তি প্রদর্শন করে। আর্থিক অনুসন্ধান এখন ব্যবহারকারীরা সার্চ করার আগে ডকুমেন্ট প্রসেস করে। কোম্পানি স্ক্রিনারগুলি বিনিয়োগকারীদের মানদণ্ড অনুসারে কোম্পানি ফিল্টার করতে দেয়। GPT-6.3 Astra দুটি বাহ্যিক বেঞ্চমার্কে আরও বেশি স্কোর করেছে।",
-   "summary": "GPT-6.3 Astra, Claude Fable 5.2-এর চেয়ে শক্তিশালী যুক্তি প্রদর্শন করে। আর্থিক অনুসন্ধান এখন ব্যবহারকারীরা সার্চ করার আগে ডকুমেন্ট প্রসেস করে। কোম্পানি…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-bn-post.jpg",
-   "date_published": "2026-12-24T13:15:34Z",
-   "language": "bn",
-   "tags": [
-    "AI News",
-    "models",
-    "technology",
-    "research"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 44
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": null,
-    "story": "the-new-chatgpt-for-financial-services-g-830136",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
-      "date": "22 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "GPT‑6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task."
-     },
-     {
-      "source": 0,
-      "quote": "Within ChatGPT for Financial Services, our models now spend more time processing and summarizing financial documents before users search them,"
-     },
-     {
-      "source": 0,
-      "quote": "With Company Screeners, investors can quickly build a shortlist of companies that match their investment criteria."
-     },
-     {
-      "source": 0,
-      "quote": "On both benchmarks, GPT‑6.3 Astra scored higher with the new index at all five reasoning effort levels we tested."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136.html",
-   "title": "GPT-6.3 Astra outperforms Claude Fable 5.2",
-   "content_text": "GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let investors filter companies by criteria. GPT-6.3 Astra also scored higher on two external benchmarks.",
-   "summary": "GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-post.jpg",
-   "date_published": "2026-12-24T11:57:35Z",
-   "language": "en",
-   "tags": [
-    "AI News",
-    "models",
-    "technology",
-    "research"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 38
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": null,
-    "story": "the-new-chatgpt-for-financial-services-g-830136",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
-      "date": "22 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "GPT‑6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task."
-     },
-     {
-      "source": 0,
-      "quote": "Within ChatGPT for Financial Services, our models now spend more time processing and summarizing financial documents before users search them,"
-     },
-     {
-      "source": 0,
-      "quote": "With Company Screeners, investors can quickly build a shortlist of companies that match their investment criteria."
-     },
-     {
-      "source": 0,
-      "quote": "On both benchmarks, GPT‑6.3 Astra scored higher with the new index at all five reasoning effort levels we tested."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136-hi.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136-hi.html",
-   "title": "जीपीटी-6.3 एस्ट्रा, क्लाउड फेबल 5.2 से बेहतर प्रदर्शन करता है।",
-   "content_text": "जीपीटी-6.3 एस्ट्रा, क्लाउड फेबल 5.2 की तुलना में बेहतर तर्क क्षमता प्रदर्शित करता है। वित्तीय खोज अब उपयोगकर्ताओं द्वारा खोजे जाने से पहले ही दस्तावेजों को संसाधित करती है। कंपनी स्क्रीनर्स निवेशकों को कंपनियों को विभिन्न मानदंडों के आधार पर फ़िल्टर करने की सुविधा प्रदान करते हैं। जीपीटी-6.3 एस्ट्रा ने दो बाहरी मानकों में भी बेहतर प्रदर्शन किया।",
-   "summary": "जीपीटी-6.3 एस्ट्रा, क्लाउड फेबल 5.2 की तुलना में बेहतर तर्क क्षमता प्रदर्शित करता है। वित्तीय खोज अब उपयोगकर्ताओं द्वारा खोजे जाने से पहले ही दस्तावेजों…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-hi-post.jpg",
-   "date_published": "2026-12-24T07:37:28Z",
-   "language": "hi",
-   "tags": [
-    "AI News",
-    "models",
-    "technology",
-    "research"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/the-new-chatgpt-for-financial-services-g-830136-hi.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 49
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": false,
-    "youtube": null,
-    "story": "the-new-chatgpt-for-financial-services-g-830136",
-    "sources": [
-     {
-      "publisher": "OpenAI",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
-      "date": "22 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "GPT‑6.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task."
-     },
-     {
-      "source": 0,
-      "quote": "Within ChatGPT for Financial Services, our models now spend more time processing and summarizing financial documents before users search them,"
-     },
-     {
-      "source": 0,
-      "quote": "With Company Screeners, investors can quickly build a shortlist of companies that match their investment criteria."
-     },
-     {
-      "source": 0,
-      "quote": "On both benchmarks, GPT‑6.3 Astra scored higher with the new index at all five reasoning effort levels we tested."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750-bn.html",
-   "title": "হিউম্যানয়েড আকৃতি, পোশাক, ৩ডি চরিত্র অ্যানিমেট করে।",
-   "content_text": "হিউম্যানয়েড মেটাহিউম্যান ক্রিয়েটর এবং মার্ভেলাস ডিজাইনার থেকে ওয়ার্কফ্লো একত্রিত করে। আপনি ফাইল না সরিয়ে চরিত্রের অনুপাত পরিবর্তন করতে এবং কাপড়ের ফিট পরীক্ষা করতে পারেন। এডিটর আপনাকে চুলের প্রতিটি লকের আঁচড় দিতে এবং ট্রিম করতে দেয়। এটি চালানোর জন্য আপনার Node.js সংস্করণ ২২.১২ বা তার নতুন সংস্করণ প্রয়োজন। এটি তাদের জন্য যারা ৩ডি চরিত্রকে আকার দিতে, পোশাক পরাতে এবং অ্যানিমেট করতে চান।",
-   "summary": "হিউম্যানয়েড মেটাহিউম্যান ক্রিয়েটর এবং মার্ভেলাস ডিজাইনার থেকে ওয়ার্কফ্লো একত্রিত করে। আপনি ফাইল না সরিয়ে চরিত্রের অনুপাত পরিবর্তন করতে এবং কাপড়ের ফিট…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-bn-post.jpg",
-   "date_published": "2026-12-23T04:04:21Z",
-   "language": "bn",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 50
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "humanoit-open-source-3d-character-editor-f16750",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
-      "url": "https://github.com/azakhary/humanoit",
-      "date": "15 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "Humanoit brings these workflows together in one open-source 3D editor."
-     },
-     {
-      "source": 0,
-      "quote": "Then change the character’s proportions and check the fit again without moving files between apps."
-     },
-     {
-      "source": 0,
-      "quote": "Comb and trim individual locks of hair."
-     },
-     {
-      "source": 0,
-      "quote": "Use Node.js 22.12 or newer."
-     },
-     {
-      "source": 0,
-      "quote": "Shape, dress and animate 3D characters in your browser."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7-hi.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7-hi.html",
-   "title": "अपने फोन से वीडियो को ब्लेंडर में कैसे डालें: देखें कि \"ब्लेंडर-एनीथिंग\" कैसे काम करता है।",
-   "content_text": "ब्लेंडर-एनीथिंग एक वास्तविक स्थान का वीडियो लेता है और फिर उसे ब्लेंडर सॉफ्टवेयर में फिर से बनाता है। यह कैमरा की स्थिति का पता लगाता है, दृश्य का माप लेता है, और प्रकाश को समायोजित करता है। इसे चलाने के लिए, आपको ब्लेंडर 5, पायथन 3.10 या उससे नया संस्करण, और ffmpeg की आवश्यकता होगी। यह उपकरण कमरों, दुकानों और चौकोर वस्तुओं के लिए अच्छा काम करता है, लेकिन भीड़भाड़ वाली जगहों पर यह ठीक से काम नहीं करता। यह एक क्लिक में होने वाला काम नहीं है; एक विस्तृत कमरे को तैयार करने में एक घंटा या उससे भी अधिक समय लग सकता है।",
-   "summary": "ब्लेंडर-एनीथिंग एक वास्तविक स्थान का वीडियो लेता है और फिर उसे ब्लेंडर सॉफ्टवेयर में फिर से बनाता है। यह कैमरा की स्थिति का पता लगाता है, दृश्य का माप…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-hi-post.jpg",
-   "date_published": "2026-12-23T01:31:08Z",
-   "language": "hi",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-hi.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 66
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "blender-anything-film-a-place-on-your-ph-6a56f7",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "blender-anything: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
-      "url": "https://github.com/TiElixir/blender-anything",
-      "date": "16 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed."
-     },
-     {
-      "source": 0,
-      "quote": "It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed."
-     },
-     {
-      "source": 0,
-      "quote": "You need Blender 5, ffmpeg and Python 3.10 or newer."
-     },
-     {
-      "source": 0,
-      "quote": "Works well: rooms, shops, facades, streets, courtyards, furniture, boxy objects."
-     },
-     {
-      "source": 0,
-      "quote": "A detailed room can take an hour or more."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750.html",
-   "title": "Humanoit: Sculpt, dress, and animate 3D characters.",
-   "content_text": "Humanoit brings together workflows for 3D character creation in one editor. The local browser preview opens in desktop Chrome or Edge without Companion. You can choose where to save your projects within the application. To run it, you need Node.js version 22.12 or newer. It is for users looking to shape, dress, and animate characters in their browser.",
-   "summary": "Humanoit brings together workflows for 3D character creation in one editor. The local browser preview opens in desktop Chrome or Edge without Companion.…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750-post.jpg",
-   "date_published": "2026-12-22T22:32:00Z",
-   "language": "en",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/humanoit-open-source-3d-character-editor-f16750.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 42
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "humanoit-open-source-3d-character-editor-f16750",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "GitHub - azakhary/humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
-      "url": "https://github.com/azakhary/humanoit",
-      "date": "15 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "Humanoit brings these workflows together in one open-source 3D editor."
-     },
-     {
-      "source": 0,
-      "quote": "The local browser preview opens Petite in desktop Chrome or Edge without Companion."
-     },
-     {
-      "source": 0,
-      "quote": "You choose where to save your projects."
-     },
-     {
-      "source": 0,
-      "quote": "Use Node.js 22.12 or newer."
-     },
-     {
-      "source": 0,
-      "quote": "Shape, dress and animate 3D characters in your browser."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7.html",
-   "title": "Phone video to Blender: See how Blender-Anything works.",
-   "content_text": "Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To get this running, you'll need Blender 5, Python 3.10 or newer, and ffmpeg. It works well for rooms, shops, and boxy objects, but struggles with crowds. It's not one-click; a detailed room might take an hour or more.",
-   "summary": "Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-post.jpg",
-   "date_published": "2026-12-22T18:04:41Z",
-   "language": "en",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 44
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "blender-anything-film-a-place-on-your-ph-6a56f7",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "blender-anything: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
-      "url": "https://github.com/TiElixir/blender-anything",
-      "date": "16 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed."
-     },
-     {
-      "source": 0,
-      "quote": "It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed."
-     },
-     {
-      "source": 0,
-      "quote": "You need Blender 5, ffmpeg and Python 3.10 or newer."
-     },
-     {
-      "source": 0,
-      "quote": "Works well: rooms, shops, facades, streets, courtyards, furniture, boxy objects."
-     },
-     {
-      "source": 0,
-      "quote": "A detailed room can take an hour or more."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7-bn.html",
-   "title": "ফোন ভিডিও থেকে ব্লেন্ডারে: দেখুন Blender-Anything কিভাবে কাজ করে।",
-   "content_text": "Blender-Anything একটি বাস্তব জায়গার ভিডিও নেয় এবং সেটিকে Blender-এ পুনর্নির্মাণ করে। এটি ক্যামেরার অবস্থান নির্ণয় করে, দৃশ্যের পরিমাপ করে এবং আলোর সাথে মেলায়। এটি চালানোর জন্য আপনার Blender 5, Python 3.10 বা তার নতুন সংস্করণ এবং ffmpeg প্রয়োজন হবে। এটি ঘর, দোকান এবং বাক্স-সদৃশ বস্তুর জন্য ভালোভাবে কাজ করে, কিন্তু ভিড়ের ক্ষেত্রে সমস্যা করে। এটি এক-ক্লিক সমাধান নয়; একটি বিস্তারিত ঘরে এক ঘন্টা বা তার বেশি সময় লাগতে পারে।",
-   "summary": "Blender-Anything একটি বাস্তব জায়গার ভিডিও নেয় এবং সেটিকে Blender-এ পুনর্নির্মাণ করে। এটি ক্যামেরার অবস্থান নির্ণয় করে, দৃশ্যের পরিমাপ করে এবং আলোর সাথে…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-bn-post.jpg",
-   "date_published": "2026-12-22T17:03:02Z",
-   "language": "bn",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/blender-anything-film-a-place-on-your-ph-6a56f7-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 51
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "blender-anything-film-a-place-on-your-ph-6a56f7",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "blender-anything: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
-      "url": "https://github.com/TiElixir/blender-anything",
-      "date": "16 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed."
-     },
-     {
-      "source": 0,
-      "quote": "It works out where the camera was, measures the scene, rebuilds it in Blender, matches the light, and tells you what it measured and what it guessed."
-     },
-     {
-      "source": 0,
-      "quote": "You need Blender 5, ffmpeg and Python 3.10 or newer."
-     },
-     {
-      "source": 0,
-      "quote": "Works well: rooms, shops, facades, streets, courtyards, furniture, boxy objects."
-     },
-     {
-      "source": 0,
-      "quote": "A detailed room can take an hour or more."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2-bn.html",
-   "title": "Pretrain-Index: মডেল প্রশিক্ষণের জ্ঞান সূচীকরণ।",
-   "content_text": "Pretrain-Index প্রি-ট্রেনিং কৌশলগুলির একটি মার্কডাউন-প্রথম সূচী প্রদান করে। এটি টেক্সট, ভিশন এবং অডিও সহ ৯টি মোডালিটি কভার করে, সমস্ত স্কেল রেজিমে জুড়ে। প্রকল্পটি গ্রাফ-DB অপারেশন ছাড়াই বংশগতি ট্র্যাকিংয়ের জন্য একটি টাইপড লাইট-গ্রাফ ব্যবহার করে। এটি চালানোর জন্য Node.js 22.12+ প্রয়োজন, যা বিল্ট-ইন জাভাস্ক্রিপ্ট বৈশিষ্ট্যগুলি ব্যবহার করে।",
-   "summary": "Pretrain-Index প্রি-ট্রেনিং কৌশলগুলির একটি মার্কডাউন-প্রথম সূচী প্রদান করে। এটি টেক্সট, ভিশন এবং অডিও সহ ৯টি মোডালিটি কভার করে, সমস্ত স্কেল রেজিমে জুড়ে।…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-bn-post.jpg",
-   "date_published": "2026-12-22T15:04:21Z",
-   "language": "bn",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 43
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": "https://www.youtube.com/shorts/yR0U_BNhNdU",
-    "story": "pretrain-index-markdown-first-pre-traini-335dc2",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
-      "url": "https://github.com/Sudhendra/pretrain-index",
-      "date": "19 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "A Markdown-first, agent-optimized index and lite-graph of foundation model pre-training techniques—from classic foundations to bleeding-edge methods and practitioner lore,"
-     },
-     {
-      "source": 0,
-      "quote": "across all 8 pillars (27 categories), 9 modalities (text, vision, audio, video, native multimodal, world models, robotics/VLA, bio/scientific), and all scale regimes ( speedruns to frontier runs)."
-     },
-     {
-      "source": 0,
-      "quote": "Typed lite-graph (zero graph-DB ops): Four optional YAML edge lists (, , , ) compile into a SQLite edge table + for sub-millisecond stack conflict checks and historical lineage tracing."
-     },
-     {
-      "source": 0,
-      "quote": "Requires Node.js 22.12+ (uses built-in , zero native builds)."
      }
     ]
    }

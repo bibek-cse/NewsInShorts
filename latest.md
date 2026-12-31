@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Trump signs ban on Chinese cars through 2042.
+31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829.html)
+
+Trump signed legislation banning Chinese cars through at least 2042, Hindustan Times reports. US lawmakers cited national security and job concerns. The measure allows Commerce Department to extend the ban indefinitely, CNA reports. China has strongly objected to this new measure. The ban also extends prohibitions on heavy-duty trucks to 2032. American automakers lobbied heavily for the Chinese car ban.
+
+Sources: [Hindustan Times: Trump signs legislation to ban Chinese cars through at least 2042](https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html); [CNA: Trump signs legislation to ban Chinese cars through at least 2042](https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106)
+
 ### Kremlin says US peace talks possible in January
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/new-ukraine-peace-talks-possible-in-janu-5025cd.html)
 
@@ -81,13 +88,6 @@ The attack happened in the Lake Chad region. Boko Haram stormed a military patro
 
 Sources: [The Hindu: Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead](https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece); [CBS News: Boko Haram attack kills 56 Chadian soldiers, army says](https://www.cbsnews.com/news/boko-haram-attack-chad/); [RFI: France condemns Boko Haram's deadly attack on soldiers in Chad](https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad)
 
-### Trump aims to curb China's US chip access
-26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/can-the-us-block-china-s-access-to-ai-ch-bd5f0e.html)
-
-Trump announced he will sign chip export legislation. The US Congress unanimously approved the bill. The truce extends through July 2027, The Korea Herald reports. Beijing called the bill a serious departure from understanding, The Korea Herald reports.
-
-Sources: [Al Jazeera: Can the US block China’s access to AI chips?](https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss); [The Korea Herald: Trump says he will sign a bill curbing China's access to advanced US computing chips](https://www.koreaherald.com/article/10980280)
-
 More headlines:
 
 - 2026 NASA Engineering & Safety Center Honor Awards ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/))
@@ -104,6 +104,13 @@ More headlines:
 - WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
 
 ## AI News
+
+### How does a jet engine work?
+31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5.html)
+
+The engine works by ingesting an external fluid, typically air, and expelling it faster. Air-breathing engines usually feature a rotating air compressor powered by a turbine. The leftover power from this process provides thrust through the propelling nozzle. This entire process is known as the Brayton thermodynamic cycle. The thrust of a typical jetliner engine grew from 5,000 lbf to 115,000 lbf.
+
+Sources: [Wikipedia: Jet engine](https://en.wikipedia.org/wiki/Jet_engine)
 
 ### AI assistance improves quality but lowers retention
 31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856.html)
@@ -168,13 +175,6 @@ BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra ac
 
 Sources: [arXiv: Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025)
 
-### GPT-6.3 Astra outperforms Claude Fable 5.2
-24 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/the-new-chatgpt-for-financial-services-g-830136.html)
-
-GPT-6.3 Astra shows stronger reasoning than Claude Fable 5.2. Financial search now processes documents before users search them. Company Screeners let investors filter companies by criteria. GPT-6.3 Astra also scored higher on two external benchmarks.
-
-Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](https://openai.com/index/chatgpt-financial-services-updates/)
-
 More headlines:
 
 - Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations ([arXiv](https://arxiv.org/abs/2612.47202))
@@ -191,6 +191,13 @@ More headlines:
 - Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
 
 ## Trending on GitHub
+
+### BUA Dive agent works while you speak across platforms
+31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943.html)
+
+BUA Dive is an ultra fast computer use agent available for Windows, macOS, and Linux, built using Rust. This agent lets you speak while it works, and you can change your mind mid-task. You can interact by pressing Alt+Shift+Space to talk, or by typing into the companion app. It connects to services like ChatGPT via Codex, Claude Code, and others, using your existing subscriptions. The agent is completely free to use, adding no subscription fee or per-task charge. You can use your existing model access, quotas, and charges from your provider.
+
+Sources: [GitHub: BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task](https://github.com/AliSharjeell/BUADive)
 
 ### Should you ship or hold your new price?
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/paywall-expert-claude-code-skill-for-pay-418059.html)
@@ -226,17 +233,3 @@ Sources: [GitHub: GitHub - PycKamil/skyfall: A local-first macOS computer-use ag
 ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model uses a unified harness to work across 4 simulation suites and real robots. It breaks down complex tasks into subgoals and replans if execution encounters errors. It can co-train across environments like RoboCasa365 and RoboDojo.
 
 Sources: [GitHub: ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action](https://github.com/Taichu-AI/ZDTaichu5.1-4B)
-
-### Humanoit: Sculpt, dress, and animate 3D characters.
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/humanoit-open-source-3d-character-editor-f16750.html)
-
-Humanoit brings together workflows for 3D character creation in one editor. The local browser preview opens in desktop Chrome or Edge without Companion. You can choose where to save your projects within the application. To run it, you need Node.js version 22.12 or newer. It is for users looking to shape, dress, and animate characters in their browser.
-
-Sources: [GitHub: GitHub - azakhary/humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.](https://github.com/azakhary/humanoit)
-
-### Phone video to Blender: See how Blender-Anything works.
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/blender-anything-film-a-place-on-your-ph-6a56f7.html)
-
-Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To get this running, you'll need Blender 5, Python 3.10 or newer, and ffmpeg. It works well for rooms, shops, and boxy objects, but struggles with crowds. It's not one-click; a detailed room might take an hour or more.
-
-Sources: [GitHub: blender-anything: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.](https://github.com/TiElixir/blender-anything)
