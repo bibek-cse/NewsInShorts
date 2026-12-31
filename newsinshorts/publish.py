@@ -35,7 +35,7 @@ def add(site, story, video, poster, feed, when=None):
     from . import post
     photo = next(iter(sorted(Path(video).parent.glob("broll*.jpg"))), None)
     mirror = {"youtube": "queued", "ytAuto": True} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
-    # The app and the story pages show a reel as soon as it is made. YouTube releases it at its audience's peak (slots.next_release).
+    # The app and the story pages show a reel as soon as it is made. Public YouTube uploads follow the same release.
     feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), pace=PACE, place=story.get("place"), style=STYLE, anime=bool(story.get("anime")), group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), music=story.get("music"), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
@@ -287,6 +287,8 @@ def put_online(site, log=print):
 
 def run(site, limit=3, log=print, groups=None):
     site = Path(site)
+    from .mirror import live_publisher
+    send = live_publisher(site, log)
     feed, notes, made, stop = load(site), [], 0, time.time() + 60 * float(os.environ.get("NIS_MINUTES", 80))
     _, report = sources.discover(log)
     notes += [f"Source not readable: {r['source']} ({r['error'].splitlines()[0]})" for r in report if not r["ok"]] + \
@@ -320,7 +322,12 @@ def run(site, limit=3, log=print, groups=None):
                 raise ValueError(row["error"] or row["status"])
             if bad := pipeline.problems(sid):
                 raise ValueError(", ".join(p["message"] for p in bad))
-            vs = versions(sid, notes)
+            # Release the verified original before spending minutes rendering translations.
+            if send:
+                d = pipeline.folder(sid)
+                vs = [(pipeline.load(sid), d / "video.mp4", d / "video.jpg")]
+            else:
+                vs = versions(sid, notes)
             for v in reversed(vs):
                 add(site, *v, feed)
             for s in feed["shorts"][:len(vs)]:
@@ -337,7 +344,25 @@ def run(site, limit=3, log=print, groups=None):
             log(notes[-1])
             continue
         save(site, feed)
-        put_online(site, log)
+        if send:
+            send(feed, {sid})
+            put_online(site, log)
+            translations = versions(sid, notes)[1:]
+            for v in reversed(translations):
+                try:
+                    add(site, *v, feed)
+                    feed["shorts"][0]["heat"] = c.get("heat", 0)
+                except Exception as exc:
+                    log("Translation skipped: " + type(exc).__name__)
+            if translations:
+                save(site, feed)
+                ids = {v[0]["id"] for v in translations}
+                from .growth import languages
+                if "en" not in languages():
+                    send(feed, ids)
+                put_online(site, log)
+        else:
+            put_online(site, log)
         made += 1
         notes.append(f"Added {ai.LABEL[c['domain']]} short: {row['title']}")
         log(notes[-1])

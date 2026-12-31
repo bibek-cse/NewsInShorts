@@ -90,10 +90,31 @@ jobs:
         if: ${{ inputs.remake }}
         run: python -m newsinshorts remake --site public --only "$ONLY"
         env: {ONLY: "${{ inputs.remake != 'all' && inputs.remake || '' }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", COVERR_API_KEY: "${{ secrets.COVERR_API_KEY }}"}
+      - name: Prepare immediate public uploads
+        if: env.YT_VISIBILITY == 'public' && !inputs.approve_run && !inputs.remake && !inputs.repace
+        continue-on-error: true
+        run: |
+          pip install -q google-api-python-client google-auth-oauthlib cryptography
+          git fetch -q origin yt-login && git show origin/yt-login:youtube-login.enc > .yt-login.enc || true
       - name: Make the shorts
         if: ${{ !inputs.approve_run && !inputs.remake && !inputs.repace }}
         run: python -m newsinshorts publish --site public --limit "${LIMIT:-1}" --groups "$GROUPS_ONLY"
-        env: {LIMIT: "${{ inputs.limit }}", GROUPS_ONLY: "${{ inputs.groups }}", NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh", GH_TOKEN: "${{ github.token }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", COVERR_API_KEY: "${{ secrets.COVERR_API_KEY }}"}
+        env:
+          NIS_LIVE_YOUTUBE: "1"
+          YT_TRIAL_END: ${{ vars.YT_TRIAL_END }}
+          YT_PLAYLISTS: ${{ vars.YT_PLAYLISTS }}
+          YT_LANGS: ${{ vars.YT_LANGS || 'en,hi' }}
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          LIMIT: "${{ inputs.limit }}"
+          GROUPS_ONLY: "${{ inputs.groups }}"
+          NIS_PUSH: "${{ github.workspace }}/.github/put_online.sh"
+          GH_TOKEN: "${{ github.token }}"
+          PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"
+          PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"
+          COVERR_API_KEY: "${{ secrets.COVERR_API_KEY }}"
       - name: Publish approved shorts
         if: ${{ inputs.approve_run }}
         run: gh run download "$RUN" --name held-for-review --dir held && python -m newsinshorts approve --site public --held held

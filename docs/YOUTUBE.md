@@ -1,6 +1,6 @@
 # Connect @ainewsinshorts
 
-The public website and YouTube use the same 720 × 1280 MP4. The New shorts workflow checks the feed after deployment, including manually approved stories. It skips old videos, held drafts and personalised browser-only headlines. The manual workflow defaults to private.
+The public website and YouTube use the same 720 × 1280 MP4. The New shorts workflow uploads each public original as soon as it passes checks and checks the feed again after deployment, including manually approved stories. It skips old videos, held drafts and personalised browser-only headlines. The manual workflow defaults to private.
 
 ## Connect the channel (5 minutes, from a phone)
 
@@ -27,18 +27,13 @@ Only you can do these steps: they sign in to your Google account and grant acces
 5. **Give it to GitHub.** Open the repository's [Actions secrets](https://github.com/bibek-cse/NewsInShorts/settings/secrets/actions) and add three repository secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
 6. **First upload.** Open [Actions → Upload to YouTube](https://github.com/bibek-cse/NewsInShorts/actions/workflows/youtube.yml), press **Run workflow**, keep **private**, and run. It checks that the login belongs to @ainewsinshorts, then sends every published short. Watch them in [YouTube Studio](https://studio.youtube.com/).
 
-## Automatic schedule
+## Immediate public uploads
 
-After every edition, waiting reels are uploaded, each with its own public time. YouTube releases them by itself. The rules are in `slots.next_release` and `performance.choose`:
+With public visibility, New shorts sends each verified original to YouTube before rendering translations or starting another story. The upload requests public visibility directly. There is no peak window, daily editorial cap, spacing timer or future release timestamp. YouTube processing and platform limits still apply.
 
-- Hindi and Bengali go out in North and East India's peak windows. English goes out in South India's, the UK's, the US East Coast's and a global window. The minute is random inside the window.
-- World news, and any story that several outlets report, takes the first free time (after 06:00 IST for Hindi and Bengali) instead of waiting for a peak.
-- At most 5 public Shorts per India day, at least 2¼ hours apart, planned no more than 16 hours ahead. Every story still goes in the app. To change this, edit `PER_DAY` and `APART` in `newsinshorts/slots.py`.
-- YouTube also has its own daily upload limit for each channel, and it is lower for new channels. When it is reached, the waiting reels stay in the queue and the next run tries again. [Advanced features](https://support.google.com/youtube/answer/9891124) raise the limit.
-- The daily mix is two lessons or rankings, one GitHub tool, one AI story and one world story. A story goes up in one language; see [GROWTH.md](GROWTH.md). After that, the language that went out least lately goes first.
-- Only reels in the current full-screen style, with a verified source date within seven days, qualify. Older ones stay on the website. Run New shorts with **remake** to make them again; they then qualify too.
+The edition-end pass checks up to five eligible waiting videos, newest first, including approved or revised items. Uploads already recorded on the channel are never sent again. The channel language preferences, paired translations, source freshness, duplicate events, trial end and held drafts remain protected. A platform upload limit leaves the item queued for a later run. Public uploads use the checked story metadata without waiting for the optional title manager, weekly link or audience report.
 
-Set the repository variable YT_VISIBILITY to `off` to stop new uploads, `private` for private uploads, or `public` (the default) for scheduled releases. YT_TRIAL_END is an optional ISO end date; empty means no end. Change releases that are already scheduled in YouTube Studio. Leave the manual bulk action alone unless you intend to send the entire backlog. Indian trending searches only influence ordering. They never become claims or tags.
+Set the repository variable YT_VISIBILITY to `off` to stop new uploads, `private` for private uploads, or `public` (the default) for immediate releases. YT_TRIAL_END is an optional ISO end date; empty means no end. Change releases that are already scheduled in YouTube Studio. Leave the manual bulk action alone unless you intend to send the entire backlog. Indian trending searches only influence ordering. They never become claims or tags.
 
 Public like and view counts are sampled on the first edition in the 24–48 hour and 168–192 hour windows. The feed records the actual sample age in hours. Seven-day performance affects topic and title selection after at least three qualifying videos per group with at least 100 views each. This is an observational comparison. Public counts cannot measure swipe rate.
 

@@ -14,7 +14,7 @@ from .music import credit
 
 HANDLE = "@ainewsinshorts"
 ASK = {"en": "Subscribe for daily Global + AI news in short videos:", "hi": "रोज़ दुनिया और AI की खबरों के लिए सब्सक्राइब करें:", "bn": "রোজ বিশ্ব ও AI-এর খবরের জন্য সাবস্ক্রাইব করুন:"}
-BATCH = 5                     # uploads per run; newsinshorts/slots.py allows five a day
+BATCH = 5                     # recovery batch per run, not a daily public limit
 SITE = "https://bibek-cse.github.io/NewsInShorts/#"
 SCOPES = ["https://www.googleapis.com/auth/youtube." + s for s in ("upload", "readonly")]
 
@@ -161,7 +161,27 @@ def limited(exc):
     return "uploadLimitExceeded" in text or "exceeded the number of videos" in text
 
 
-def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
+def ready_queue(feed, ids=None):
+    """Newest first. Recheck eligibility after each upload, including translated pairs."""
+    from . import growth, performance, viral
+    count = 0
+    for s in sorted(feed["shorts"], key=lambda item: item.get("added", 0), reverse=True):
+        if ids is not None and s["id"] not in ids:
+            continue
+        if s.get("youtube") != "queued" or not s.get("ytAuto"):
+            continue
+        now = performance.datetime.now(performance.IST)
+        if now.date().isoformat() >= (os.getenv("YT_TRIAL_END") or "9999-12-31"):
+            return
+        if not performance.fresh(s, now) or growth.spent(s, feed) or viral.doubled(s, feed, now.timestamp()):
+            continue
+        yield s
+        count += 1
+        if count >= BATCH:
+            return
+
+
+def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False, ready_ids=None):
     verify(api)
     print("Connected to", HANDLE)
     feed = feed or json.loads((site / "feed.json").read_text())
@@ -176,7 +196,12 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             story["youtube"] = "queued"
             checkpoint(feed)
     signals, slot, more = {}, None, ""
-    if automatic:
+    immediate = automatic and privacy == "public"
+    if immediate:
+        if not have:
+            raise RuntimeError("No matching channel uploads. Check the sign-in before publishing.")
+        waiting = ready_queue(feed, ready_ids)
+    elif automatic:
         more = weekly_link()
         if not have:
             raise RuntimeError("No matching channel uploads. Check the sign-in before scheduling.")
@@ -231,7 +256,7 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             continue
         if slot and privacy == "public":
             body["status"].update(privacyStatus="private", publishAt=slot.astimezone(timezone.utc).isoformat().replace("+00:00","Z"))
-        elif privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
+        elif not automatic and privacy == "public" and s.get("added", 0) > time.time() + 15 * 60:     # YouTube publishes it at the audience's peak
             body["status"].update(privacyStatus="private", publishAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s["added"])))
         request = api.videos().insert(part="snippet,status,paidProductPlacementDetails",
                                       body=body, media_body=media(str(path), mimetype="video/mp4", resumable=True),
@@ -251,6 +276,10 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
             print("::warning::YouTube's daily upload limit for this channel is reached. Waiting reels go up at a later run.")
             return
         st = result.get("status", {})
+        if immediate and st.get("privacyStatus") == "public":
+            s["ytAt"] = int(time.time())
+        elif immediate:
+            print("::warning::YouTube did not confirm public visibility for", sid, "Check Studio.")
         if slot:
             s["ytAt"] = int(slot.timestamp())
             print("Public at", slot.strftime("%d %b %H:%M IST"), end=" · ")
@@ -263,6 +292,39 @@ def sync(site, api, privacy, checkpoint, media, feed=None, automatic=False):
                 playlist(api, s, result["id"])
             except Exception:
                 print("::warning::Playlist assignment failed. Upload is already recorded.")
+
+
+def live_publisher(site, log=print):
+    """Load credentials once and remove them from the environment before rendering."""
+    if os.getenv("NIS_LIVE_YOUTUBE") != "1":
+        return None
+    try:
+        if os.getenv("YT_VISIBILITY") != "public":
+            return None
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        from googleapiclient.http import MediaFileUpload
+        info = login()
+        creds = Credentials.from_authorized_user_info(info, info.get("scopes") or SCOPES)
+    except Exception as exc:
+        log("::warning::Live upload unavailable. Edition-end retry enabled: " + type(exc).__name__)
+        return None
+    finally:
+        for key in ("YOUTUBE_OAUTH", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+            os.environ.pop(key, None)
+
+    def send(feed, ids):
+        try:
+            sync(site, build("youtube", "v3", credentials=creds), "public",
+                 lambda data: persist(site, data), MediaFileUpload, feed, automatic=True, ready_ids=ids)
+        except Exception as exc:
+            log("::warning::Live upload interrupted. Checkpoint retained: " + type(exc).__name__)
+    return send
+
+
+def persist(site, feed):
+    (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
+    subprocess.run(["bash", ".github/put_online.sh", str(site)], check=True)
 
 
 def main():
@@ -306,11 +368,19 @@ def main():
         return
 
     def checkpoint(feed):
-        (site / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")))
-        subprocess.run(["bash", ".github/put_online.sh", str(site)], check=True)
+        persist(site, feed)
 
-    sync(site, build("youtube", "v3", credentials=creds),
-         os.environ["YT_VISIBILITY"], checkpoint, MediaFileUpload, automatic=sys.argv[1:] == ["--auto"])
+    api = build("youtube", "v3", credentials=creds)
+    automatic = sys.argv[1:] == ["--auto"]
+    privacy = os.environ["YT_VISIBILITY"]
+    sync(site, api, privacy, checkpoint, MediaFileUpload, automatic=automatic)
+    if automatic and privacy == "public":
+        # Keep the channel reports, but do not hold breaking news for analytics.
+        from . import performance, audience, manager, growth
+        feed = json.loads((site / "feed.json").read_text())
+        performance.collect(api, feed, checkpoint)
+        for line in filter(None, (growth.progress(api), performance.looks(feed), audience.report(feed), manager.report(feed))):
+            print("::notice::" + line)
 
 
 if __name__ == "__main__":
