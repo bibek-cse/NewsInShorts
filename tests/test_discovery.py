@@ -81,12 +81,12 @@ class TestDiscovery(unittest.TestCase):
         api = MagicMock()
         api.channels().list().execute.return_value = {"items":[{"id":"target"}]}
         insert = api.videos().insert
-        insert.return_value.execute.return_value = {"id":"12345678901","status":{"privacyStatus":"private","publishAt":"2026-12-21T02:30:00Z"}}
+        insert.return_value.execute.return_value = {"id":"12345678901","status":{"privacyStatus":"public"}}
         api.playlists().list().execute.return_value = {"items":[{"id":"ai","snippet":{"title":"AI & Technology Explained | NewsInShorts"}}]}
         item = dict(self.item, domain="AI")
         feed = dict(shorts=[dict(item, id="old",ytAuto=False),item])
         with tempfile.TemporaryDirectory() as tmp, patch.object(mirror,"on_channel",return_value={"prior":"known"}), \
-                patch("newsinshorts.performance.datetime") as clock, patch("newsinshorts.performance.trending_now",return_value=[]), \
+                patch("newsinshorts.performance.datetime") as clock, patch("newsinshorts.mirror.time.time", return_value=self.now.timestamp()), \
                 patch.dict("os.environ",{"YT_PLAYLISTS":"","YT_ANALYTICS_OAUTH":"","YT_TRIAL_END":""}):
             clock.now.return_value = self.now
             (Path(tmp)/"media").mkdir()
@@ -94,9 +94,9 @@ class TestDiscovery(unittest.TestCase):
             sync(Path(tmp),api,"public",MagicMock(),MagicMock(),feed,automatic=True)
         insert.assert_called_once()
         status = insert.call_args.kwargs["body"]["status"]
-        self.assertRegex(status["publishAt"], r"^2026-12-2[12]T[0-9:]{8}Z$")
-        self.assertGreater(item["ytAt"], self.now.timestamp())
-        self.assertEqual(status["privacyStatus"],"private")
+        self.assertNotIn("publishAt", status)
+        self.assertEqual(item["ytAt"], int(self.now.timestamp()))
+        self.assertEqual(status["privacyStatus"], "public")
         self.assertEqual(feed["shorts"][0]["youtube"],"queued")
         self.assertEqual(item["youtube"],"12345678901")
         self.assertEqual(api.playlistItems().insert.call_args.kwargs["body"]["snippet"]["playlistId"],"ai")
