@@ -12,6 +12,130 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856.html",
+   "title": "AI assistance improves quality but lowers retention",
+   "content_text": "The AI-Human Balance (AIHB) framework assesses AI benefits and burdens. This study synthesized 237 records, including 207 quantitative observations. Simulation trials across education and software engineering were evaluated. Simulation results showed 84.5 percent of quality-favorable comparisons failed acceptability. Conventional AI assistance improved task quality by 11 points, but lowered retention. Guarded collaboration, however, maintained positive retention effects.",
+   "summary": "The AI-Human Balance (AIHB) framework assesses AI benefits and burdens. This study synthesized 237 records, including 207 quantitative observations.…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/is-ai-for-humanity-or-humanity-for-ai-a-149856-post.jpg",
+   "date_published": "2026-12-31T02:31:35Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/is-ai-for-humanity-or-humanity-for-ai-a-149856.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 54
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": null,
+    "story": "is-ai-for-humanity-or-humanity-for-ai-a-149856",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "Is AI for Humanity or Humanity for AI? A Multidimensional Framework for Assessing Human Benefits, Resource Costs, and Societal Risks",
+      "url": "https://arxiv.org/abs/2612.45710",
+      "date": "29 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "We propose the AI-Human Balance (AIHB) framework, a mathematically defined assessment approach integrating human benefits, resource costs, risks, equity, and human autonomy."
+     },
+     {
+      "source": 0,
+      "quote": "This study investigates AI benefits and burdens through a structured evidence synthesis of 237 records, including 207 quantitative observations."
+     },
+     {
+      "source": 0,
+      "quote": "We evaluate the framework through 24000 Monte Carlo simulation trials and 48000 comparative assessments across education and software engineering, considering human-only, AI-only, conventional human-AI, and guarded human-AI configurations."
+     },
+     {
+      "source": 0,
+      "quote": "Simulation results show that 84.5 percent of quality-favorable comparisons fail to establish complete numerical AIHB acceptability."
+     },
+     {
+      "source": 0,
+      "quote": "Under simulated dependency scenarios, conventional AI assistance improves immediate task quality by approximately 11 points while reducing independent knowledge retention by approximately 12 points,"
+     },
+     {
+      "source": 0,
+      "quote": "whereas guarded collaboration maintains positive retention effects."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856-bn.html",
+   "title": "কৃত্রিম বুদ্ধিমত্তা (এআই) ব্যবহারের ফলে কাজের গুণগত মান উন্নত হয়, কিন্তু কর্মীদের ধরে রাখার ক্ষমতা কমে যেতে পারে।",
+   "content_text": "এআই-মানব ভারসাম্য (এআইএইচবি) কাঠামোটি কৃত্রিম বুদ্ধিমত্তার সুবিধা এবং অসুবিধাগুলো মূল্যায়ন করে। এই গবেষণায় ২37টি নথি বিশ্লেষণ করা হয়েছে, যার মধ্যে ২০৭টি সংখ্যাগত তথ্য ছিল। শিক্ষা এবং সফটওয়্যার প্রকৌশল ক্ষেত্রে করা বিভিন্ন সিমুলেশন পরীক্ষা মূল্যায়ন করা হয়েছে। সিমিউলেশন ফলাফলে দেখা গেছে, গুণগত মান ভালো এমন ৮৪.৫ শতাংশ তুলনামূলক বিশ্লেষণ গ্রহণযোগ্যতা পায়নি। ঐতিহ্যবাহী কৃত্রিম বুদ্ধিমত্তা (এআই) প্রযুক্তি কাজের গুণমান ১১ পয়েন্ট পর্যন্ত বাড়াতে সাহায্য করে, কিন্তু এর ফলে কর্মীদের ধরে রাখার হার কমে যায়। তবে, সতর্কতার সাথে করা সহযোগিতা ইতিবাচক ফলাফল ধরে রাখতে সাহায্য করেছে।",
+   "summary": "এআই-মানব ভারসাম্য (এআইএইচবি) কাঠামোটি কৃত্রিম বুদ্ধিমত্তার সুবিধা এবং অসুবিধাগুলো মূল্যায়ন করে। এই গবেষণায় ২37টি নথি বিশ্লেষণ করা হয়েছে, যার মধ্যে ২০৭টি…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/is-ai-for-humanity-or-humanity-for-ai-a-149856-bn-post.jpg",
+   "date_published": "2026-12-31T02:31:08Z",
+   "language": "bn",
+   "tags": [
+    "AI News",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/is-ai-for-humanity-or-humanity-for-ai-a-149856-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 73
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": null,
+    "story": "is-ai-for-humanity-or-humanity-for-ai-a-149856",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "Is AI for Humanity or Humanity for AI? A Multidimensional Framework for Assessing Human Benefits, Resource Costs, and Societal Risks",
+      "url": "https://arxiv.org/abs/2612.45710",
+      "date": "29 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "We propose the AI-Human Balance (AIHB) framework, a mathematically defined assessment approach integrating human benefits, resource costs, risks, equity, and human autonomy."
+     },
+     {
+      "source": 0,
+      "quote": "This study investigates AI benefits and burdens through a structured evidence synthesis of 237 records, including 207 quantitative observations."
+     },
+     {
+      "source": 0,
+      "quote": "We evaluate the framework through 24000 Monte Carlo simulation trials and 48000 comparative assessments across education and software engineering, considering human-only, AI-only, conventional human-AI, and guarded human-AI configurations."
+     },
+     {
+      "source": 0,
+      "quote": "Simulation results show that 84.5 percent of quality-favorable comparisons fail to establish complete numerical AIHB acceptability."
+     },
+     {
+      "source": 0,
+      "quote": "Under simulated dependency scenarios, conventional AI assistance improves immediate task quality by approximately 11 points while reducing independent knowledge retention by approximately 12 points,"
+     },
+     {
+      "source": 0,
+      "quote": "whereas guarded collaboration maintains positive retention effects."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/new-ukraine-peace-talks-possible-in-janu-5025cd.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/new-ukraine-peace-talks-possible-in-janu-5025cd.html",
    "title": "Kremlin says US peace talks possible in January",
@@ -6199,118 +6323,6 @@
     "section": "Trending",
     "preprint": false,
     "youtube": "https://www.youtube.com/shorts/yR0U_BNhNdU",
-    "story": "pretrain-index-markdown-first-pre-traini-335dc2",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
-      "url": "https://github.com/Sudhendra/pretrain-index",
-      "date": "19 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "A Markdown-first, agent-optimized index and lite-graph of foundation model pre-training techniques—from classic foundations to bleeding-edge methods and practitioner lore,"
-     },
-     {
-      "source": 0,
-      "quote": "across all 8 pillars (27 categories), 9 modalities (text, vision, audio, video, native multimodal, world models, robotics/VLA, bio/scientific), and all scale regimes ( speedruns to frontier runs)."
-     },
-     {
-      "source": 0,
-      "quote": "Typed lite-graph (zero graph-DB ops): Four optional YAML edge lists (, , , ) compile into a SQLite edge table + for sub-millisecond stack conflict checks and historical lineage tracing."
-     },
-     {
-      "source": 0,
-      "quote": "Requires Node.js 22.12+ (uses built-in , zero native builds)."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2-hi.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2-hi.html",
-   "title": "प्रीट्रेन-इंडेक्स: यह एक ऐसा सिस्टम है जो फाउंडेशन मॉडल के प्रशिक्षण से संबंधित ज्ञान को व्यवस्थित करता है।",
-   "content_text": "प्रीट्रेन-इंडेक्स एक ऐसा मंच है जो प्री-ट्रेनिंग तकनीकों का एक विस्तृत संग्रह प्रदान करता है, और यह मार्कडाउन फॉर्मेट में जानकारी उपलब्ध कराता है। यह प्रणाली सभी स्तरों पर, पाठ, दृश्य और ऑडियो सहित, नौ विभिन्न प्रकार की क्षमताओं को शामिल करती है। यह परियोजना \"लाइट-ग्राफ\" का उपयोग करती है, जो एक विशेष प्रकार का डेटा संरचना है, जिसका उपयोग बिना किसी ग्राफ डेटाबेस ऑपरेशन के, किसी वस्तु के उत्पत्ति और विकास को ट्रैक करने के लिए किया जाता है। यह चलाने के लिए Node.js 22.12 या उसके बाद के संस्करण की आवश्यकता होती है, और यह अंतर्निहित जावास्क्रिप्ट सुविधाओं का उपयोग करता है।",
-   "summary": "प्रीट्रेन-इंडेक्स एक ऐसा मंच है जो प्री-ट्रेनिंग तकनीकों का एक विस्तृत संग्रह प्रदान करता है, और यह मार्कडाउन फॉर्मेट में जानकारी उपलब्ध कराता है। यह…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-hi-post.jpg",
-   "date_published": "2026-12-22T14:46:58Z",
-   "language": "hi",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-hi.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 71
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "pretrain-index-markdown-first-pre-traini-335dc2",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
-      "url": "https://github.com/Sudhendra/pretrain-index",
-      "date": "19 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "A Markdown-first, agent-optimized index and lite-graph of foundation model pre-training techniques—from classic foundations to bleeding-edge methods and practitioner lore,"
-     },
-     {
-      "source": 0,
-      "quote": "across all 8 pillars (27 categories), 9 modalities (text, vision, audio, video, native multimodal, world models, robotics/VLA, bio/scientific), and all scale regimes ( speedruns to frontier runs)."
-     },
-     {
-      "source": 0,
-      "quote": "Typed lite-graph (zero graph-DB ops): Four optional YAML edge lists (, , , ) compile into a SQLite edge table + for sub-millisecond stack conflict checks and historical lineage tracing."
-     },
-     {
-      "source": 0,
-      "quote": "Requires Node.js 22.12+ (uses built-in , zero native builds)."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2.html",
-   "title": "Pretrain-Index: Indexing foundation model training knowledge.",
-   "content_text": "Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale regimes. The project uses a typed lite-graph for lineage tracing without graph-DB operations. It requires Node.js 22.12+ to run, utilizing built-in JavaScript features.",
-   "summary": "Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2-post.jpg",
-   "date_published": "2026-12-22T14:44:22Z",
-   "language": "en",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/pretrain-index-markdown-first-pre-traini-335dc2.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 42
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
     "story": "pretrain-index-markdown-first-pre-traini-335dc2",
     "sources": [
      {

@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### AI assistance improves quality but lowers retention
+31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/is-ai-for-humanity-or-humanity-for-ai-a-149856.html)
+
+The AI-Human Balance (AIHB) framework assesses AI benefits and burdens. This study synthesized 237 records, including 207 quantitative observations. Simulation trials across education and software engineering were evaluated. Simulation results showed 84.5 percent of quality-favorable comparisons failed acceptability. Conventional AI assistance improved task quality by 11 points, but lowered retention. Guarded collaboration, however, maintained positive retention effects.
+
+Sources: [arXiv: Is AI for Humanity or Humanity for AI? A Multidimensional Framework for Assessing Human Benefits, Resource Costs, and Societal Risks](https://arxiv.org/abs/2612.45710)
+
 ### How does a computer actually work?
 30 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-a-computer-actually-work-6df467.html)
 
@@ -233,10 +240,3 @@ Sources: [GitHub: GitHub - azakhary/humanoit: Open-source 3D character editor fo
 Blender-Anything takes a video of a real place and rebuilds it in Blender. It figures out camera position, measures the scene, and matches the light. To get this running, you'll need Blender 5, Python 3.10 or newer, and ffmpeg. It works well for rooms, shops, and boxy objects, but struggles with crowds. It's not one-click; a detailed room might take an hour or more.
 
 Sources: [GitHub: blender-anything: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.](https://github.com/TiElixir/blender-anything)
-
-### Pretrain-Index: Indexing foundation model training knowledge.
-22 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/pretrain-index-markdown-first-pre-traini-335dc2.html)
-
-Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale regimes. The project uses a typed lite-graph for lineage tracing without graph-DB operations. It requires Node.js 22.12+ to run, utilizing built-in JavaScript features.
-
-Sources: [GitHub: pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP](https://github.com/Sudhendra/pretrain-index)
