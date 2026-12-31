@@ -90,6 +90,7 @@ Sources: [The Hindu: Attack by Boko Haram killed 56 Chadian soldiers; some 200 m
 
 More headlines:
 
+- What’s Up: January 2027 Skywatching Tips from NASA ([NASA](https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/))
 - Artemis III SLS Short Stack Rolls Out ([NASA](https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/))
 - 2026 NASA Engineering & Safety Center Honor Awards ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/))
 - NASA’s Artemis III Short Stack Tanking Test Countdown Explained ([NASA](https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/))
@@ -101,7 +102,6 @@ More headlines:
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
 - Dramatic, Colorful Scene in Orion A ([NASA](https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/))
 - NASA, Artemis Accords Partners Build Momentum for Lunar Exploration ([NASA](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/))
-- FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions ([FIDE](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/))
 
 ## AI News
 
@@ -185,6 +185,9 @@ Sources: [arXiv: Big Agent is Watching You: An Empirical Study of Things That Sh
 More headlines:
 
 - AI-powered approach could unlock more powerful magnets for fusion energy ([MIT News](https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231))
+- Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents ([arXiv](https://arxiv.org/abs/2612.47277))
+- Multi-Hop Memory Propagation Attacks in Multi-Agent Systems ([arXiv](https://arxiv.org/abs/2612.47304))
+- GC-CLIP: Deriving the Contrastive Score from a Learned Gaussian Coupling for Medical Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.47241))
 - Machine Studying ([arXiv](https://arxiv.org/abs/2612.47254))
 - Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information ([arXiv](https://arxiv.org/abs/2612.47284))
 - PriMuS: Transductive mutual scoring on foundation-model tokens improves a per-image anomaly detector for zero-shot industrial defect localization ([arXiv](https://arxiv.org/abs/2612.47211))
@@ -193,9 +196,6 @@ More headlines:
 - SITEdit: Towards Interactive Fine-grained Multi-target Editing via Space Tokens ([arXiv](https://arxiv.org/abs/2612.47205))
 - ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design ([arXiv](https://arxiv.org/abs/2612.45519))
 - Machine Learning-Based Radon Monitoring System ([arXiv](https://arxiv.org/abs/2612.45478))
-- From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer ([arXiv](https://arxiv.org/abs/2612.45585))
-- The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents ([arXiv](https://arxiv.org/abs/2612.45506))
-- Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges ([arXiv](https://arxiv.org/abs/2612.45402))
 
 ## Trending on GitHub
 

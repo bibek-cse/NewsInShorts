@@ -2,6 +2,13 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "What’s Up: January 2027 Skywatching Tips from NASA",
+   "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2026-12-31T17:00:05Z"
+  },
+  {
    "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
    "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
    "publisher": "MIT News",
@@ -14,6 +21,27 @@
    "publisher": "NASA",
    "section": "World",
    "published": "2026-12-31T15:38:20Z"
+  },
+  {
+   "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+   "url": "https://arxiv.org/abs/2612.47277",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
+   "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.47304",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
+   "title": "GC-CLIP: Deriving the Contrastive Score from a Learned Gaussian Coupling for Medical Vision-Language Models",
+   "url": "https://arxiv.org/abs/2612.47241",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
   },
   {
    "title": "Machine Studying",
@@ -161,6 +189,13 @@
    "publisher": "arXiv",
    "section": "AI",
    "published": "2026-12-30T05:00:00Z"
+  },
+  {
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "publisher": "Hugging Face",
+   "section": "AI",
+   "published": "2026-12-30T00:00:00Z"
   },
   {
    "title": "NASA Awards Program Analysis, Support Services Contract",
@@ -317,81 +352,12 @@
    "published": "2026-12-25T05:00:00Z"
   },
   {
-   "title": "Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers",
-   "url": "https://arxiv.org/abs/2612.40216",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
-   "url": "https://arxiv.org/abs/2612.39856",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning",
-   "url": "https://arxiv.org/abs/2612.40043",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "EpiFine: Learning a Metric Relative Pose Regressor from Unlabeled Image Pairs with Epipolar-Guided Multi-Constraint Supervision",
-   "url": "https://arxiv.org/abs/2612.40170",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
-   "url": "https://arxiv.org/abs/2612.39837",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "Trump hits refined copper imports with 15% tariff",
-   "url": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571",
-   "publisher": "Hindustan Times + The Straits Times + The Japan Times + CNA",
+   "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+   "url": "https://www.channelnewsasia.com/world/us-intelligence-has-not-found-cuba-developing-missiles-cited-trump-sources-say-6744316",
+   "publisher": "Hindustan Times + The Hindu + The Japan Times + CNA",
    "section": "World",
-   "published": "2026-12-31T10:28:00Z",
+   "published": "2026-12-31T21:45:37Z",
    "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "Trump administration to impose 15% tariff on refined copper imports from January 1",
-     "url": "https://www.hindustantimes.com/world-news/trump-administration-to-impose-15-tariff-on-refined-copper-imports-from-january-1-101798692051921.html"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump hits refined copper imports with 15% import tariff",
-     "url": "https://www.straitstimes.com/world/trump-imposes-15-import-duty-on-refined-copper-from-january-1"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump hits refined copper imports with 15% import tariff",
-     "url": "https://www.japantimes.co.jp/business/2026/12/31/trump-refined-copper-imports-tariff"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Trump hits refined copper imports with 15% tariff",
-     "url": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571"
-    }
-   ]
-  },
-  {
-   "title": "U.S. intelligence has not found Cuba is developing missiles cited by Trump, sources say",
-   "url": "https://www.japantimes.co.jp/news/2026/12/31/world/us-intelligence-no-cuba-missiles",
-   "publisher": "The Straits Times + Hindustan Times + The Hindu + The Japan Times",
-   "section": "World",
-   "published": "2026-12-31T08:10:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-     "url": "https://www.straitstimes.com/world/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say"
-    },
     {
      "publisher": "Hindustan Times",
      "title": "US intelligence has not found that Cuba is developing missiles cited by President Trump: Report",
@@ -406,54 +372,11 @@
      "publisher": "The Japan Times",
      "title": "U.S. intelligence has not found Cuba is developing missiles cited by Trump, sources say",
      "url": "https://www.japantimes.co.jp/news/2026/12/31/world/us-intelligence-no-cuba-missiles"
-    }
-   ]
-  },
-  {
-   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike",
-   "publisher": "The Straits Times + BBC News + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-31T16:12:15Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman",
-     "url": "https://www.straitstimes.com/world/middle-east/al-jazeera-says-cameraman-killed-in-drone-attack-on-hotel-in-eastern-sudan"
     },
     {
-     "publisher": "BBC News",
-     "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-     "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike"
-    }
-   ]
-  },
-  {
-   "title": "Russia and Ukraine swap more prisoners as New Year's ceasefire starts",
-   "url": "https://www.cbsnews.com/video/russia-and-ukraine-swap-more-prisoners-as-new-years-ceasefire-starts",
-   "publisher": "NPR + ABC News + CBS News",
-   "section": "World",
-   "published": "2026-12-31T14:34:13Z",
-   "reports": [
-    {
-     "publisher": "NPR",
-     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Russia and Ukraine swap more prisoners as New Year's ceasefire starts",
-     "url": "https://www.cbsnews.com/video/russia-and-ukraine-swap-more-prisoners-as-new-years-ceasefire-starts"
+     "publisher": "CNA",
+     "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+     "url": "https://www.channelnewsasia.com/world/us-intelligence-has-not-found-cuba-developing-missiles-cited-trump-sources-say-6744316"
     }
    ]
   },
@@ -482,112 +405,83 @@
    ]
   },
   {
-   "title": "World bids farewell to year of war, AI fears and climate devastation",
-   "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196",
-   "publisher": "RFI + The Japan Times + CNA",
+   "title": "Trump hits refined copper imports with 15% tariff",
+   "url": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571",
+   "publisher": "The Straits Times + The Japan Times + CNA",
    "section": "World",
-   "published": "2026-12-31T04:52:27Z",
-   "reports": [
-    {
-     "publisher": "RFI",
-     "title": "World bids farewell to year of war, AI fears and climate devastation",
-     "url": "https://www.rfi.fr/en/international/20261230-world-bids-farewell-to-year-of-war-ai-fears-and-climate-devastation"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "World bids farewell to year of war, AI fears and climate devastation",
-     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/world-year-war-ai-climate"
-    },
-    {
-     "publisher": "CNA",
-     "title": "World bids farewell to year of war, AI fears and climate devastation",
-     "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196"
-    }
-   ]
-  },
-  {
-   "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-   "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
-   "publisher": "CNA + Hindustan Times + The Hindu",
-   "section": "World",
-   "published": "2026-12-31T04:16:21Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-     "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-     "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-     "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece"
-    }
-   ]
-  },
-  {
-   "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-   "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine",
-   "publisher": "The Straits Times + CBS News + The Japan Times",
-   "section": "World",
-   "published": "2026-12-31T01:26:00Z",
+   "published": "2026-12-31T10:28:00Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-     "url": "https://www.straitstimes.com/world/europe/new-year-ceasefire-between-russia-and-ukraine-begins-after-deadly-strikes"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Ukraine, Russia begin New Year ceasefire after deadly strikes",
-     "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce"
+     "title": "Trump hits refined copper imports with 15% import tariff",
+     "url": "https://www.straitstimes.com/world/trump-imposes-15-import-duty-on-refined-copper-from-january-1"
     },
     {
      "publisher": "The Japan Times",
-     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine"
+     "title": "Trump hits refined copper imports with 15% import tariff",
+     "url": "https://www.japantimes.co.jp/business/2026/12/31/trump-refined-copper-imports-tariff"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Trump hits refined copper imports with 15% tariff",
+     "url": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571"
+    }
+   ]
+  },
+  {
+   "title": "Trump says US working to get stranded Americans out of Cuba",
+   "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+   "publisher": "The Straits Times + BBC News",
+   "section": "World",
+   "published": "2026-12-31T21:46:27Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
+     "url": "https://www.straitstimes.com/world/middle-east/trump-says-he-was-briefed-on-israeli-intelligence-that-cuban-drones-could-target-florida-estate-nbc"
+    },
+    {
+     "publisher": "BBC News",
+     "title": "Trump says US working to get stranded Americans out of Cuba",
+     "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o"
+    }
+   ]
+  },
+  {
+   "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan",
+   "publisher": "BBC News + Al Jazeera",
+   "section": "World",
+   "published": "2026-12-31T21:17:56Z",
+   "reports": [
+    {
+     "publisher": "BBC News",
+     "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+     "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan"
     }
    ]
   },
   {
    "title": "Ex-Panama president Martinelli sentenced to 10 years for money laundering",
    "url": "https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering",
-   "publisher": "The Hindu + Al Jazeera",
+   "publisher": "ABC News + Al Jazeera",
    "section": "World",
    "published": "2026-12-31T16:58:52Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "Ex-Panama President hit with 10 year jail term for money laundering",
-     "url": "https://www.thehindu.com/news/international/ex-panama-president-hit-with-10-year-jail-term-for-money-laundering/article71875121.ece"
+     "publisher": "ABC News",
+     "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
+     "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589"
     },
     {
      "publisher": "Al Jazeera",
      "title": "Ex-Panama president Martinelli sentenced to 10 years for money laundering",
      "url": "https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering"
-    }
-   ]
-  },
-  {
-   "title": "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
-   "url": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange",
-   "publisher": "Sky News + CBS News",
-   "section": "World",
-   "published": "2026-12-31T15:02:57Z",
-   "reports": [
-    {
-     "publisher": "Sky News",
-     "title": "New Year ceasefire between Russia and Ukraine takes effect",
-     "url": "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815"
-    },
-    {
-     "publisher": "CBS News",
-     "title": "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
-     "url": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange"
     }
    ]
   },
@@ -649,6 +543,25 @@
    ]
   },
   {
+   "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+   "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
+   "publisher": "NPR + ABC News",
+   "section": "World",
+   "published": "2026-12-31T13:06:15Z",
+   "reports": [
+    {
+     "publisher": "NPR",
+     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
+    }
+   ]
+  },
+  {
    "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
    "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566",
    "publisher": "The Straits Times + CNA",
@@ -664,63 +577,6 @@
      "publisher": "CNA",
      "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
      "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566"
-    }
-   ]
-  },
-  {
-   "title": "Premier League: Arsenal extend lead with victory at Fulham",
-   "url": "https://www.france24.com/en/tv-shows/sports/20261231-premier-league-arsenal-extend-their-lead-with-victory-at-fulham",
-   "publisher": "BBC News + France 24",
-   "section": "World",
-   "published": "2026-12-31T06:24:39Z",
-   "reports": [
-    {
-     "publisher": "BBC News",
-     "title": "Arsenal extend lead at the top after fighting back to beat Fulham",
-     "url": "https://www.bbc.co.uk/sport/football/videos/c5gm3eeepypro"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Premier League: Arsenal extend lead with victory at Fulham",
-     "url": "https://www.france24.com/en/tv-shows/sports/20261231-premier-league-arsenal-extend-their-lead-with-victory-at-fulham"
-    }
-   ]
-  },
-  {
-   "title": "UN enters 2027 in uncharted waters with caretaker chief and deeply divided major powers",
-   "url": "https://www.koreaherald.com/article/10985507",
-   "publisher": "PBS News + The Korea Herald",
-   "section": "World",
-   "published": "2026-12-31T06:21:32Z",
-   "reports": [
-    {
-     "publisher": "PBS News",
-     "title": "UN enters 2027 in uncharted waters with a caretaker chief and deeply divided major powers",
-     "url": "https://www.pbs.org/newshour/world/un-enters-2027-in-uncharted-waters-with-a-caretaker-chief-and-deeply-divided-major-powers"
-    },
-    {
-     "publisher": "The Korea Herald",
-     "title": "UN enters 2027 in uncharted waters with caretaker chief and deeply divided major powers",
-     "url": "https://www.koreaherald.com/article/10985507"
-    }
-   ]
-  },
-  {
-   "title": "New Year truce goes into effect after Kyiv, Moscow swap POWs",
-   "url": "https://www.koreaherald.com/article/10985504",
-   "publisher": "CNA + The Korea Herald",
-   "section": "World",
-   "published": "2026-12-31T06:18:06Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "New Year truce goes into effect after Kyiv, Moscow swap POWs",
-     "url": "https://www.channelnewsasia.com/world/ukraine-russia-pow-swap-new-year-truce-6743751"
-    },
-    {
-     "publisher": "The Korea Herald",
-     "title": "New Year truce goes into effect after Kyiv, Moscow swap POWs",
-     "url": "https://www.koreaherald.com/article/10985504"
     }
    ]
   },
@@ -744,40 +600,78 @@
    ]
   },
   {
-   "title": "US embassy says Americans in Cuba should consider departing the island",
-   "url": "https://www.channelnewsasia.com/world/us-embassy-says-americans-cuba-should-consider-leaving-6744226",
-   "publisher": "The Straits Times + CNA",
+   "title": "World bids farewell to year of war, AI fears and climate devastation",
+   "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196",
+   "publisher": "The Japan Times + CNA",
    "section": "World",
-   "published": "2026-12-31T05:28:28Z",
+   "published": "2026-12-31T04:52:27Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "US embassy says Americans in Cuba should consider departing the island",
-     "url": "https://www.straitstimes.com/world/us-embassy-says-americans-in-cuba-should-consider-departing-the-island"
+     "publisher": "The Japan Times",
+     "title": "World bids farewell to year of war, AI fears and climate devastation",
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/world-year-war-ai-climate"
     },
     {
      "publisher": "CNA",
-     "title": "US embassy says Americans in Cuba should consider departing the island",
-     "url": "https://www.channelnewsasia.com/world/us-embassy-says-americans-cuba-should-consider-leaving-6744226"
+     "title": "World bids farewell to year of war, AI fears and climate devastation",
+     "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196"
     }
    ]
   },
   {
-   "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
-   "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589",
-   "publisher": "The Straits Times + ABC News",
+   "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+   "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
+   "publisher": "CNA + The Hindu",
    "section": "World",
-   "published": "2026-12-31T04:04:12Z",
+   "published": "2026-12-31T04:16:21Z",
    "reports": [
     {
-     "publisher": "The Straits Times",
-     "title": "Panama sentences ex-president Martinelli to 10 years in prison for Odebrecht case",
-     "url": "https://www.straitstimes.com/world/panama-sentences-ex-president-martinelli-to-10-years-in-prison-for-odebrecht-case"
+     "publisher": "CNA",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106"
     },
     {
-     "publisher": "ABC News",
-     "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
-     "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589"
+     "publisher": "The Hindu",
+     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece"
+    }
+   ]
+  },
+  {
+   "title": "Xi tells Putin will 'maintain close exchanges' in 2027",
+   "url": "https://www.channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166",
+   "publisher": "The Hindu + CNA",
+   "section": "World",
+   "published": "2026-12-31T03:58:14Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Xi Jinping tells Vladimir Putin will ‘maintain close exchanges’ in 2027: state media",
+     "url": "https://www.thehindu.com/news/international/xi-jinping-tells-vladimir-putin-will-maintain-close-exchanges-in-2027-state-media/article71875178.ece"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Xi tells Putin will 'maintain close exchanges' in 2027",
+     "url": "https://www.channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166"
+    }
+   ]
+  },
+  {
+   "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
+   "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine",
+   "publisher": "CBS News + The Japan Times",
+   "section": "World",
+   "published": "2026-12-31T01:26:00Z",
+   "reports": [
+    {
+     "publisher": "CBS News",
+     "title": "Ukraine, Russia begin New Year's ceasefire after deadly strikes",
+     "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
+     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine"
     }
    ]
   }
