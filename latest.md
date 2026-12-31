@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### LLMs struggle with real-world chemistry problems.
+31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef.html)
+
+Large language models excel at coding and theorem proving. However, they still struggle with real-world natural science problems. OrganicBench is a benchmark with over 1,200 chemistry problems. Models use images or SMILES strings to predict reactions. Frontier models fail to perform competitively on these complex problems.
+
+Sources: [arXiv: OrganicBench: Can Large Language Models Reason Like Chemists?](https://arxiv.org/abs/2612.48086)
+
 ### How does a jet engine work?
 31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-a-jet-engine-work-7473b5.html)
 
@@ -192,6 +199,13 @@ More headlines:
 
 ## Trending on GitHub
 
+### Pixel artists: Say goodbye to limitations with Wet Pixels.
+31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/wet-pixels-pixel-art-solved-with-dynamic-7b42df.html)
+
+Wet Pixels is an AI skill and Python toolkit for game engines, enabling real 2D pixel art on your canvas. Godot lets you control things like the time of day, lighting, and weather in 3D in real-time. Your LLM uses the same local tools that you can call from Python or the command line. If you want to make pixel art games in Godot or other engines, this project is for you. To start, you can send your agent the link to this page with just one request. For best results, the README suggests using Astra 6.3, Opus 5.6, or Sonnet 5.6.
+
+Sources: [GitHub: wet-pixels: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.](https://github.com/DeadInternetStudios/wet-pixels)
+
 ### BUA Dive agent works while you speak across platforms
 31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/buadive-ultra-fast-computer-use-agent-bu-3a9943.html)
 
@@ -219,17 +233,3 @@ Sources: [GitHub: superdesk: Tokenized stocks next to the real share price, and 
 Smooth replaces the taskbar, Start menu, and Alt+Tab functions. This is a native program, written in Rust, and it's drawn by the Windows compositor. The bar has islands for apps, weather, memory, and network info.
 
 Sources: [GitHub: smooth: A bar, home panel, Start and window switcher for Windows 11, written in Rust](https://github.com/fursonek/smooth)
-
-### Skyfall agent reads macOS screen, plans actions locally
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html)
-
-Skyfall is a local-first computer-use agent designed for macOS. It reads your screen, plans actions locally, and shows you what to do next. It keeps all screen frames and logs stored only on your Mac. It is currently alpha software, so expect bugs and breaking changes.
-
-Sources: [GitHub: GitHub - PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.](https://github.com/PycKamil/skyfall)
-
-### ZDTaichu5.1-4B: Understanding the physical world.
-24 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3.html)
-
-ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model uses a unified harness to work across 4 simulation suites and real robots. It breaks down complex tasks into subgoals and replans if execution encounters errors. It can co-train across environments like RoboCasa365 and RoboDojo.
-
-Sources: [GitHub: ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action](https://github.com/Taichu-AI/ZDTaichu5.1-4B)

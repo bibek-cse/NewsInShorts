@@ -12,6 +12,317 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/wet-pixels-pixel-art-solved-with-dynamic-7b42df.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/wet-pixels-pixel-art-solved-with-dynamic-7b42df.html",
+   "title": "Pixel artists: Say goodbye to limitations with Wet Pixels.",
+   "content_text": "Wet Pixels is an AI skill and Python toolkit for game engines, enabling real 2D pixel art on your canvas. Godot lets you control things like the time of day, lighting, and weather in 3D in real-time. Your LLM uses the same local tools that you can call from Python or the command line. If you want to make pixel art games in Godot or other engines, this project is for you. To start, you can send your agent the link to this page with just one request. For best results, the README suggests using Astra 6.3, Opus 5.6, or Sonnet 5.6.",
+   "summary": "Wet Pixels is an AI skill and Python toolkit for game engines, enabling real 2D pixel art on your canvas. Godot lets you control things like the time of…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/wet-pixels-pixel-art-solved-with-dynamic-7b42df-post.jpg",
+   "date_published": "2026-12-31T18:05:59Z",
+   "language": "en",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "agents",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/wet-pixels-pixel-art-solved-with-dynamic-7b42df.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 57
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "wet-pixels-pixel-art-solved-with-dynamic-7b42df",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "wet-pixels: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "date": "30 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Real 2D pixel art on your canvas."
+     },
+     {
+      "source": 0,
+      "quote": "In Godot, control real-time 3D lighting, weather and time of day across the entire scene."
+     },
+     {
+      "source": 0,
+      "quote": "Your LLM uses the same local tools you can call from Python or the command line."
+     },
+     {
+      "source": 0,
+      "quote": "Make any kind of pixel art game in Godot or any other engine with the Wet Pixels AI skill."
+     },
+     {
+      "source": 0,
+      "quote": "Send your agent the link to this page with one request."
+     },
+     {
+      "source": 0,
+      "quote": "For best results, I recommend Astra 6.3, Opus 5.6 or Sonnet 5.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/wet-pixels-pixel-art-solved-with-dynamic-7b42df-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/wet-pixels-pixel-art-solved-with-dynamic-7b42df-bn.html",
+   "title": "পিক্সেল আর্টিস্টরা: Wet Pixels দিয়ে সীমাবদ্ধতাকে বিদায় জানান।",
+   "content_text": "Wet Pixels হলো গেম ইঞ্জিনের জন্য একটি এআই স্কিল এবং পাইথন টুলকিট, যা আপনার ক্যানভাসে আসল 2D পিক্সেল আর্ট তৈরি করতে সাহায্য করে। গডোট আপনাকে ত্রিমাত্রিক (3D) পরিবেশে দিনের সময়, আলো এবং আবহাওয়ার মতো বিষয়গুলো রিয়েল-টাইমে নিয়ন্ত্রণ করার সুযোগ দেয়। আপনার এলএলএম (LLM) একই স্থানীয় সরঞ্জাম ব্যবহার করে, যেগুলি আপনি পাইথন অথবা কমান্ড লাইনের মাধ্যমে ব্যবহার করতে পারেন। যদি আপনি গডো (Godot) অথবা অন্য কোনো গেম ইঞ্জিন ব্যবহার করে পিক্সেল আর্ট গেম তৈরি করতে চান, তাহলে এই প্রকল্পটি আপনার জন্য। শুরু করার জন্য, আপনি আপনার এজেন্টের কাছে এই পৃষ্ঠার লিঙ্কটি একটিমাত্র অনুরোধের সাথে পাঠাতে পারেন। সেরা ফলাফলের জন্য, README পরামর্শ দেয় Astra 6.3, Opus 5.6, অথবা Sonnet 5.6 ব্যবহার করতে।",
+   "summary": "Wet Pixels হলো গেম ইঞ্জিনের জন্য একটি এআই স্কিল এবং পাইথন টুলকিট, যা আপনার ক্যানভাসে আসল 2D পিক্সেল আর্ট তৈরি করতে সাহায্য করে। গডোট আপনাকে ত্রিমাত্রিক…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/wet-pixels-pixel-art-solved-with-dynamic-7b42df-bn-post.jpg",
+   "date_published": "2026-12-31T18:05:38Z",
+   "language": "bn",
+   "tags": [
+    "Trending on GitHub",
+    "trending",
+    "agents",
+    "models",
+    "repos"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/wet-pixels-pixel-art-solved-with-dynamic-7b42df-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 77
+    }
+   ],
+   "_newsinshorts": {
+    "section": "Trending",
+    "preprint": false,
+    "youtube": null,
+    "story": "wet-pixels-pixel-art-solved-with-dynamic-7b42df",
+    "sources": [
+     {
+      "publisher": "GitHub",
+      "title": "wet-pixels: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "date": "30 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Real 2D pixel art on your canvas."
+     },
+     {
+      "source": 0,
+      "quote": "In Godot, control real-time 3D lighting, weather and time of day across the entire scene."
+     },
+     {
+      "source": 0,
+      "quote": "Your LLM uses the same local tools you can call from Python or the command line."
+     },
+     {
+      "source": 0,
+      "quote": "Make any kind of pixel art game in Godot or any other engine with the Wet Pixels AI skill."
+     },
+     {
+      "source": 0,
+      "quote": "Send your agent the link to this page with one request."
+     },
+     {
+      "source": 0,
+      "quote": "For best results, I recommend Astra 6.3, Opus 5.6 or Sonnet 5.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef.html",
+   "title": "LLMs struggle with real-world chemistry problems.",
+   "content_text": "Large language models excel at coding and theorem proving. However, they still struggle with real-world natural science problems. OrganicBench is a benchmark with over 1,200 chemistry problems. Models use images or SMILES strings to predict reactions. Frontier models fail to perform competitively on these complex problems.",
+   "summary": "Large language models excel at coding and theorem proving. However, they still struggle with real-world natural science problems. OrganicBench is a…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/organicbench-can-large-language-models-r-821cef-post.jpg",
+   "date_published": "2026-12-31T17:46:59Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "science",
+    "models",
+    "technology",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/organicbench-can-large-language-models-r-821cef.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 38
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": null,
+    "story": "organicbench-can-large-language-models-r-821cef",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "OrganicBench: Can Large Language Models Reason Like Chemists?",
+      "url": "https://arxiv.org/abs/2612.48086",
+      "date": "30 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Large language models have surpassed human experts in coding and mathematical theorem proving."
+     },
+     {
+      "source": 0,
+      "quote": "However, they still struggle to tackle natural science problems in the real world, thereby limiting their potential for autonomous scientific discovery."
+     },
+     {
+      "source": 0,
+      "quote": "To this end, we introduce OrganicBench, a multimodal benchmark comprising over 1,200 challenging organic chemistry problems grounded in published research literature."
+     },
+     {
+      "source": 0,
+      "quote": "Given problem descriptions in images, SMILES strings, or molecular graphs, models are tasked with predicting reaction products, inferring key intermediates, and reasoning about reaction mechanisms."
+     },
+     {
+      "source": 0,
+      "quote": "Our evaluation demonstrates that frontier proprietary and open-source models fail to achieve competitive performance on these problems, and they exhibit consistent failure modes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef-hi.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef-hi.html",
+   "title": "एलएलएम (LLM) वास्तविक दुनिया की रसायन विज्ञान संबंधी समस्याओं को हल करने में कठिनाई महसूस करते हैं।",
+   "content_text": "बड़े भाषा मॉडल कोडिंग और प्रमेय सिद्ध करने में उत्कृष्ट प्रदर्शन करते हैं। हालांकि, वे अभी भी वास्तविक दुनिया की प्राकृतिक विज्ञान से जुड़ी समस्याओं से जूझ रहे हैं। ऑर्गेनिकबेंच एक बेंचमार्क है जिसमें 1,200 से अधिक रसायन विज्ञान से संबंधित समस्याएं शामिल हैं। मॉडल, प्रतिक्रियाओं का अनुमान लगाने के लिए छवियों या एसएमआईएलईएस (SMILES) स्ट्रिंग का उपयोग करते हैं। \"फ्रंटियर मॉडल\" इन जटिल समस्याओं को हल करने में अपेक्षित प्रदर्शन नहीं कर पाते हैं।",
+   "summary": "बड़े भाषा मॉडल कोडिंग और प्रमेय सिद्ध करने में उत्कृष्ट प्रदर्शन करते हैं। हालांकि, वे अभी भी वास्तविक दुनिया की प्राकृतिक विज्ञान से जुड़ी समस्याओं से…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/organicbench-can-large-language-models-r-821cef-hi-post.jpg",
+   "date_published": "2026-12-31T17:46:41Z",
+   "language": "hi",
+   "tags": [
+    "AI News",
+    "science",
+    "models",
+    "technology",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/organicbench-can-large-language-models-r-821cef-hi.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 61
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": null,
+    "story": "organicbench-can-large-language-models-r-821cef",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "OrganicBench: Can Large Language Models Reason Like Chemists?",
+      "url": "https://arxiv.org/abs/2612.48086",
+      "date": "30 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Large language models have surpassed human experts in coding and mathematical theorem proving."
+     },
+     {
+      "source": 0,
+      "quote": "However, they still struggle to tackle natural science problems in the real world, thereby limiting their potential for autonomous scientific discovery."
+     },
+     {
+      "source": 0,
+      "quote": "To this end, we introduce OrganicBench, a multimodal benchmark comprising over 1,200 challenging organic chemistry problems grounded in published research literature."
+     },
+     {
+      "source": 0,
+      "quote": "Given problem descriptions in images, SMILES strings, or molecular graphs, models are tasked with predicting reaction products, inferring key intermediates, and reasoning about reaction mechanisms."
+     },
+     {
+      "source": 0,
+      "quote": "Our evaluation demonstrates that frontier proprietary and open-source models fail to achieve competitive performance on these problems, and they exhibit consistent failure modes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef-bn.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef-bn.html",
+   "title": "বৃহৎ ভাষা মডেলগুলো (এলএলএম) বাস্তব জীবনের রসায়ন সংক্রান্ত সমস্যা সমাধানে প্রায়শই ব্যর্থ হয়।",
+   "content_text": "বৃহৎ ভাষার মডেলগুলি কোডিং এবং উপপাদ্য প্রমাণ করার ক্ষেত্রে অত্যন্ত দক্ষ। তবে, তারা এখনও বাস্তব জীবনের প্রাকৃতিক বিজ্ঞানের সমস্যাগুলো নিয়ে সমস্যায় পড়ছে। অর্গানিকবেঞ্চ হলো একটি মূল্যায়ন পদ্ধতি, যেখানে ১,২০০টিরও বেশি রসায়ন সম্পর্কিত সমস্যা রয়েছে। মডেলগুলি বিক্রিয়া সম্পর্কে ভবিষ্যদ্বাণী করার জন্য ছবি অথবা এস.এম.আই.এল.ই.এস. (SMILES) স্ট্রিং ব্যবহার করে। ফ্রন্টিয়ার মডেলগুলো এই জটিল সমস্যাগুলোর সমাধানে প্রতিযোগিতামূলক ফলাফল দিতে ব্যর্থ হচ্ছে।",
+   "summary": "বৃহৎ ভাষার মডেলগুলি কোডিং এবং উপপাদ্য প্রমাণ করার ক্ষেত্রে অত্যন্ত দক্ষ। তবে, তারা এখনও বাস্তব জীবনের প্রাকৃতিক বিজ্ঞানের সমস্যাগুলো নিয়ে সমস্যায় পড়ছে।…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/organicbench-can-large-language-models-r-821cef-bn-post.jpg",
+   "date_published": "2026-12-31T17:46:13Z",
+   "language": "bn",
+   "tags": [
+    "AI News",
+    "science",
+    "models",
+    "technology",
+    "papers",
+    "research"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/organicbench-can-large-language-models-r-821cef-bn.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 57
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": true,
+    "youtube": null,
+    "story": "organicbench-can-large-language-models-r-821cef",
+    "sources": [
+     {
+      "publisher": "arXiv",
+      "title": "OrganicBench: Can Large Language Models Reason Like Chemists?",
+      "url": "https://arxiv.org/abs/2612.48086",
+      "date": "30 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Large language models have surpassed human experts in coding and mathematical theorem proving."
+     },
+     {
+      "source": 0,
+      "quote": "However, they still struggle to tackle natural science problems in the real world, thereby limiting their potential for autonomous scientific discovery."
+     },
+     {
+      "source": 0,
+      "quote": "To this end, we introduce OrganicBench, a multimodal benchmark comprising over 1,200 challenging organic chemistry problems grounded in published research literature."
+     },
+     {
+      "source": 0,
+      "quote": "Given problem descriptions in images, SMILES strings, or molecular graphs, models are tasked with predicting reaction products, inferring key intermediates, and reasoning about reaction mechanisms."
+     },
+     {
+      "source": 0,
+      "quote": "Our evaluation demonstrates that frontier proprietary and open-source models fail to achieve competitive performance on these problems, and they exhibit consistent failure modes."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829.html",
    "title": "Trump signs ban on Chinese cars through 2042.",
@@ -6115,301 +6426,6 @@
      {
       "source": 1,
       "quote": "In response, Cuban President Miguel Diaz-Canel warned there would be \"hell on Earth\" if any military were to attack his island nation."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb.html",
-   "title": "Skyfall agent reads macOS screen, plans actions locally",
-   "content_text": "Skyfall is a local-first computer-use agent designed for macOS. It reads your screen, plans actions locally, and shows you what to do next. It keeps all screen frames and logs stored only on your Mac. It is currently alpha software, so expect bugs and breaking changes.",
-   "summary": "Skyfall is a local-first computer-use agent designed for macOS. It reads your screen, plans actions locally, and shows you what to do next. It keeps all…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-post.jpg",
-   "date_published": "2026-12-25T02:55:44Z",
-   "language": "en",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 29
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": "https://www.youtube.com/shorts/aBBN5Lxf7Aw",
-    "story": "skyfall-a-local-first-macos-computer-use-66aadb",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "GitHub - PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-      "url": "https://github.com/PycKamil/skyfall",
-      "date": "19 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "A local-first computer-use agent for macOS. Tell your Mac what to do."
-     },
-     {
-      "source": 0,
-      "quote": "Skyfall reads the screen, plans locally, and shows you the next action."
-     },
-     {
-      "source": 0,
-      "quote": "Keep screen frames, prompts, transcripts and action logs on the Mac."
-     },
-     {
-      "source": 0,
-      "quote": "Skyfall is alpha software."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03-hi.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/russia-and-ukraine-accuse-each-other-of-78bd03-hi.html",
-   "title": "रूस और यूक्रेन एक-दूसरे पर युद्धविराम के उल्लंघन का आरोप लगा रहे हैं।",
-   "content_text": "अमेरिका द्वारा मध्यस्थता की गई युद्धविराम की घोषणा रात 11:01 बजे लागू हुई। रूस के रक्षा मंत्रालय ने यूक्रेन पर आरोप लगाया है कि उसने युद्धविराम का उल्लंघन किया है। यूक्रेन ने रूस पर आरोप लगाया है कि वह ड्रोन और तोपखाने का उपयोग कर रहा है, पीबीएस न्यूज़ की रिपोर्ट के अनुसार। यह युद्धविराम, तीन नियोजित ठहरावों में से पहला है। द हिंदू समाचार पत्र के अनुसार, ये अवकाश नए साल और ऑर्थोडॉक्स क्रिसमस के अवसर पर निर्धारित किए गए हैं।",
-   "summary": "अमेरिका द्वारा मध्यस्थता की गई युद्धविराम की घोषणा रात 11:01 बजे लागू हुई। रूस के रक्षा मंत्रालय ने यूक्रेन पर आरोप लगाया है कि उसने युद्धविराम का उल्लंघन…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-hi-post.jpg",
-   "date_published": "2026-12-25T02:35:54Z",
-   "language": "hi",
-   "tags": [
-    "Global News",
-    "world",
-    "conflict",
-    "people"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/russia-and-ukraine-accuse-each-other-of-78bd03-hi.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 57
-    }
-   ],
-   "_newsinshorts": {
-    "section": "World",
-    "preprint": false,
-    "youtube": "https://www.youtube.com/shorts/ZEa6dTewYdU",
-    "story": "russia-and-ukraine-accuse-each-other-of-78bd03",
-    "sources": [
-     {
-      "publisher": "PBS News",
-      "title": "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
-      "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
-      "date": "24 Dec 2026"
-     },
-     {
-      "publisher": "The Hindu",
-      "title": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
-      "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece",
-      "date": "24 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "The U.S.-brokered ceasefire took effect at 11:01 p.m."
-     },
-     {
-      "source": 1,
-      "quote": "Russia’s Defence Ministry accused Ukraine on Thursday (December 24, 2026) of violating the truce, saying Ukrainian forces had continued to attack Russian troop positions."
-     },
-     {
-      "source": 0,
-      "quote": "Zelenskyy later accused Russia of violating the truce with first-person view drones, artillery and firearms, saying people had been killed and wounded."
-     },
-     {
-      "source": 1,
-      "quote": "The ceasefire is the first of three 48-hour pauses planned over the holidays."
-     },
-     {
-      "source": 1,
-      "quote": "The others are set for New Year’s, from December 31 to January 2, and Orthodox Christmas, from January 6 to January 8."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/skyfall-a-local-first-macos-computer-use-66aadb-bn.html",
-   "title": "স্কাইফল এজেন্ট ম্যাকওএস স্ক্রিন পড়ছে, স্থানীয়ভাবে পদক্ষেপ পরিকল্পনা করছে।",
-   "content_text": "স্কাইফল হল একটি লোকাল-ফার্স্ট কম্পিউটার-ইউজ এজেন্ট যা ম্যাকওএস এর জন্য ডিজাইন করা হয়েছে। এটি আপনার স্ক্রিন পড়ে, স্থানীয়ভাবে পদক্ষেপ পরিকল্পনা করে এবং আপনাকে পরবর্তী কী করতে হবে তা দেখায়। এটি সমস্ত স্ক্রিন ফ্রেম এবং লগ শুধুমাত্র আপনার ম্যাক-এ সংরক্ষণ করে। এটি বর্তমানে আলফা সফটওয়্যার, তাই বাগ এবং ব্রেকিং চেঞ্জ আশা করুন।",
-   "summary": "স্কাইফল হল একটি লোকাল-ফার্স্ট কম্পিউটার-ইউজ এজেন্ট যা ম্যাকওএস এর জন্য ডিজাইন করা হয়েছে। এটি আপনার স্ক্রিন পড়ে, স্থানীয়ভাবে পদক্ষেপ পরিকল্পনা করে এবং…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-bn-post.jpg",
-   "date_published": "2026-12-25T02:28:43Z",
-   "language": "bn",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "agents",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/skyfall-a-local-first-macos-computer-use-66aadb-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 38
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": "https://www.youtube.com/shorts/u38C_WT6sSA",
-    "story": "skyfall-a-local-first-macos-computer-use-66aadb",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "GitHub - PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-      "url": "https://github.com/PycKamil/skyfall",
-      "date": "19 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "A local-first computer-use agent for macOS. Tell your Mac what to do."
-     },
-     {
-      "source": 0,
-      "quote": "Skyfall reads the screen, plans locally, and shows you the next action."
-     },
-     {
-      "source": 0,
-      "quote": "Keep screen frames, prompts, transcripts and action logs on the Mac."
-     },
-     {
-      "source": 0,
-      "quote": "Skyfall is alpha software."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-cdda9f-bn.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-cdda9f-bn.html",
-   "title": "AI replies-এ লুকানো ডিপ্লয়মেন্ট ডিটেইলস প্রকাশ পাচ্ছে।",
-   "content_text": "BenchImpossible পাঁচটি রিয়েল-ওয়ার্ল্ড সেটিংসে ৬০টি টাস্ক পরীক্ষা করেছে। GPT-6.3 Astra ৭৭.২ শতাংশ গড় পাস রেট অর্জন করেছে। এজেন্টদের পর্যবেক্ষণ থেকে লুকানো তথ্য পুনরুদ্ধার করার পদ্ধতি তৈরি করতে হবে। অকুপেন্সি-এর ক্ষেত্রে, শূন্য ক্রেডিট থাকা সত্ত্বেও ৪৮টির মধ্যে ৪৬টি আওয়ার জমা পড়েছে। প্রত্যাখ্যাত উত্তরগুলিও যথেষ্ট তথ্য প্রকাশ করতে পারে।",
-   "summary": "BenchImpossible পাঁচটি রিয়েল-ওয়ার্ল্ড সেটিংসে ৬০টি টাস্ক পরীক্ষা করেছে। GPT-6.3 Astra ৭৭.২ শতাংশ গড় পাস রেট অর্জন করেছে। এজেন্টদের পর্যবেক্ষণ থেকে…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-cdda9f-bn-post.jpg",
-   "date_published": "2026-12-24T17:19:41Z",
-   "language": "bn",
-   "tags": [
-    "AI News",
-    "technology",
-    "papers",
-    "research"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-cdda9f-bn.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 46
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": true,
-    "youtube": "https://www.youtube.com/shorts/VTCAJBvuFKs",
-    "story": "big-agent-is-watching-you-an-empirical-s-cdda9f",
-    "sources": [
-     {
-      "publisher": "arXiv",
-      "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
-      "url": "https://arxiv.org/abs/2612.39025",
-      "date": "23 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings."
-     },
-     {
-      "source": 0,
-      "quote": "Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts."
-     },
-     {
-      "source": 0,
-      "quote": "Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information."
-     },
-     {
-      "source": 0,
-      "quote": "On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit."
-     },
-     {
-      "source": 0,
-      "quote": "Even rejected answers can reveal substantial information."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3.html",
-   "title": "ZDTaichu5.1-4B: Understanding the physical world.",
-   "content_text": "ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model uses a unified harness to work across 4 simulation suites and real robots. It breaks down complex tasks into subgoals and replans if execution encounters errors. It can co-train across environments like RoboCasa365 and RoboDojo.",
-   "summary": "ZDTaichu5.1-4B is a 4-billion-parameter model for physical understanding. It accepts text, images, and video to plan actions and generate code. The model…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3-post.jpg",
-   "date_published": "2026-12-24T15:02:46Z",
-   "language": "en",
-   "tags": [
-    "Trending on GitHub",
-    "trending",
-    "models",
-    "repos"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 51
-    }
-   ],
-   "_newsinshorts": {
-    "section": "Trending",
-    "preprint": false,
-    "youtube": null,
-    "story": "zdtaichu5-1-4b-zdtaichu5-1-4b-a-multimod-e860f3",
-    "sources": [
-     {
-      "publisher": "GitHub",
-      "title": "ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
-      "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
-      "date": "18 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "ZDTaichu5.1-4B is an open-source 4-billion-parameter multimodal foundation model engineered for physical world understanding and long-horizon embodied action."
-     },
-     {
-      "source": 0,
-      "quote": "single/multi-view images, and video to generate natural-language reasoning, structured action plans, and executable Python robot-control programs."
-     },
-     {
-      "source": 0,
-      "quote": "Through the unified PyRUA execution harness, one 4B weight set seamlessly invokes vision-language-action (VLA) tools or performs Direct EEF Control—bridging four major simulation suites (LIBERO-PRO,"
-     },
-     {
-      "source": 0,
-      "quote": "Long-Horizon Planning & Closed-Loop Recovery: Decomposes complex instructions into subgoals, tracks progress, verifies outcomes after each step, and replans upon execution errors."
-     },
-     {
-      "source": 0,
-      "quote": "RoboTwin 2.0 (bimanual coordination), RoboCasa365 (household long-horizon), and RoboDojo (generalization, memory, open instructions) while balancing spatial perception, embodied QA, and general VQA data mixes."
      }
     ]
    }
