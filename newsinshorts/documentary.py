@@ -2,8 +2,7 @@
 
 Moving topic footage fills the whole 9:16 picture. The narration types itself over it, word by word,
 in time with the voice: the word being spoken is yellow, the ones already said are white. The headline
-sits on solid blocks. The original post slides in as a card (both outlets for World news), and later the
-marked quote. Everything stays inside one branded frame, so nothing is lost at the edge of any screen."""
+sits on solid blocks. Headlines and marked passages follow their cited lines. Everything stays inside one branded frame, so nothing is lost at the edge of any screen."""
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -379,14 +378,7 @@ class Documentary:
         self.beats = work["beats"]
         self._shots(story, root)
         self.head = heading(story)
-        self.posts = []
-        for p in (story.get("posts") or [])[:2]:
-            try:
-                src = story["sources"][p["source"]]
-                self.posts.append(Post(root, dict(p, publisher=src["publisher"], date=src.get("date", ""), domain=story.get("domain"),
-                                                  host=src["url"].split("/")[2].removeprefix("www."))))
-            except (FileNotFoundError, ValueError, KeyError, IndexError, cv2.error) as exc:
-                print("Source card skipped:", type(exc).__name__, str(exc)[:80])
+        self.cards, self.proofs = self._evidence(story, root)
         self.tables = {}
         for i, b in enumerate(self.beats):
             if b.get("board") in (story.get("boards") or {}):
@@ -436,24 +428,55 @@ class Documentary:
             for j, item in enumerate(mine[:need]):
                 n = min(need, len(mine))
                 self.edit.append((start + (end - start) * j / n, start + (end - start) * (j + 1) / n, item))
-        # Proof: the first line whose source page was captured properly.
-        self.proof = None
-        for i, b in enumerate(self.beats[:-1]):
-            if i < 1 + bool(story.get("posts")):           # the posts have the first line to themselves
+
+    def _evidence(self, story, root):
+        """Show each headline once, then rotate through distinct, cited excerpts."""
+        posts = {p["source"]: p for p in story.get("posts") or []}
+        cards, proofs, shown, used = {}, {}, set(), set()
+        last = None
+        for i, beat in enumerate(self.beats[1:-1], 1):
+            if beat.get("board") is not None or beat["_dur"] < 1.6:
                 continue
-            shot = b.get("shot") or {}
-            if shot.get("type") != "page" or not shot.get("highlights"):
-                continue
-            try:
-                page = R.PageShot(root, dict(shot, quote=(b.get("evidence") or {}).get("quote", ""), bg=None))
-            except (FileNotFoundError, cv2.error, ValueError):
-                continue
-            ink = cv2.cvtColor(page.page, cv2.COLOR_BGR2GRAY)
-            if np.median(ink) > 150 and (ink < 70).mean() > .2:      # a dark advert or banner lies over the page
-                continue
-            if page.rects and ink.std() > 22 and (cv2.absdiff(ink, np.full_like(ink, int(np.median(ink)))) > 60).mean() > .03:     # not a blank capture
-                self.proof = (i, page)
+            primary = beat.get("evidence") or {}
+            refs = [("primary", primary), ("also", primary.get("also") or {})]
+            refs.sort(key=lambda pair: (pair[1].get("source") in shown, pair[1].get("source") == last))
+            for key, ev in refs:
+                si = ev.get("source")
+                if not isinstance(si, int) or not 0 <= si < len(story["sources"]):
+                    continue
+                src = story["sources"][si]
+                if si in posts and si not in shown:
+                    try:
+                        cards[i] = Post(root, dict(posts[si], publisher=src["publisher"],
+                            date=src.get("date") or "", domain=story.get("domain"),
+                            host=src["url"].split("/")[2].removeprefix("www.")))
+                        last = si
+                        shown.add(si)
+                        break
+                    except (FileNotFoundError, ValueError, KeyError, IndexError, cv2.error):
+                        posts.pop(si)
+                shot = (beat.get("captures") or {}).get(key)
+                if not shot and key == "primary":
+                    shot = beat.get("shot") or {}
+                quote = ev.get("quote", "").strip()
+                token = " ".join(quote.lower().split())
+                if not shot or shot.get("source", si) != si or not shot.get("highlights") or not token or token in used:
+                    continue
+                try:
+                    page = R.PageShot(root, dict(file=shot["file"], highlights=shot["highlights"], quote=quote))
+                    ink = cv2.cvtColor(page.page, cv2.COLOR_BGR2GRAY)
+                    if np.median(ink) > 150 and (ink < 70).mean() > .2:
+                        continue
+                    if not page.rects or ink.std() <= 22 or (np.abs(ink.astype(float) - np.median(ink)) > 60).mean() <= .03:
+                        continue
+                    proofs[i] = page, heading(dict(story, sources=[src]))
+                except (FileNotFoundError, ValueError, KeyError, IndexError, cv2.error):
+                    continue
+                used.add(token)
+                shown.add(si)
+                last = si
                 break
+        return cards, proofs
 
     def picture(self, t):
         if not self.edit:
@@ -486,34 +509,34 @@ class Documentary:
         b = self.beats[i]
         f, credit, drawn = self.picture(t)
         elapsed = t - b["_start"]
-        proof = self.proof and self.proof[0] == i and elapsed < min(PROOF, b["_dur"])
-        if proof:
-            dur = min(PROOF, b["_dur"])
-            page = self.proof[1].frame(max(0., elapsed), dur, background=f)
-            k = R.ease(elapsed / .25) * R.ease((dur - elapsed) / .25)
-            f = page if k >= 1 else cv2.addWeighted(f, 1 - k, page, k, 0)
         table = self.tables.get(i)
-        hold = b["_dur"] if table else min(POST, b["_dur"])
-        posts = [table] if table else self.posts if i == 1 and elapsed < hold else []
-        if posts:
+        card = table or self.cards.get(i)
+        proof = self.proofs.get(i)
+        hold = b["_dur"] if table else min(PROOF if proof else POST, b["_dur"])
+        active = 0 <= elapsed < hold
+        head = self.head
+        if active and proof:
+            page, head = proof
+            # The captured article itself fills the background during its highlight.
+            capture = page.frame(elapsed, hold)
+            k = R.ease(elapsed / .25) * R.ease((hold - elapsed) / .25)
+            f = cv2.addWeighted(f, 1 - k, capture, k, 0)
+            if k >= 1:
+                credit = ""
+        elif active and card:
             f = cv2.convertScaleAbs(f, alpha=1 - .38 * R.ease(elapsed / .3))
         f = cv2.multiply(f, grade(), scale=1 / 255)
-        if posts:
+        if active and card:
             out = R.ease((hold - elapsed) / .25)
             clean = f.copy() if out < 1 else None
             if table:
                 table.draw(f, elapsed, 300, 0, 1.)
-            elif len(posts) == 1:
-                posts[0].draw(f, elapsed, 720 - min(posts[0].h, 566) / 2, -1.2)
-            else:                                             # two outlets on the same event, one after the other
-                # Hindi and Bengali lines are taller, so the cards end higher.
-                k, top, low = (.92, 330, 1130) if self.lang == "en" or b.get("caption_en") else (.84, 300, 1020)
-                posts[0].draw(f, elapsed, top, -2.0, k)
-                posts[1].draw(f, elapsed - min(1.1, b["_dur"] / 3), min(top + posts[0].h * k - 2, low - posts[1].h * k), 1.6, k)
+            else:
+                card.draw(f, elapsed, 685 - card.h / 2, 1.2 if i % 2 else -1.2)
             if clean is not None:
                 f = cv2.addWeighted(clean, 1 - out, f, out, 0)
         self._progress(f, t)
-        R.blend(f, self.head, LEFT - 8, 118)
+        R.blend(f, head, LEFT - 8, 118)
         groups = self.text[i]
         if groups:
             c = next((g for g in reversed(groups) if t >= g.times[0][0]), groups[0])
@@ -522,7 +545,7 @@ class Documentary:
                 bar = R.ease((t - c.times[0][0]) / .2)
                 cv2.rectangle(f, (LEFT - 28, y + c.pad + 6), (LEFT - 20, y + c.pad + 6 + int((c.h - 2 * c.pad - 12) * bar)), ACCENT.get(self.story.get("domain"), ACCENT["AI"])[::-1], -1)
                 c.draw(f, t, y, True)
-                if self.chapters[i] is not None and not posts and not proof:      # which question this line answers
+                if self.chapters[i] is not None and not (active and (card or proof)):      # which question this line answers
                     p = R.out_expo(min(1., max(0., elapsed) / .45))
                     R.blend(f, self.chapters[i], LEFT - 28 - round(60 * (1 - p)), y - 62, p)
         if credit:

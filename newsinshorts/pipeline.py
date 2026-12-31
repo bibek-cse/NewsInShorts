@@ -131,11 +131,15 @@ def shoot(sid, story, setup=None):
     root = folder(sid) / "shots"
     root.mkdir(exist_ok=True)
     pics, heads, fulls, posts = [], {}, {}, []
+    for beat in story["beats"]:
+        beat.pop("captures", None)
     with Camera(root, setup) as cam:
         for si, s in enumerate(story["sources"]):
             news = bool(s.get("outlet") or story.get("domain") == "World" or (sources.source_for(s["url"]) or {}).get("agency"))          # these pages show other articles too
             mine = [(i, b) for i, b in enumerate(story["beats"]) if b["evidence"]["source"] == si]
-            if not mine and si and not s.get("outlet"):
+            secondary = [(i, b) for i, b in enumerate(story["beats"])
+                         if (b["evidence"].get("also") or {}).get("source") == si]
+            if not mine and not secondary and si and not s.get("outlet"):
                 if len(posts) < 2 and story.get("template") == "cross":        # the second outlet's post is still shown
                     try:
                         cam.open(s["url"])
@@ -145,7 +149,13 @@ def shoot(sid, story, setup=None):
                     except Exception as exc:
                         print("Second post not captured:", type(exc).__name__)
                 continue
-            cam.open(s["url"])
+            try:
+                cam.open(s["url"])
+            except Exception as exc:
+                if mine:
+                    raise
+                print("Secondary page unavailable:", type(exc).__name__)
+                continue
             heads[si] = cam.headline(f"head_{si}", s.get("title", ""), news)
             card = cam.post(f"post_{si}", s["url"]) if hasattr(cam, "post") else None
             if card or getattr(cam, "found", True):
@@ -153,10 +163,23 @@ def shoot(sid, story, setup=None):
             fulls[si] = cam.full(f"full_{si}")
             if sources.source_for(s["url"]).get("images"):
                 pics += [dict(p, source=si) for p in cam.images(f"img_{si}", s["publisher"])]
-            if s.get("outlet"):
+            # News sites often contain unrelated stories. Require the matching headline.
+            if news and not getattr(cam, "found", False):
                 continue
-            for i, b in mine:
-                b["_q"] = cam.quote(f"quote_{i}", b["evidence"]["quote"])
+            for key, lines in (("primary", mine), ("also", secondary)):
+                for i, beat in lines:
+                    ev = beat["evidence"] if key == "primary" else beat["evidence"]["also"]
+                    if not ev.get("quote") or (not i and key == "also"):
+                        continue
+                    try:
+                        q = cam.quote(f"quote_{i}" if key == "primary" else f"also_{i}", ev["quote"])
+                    except Exception as exc:
+                        print("Passage unavailable:", si, i, type(exc).__name__)
+                        continue
+                    if q and q[1]:
+                        beat.setdefault("captures", {})[key] = dict(file=f"shots/{q[0]}", highlights=q[1], source=si)
+                    if key == "primary":
+                        beat["_q"] = q
         cam.save_log()
     story["posts"] = posts
     for i, b in enumerate(story["beats"]):
@@ -288,8 +311,8 @@ def run(sid, from_stage="read", ask=None, setup=None, arts=None, finder=None):
         story = load(sid)
         step("Finding footage", .38)
         broll.prepare(story, d)                  # full-screen topic footage for every line
-        from . import anime, music
-        story["anime"] = anime.choose(story)     # some calm stories are drawn; translations copy this
+        from . import music
+        story["anime"] = False  # Keep news footage photographic, including translations.
         story["music"] = music.choose(story, story_seed(story))
         store(sid, story)
         step("Rendering", .45)

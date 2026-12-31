@@ -418,7 +418,11 @@ def prepare(story, folder, minutes=9):
         try:
             if moving and name in library()[0]:
                 new = _fetch(name, moving, folder, len(got), seen, 1)
-            new = new or footage(name, folder, len(got), seen, rng) or picture(name, folder, len(got), seen, rng)
+            # Rotate the reviewed photo and clip pools instead of replaying the same clip first.
+            order = (picture, footage) if rng.random() < .5 else (footage, picture)
+            for lookup in order:
+                if not new:
+                    new = lookup(name, folder, len(got), seen, rng)
         except Exception as exc:                 # footage must never stop an edition
             print(f"Footage skipped for {name!r}: {type(exc).__name__} {str(exc)[:90]}")
         got.extend(dict(n, beat=beat) for n in new)
@@ -434,7 +438,14 @@ def prepare(story, folder, minutes=9):
                 except (OSError, cv2.error, subprocess.SubprocessError) as exc:
                     print("Own file not used:", f.name, type(exc).__name__); continue
                 used.add(f); mine += len(new); got.extend(dict(n, beat=i) for n in new)
-        for name in b.get("scenes") or []:
+        choices = list(b.get("scenes") or [])
+        if not game:
+            # Give the spoken subject and its cited passage priority over generic filler.
+            quote = (b.get("evidence") or {}).get("quote", "")
+            choices = list(dict.fromkeys(choices + by_words(b["text"]) + fitting(by_words(quote), story, b["text"])))[:5]
+            used_terms = {c["term"] for c in got}
+            choices.sort(key=lambda name: name in used_terms)
+        for name in choices:
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
             mine = find(usual.pop(0), i)
