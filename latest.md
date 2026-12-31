@@ -90,6 +90,7 @@ Sources: [The Hindu: Attack by Boko Haram killed 56 Chadian soldiers; some 200 m
 
 More headlines:
 
+- Artemis III SLS Short Stack Rolls Out ([NASA](https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/))
 - 2026 NASA Engineering & Safety Center Honor Awards ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/))
 - NASA’s Artemis III Short Stack Tanking Test Countdown Explained ([NASA](https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/))
 - TB 26-11: Woven Fabric for Use in a High Oxygen Environment ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/))
@@ -101,7 +102,6 @@ More headlines:
 - Dramatic, Colorful Scene in Orion A ([NASA](https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/))
 - NASA, Artemis Accords Partners Build Momentum for Lunar Exploration ([NASA](https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/))
 - FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions ([FIDE](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/))
-- WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
 
 ## AI News
 
@@ -177,6 +177,10 @@ Sources: [arXiv: Big Agent is Watching You: An Empirical Study of Things That Sh
 
 More headlines:
 
+- AI-powered approach could unlock more powerful magnets for fusion energy ([MIT News](https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231))
+- Machine Studying ([arXiv](https://arxiv.org/abs/2612.47254))
+- Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information ([arXiv](https://arxiv.org/abs/2612.47284))
+- PriMuS: Transductive mutual scoring on foundation-model tokens improves a per-image anomaly detector for zero-shot industrial defect localization ([arXiv](https://arxiv.org/abs/2612.47211))
 - Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations ([arXiv](https://arxiv.org/abs/2612.47202))
 - Rotary Transformers Recognize No New Regular Languages ([arXiv](https://arxiv.org/abs/2612.47198))
 - SITEdit: Towards Interactive Fine-grained Multi-target Editing via Space Tokens ([arXiv](https://arxiv.org/abs/2612.47205))
@@ -185,10 +189,6 @@ More headlines:
 - From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer ([arXiv](https://arxiv.org/abs/2612.45585))
 - The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents ([arXiv](https://arxiv.org/abs/2612.45506))
 - Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges ([arXiv](https://arxiv.org/abs/2612.45402))
-- Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation ([arXiv](https://arxiv.org/abs/2612.45446))
-- How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System ([arXiv](https://arxiv.org/abs/2612.45484))
-- HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors ([arXiv](https://arxiv.org/abs/2612.45443))
-- Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models ([arXiv](https://arxiv.org/abs/2612.45397))
 
 ## Trending on GitHub
 
