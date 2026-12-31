@@ -90,6 +90,9 @@ Sources: [Al Jazeera: Can the US block China’s access to AI chips?](https://ww
 
 More headlines:
 
+- 2026 NASA Engineering & Safety Center Honor Awards ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/))
+- NASA’s Artemis III Short Stack Tanking Test Countdown Explained ([NASA](https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/))
+- TB 26-11: Woven Fabric for Use in a High Oxygen Environment ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/))
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions-2/))
 - NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
 - FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
@@ -99,9 +102,6 @@ More headlines:
 - FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions ([FIDE](https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/))
 - WSTC Grand Final: Kurchatov and Wisdom to play for the world title ([FIDE](https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/))
 - From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data ([NASA](https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/))
-- Webb Telescope Brings Hidden Stars to Light ([NASA](https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/))
-- Astana to host the 2030 FIDE Chess Olympiad ([FIDE](https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/))
-- WSTC Grand Final: Eight teams qualify for the quarterfinals ([FIDE](https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/))
 
 ## AI News
 
@@ -170,6 +170,9 @@ Sources: [OpenAI: The new ChatGPT for Financial Services gets smarter with GPT-6
 
 More headlines:
 
+- ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design ([arXiv](https://arxiv.org/abs/2612.45519))
+- Machine Learning-Based Radon Monitoring System ([arXiv](https://arxiv.org/abs/2612.45478))
+- From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer ([arXiv](https://arxiv.org/abs/2612.45585))
 - The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents ([arXiv](https://arxiv.org/abs/2612.45506))
 - Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges ([arXiv](https://arxiv.org/abs/2612.45402))
 - Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation ([arXiv](https://arxiv.org/abs/2612.45446))
@@ -179,9 +182,6 @@ More headlines:
 - GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction ([arXiv](https://arxiv.org/abs/2612.45408))
 - Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework ([arXiv](https://arxiv.org/abs/2612.41563))
 - What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights ([arXiv](https://arxiv.org/abs/2612.41547))
-- Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation ([arXiv](https://arxiv.org/abs/2612.41567))
-- AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health ([arXiv](https://arxiv.org/abs/2612.41541))
-- GSAC: Guided Soft Actor Critic using Heterogeneous Demonstrations ([arXiv](https://arxiv.org/abs/2612.41519))
 
 ## Trending on GitHub
 
@@ -240,7 +240,3 @@ Sources: [GitHub: blender-anything: Film a place on your phone, get it back in B
 Pretrain-Index offers a Markdown-first index of pre-training techniques. It covers 9 modalities, including text, vision, and audio, across all scale regimes. The project uses a typed lite-graph for lineage tracing without graph-DB operations. It requires Node.js 22.12+ to run, utilizing built-in JavaScript features.
 
 Sources: [GitHub: pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP](https://github.com/Sudhendra/pretrain-index)
-
-More headlines:
-
-- paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it. ([GitHub](https://github.com/adaptyteam/paywall-expert))
