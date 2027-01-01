@@ -90,6 +90,7 @@ Sources: [ABC News: Bangladesh bars former Prime Minister Sheikh Hasina’s retu
 
 More headlines:
 
+- FIDE January 2027 rating list published ([FIDE](https://www.fide.com/fide-january-2027-rating-list-published/))
 - NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act ([NASA](https://www.nasa.gov/news-release/nasa/))
 - What’s Up: January 2027 Skywatching Tips from NASA ([NASA](https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/))
 - Artemis III SLS Short Stack Rolls Out ([NASA](https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/))
@@ -101,7 +102,6 @@ More headlines:
 - NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
 - FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
-- Dramatic, Colorful Scene in Orion A ([NASA](https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/))
 
 ## AI News
 
@@ -184,6 +184,9 @@ Sources: [Arena: Arena Leaderboard Dataset (CC BY 4.0)](https://huggingface.co/d
 
 More headlines:
 
+- An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR ([arXiv](https://arxiv.org/abs/2612.49247))
+- Explainable Machine Learning for Non-Technical Loss Detection in Power Systems ([arXiv](https://arxiv.org/abs/2612.49254))
+- MatDuet: Agentic Procedural Material Extraction from Generative Video Models ([arXiv](https://arxiv.org/abs/2612.49288))
 - SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference ([arXiv](https://arxiv.org/abs/2612.49216))
 - A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models ([arXiv](https://arxiv.org/abs/2612.49175))
 - XLoom: Weaving One Shared Transformer Through Encoder and Decoder for 0.1M-Parameter Crack Segmentation ([arXiv](https://arxiv.org/abs/2612.49219))
@@ -193,9 +196,6 @@ More headlines:
 - FATE: Finetuning Vision Foundation Models to Unleash the Unified Test-Time Learning Ability ([arXiv](https://arxiv.org/abs/2612.47253))
 - Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents ([arXiv](https://arxiv.org/abs/2612.47277))
 - Multi-Hop Memory Propagation Attacks in Multi-Agent Systems ([arXiv](https://arxiv.org/abs/2612.47304))
-- GC-CLIP: Deriving the Contrastive Score from a Learned Gaussian Coupling for Medical Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.47241))
-- Machine Studying ([arXiv](https://arxiv.org/abs/2612.47254))
-- Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information ([arXiv](https://arxiv.org/abs/2612.47284))
 
 ## Trending on GitHub
 

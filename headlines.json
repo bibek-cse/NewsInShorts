@@ -2,6 +2,34 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "FIDE January 2027 rating list published",
+   "url": "https://www.fide.com/fide-january-2027-rating-list-published/",
+   "publisher": "FIDE",
+   "section": "World",
+   "published": "2027-01-01T18:55:27Z"
+  },
+  {
+   "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+   "url": "https://arxiv.org/abs/2612.49247",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-01T05:00:00Z"
+  },
+  {
+   "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
+   "url": "https://arxiv.org/abs/2612.49254",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-01T05:00:00Z"
+  },
+  {
+   "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+   "url": "https://arxiv.org/abs/2612.49288",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-01T05:00:00Z"
+  },
+  {
    "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
    "url": "https://arxiv.org/abs/2612.49216",
    "publisher": "arXiv",
@@ -324,63 +352,6 @@
    "published": "2026-12-29T05:00:00Z"
   },
   {
-   "title": "AGE: Aggregating Generations as Evidence for Composed Image Retrieval",
-   "url": "https://arxiv.org/abs/2612.41543",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
-   "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
-   "publisher": "NASA",
-   "section": "World",
-   "published": "2026-12-28T20:58:44Z"
-  },
-  {
-   "title": "FIDE World Rapid Championship 2026 Day 3: Pranav V and Lei Tingjie, new FIDE World Rapid champions",
-   "url": "https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/",
-   "publisher": "FIDE",
-   "section": "World",
-   "published": "2026-12-28T20:29:40Z"
-  },
-  {
-   "title": "WSTC Grand Final: Kurchatov and Wisdom to play for the world title",
-   "url": "https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/",
-   "publisher": "FIDE",
-   "section": "World",
-   "published": "2026-12-28T19:29:14Z"
-  },
-  {
-   "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
-   "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
-   "publisher": "France 24 + The Straits Times + Euronews + BBC News",
-   "section": "World",
-   "published": "2027-01-01T10:41:37Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Raul Castro says Cuba can 'overcome' as Trump warns Castros will leave",
-     "url": "https://www.france24.com/en/americas/20270101-raul-castro-says-cuba-can-overcome-as-trump-warns-castros-will-leave"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Castro says Cuba can ‘overcome all obstacles’ in first message since US strike",
-     "url": "https://www.straitstimes.com/world/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack"
-    },
-    {
-     "publisher": "Euronews",
-     "title": "Raúl Castro says Cuba can 'overcome all obstacles' in first remarks since US attack",
-     "url": "https://www.euronews.com/2027/01/01/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack"
-    },
-    {
-     "publisher": "BBC News",
-     "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
-     "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o"
-    }
-   ]
-  },
-  {
    "title": "Macron says 'history will judge' his decade in power in final New Year address",
    "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address",
    "publisher": "ABC News + PBS News + Euronews + RFI",
@@ -410,26 +381,98 @@
    ]
   },
   {
-   "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-   "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
-   "publisher": "CBS News + PBS News + ABC News",
+   "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+   "url": "https://www.channelnewsasia.com/world/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks-6746091",
+   "publisher": "The Japan Times + The Hindu + CNA",
    "section": "World",
-   "published": "2027-01-01T08:58:20Z",
+   "published": "2027-01-01T19:54:44Z",
    "reports": [
     {
-     "publisher": "CBS News",
-     "title": "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
-     "url": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange"
+     "publisher": "The Japan Times",
+     "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
+     "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+     "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+     "url": "https://www.channelnewsasia.com/world/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks-6746091"
+    }
+   ]
+  },
+  {
+   "title": "Cuba says drones built at bombed military site were strictly for defense",
+   "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece",
+   "publisher": "The Straits Times + Hindustan Times + The Hindu",
+   "section": "World",
+   "published": "2027-01-01T18:58:23Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Drones built at bombed military site were strictly for defence, says Cuba",
+     "url": "https://www.straitstimes.com/world/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Cuba says drones built at bombed military site were strictly for defense",
+     "url": "https://www.hindustantimes.com/world-news/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense-101798820385929.html"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Cuba says drones built at bombed military site were strictly for defense",
+     "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece"
+    }
+   ]
+  },
+  {
+   "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+   "url": "https://abcnews.com/International/wireStory/ukraine-russian-attacks-kill-6-sides-trade-accusations-139296576",
+   "publisher": "The Hindu + PBS News + ABC News",
+   "section": "World",
+   "published": "2027-01-01T17:20:55Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://www.thehindu.com/news/international/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations/article71879908.ece"
     },
     {
      "publisher": "PBS News",
-     "title": "Russia and Ukraine enter 48-hour New Year's ceasefire, swap hundreds more prisoners",
-     "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-enter-48-hour-new-years-ceasefire-swap-hundreds-more-prisoners"
+     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://www.pbs.org/newshour/world/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations"
     },
     {
      "publisher": "ABC News",
-     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
+     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://abcnews.com/International/wireStory/ukraine-russian-attacks-kill-6-sides-trade-accusations-139296576"
+    }
+   ]
+  },
+  {
+   "title": "Raúl Castro says Cuba can 'overcome all obstacles' in first remarks since US attack",
+   "url": "https://www.euronews.com/2027/01/01/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack",
+   "publisher": "France 24 + The Straits Times + Euronews",
+   "section": "World",
+   "published": "2027-01-01T09:03:58Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Raul Castro says Cuba will 'overcome obstacles' as Trump predicts Castro family's exit",
+     "url": "https://www.france24.com/en/americas/20270101-raul-castro-says-cuba-can-overcome-as-trump-warns-castros-will-leave"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Castro says Cuba can ‘overcome all obstacles’ in first message since US strike",
+     "url": "https://www.straitstimes.com/world/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack"
+    },
+    {
+     "publisher": "Euronews",
+     "title": "Raúl Castro says Cuba can 'overcome all obstacles' in first remarks since US attack",
+     "url": "https://www.euronews.com/2027/01/01/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack"
     }
    ]
   },
@@ -482,45 +525,97 @@
    ]
   },
   {
-   "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
-   "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece",
-   "publisher": "France 24 + Hindustan Times + The Hindu",
+   "title": "Israeli strikes in Gaza kill 20 in highest daily toll under Eisenkot",
+   "url": "https://www.channelnewsasia.com/world/israeli-strikes-in-gaza-kill-20-in-highest-daily-toll-under-eisenkot-6746051",
+   "publisher": "The Hindu + CNA",
    "section": "World",
-   "published": "2027-01-01T02:41:21Z",
+   "published": "2027-01-01T18:39:29Z",
    "reports": [
     {
-     "publisher": "France 24",
-     "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
-     "url": "https://www.france24.com/en/americas/20261231-floods-mudslides-and-a-tornado-new-year-s-storms-cause-chaos-across-california"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Crashes, floods, mudslides: New Year's storms cause chaos across California",
-     "url": "https://www.hindustantimes.com/world-news/us-news/crashes-floods-mudslides-new-year-s-storms-cause-chaos-across-california-101798754795306.html"
-    },
-    {
      "publisher": "The Hindu",
-     "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
-     "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece"
+     "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
+     "url": "https://www.thehindu.com/news/international/israeli-strikes-in-gaza-kill-13-including-two-children-rescue-services/article71879624.ece"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Israeli strikes in Gaza kill 20 in highest daily toll under Eisenkot",
+     "url": "https://www.channelnewsasia.com/world/israeli-strikes-in-gaza-kill-20-in-highest-daily-toll-under-eisenkot-6746051"
     }
    ]
   },
   {
-   "title": "Steve Stacey, first footballer of African-American heritage to play in the UK, dies aged 82",
-   "url": "https://www.theguardian.com/football/2027/jan/01/steve-stacey-first-african-american-heritage-footballer-to-play-in-england-dies",
-   "publisher": "BBC News + The Guardian",
+   "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
+   "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471",
+   "publisher": "PBS News + ABC News",
    "section": "World",
-   "published": "2027-01-01T11:33:45Z",
+   "published": "2027-01-01T17:15:12Z",
    "reports": [
     {
-     "publisher": "BBC News",
-     "title": "Black football pioneer Stacey dies aged 82",
-     "url": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo"
+     "publisher": "PBS News",
+     "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
+     "url": "https://www.pbs.org/newshour/world/number-of-migrants-arriving-in-uk-after-crossing-english-channel-fell-to-6-year-low-in-2026"
     },
     {
-     "publisher": "The Guardian",
-     "title": "Steve Stacey, first footballer of African-American heritage to play in the UK, dies aged 82",
-     "url": "https://www.theguardian.com/football/2027/jan/01/steve-stacey-first-african-american-heritage-footballer-to-play-in-england-dies"
+     "publisher": "ABC News",
+     "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
+     "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471"
+    }
+   ]
+  },
+  {
+   "title": "EU ban on Russian LNG imports comes into effect",
+   "url": "https://www.straitstimes.com/world/europe/eu-ban-on-russian-lng-imports-comes-into-effect",
+   "publisher": "The Hindu + The Straits Times",
+   "section": "World",
+   "published": "2027-01-01T14:52:27Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "EU ban on Russian LNG imports comes into effect",
+     "url": "https://www.thehindu.com/news/international/eu-ban-on-russian-lng-imports-comes-into-effect/article71880752.ece"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "EU ban on Russian LNG imports comes into effect",
+     "url": "https://www.straitstimes.com/world/europe/eu-ban-on-russian-lng-imports-comes-into-effect"
+    }
+   ]
+  },
+  {
+   "title": "Trump boosts tariff on autos from Canada to 35% in latest protectionist move",
+   "url": "https://www.pbs.org/newshour/world/trump-boosts-tariff-on-autos-from-canada-to-35-in-latest-protectionist-move",
+   "publisher": "The Hindu + PBS News",
+   "section": "World",
+   "published": "2027-01-01T14:23:29Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+     "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Trump boosts tariff on autos from Canada to 35% in latest protectionist move",
+     "url": "https://www.pbs.org/newshour/world/trump-boosts-tariff-on-autos-from-canada-to-35-in-latest-protectionist-move"
+    }
+   ]
+  },
+  {
+   "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
+   "url": "https://www.pbs.org/newshour/nation/cuba-signals-potential-for-dialogue-after-u-s-strikes-as-havana-sees-increased-military-presence",
+   "publisher": "The Hindu + PBS News",
+   "section": "World",
+   "published": "2027-01-01T14:05:55Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
+     "url": "https://www.thehindu.com/news/international/cuba-signals-potential-for-dialogue-after-us-strikes-as-havana-sees-increased-military-presence/article71878850.ece"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
+     "url": "https://www.pbs.org/newshour/nation/cuba-signals-potential-for-dialogue-after-u-s-strikes-as-havana-sees-increased-military-presence"
     }
    ]
   },
@@ -582,21 +677,21 @@
    ]
   },
   {
-   "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
-   "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
-   "publisher": "Taipei Times + Euronews",
+   "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+   "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
+   "publisher": "PBS News + ABC News",
    "section": "World",
-   "published": "2027-01-01T09:27:06Z",
+   "published": "2027-01-01T08:58:20Z",
    "reports": [
     {
-     "publisher": "Taipei Times",
-     "title": "New Year’s truce between Russia and Ukraine holds",
-     "url": "https://www.taipeitimes.com/News/front/archives/2027/01/01/2003870428"
+     "publisher": "PBS News",
+     "title": "Russia and Ukraine enter 48-hour New Year's ceasefire, swap hundreds more prisoners",
+     "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-enter-48-hour-new-years-ceasefire-swap-hundreds-more-prisoners"
     },
     {
-     "publisher": "Euronews",
-     "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
-     "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce"
+     "publisher": "ABC News",
+     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
     }
    ]
   },
@@ -616,63 +711,6 @@
      "publisher": "Euronews",
      "title": "US planning commission approves Trump's DC golf course project despite public opposition",
      "url": "https://www.euronews.com/2027/01/01/us-planning-commission-approves-trumps-dc-golf-course-project-despite-public-opposition"
-    }
-   ]
-  },
-  {
-   "title": "‘Not in Maldives’s interest to pick fights with India’: Ex-Maldives president slams Muizzu",
-   "url": "https://www.hindustantimes.com/world-news/not-in-maldives-interest-to-pick-fights-with-india-ex-maldives-president-slams-muizzu-101798780908201.html",
-   "publisher": "NDTV + Hindustan Times",
-   "section": "World",
-   "published": "2027-01-01T06:53:13Z",
-   "reports": [
-    {
-     "publisher": "NDTV",
-     "title": "\"Not In People's Interest\": Ex-Maldives President Slams Muizzu's India Remarks",
-     "url": "https://www.ndtv.com/world-news/silly-to-assume-india-is-a-problem-ex-maldives-president-mohamed-nasheed-slams-maldivian-president-mohamed-muizzu-12534678"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "‘Not in Maldives’s interest to pick fights with India’: Ex-Maldives president slams Muizzu",
-     "url": "https://www.hindustantimes.com/world-news/not-in-maldives-interest-to-pick-fights-with-india-ex-maldives-president-slams-muizzu-101798780908201.html"
-    }
-   ]
-  },
-  {
-   "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-   "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece",
-   "publisher": "The Japan Times + The Hindu",
-   "section": "World",
-   "published": "2027-01-01T05:29:17Z",
-   "reports": [
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
-     "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-     "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece"
-    }
-   ]
-  },
-  {
-   "title": "Zelenskyy tells Ukrainians to take pride in wartime accomplishments",
-   "url": "https://www.thehindu.com/news/international/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments/article71878923.ece",
-   "publisher": "The Straits Times + The Hindu",
-   "section": "World",
-   "published": "2027-01-01T03:44:28Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
-     "url": "https://www.straitstimes.com/world/europe/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Zelenskyy tells Ukrainians to take pride in wartime accomplishments",
-     "url": "https://www.thehindu.com/news/international/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments/article71878923.ece"
     }
    ]
   },
@@ -711,44 +749,6 @@
      "publisher": "The Straits Times",
      "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
      "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25"
-    }
-   ]
-  },
-  {
-   "title": "Xi calls on more people in Taiwan to join 'reunification' cause in New Year message",
-   "url": "https://www.pbs.org/newshour/world/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message",
-   "publisher": "The Hindu + PBS News",
-   "section": "World",
-   "published": "2027-01-01T00:06:35Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Xi calls on more people in Taiwan to join ’reunification’ cause in New Year message",
-     "url": "https://www.thehindu.com/news/international/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message/article71877677.ece"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Xi calls on more people in Taiwan to join 'reunification' cause in New Year message",
-     "url": "https://www.pbs.org/newshour/world/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message"
-    }
-   ]
-  },
-  {
-   "title": "Trump 'briefed that Cuban drones could target his Florida estate'",
-   "url": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984",
-   "publisher": "The Straits Times + Sky News",
-   "section": "World",
-   "published": "2026-12-31T21:22:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports",
-     "url": "https://www.straitstimes.com/world/middle-east/trump-says-he-was-briefed-on-israeli-intelligence-that-cuban-drones-could-target-florida-estate-nbc"
-    },
-    {
-     "publisher": "Sky News",
-     "title": "Trump 'briefed that Cuban drones could target his Florida estate'",
-     "url": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984"
     }
    ]
   }
