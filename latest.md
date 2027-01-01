@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### New Year storms bring chaos to California
+1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/floods-mudslides-and-a-tornado-new-year-475b45.html)
+
+Organizers postponed the New Year's Rose Parade for 137 years. Some 30 feet of a historic pier collapsed into the sea. Flash flood warnings were active in central and southern regions. Los Angeles Mayor Raman positioned crews near mudslide zones.
+
+Sources: [The Hindu: Floods, mudslides and a tornado: New Year's storms cause chaos across California](https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece); [Hindustan Times: Crashes, floods, mudslides: New Year's storms cause chaos across California](https://www.hindustantimes.com/world-news/us-news/crashes-floods-mudslides-new-year-s-storms-cause-chaos-across-california-101798754795306.html)
+
 ### Trump signs ban on Chinese cars through 2042.
 31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-signs-legislation-to-ban-chinese-c-53d829.html)
 
@@ -80,13 +87,6 @@ Sources: [CNA: Man Utd beat Forest to climb out of Premier League relegation zon
 Voting is underway in Serbia's presidential election. Deadly blasts hit the Prva Iskra factory in Baric. Moscow has denied any involvement in the blasts. The student movement is expected to gain another victory.
 
 Sources: [The Hindu: Serbia votes in presidential election in the wake of deadly factory blasts](https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece); [ABC News: Serbia votes in presidential election in the wake of deadly factory blasts](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629); [Al Jazeera: Serbia heads to presidential polls in shadow of deadly factory blasts](https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss)
-
-### Boko Haram attack kills 56 Chadian soldiers
-26 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/attack-by-boko-haram-killed-56-chadian-s-fe7b77.html)
-
-The attack happened in the Lake Chad region. Boko Haram stormed a military patrol. More than 200 Boko Haram fighters died. Three of the wounded soldiers are critically hurt.
-
-Sources: [The Hindu: Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead](https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece); [CBS News: Boko Haram attack kills 56 Chadian soldiers, army says](https://www.cbsnews.com/news/boko-haram-attack-chad/); [RFI: France condemns Boko Haram's deadly attack on soldiers in Chad](https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad)
 
 More headlines:
 
