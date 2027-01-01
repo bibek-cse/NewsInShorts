@@ -19,6 +19,8 @@ TEXT = {
 def main(out="voice-test"):
     out = Path(out)
     out.mkdir(exist_ok=True)
+    if own.PROBLEM:
+        sys.exit(own.PROBLEM)
     real, rows = bool(own.SAMPLE), []
     os.environ["NIS_CLONE_PYTHON"] = str(own.python())
     if not real:                                    # no sample yet: measure with an open audiobook clip and keep none of the sound
@@ -52,6 +54,8 @@ def main(out="voice-test"):
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(text, encoding="utf-8")
+    if real and all("| Diya |" in r for r in rows):
+        sys.exit("The voice was not used in any clip. The reason is above.")
 
 
 if __name__ == "__main__":

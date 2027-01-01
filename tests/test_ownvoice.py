@@ -106,3 +106,10 @@ def test_awkward_figures():
     assert spell.words("₹500 crore for 3D at 12:30") == "five hundred crore rupees for three D at twelve thirty"
     assert spell.words("v2.5.1 runs 24/7") == "v two point five point one runs twenty-four seven"
     assert spell.words("$250m in the 1990s") == "two hundred and fifty million dollars in the nineteen nineties"
+
+
+def test_a_paste_that_was_cut_short_is_noticed():
+    assert own.unpack("NIS1:4:abcd") == ("abcd", "") == own.unpack("NIS1:4:ab\ncd ") and own.unpack("abcd") == ("abcd", "")
+    for cut in ("NIS1:4:ab", "NIS1:4", "NIS1:", "NIS1:4:abcdabcd"):
+        sample, problem = own.unpack(cut)
+        assert not sample and "Copy the whole text again" in problem

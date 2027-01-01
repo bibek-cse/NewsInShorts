@@ -14,6 +14,23 @@ import yaml
 from . import ROOT, spell
 
 SAMPLE = os.environ.pop("VOICE_REFERENCE", "").strip()      # taken out at once, so no browser or other program started later can see it
+PROBLEM = ""
+
+
+def unpack(text):
+    """(sample, problem). The pasted text is "NIS1:<length>:<sample>", so a paste that was cut short is noticed at once."""
+    text = "".join(text.split())
+    if not text.startswith("NIS1:"):
+        return text, ""
+    _, size, sample = (text.split(":", 2) + ["", ""])[:3]
+    if size.isdigit() and len(sample) == int(size):
+        return sample, ""
+    return "", f"The VOICE_REFERENCE secret holds {len(sample)} of {size or '?'} characters. Copy the whole text again and replace the secret."
+
+
+SAMPLE, PROBLEM = unpack(SAMPLE)
+if PROBLEM:
+    print("::error::" + PROBLEM)
 WORKER = ROOT / "tools" / "clone_voice.py"
 DONE = {}                                                   # (sentence, language, speed): audio, for when the other voice has to be made again
 
