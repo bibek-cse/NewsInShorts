@@ -1,0 +1,25 @@
+name: My voice test
+# Makes three short clips to listen to. It never publishes and never touches YouTube.
+on:
+  workflow_dispatch:
+  push:
+    paths: [tools/clone_voice.py, newsinshorts/ownvoice.py, newsinshorts/voicetest.py, newsinshorts/spell.py, .github/setup_voice.sh, .github/workflows/my-voice.yml]
+permissions: {contents: read}
+concurrency: {group: my-voice, cancel-in-progress: true}
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg espeak-ng && pip install -q -r requirements.txt
+      - run: bash .github/setup_voice.sh always
+      - run: python -m newsinshorts.voicetest
+        env:
+          VOICE_REFERENCE: ${{ secrets.VOICE_REFERENCE }}
+          NIS_ONLINE_SPEECH: "1"
+      - uses: actions/upload-artifact@v4
+        with: {name: my-voice-test, path: voice-test/*.mp3, if-no-files-found: error, retention-days: 3}

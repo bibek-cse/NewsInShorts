@@ -1,4 +1,5 @@
 import argparse, os, sys
+from . import ownvoice      # first: it takes the voice sample out of the environment
 
 
 def main():

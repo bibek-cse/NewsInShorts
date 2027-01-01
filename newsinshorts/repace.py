@@ -177,7 +177,7 @@ def run(site, only=None, minutes=60, log=print):
     from . import publish
     site, stop, done, notes = Path(site), time.time() + minutes * 60, 0, []
     feed = publish.load(site)
-    todo = [s for s in feed["shorts"] if s.get("pace") != PACE and (not only or s["id"] in only)]
+    todo = [s for s in feed["shorts"] if s.get("pace") != PACE and not s.get("narrator") and (not only or s["id"] in only)]
     todo.sort(key=lambda s: s.get("youtube") != "queued")
     for s in todo:
         if time.time() > stop:

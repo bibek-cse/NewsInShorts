@@ -374,7 +374,7 @@ class Documentary:
                 raise
             print("::warning::Diya's voice could not be reached, using the spare one:", type(exc).__name__, str(exc)[:120])
             work, self.audio, self.cuts, self.total = timed(dict(story, voice=R.V.offline(story["voice"])))
-        self.beats = work["beats"]
+        self.beats, story["narrator"] = work["beats"], work.get("narrator")
         self._shots(story, root)
         self.head = heading(story)
         self.cards, self.proofs = self._evidence(story, root)

@@ -596,7 +596,7 @@ def end_layer(story):
         dr.rectangle((0, 0, W, H), fill=INK + (175,))
         dr.text((140, 266), "NEWS IN SHORTS", font=font("cap", 43), fill=PAPER)
         dr.text((64, 380), title, font=font("cap", 98, lang), fill=PAPER)
-        dr.text((124, 1520), f"Voice by {V.narrator(lang)}", font=font("text", 37), fill=PAPER)
+        dr.text((124, 1520), f"Voice by {story.get('narrator') or V.narrator(lang)}", font=font("text", 37), fill=PAPER)
         dr.text((64, 1574), "Original explainers. Sources on screen.", font=font("text", 38), fill=PAPER)
         dr.text((64, 1630), "Subscribe to News In Shorts", font=font("cap", 40), fill=(255, 141, 130))
         if m := story.get("music"):
@@ -625,10 +625,18 @@ def end_layer(story):
 
 def plan(story):
     """Voice every beat and lay the timeline out."""
+    from . import ownvoice
     t, audio, cuts = 0.12, [np.zeros(int(.12 * V.SR), np.float32)], []
+    count, speed = len(story["beats"]), story.get("speed", 1.0)
+    own = ownvoice.cast(story, [speed * V.beat_timing(i, count)[0] for i in range(count)])      # the lines the owner reads, if any
+    diya = {i: V.narrate(b["text"], story["voice"], speed * V.beat_timing(i, count)[0], gap=.42) for i, b in enumerate(story["beats"]) if i not in own}
+    usual = np.median([ownvoice.level(a) for a, _ in diya.values()]) if diya else 0
+    story["narrator"] = ownvoice.credit(own, count)
     for i, b in enumerate(story["beats"]):
-        pace, hold = V.beat_timing(i, len(story["beats"]))
-        a, words = V.narrate(b["text"], story["voice"], story.get("speed", 1.0) * pace, gap=.42)
+        pace, hold = V.beat_timing(i, count)
+        a, words = own.get(i) or diya[i]
+        if i in own and usual and ownvoice.level(a):          # both presenters equally loud
+            a = np.clip(a * usual / ownvoice.level(a), -1, 1).astype(np.float32)
         g = V.pause(b["text"], hold, story["beats"][i + 1]["text"] if i + 1 < len(story["beats"]) else "")
         b["_start"], b["_dur"] = (0 if i == 0 else t), len(a) / V.SR + g + (t if i == 0 else 0)
         b["_words"] = [(w, t + s, t + e) for w, s, e in words]
@@ -789,6 +797,9 @@ def render(story_path, out, progress=lambda p: None, stills=None):
             film = Documentary(story, story_path.parent)
     else:
         film = Film(story, story_path.parent)
+    if story.get("narrator"):                 # the feed and the descriptions name who really read it
+        path = json.loads(story_path.read_text(encoding="utf-8"))
+        story_path.write_text(json.dumps(dict(path, narrator=story["narrator"]), indent=1, ensure_ascii=False), encoding="utf-8")
     n = int(film.total * FPS)
     if stills is not None:
         for t in stills:

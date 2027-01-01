@@ -36,7 +36,7 @@ def add(site, story, video, poster, feed, when=None):
     photo = next(iter(sorted(Path(video).parent.glob("broll*.jpg"))), None)
     mirror = {"youtube": "queued", "ytAuto": True} if os.environ.get("YT_VISIBILITY") in ("private", "public", "unlisted") else {}
     # The app and the story pages show a reel as soon as it is made. Public YouTube uploads follow the same release.
-    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), pace=PACE, place=story.get("place"), style=STYLE, anime=bool(story.get("anime")), group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), music=story.get("music"), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
+    feed["shorts"].insert(0, dict(**mirror, id=sid, duration=round(duration), pace=PACE, place=story.get("place"), style=STYLE, anime=bool(story.get("anime")), **({"narrator": story["narrator"]} if story.get("narrator", "Diya") != "Diya" else {}), group=story["domain"], domain=story["domain"], topics=story.get("topics", []), preprint=story.get("preprint", False), format="explainer", photos=story.get("photos", []), music=story.get("music"), hook=story["hook"], text=" ".join(b["text"] for b in story["beats"][1:]), lang=story["lang"], pair=story.get("pair", sid), stores=story.get("stores", []), paid=story.get("paid", False), season=story.get("season"),
                                   added=int(when or time.time()), sources=[{k: s[k] for k in ("publisher", "title", "url", "date", "outlet") if k in s} for s in story["sources"]],
                                   proof=[dict(source=b["evidence"]["source"], quote=b["evidence"]["quote"], **({"differs": b["compare"]["news"]} if b.get("compare") else {})) for b in story["beats"][1:]]))
     try:
@@ -63,7 +63,7 @@ def refresh_slides(site, item):
         from PIL import ImageFont
         from .render import logo_layer
         from .voice import narrator
-        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength(credit := "Voice by " + narrator(item.get("lang", "en")))
+        tw = ImageFont.truetype(str(ROOT / "assets/fonts/Gloock.ttf"), 27).getlength(credit := "Voice by " + (item.get("narrator") or narrator(item.get("lang", "en"))))
         badge = src.with_suffix(".logo.png")
         Image.fromarray(logo_layer(31)).save(badge)
         graph = ("[0:v]split[back][front];[back]scale=864:1536,crop=720:1280,"

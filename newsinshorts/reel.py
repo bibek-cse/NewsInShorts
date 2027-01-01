@@ -190,7 +190,7 @@ def byline(story, closing):
     src = story["sources"][0]
     line = src["publisher"] + ("   /   PREPRINT" if story.get("preprint") else "") + "   /   " + src["date"]
     if closing:
-        line = "Voice by Diya   /   NewsInShorts"
+        line = f"Voice by {story.get('narrator') or 'Diya'}   /   NewsInShorts"
     face, _ = R.fit_copy(line, "cap", "en", 790, 1, 33)
     def paint(d):
         d.rectangle((0,0,round(face.getlength(line))+88,68),fill=(235,237,246,243))
@@ -209,7 +209,7 @@ class Reel:
             if not story["voice"].endswith("Neural") or R.os.getenv("NIS_ONLINE_SPEECH") != "1":
                 raise
             work, self.audio, self.cuts, self.total = timed(dict(story, voice=R.V.offline(story["voice"])))
-        self.beats = work["beats"]
+        self.beats, story["narrator"] = work["beats"], work.get("narrator")
         self.lang = story["lang"]
         self.clips = [R.chunk(words(b),max_words=7,max_chars=39) for b in self.beats]
         self.badges = [byline(story,b) for b in (False, True)]

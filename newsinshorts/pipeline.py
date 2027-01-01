@@ -233,7 +233,7 @@ def hindi(sid, ask=None):
         b["caption_en"] = en["text"]
     (d / "story-hi.json").write_text(json.dumps(st, indent=1, ensure_ascii=False), encoding="utf-8")
     render(d / "story-hi.json", d / "video-hi.mp4")
-    return st, None
+    return json.loads((d / "story-hi.json").read_text(encoding="utf-8")), None      # with the name of who read it
 
 
 def meta(story):
@@ -243,7 +243,7 @@ def meta(story):
     cred = sorted(set(cred) | {b["shot"]["bg_credit"] for b in story["beats"] if b.get("shot", {}).get("bg_credit")})
     return dict(title=story["hook"][:95], tags=[story["domain"], "news", "shorts"] + [s["publisher"] for s in story["sources"]],
                 description="\n".join(b["text"] for b in story["beats"][1:]) + f"\n\nSources\n{src}\n" + ("\n" + "\n".join(cred) if cred else "")
-                + ("\n\narXiv preprint. Results reported by the authors." if story.get("preprint") else "") + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + voice.narrator(story.get("lang","en")) + " · Synthetic narration. Source excerpts appear alongside illustrative graphics.\n#shorts")
+                + ("\n\narXiv preprint. Results reported by the authors." if story.get("preprint") else "") + "\n\nOriginal explainers. Sources on screen. Subscribe to News In Shorts https://www.youtube.com/@ainewsinshorts\nVoice by " + (story.get("narrator") or voice.narrator(story.get("lang", "en"))) + " · Synthetic narration. Source excerpts appear alongside illustrative graphics.\n#shorts")
 
 
 def problems(sid, story=None):
