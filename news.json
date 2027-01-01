@@ -12,6 +12,140 @@
  ],
  "items": [
   {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/macron-says-history-will-judge-his-decad-b7fd42.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/macron-says-history-will-judge-his-decad-b7fd42.html",
+   "title": "Macron addresses nation in final New Year speech",
+   "content_text": "French President Emmanuel Macron said history will judge his decade in power, RFI reports. Macron, who took office in 2017, won re-election in 2022. His successor will get the power from him in May. Macron acknowledged weaknesses, taking responsibility for some failures. Far-right leader Marine Le Pen leads opinion polls for months, Euronews reports.",
+   "summary": "French President Emmanuel Macron said history will judge his decade in power, RFI reports. Macron, who took office in 2017, won re-election in 2022. His…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/macron-says-history-will-judge-his-decad-b7fd42-post.jpg",
+   "date_published": "2027-01-01T12:40:47Z",
+   "language": "en",
+   "tags": [
+    "Global News",
+    "world",
+    "people",
+    "france"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/macron-says-history-will-judge-his-decad-b7fd42.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 40
+    }
+   ],
+   "_newsinshorts": {
+    "section": "World",
+    "preprint": false,
+    "youtube": "https://www.youtube.com/shorts/EnTOCPParww",
+    "story": "macron-says-history-will-judge-his-decad-b7fd42",
+    "sources": [
+     {
+      "publisher": "RFI",
+      "title": "Macron says 'history will judge' his decade in power in final New Year address",
+      "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address",
+      "date": "1 Jan 2027"
+     },
+     {
+      "publisher": "Euronews",
+      "title": "'History will judge my years in office', French president Emmanuel Macron says in final New Year address",
+      "url": "https://www.euronews.com/2027/01/01/history-will-judge-my-years-in-office-french-president-emmanuel-macron-says-in-final-new-y",
+      "date": "1 Jan 2027"
+     },
+     {
+      "publisher": "PBS News",
+      "title": "Macron says 'history will judge' his 10 years as president in last New Year's Eve address",
+      "url": "https://www.pbs.org/newshour/world/macron-says-history-will-judge-his-10-years-as-president-in-last-new-years-eve-address",
+      "date": "31 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "French President Emmanuel Macron said history would judge his decade in power and that serving France was “the greatest honour” of his life."
+     },
+     {
+      "source": 0,
+      "quote": "Macron, 49, took office in 2017 and won re-election in 2022."
+     },
+     {
+      "source": 0,
+      "quote": "He will hand over power to his successor in May after nearly 10 years in office."
+     },
+     {
+      "source": 0,
+      "quote": "\"We also have had weaknesses, and we haven't succeeded in everything; I take my share of the responsibility for that,\" Macron said."
+     },
+     {
+      "source": 1,
+      "quote": "Far-right leader Marine Le Pen has led opinion polls for months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "https://bibek-cse.github.io/NewsInShorts/news/which-ai-model-leads-right-now-768ad5.html",
+   "url": "https://bibek-cse.github.io/NewsInShorts/news/which-ai-model-leads-right-now-768ad5.html",
+   "title": "Which AI model leads right now?",
+   "content_text": "For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost level. For building websites, GPT-6.3 Astra by OpenAI leads, but Claude Opus 5.6 is almost level. For long agent tasks, Claude Fable 5.2 by Anthropic leads, but GPT-6.3 Astra is almost level. For making pictures, GPT-Image-2.5 Sunburst by OpenAI leads, ahead of GPT-Image-2.6 Sunburst. For making video, Muse Video 2 by Meta leads, but Dreamina Seedance 2.6 (720p) is almost level. These rankings change often, so test two models on your own task.",
+   "summary": "For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost level. For building websites, GPT-6.3 Astra by OpenAI leads, but Claude…",
+   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/which-ai-model-leads-right-now-768ad5-post.jpg",
+   "date_published": "2027-01-01T12:07:38Z",
+   "language": "en",
+   "tags": [
+    "AI News",
+    "ranking",
+    "race",
+    "models"
+   ],
+   "attachments": [
+    {
+     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/which-ai-model-leads-right-now-768ad5.mp4",
+     "mime_type": "video/mp4",
+     "duration_in_seconds": 64
+    }
+   ],
+   "_newsinshorts": {
+    "section": "AI",
+    "preprint": false,
+    "youtube": "https://www.youtube.com/shorts/tfuQrGcYxEQ",
+    "story": "which-ai-model-leads-right-now-768ad5",
+    "sources": [
+     {
+      "publisher": "Arena",
+      "title": "Arena Leaderboard Dataset (CC BY 4.0)",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "date": "29 Dec 2026"
+     }
+    ],
+    "evidence": [
+     {
+      "source": 0,
+      "quote": "Everyday chat, Arena snapshot of 28 Dec 2026: 1. GPT-6.3 Astra by OpenAI, 1547; 2. Gemini 4 Carbon by Google, 1541; 3. Gemini 4 Argon by Google, 1532."
+     },
+     {
+      "source": 0,
+      "quote": "Building websites, Arena snapshot of 29 Dec 2026: 1. GPT-6.3 Astra by OpenAI, 1933; 2. Claude Opus 5.6 by Anthropic, 1914; 3. Claude Opus 5.5 by Anthropic, 1821."
+     },
+     {
+      "source": 0,
+      "quote": "Agent tasks, Arena snapshot of 28 Dec 2026: 1. Claude Fable 5.2 by Anthropic, 1441; 2. GPT-6.3 Astra by OpenAI, 1395; 3. Claude Opus 5.5 by Anthropic, 1383."
+     },
+     {
+      "source": 0,
+      "quote": "Making pictures, Arena snapshot of 29 Dec 2026: 1. GPT-Image-2.5 Sunburst by OpenAI, 1429; 2. GPT-Image-2.6 Sunburst by OpenAI, 1416; 3. GPT-Image-2.5 Flare by OpenAI, 1399."
+     },
+     {
+      "source": 0,
+      "quote": "Making video, Arena snapshot of 22 Dec 2026: 1. Muse Video 2 by Meta, 1612; 2. Dreamina Seedance 2.6 (720p) by ByteDance, 1583; 3. Gemini Omni 1.2 Flash by Google, 1539."
+     },
+     {
+      "source": 0,
+      "quote": "Historical snapshots of the Arena leaderboard."
+     }
+    ]
+   }
+  },
+  {
    "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-raises-tariffs-on-canadian-cars-an-613355.html",
    "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-raises-tariffs-on-canadian-cars-an-613355.html",
    "title": "Trump raises tariffs on Canadian auto parts to 35%",
@@ -295,7 +429,7 @@
    "_newsinshorts": {
     "section": "AI",
     "preprint": true,
-    "youtube": null,
+    "youtube": "https://www.youtube.com/shorts/mOmDmRe6oJA",
     "story": "organicbench-can-large-language-models-r-821cef",
     "sources": [
      {
@@ -6283,136 +6417,6 @@
      {
       "source": 1,
       "quote": "The others are set for New Year’s, from December 31 to January 2, and Orthodox Christmas, from January 6 to January 8."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html",
-   "title": "AI replies might reveal their deployment source.",
-   "content_text": "BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate. Agents must devise methods to recover hidden information from observations. On occupancy tasks, submissions found 46 of 48 hours with zero credit. Rejected answers can still reveal substantial hidden information.",
-   "summary": "BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate. Agents must devise methods to…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-c98190-post.jpg",
-   "date_published": "2026-12-25T04:00:11Z",
-   "language": "en",
-   "tags": [
-    "AI News",
-    "technology",
-    "papers",
-    "research"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/big-agent-is-watching-you-an-empirical-s-c98190.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 42
-    }
-   ],
-   "_newsinshorts": {
-    "section": "AI",
-    "preprint": true,
-    "youtube": "https://www.youtube.com/shorts/EeZn-_ExrAc",
-    "story": "big-agent-is-watching-you-an-empirical-s-c98190",
-    "sources": [
-     {
-      "publisher": "arXiv",
-      "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
-      "url": "https://arxiv.org/abs/2612.39025",
-      "date": "23 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings."
-     },
-     {
-      "source": 0,
-      "quote": "Among 15 agent configurations, GPT-6.3 Astra achieves a 77.2 percent average pass rate and solves 51 of 60 tasks at least once in three attempts."
-     },
-     {
-      "source": 0,
-      "quote": "Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information."
-     },
-     {
-      "source": 0,
-      "quote": "On a household occupancy task, all seven audited submissions correctly identified at least 46 of 48 hours despite receiving zero credit."
-     },
-     {
-      "source": 0,
-      "quote": "Even rejected answers can reveal substantial information."
-     }
-    ]
-   }
-  },
-  {
-   "id": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html",
-   "url": "https://bibek-cse.github.io/NewsInShorts/news/trump-says-weighing-whether-cuba-militar-a0831b.html",
-   "title": "Trump weighs Cuba military action necessity",
-   "content_text": "Trump will decide in weeks on Cuba action. He insists Cuba cannot hold offensive weapons. Rubio has been speaking with Cuba often. Trump did not expect intervention before year's end. Cuban President Diaz-Canel warned of harsh response.",
-   "summary": "Trump will decide in weeks on Cuba action. He insists Cuba cannot hold offensive weapons. Rubio has been speaking with Cuba often. Trump did not expect…",
-   "image": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b-post.jpg",
-   "date_published": "2026-12-25T04:00:11Z",
-   "language": "en",
-   "tags": [
-    "Global News",
-    "world",
-    "conflict",
-    "people"
-   ],
-   "attachments": [
-    {
-     "url": "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/trump-says-weighing-whether-cuba-militar-a0831b.mp4",
-     "mime_type": "video/mp4",
-     "duration_in_seconds": 30
-    }
-   ],
-   "_newsinshorts": {
-    "section": "World",
-    "preprint": false,
-    "youtube": null,
-    "story": "trump-says-weighing-whether-cuba-militar-a0831b",
-    "sources": [
-     {
-      "publisher": "The Hindu",
-      "title": "Trump says weighing whether Cuba military action necessary: reports",
-      "url": "https://www.thehindu.com/news/international/trump-says-weighing-whether-cuba-military-action-necessary-reports/article71855502.ece",
-      "date": "25 Dec 2026"
-     },
-     {
-      "publisher": "CNA",
-      "title": "Trump says weighing whether Cuba military action necessary: NBC",
-      "url": "https://www.channelnewsasia.com/world/donald-trump-weighing-cuba-military-action-necessary-nbc-6736626",
-      "date": "25 Dec 2026"
-     },
-     {
-      "publisher": "France 24",
-      "title": "Trump says weighing whether Cuba military action necessary",
-      "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
-      "date": "24 Dec 2026"
-     }
-    ],
-    "evidence": [
-     {
-      "source": 0,
-      "quote": "U.S. President Donald Trump said Thursday (December 24, 2026) he would decide in the \"next couple of weeks\" whether launching military operations against Cuba was necessary,"
-     },
-     {
-      "source": 0,
-      "quote": "while insisting the communist-led island cannot have any offensive weapons that threaten the United States."
-     },
-     {
-      "source": 0,
-      "quote": "U.S. Secretary of State Marco Rubio \"has been speaking to Cuba a lot,\" he said."
-     },
-     {
-      "source": 1,
-      "quote": "The remarks suggested Trump did not expect an intervention against the island before the end of the year, a timeline media reports had said his administration may be considering."
-     },
-     {
-      "source": 1,
-      "quote": "In response, Cuban President Miguel Diaz-Canel warned there would be \"hell on Earth\" if any military were to attack his island nation."
      }
     ]
    }

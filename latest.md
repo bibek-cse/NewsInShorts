@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Macron addresses nation in final New Year speech
+1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/macron-says-history-will-judge-his-decad-b7fd42.html)
+
+French President Emmanuel Macron said history will judge his decade in power, RFI reports. Macron, who took office in 2017, won re-election in 2022. His successor will get the power from him in May. Macron acknowledged weaknesses, taking responsibility for some failures. Far-right leader Marine Le Pen leads opinion polls for months, Euronews reports.
+
+Sources: [RFI: Macron says 'history will judge' his decade in power in final New Year address](https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address); [Euronews: 'History will judge my years in office', French president Emmanuel Macron says in final New Year address](https://www.euronews.com/2027/01/01/history-will-judge-my-years-in-office-french-president-emmanuel-macron-says-in-final-new-y); [PBS News: Macron says 'history will judge' his 10 years as president in last New Year's Eve address](https://www.pbs.org/newshour/world/macron-says-history-will-judge-his-10-years-as-president-in-last-new-years-eve-address)
+
 ### Trump raises tariffs on Canadian auto parts to 35%
 1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-raises-tariffs-on-canadian-cars-an-613355.html)
 
@@ -81,13 +88,6 @@ At least 6 people died and 3 went missing. The boat capsized off Ecuador’s coa
 
 Sources: [The Straits Times: At least 6 killed as boat capsizes off Ecuador’s coast as heavy rain linked to El Nino lashes region](https://www.straitstimes.com/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rain-linked-to-el-nino-lashes-region); [PBS News: At least 6 killed as boat capsizes off Ecuador's coast amid floods linked to El Niño](https://www.pbs.org/newshour/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-amid-floods-linked-to-el-nino); [ABC News: At least 6 killed as boat capsizes off Ecuador's coast as heavy rains linked to El Niño lash region](https://abcnews.com/International/wireStory/6-killed-boat-capsizes-off-ecuadors-coast-heavy-139197961)
 
-### Man Utd beat Forest to climb out of relegation zone
-27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/man-utd-beat-forest-to-climb-out-of-prem-2fb944.html)
-
-The match ended with a 2-0 scoreline. United sat bottom of the table on Christmas Day. Both goals resulted from well-worked corners. Pochettino's team registered a clean sheet.
-
-Sources: [CNA: Man Utd beat Forest to climb out of Premier League relegation zone](https://www.channelnewsasia.com/world/manchester-united-beat-forest-premier-league-6738631); [Al Jazeera: Manchester United beat Nottingham Forest 2-0 to move out of relegation zone](https://www.aljazeera.com/sports/2026/12/27/manchester-united-beat-nottingham-forest-2-0-to-move-out-of-relegation-zone?traffic_source=rss)
-
 More headlines:
 
 - NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act ([NASA](https://www.nasa.gov/news-release/nasa/))
@@ -104,6 +104,13 @@ More headlines:
 - Dramatic, Colorful Scene in Orion A ([NASA](https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/))
 
 ## AI News
+
+### Which AI model leads right now?
+1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/which-ai-model-leads-right-now-768ad5.html)
+
+For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost level. For building websites, GPT-6.3 Astra by OpenAI leads, but Claude Opus 5.6 is almost level. For long agent tasks, Claude Fable 5.2 by Anthropic leads, but GPT-6.3 Astra is almost level. For making pictures, GPT-Image-2.5 Sunburst by OpenAI leads, ahead of GPT-Image-2.6 Sunburst. For making video, Muse Video 2 by Meta leads, but Dreamina Seedance 2.6 (720p) is almost level. These rankings change often, so test two models on your own task.
+
+Sources: [Arena: Arena Leaderboard Dataset (CC BY 4.0)](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
 
 ### LLMs struggle with real-world chemistry problems.
 31 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/organicbench-can-large-language-models-r-821cef.html)
@@ -175,15 +182,11 @@ For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost 
 
 Sources: [Arena: Arena Leaderboard Dataset (CC BY 4.0)](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
 
-### AI replies might reveal their deployment source.
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/big-agent-is-watching-you-an-empirical-s-c98190.html)
-
-BenchImpossible tests 60 tasks across five real-world settings. GPT-6.3 Astra achieved a 77.2 percent average pass rate. Agents must devise methods to recover hidden information from observations. On occupancy tasks, submissions found 46 of 48 hours with zero credit. Rejected answers can still reveal substantial hidden information.
-
-Sources: [arXiv: Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025)
-
 More headlines:
 
+- SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference ([arXiv](https://arxiv.org/abs/2612.49216))
+- A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models ([arXiv](https://arxiv.org/abs/2612.49175))
+- XLoom: Weaving One Shared Transformer Through Encoder and Decoder for 0.1M-Parameter Crack Segmentation ([arXiv](https://arxiv.org/abs/2612.49219))
 - AI-powered approach could unlock more powerful magnets for fusion energy ([MIT News](https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231))
 - CausalMix: Benchmarking Hybrid Causal Discovery with Language Models ([arXiv](https://arxiv.org/abs/2612.47348))
 - SUTRA: Sound Upstream Trajectories Reinforce Accuracy ([arXiv](https://arxiv.org/abs/2612.47325))
@@ -193,9 +196,6 @@ More headlines:
 - GC-CLIP: Deriving the Contrastive Score from a Learned Gaussian Coupling for Medical Vision-Language Models ([arXiv](https://arxiv.org/abs/2612.47241))
 - Machine Studying ([arXiv](https://arxiv.org/abs/2612.47254))
 - Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information ([arXiv](https://arxiv.org/abs/2612.47284))
-- PriMuS: Transductive mutual scoring on foundation-model tokens improves a per-image anomaly detector for zero-shot industrial defect localization ([arXiv](https://arxiv.org/abs/2612.47211))
-- Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations ([arXiv](https://arxiv.org/abs/2612.47202))
-- Rotary Transformers Recognize No New Regular Languages ([arXiv](https://arxiv.org/abs/2612.47198))
 
 ## Trending on GitHub
 
