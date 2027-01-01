@@ -403,18 +403,20 @@ class Documentary:
         for c in story.get("broll") or []:
             if not re.fullmatch(r"broll\d+\.(?:mp4|jpg)", c.get("file", "")) or not (root / c["file"]).is_file():
                 continue
-            drawn = self.anime and not c.get("own")            # the owner's pictures show named people: never redrawn
+            original = c.get("event") or c.get("publisher_video")
+            drawn = self.anime and not original and not c.get("own")            # the owner's pictures show named people: never redrawn
             shot = (Moving if c["file"].endswith("mp4") else Still)(root / c["file"], drawn)
             if isinstance(shot, Moving) and (shot.length < 3 or shot.clip.read(0) is None):
                 continue
             if drawn:
                 self.drawn.add(shot)
-            kind = ("Illustration" if drawn else "Event footage" if c.get("event") else
+            kind = ("Illustration" if drawn else "Source video" if c.get("publisher_video") else
+                    "Event footage" if c.get("event") else
                     "File footage" if isinstance(shot, Moving) else "File photo")
-            priority[shot] = (not c.get("event"), not c.get("own"), not isinstance(shot, Moving))
+            priority[shot] = (not original, not c.get("own"), not isinstance(shot, Moving))
             item = (shot, kind + " · " + c.get("credit", "").removeprefix("Stock footage: "))
             own.setdefault(c.get("beat", len(every)), []).append(item)
-            if not c.get("event"):
+            if not original:
                 every.append(item)
         self.field = None if every else Field(self.seed, {"World": "amber", "Trending": "iris"}.get(story.get("domain"), "model"))
         self.edit, loan = [], 0

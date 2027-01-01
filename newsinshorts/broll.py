@@ -466,7 +466,8 @@ def prepare(story, folder, minutes=9):
 
     if not story.get("paid") and story.get("template") != "shop" and minutes > 0:
         try:
-            got.extend(event_clip(story, folder))
+            from .source_video import opening
+            got.extend(event_clip(story, folder) or opening(story, folder))
             if not got and not game and not own(story.get("title", "") + " " + story["beats"][0]["text"]):
                 got.extend(subject_clip(story, folder))
             seen.update(c["url"] for c in got)
@@ -519,7 +520,8 @@ def prepare(story, folder, minutes=9):
     print(f"Footage: {len(got)} shots for {len(story['beats'])} beats: " + ", ".join(f"{c['term']} ({c['file'][-3:]})" for c in got))
     story["broll"] = got
     for c in got:
-        if c["url"] and c["url"] not in {p["url"] for p in story.setdefault("photos", [])}:
-            kind = "Event footage" if c.get("event") else "File photo" if c["file"].endswith(".jpg") else "File footage"
+        photos = story.setdefault("photos", [])
+        if c["url"] and (c.get("publisher_video") or c.get("event") or c["url"] not in {p["url"] for p in photos}):
+            kind = "Source video" if c.get("publisher_video") else "Event footage" if c.get("event") else "File photo" if c["file"].endswith(".jpg") else "File footage"
             credit = " · ".join(filter(None, [c["credit"], c.get("rights")]))
             story["photos"].append(dict(title=c["term"], url=c["url"], credit=f"{kind}: {credit}"))

@@ -130,6 +130,8 @@ def shoot(sid, story, setup=None):
     from .capture import Camera
     root = folder(sid) / "shots"
     root.mkdir(exist_ok=True)
+    for old in root.parent.glob("publisher-*.json"):
+        old.unlink()
     pics, heads, fulls, posts = [], {}, {}, []
     for beat in story["beats"]:
         beat.pop("captures", None)
@@ -166,6 +168,12 @@ def shoot(sid, story, setup=None):
             # News sites often contain unrelated stories. Require the matching headline.
             if news and not getattr(cam, "found", False):
                 continue
+            if mine and getattr(cam, "found", False) and hasattr(cam, "page"):
+                try:
+                    from .source_video import capture_video
+                    capture_video(cam, s, root.parent, si)
+                except Exception as exc:
+                    print("Video metadata skipped:", type(exc).__name__)
             for key, lines in (("primary", mine), ("also", secondary)):
                 for i, beat in lines:
                     ev = beat["evidence"] if key == "primary" else beat["evidence"]["also"]
