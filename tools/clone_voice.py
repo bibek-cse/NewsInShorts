@@ -60,21 +60,18 @@ class Voice:
         from faster_whisper import WhisperModel
         t = time.time()
         self.tts, self.log = ChatterboxMultilingualTTS.from_pretrained("cpu", t3_model="v3"), log
-        if reference:
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], input=base64.b64decode(reference, validate=True), stdout=subprocess.PIPE, check=True).stdout
-            a = np.frombuffer(raw, "<f4").copy()
-            if not 6 <= len(a) / SR <= 30:
-                raise SystemExit("The sample must be 6 to 30 seconds long")
-            if perth.PerthImplicitWatermarker().get_watermark(a, sample_rate=SR) < .5:
-                raise SystemExit("The sample has no watermark. Protect it first: docs/MY-VOICE.md")
-            path = Path("sample.wav")                      # inside the caller's temporary folder
-            try:
-                sf.write(path, a, SR)
-                self.tts.prepare_conditionals(str(path), exaggeration=.5)
-            finally:
-                path.unlink(missing_ok=True)
-        else:
-            log("No sample: using the model's own test voice")
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], input=base64.b64decode(reference, validate=True), stdout=subprocess.PIPE, check=True).stdout
+        a = np.frombuffer(raw, "<f4").copy()
+        if not 6 <= len(a) / SR <= 30:
+            raise SystemExit("The sample must be 6 to 30 seconds long")
+        if perth.PerthImplicitWatermarker().get_watermark(a, sample_rate=SR) < .5:
+            raise SystemExit("The sample has no watermark. Protect it first: docs/MY-VOICE.md")
+        path = Path("sample.wav")                      # inside the caller's temporary folder
+        try:
+            sf.write(path, a, SR)
+            self.tts.prepare_conditionals(str(path), exaggeration=.5)
+        finally:
+            path.unlink(missing_ok=True)
         self.me = self.tts.conds.t3.speaker_emb.flatten().numpy()
         self.ear, self.seal = WhisperModel("small", device="cpu", compute_type="int8"), Seal()
         log(f"Ready in {time.time() - t:.0f} s")

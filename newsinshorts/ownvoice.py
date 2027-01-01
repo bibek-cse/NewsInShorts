@@ -51,13 +51,13 @@ def lines_for(kind, count):
     return {i for i in range(count) if i in (0, count - 1) or (i - 1) // 2 % 2} if kind == "mix" else set()
 
 
-def clone(jobs, reference=None, log=print):
+def clone(jobs, log=print):
     """{key: result with its audio} for jobs of (sentence, language, speed). Lines that fail are left out."""
     todo = [j for j in dict.fromkeys(jobs) if j not in DONE]
     if todo:
         s = settings()
         with tempfile.TemporaryDirectory() as tmp:
-            order = dict(reference=SAMPLE if reference is None else reference, out=tmp, minutes=s["minutes"], likeness=s["likeness"], heard=s["heard"],
+            order = dict(reference=SAMPLE, out=tmp, minutes=s["minutes"], likeness=s["likeness"], heard=s["heard"],
                          lines=[dict(id=i, text=t, lang=l, speed=v) for i, (t, l, v) in enumerate(todo)])
             clean = {k: os.environ[k] for k in ("PATH", "HOME", "LANG", "HF_HOME", "SSL_CERT_FILE", "HTTPS_PROXY") if k in os.environ}
             p = subprocess.run([str(python()), "-I", str(WORKER)], input=json.dumps(order), text=True, env=clean, cwd=tmp,

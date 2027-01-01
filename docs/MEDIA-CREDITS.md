@@ -4,7 +4,7 @@ Original explainers. Sources on screen.
 
 We turn public documents, research and reporting into short stories. Look for the highlighted passage, then open Story notes to read the original and check the context. Subscribe to [News In Shorts](https://www.youtube.com/@ainewsinshorts) for the next explainer.
 
-Voice by Emma (English) and Voice by Diya (Hindi and Bengali). Emma and Diya are the names of our synthetic narrators. The speech engine can vary by language or device. Scripts use AI assistance.
+Voice by Emma (English) and Voice by Diya (Hindi and Bengali). Emma and Diya are the names of our synthetic narrators. The speech engine can vary by language or device. "Voice by NewsInShorts" is a clone of the channel owner's own voice, used with his consent ([MY-VOICE.md](MY-VOICE.md)). Scripts use AI assistance.
 
 ## Archive footage
 

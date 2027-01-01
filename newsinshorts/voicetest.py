@@ -21,16 +21,17 @@ def main(out="voice-test"):
     out.mkdir(exist_ok=True)
     real, rows = bool(own.SAMPLE), []
     os.environ["NIS_CLONE_PYTHON"] = str(own.python())
-    if not real:
-        own.ready, make = (lambda lang: True), own.clone
-        own.clone = lambda jobs, **k: make(jobs, reference="", **k)
-    name = "my-voice" if real else "model-test-voice"
-    for lang, kind in (("en", "solo"), ("hi", "solo"), ("en", "mix")):
+    if not real:                                    # no sample yet: measure with an open audiobook clip and keep none of the sound
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run([str(own.python()), str(own.ROOT / "tools" / "voice_scale.py"), tmp + "/clip.txt"], check=True)
+            own.SAMPLE = Path(tmp, "clip.txt").read_text()
+    for lang, kind in (("en", "solo"), ("hi", "solo"), ("en", "mix")) if real else (("en", "mix"),):
         os.environ["NIS_MY_VOICE"] = kind
         story = dict(id="test-" + lang, lang=lang, voice=V.DIYA[lang], beats=[dict(text=t) for t in TEXT[lang]])
         t = time.time()
         audio, cuts, total = render.plan(story)
-        wav, music, mp3 = out / "v.wav", out / "m.wav", out / f"{name}-{lang}-{kind}.mp3"
+        wav, music, mp3 = out / "v.wav", out / "m.wav", out / f"my-voice-{lang}-{kind}.mp3"
         V.save(wav, audio)
         from . import sound
         import soundfile as sf
@@ -45,7 +46,9 @@ def main(out="voice-test"):
         print(rows[-1], flush=True)
         for x in ("v.wav", "m.wav", "mix.m4a", "check.wav"):
             (out / x).unlink()
-    text = ("" if real else "The VOICE_REFERENCE secret is not set, so this is the model's own test voice, not yours.\n\n") + "| File | Credit | Length | Time to make | Watermark found after mixing | Channel number |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
+        if not real:
+            mp3.unlink()
+    text = ("" if real else "The VOICE_REFERENCE secret is not set, so this was a technical test with an open audiobook clip. There is nothing to listen to yet.\n\n") + "| File | Credit | Length | Time to make | Watermark found after mixing | Channel number |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(text, encoding="utf-8")

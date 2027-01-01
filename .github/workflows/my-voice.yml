@@ -3,7 +3,7 @@ name: My voice test
 on:
   workflow_dispatch:
   push:
-    paths: [tools/clone_voice.py, newsinshorts/ownvoice.py, newsinshorts/voicetest.py, newsinshorts/spell.py, .github/setup_voice.sh, .github/workflows/my-voice.yml]
+    paths: [tools/clone_voice.py, newsinshorts/ownvoice.py, newsinshorts/voicetest.py, newsinshorts/spell.py, tools/voice_scale.py, .github/setup_voice.sh, .github/workflows/my-voice.yml]
 permissions: {contents: read}
 concurrency: {group: my-voice, cancel-in-progress: true}
 jobs:
@@ -22,4 +22,4 @@ jobs:
           VOICE_REFERENCE: ${{ secrets.VOICE_REFERENCE }}
           NIS_ONLINE_SPEECH: "1"
       - uses: actions/upload-artifact@v4
-        with: {name: my-voice-test, path: voice-test/*.mp3, if-no-files-found: error, retention-days: 3}
+        with: {name: my-voice-test, path: voice-test/*.mp3, if-no-files-found: ignore, retention-days: 3}

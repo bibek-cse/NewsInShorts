@@ -58,6 +58,8 @@ jobs:
       LLM_API_KEY: ${{ secrets.LLM_API_KEY || 'local' }}
       PYTHONUNBUFFERED: "1"
       OWN_LLM: ${{ secrets.LLM_BASE_URL != '' }}
+      HAS_VOICE: ${{ secrets.VOICE_REFERENCE != '' }}
+      NIS_MY_VOICE: ${{ vars.NIS_MY_VOICE }}       # docs/MY-VOICE.md; empty: config/my_voice.yaml decides
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -69,6 +71,10 @@ jobs:
           playwright install --with-deps chromium
       - uses: actions/cache@v4
         with: {path: "/home/runner/models", key: models-v2}
+      - name: Install the owner's voice
+        if: env.HAS_VOICE == 'true' && !inputs.approve_run && !inputs.repace
+        continue-on-error: true          # without it Diya reads everything
+        run: bash .github/setup_voice.sh
       - name: Start the local writer
         if: env.OWN_LLM != 'true' && !inputs.approve_run
         run: |
@@ -100,6 +106,7 @@ jobs:
         if: ${{ !inputs.approve_run && !inputs.remake && !inputs.repace }}
         run: python -m newsinshorts publish --site public --limit "${LIMIT:-1}" --groups "$GROUPS_ONLY"
         env:
+          VOICE_REFERENCE: ${{ secrets.VOICE_REFERENCE }}          # only this step gets the sample
           NIS_LIVE_YOUTUBE: "1"
           YT_TRIAL_END: ${{ vars.YT_TRIAL_END }}
           YT_PLAYLISTS: ${{ vars.YT_PLAYLISTS }}
