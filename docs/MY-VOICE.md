@@ -21,7 +21,7 @@ A watermark shows that a recording came from here. It does not stop someone from
 
 ## How a bad line is stopped
 
-Every line is compared with the sample, and a speech recogniser writes down what it hears. A line that is unlike you, says something else or runs on is made again, up to three times. After that Diya reads it. If the model fails completely, Diya reads the whole Short. The credit always names who really read it.
+Every line is compared with the sample, and a speech recogniser writes down what it hears. A line that is unlike you, says something else or runs on is made again, up to three times. After that Diya reads it. One line takes about a minute, and each Short gets at most 14 minutes; lines left over also go to Diya. If the model fails completely, Diya reads the whole Short. The credit always names who really read it.
 
 ## Good to know
 

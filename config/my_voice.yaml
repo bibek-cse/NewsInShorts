@@ -5,6 +5,6 @@ solo: 50                # of 100 Shorts, this many are read entirely in his voic
 mix: 35                 # this many are shared line by line with Diya; the rest stay with Diya
 languages: [en, hi]     # Chatterbox does not speak Bengali, so Bengali stays with Diya
 credit: NewsInShorts    # the name shown as "Voice by ..."
-likeness: 0.50          # 0 to 1: a line that sounds less like him than this is made again, then given to Diya
+likeness: 0.78          # measured with tools/voice_scale.py: the same person 0.93, a good clone 0.86 to 0.91, strangers 0.60 to 0.64
 heard: {en: 0.8, hi: 0.55}    # how much of the sentence a speech recogniser must hear back
 minutes: 14             # the longest time cloning may take for one Short
