@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### DC planning commission approves Trump's golf course project
+1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/us-planning-commission-approves-trump-s-8adadd.html)
+
+The National Capital Planning Commission approved Trump's plan, The Hindu reports. This plan converts East Potomac Park into a championship course. The vote was 7-4 on the proposal. This happened before the new Democratic Congress is sworn in. Several lawsuits are still in court, trying to stop the project. The commission's composition will change when Democrats take control, Euronews reports.
+
+Sources: [Euronews: US planning commission approves Trump's DC golf course project despite public opposition](https://www.euronews.com/2027/01/01/us-planning-commission-approves-trumps-dc-golf-course-project-despite-public-opposition); [The Hindu: Planning commission approves Trump's DC golf course project despite overwhelming public opposition](https://www.thehindu.com/news/international/planning-commission-approves-trumps-dc-golf-course-project-despite-overwhelming-public-opposition/article71878875.ece)
+
 ### Macron addresses nation in final New Year speech
 1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/macron-says-history-will-judge-his-decad-b7fd42.html)
 
@@ -80,13 +87,6 @@ Sources: [PBS News: What to know about how new U.S. chip export controls may aff
 Sheikh Hasina attempted to return from India to Bangladesh, ABC News reports. She was prevented from entering her homeland at the border. The attempt unleashed violence killing at least seven people. She stated she will try to return again, RFI reports.
 
 Sources: [ABC News: Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts](https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143); [RFI: Ousted Bangladesh PM Hasina says blocked from returning home](https://www.rfi.fr/en/international/20261227-ousted-bangladesh-pm-hasina-says-blocked-from-returning-home)
-
-### Ecuador boat capsizes amid El Niño rains.
-28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/at-least-6-killed-as-boat-capsizes-off-e-9e2dc2.html)
-
-At least 6 people died and 3 went missing. The boat capsized off Ecuador’s coast. The sea route connected Tachina and Palestina. Passengers traveled by sea due to road closures. Mudslides killed 18 people in Esmeraldas and Atacames. The El Niño pattern caused heavy rain in both countries.
-
-Sources: [The Straits Times: At least 6 killed as boat capsizes off Ecuador’s coast as heavy rain linked to El Nino lashes region](https://www.straitstimes.com/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-as-heavy-rain-linked-to-el-nino-lashes-region); [PBS News: At least 6 killed as boat capsizes off Ecuador's coast amid floods linked to El Niño](https://www.pbs.org/newshour/world/at-least-6-killed-as-boat-capsizes-off-ecuadors-coast-amid-floods-linked-to-el-nino); [ABC News: At least 6 killed as boat capsizes off Ecuador's coast as heavy rains linked to El Niño lash region](https://abcnews.com/International/wireStory/6-killed-boat-capsizes-off-ecuadors-coast-heavy-139197961)
 
 More headlines:
 
