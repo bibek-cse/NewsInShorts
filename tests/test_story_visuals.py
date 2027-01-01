@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+import pytest
 import numpy as np
 from newsinshorts import documentary as doc, pipeline, capture, broll
 
@@ -81,3 +82,64 @@ def test_specific_scene_before_repeated_scene(tmp_path, monkeypatch):
         dict(text="b", scenes=["office"], evidence=dict(quote="chips"))])
     broll.prepare(story, tmp_path)
     assert story["broll"][1]["term"] == "chip factory"
+
+
+def test_event_only_for_approved_citation(tmp_path, monkeypatch):
+    import yaml
+    media = tmp_path / "events"
+    media.mkdir()
+    (media / "demo.mp4").touch()
+    url = "https://example.org/report"
+    item = dict(file="demo.mp4", credit="Reporter", rights="Owned", approved=False)
+    story = dict(sources=[dict(url=url)], beats=[dict(evidence=dict(source=0))])
+    for approved, source in [(False, 0), (True, 1)]:
+        item["approved"] = approved
+        story["beats"][0]["evidence"]["source"] = source
+        (media / "sources.yaml").write_text(yaml.safe_dump({url: item}))
+        assert not broll.event_clip(story, tmp_path, media)
+    story["beats"][0]["evidence"]["source"] = 0
+    monkeypatch.setattr(broll, "cut", lambda *args: None)
+    monkeypatch.setattr(broll.cv2, "VideoCapture", lambda path: SimpleNamespace(
+        get=lambda key: 180, read=lambda: (True, None), release=lambda: None))
+    clip, = broll.event_clip(story, tmp_path, media)
+    assert clip["event"] and clip["url"] == url and clip["beat"] == 0
+
+
+def test_reviewed_motion_before_stills(tmp_path, monkeypatch):
+    monkeypatch.delenv("NIS_STOCK", raising=False)
+    monkeypatch.setattr(broll, "subject_clip", lambda *args: [])
+    monkeypatch.setattr(broll, "own", lambda text: [])
+    monkeypatch.setattr(broll, "footage", lambda name, folder, k, *args: [
+        dict(file=f"broll{k}.mp4", term=name, url="", credit="Archive")])
+    monkeypatch.setattr(broll, "picture", lambda *args: pytest.fail("unexpected still"))
+    story = dict(domain="AI", beats=[dict(text="Robot arm", scenes=["office", "robot arm"])])
+    broll.prepare(story, tmp_path)
+    assert story["broll"][0]["term"] == "robot arm"
+
+
+def test_event_does_not_repeat_on_other_lines(tmp_path, monkeypatch):
+    class Video:
+        def __init__(self, *args):
+            self.length = 6
+            self.clip = SimpleNamespace(read=lambda t: True)
+    monkeypatch.setattr(doc, "Moving", Video)
+    clips = [dict(file=f"broll{i}.mp4", beat=0, event=i == 1, credit=str(i)) for i in range(2)]
+    for clip in clips:
+        (tmp_path / clip["file"]).touch()
+    film = SimpleNamespace(beats=[dict(_start=i*4, _dur=4) for i in range(2)])
+    doc.Documentary._shots(film, dict(broll=clips), tmp_path)
+    assert [item[1] for _, _, item in film.edit] == ["Event footage · 1", "File footage · 0"]
+
+
+def test_literal_subject_stays_archive(tmp_path, monkeypatch):
+    from newsinshorts import footage
+
+    def discover(query, folder):
+        assert query["place"] == "humanoid robots"
+        return dict(title="Robots", credit="Commons", terms="PD", url="https://example.org/clip")
+
+    monkeypatch.setattr(footage, "discover", discover)
+    monkeypatch.setattr(broll, "best_parts", lambda *args, **kwargs: [1.])
+    monkeypatch.setattr(broll, "cut", lambda *args: None)
+    clip, = broll.subject_clip(dict(beats=[dict(text="New humanoid robots arrive")]), tmp_path)
+    assert clip["rights"] == "PD" and not clip.get("event")

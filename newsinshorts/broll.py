@@ -1,14 +1,8 @@
 """Topic footage for the full-screen background.
 
-The pictures come from config/library.yaml: about 285 free Wikimedia Commons photographs that a person
-looked at, sorted into scenes ("container port") and places ("Beijing"), and real moving clips for many of
-them. The renderer moves a camera through the photographs. The countries a line names pick the places; the writer model picks the other scenes from
-the list, so a reel never shows a picture nobody has seen. They are general views, credited on screen as
-"File footage", and never presented as the event itself.
-
-A free PEXELS_API_KEY, PIXABAY_API_KEY or COVERR_API_KEY secret adds real moving clips: those are searched
-first for the general scenes. Each clip is looked at by code: a face in close-up, a title slide, a blank
-screen or a frozen picture is thrown away, and the best six seconds are cut out."""
+Use approved source-linked event cuts first. Other pictures and clips are illustrative.
+Try the reviewed library before optional stock providers, and retain attribution.
+"""
 import os
 import re
 import subprocess
@@ -394,6 +388,65 @@ def _fetch(term, providers, folder, k, seen, most):
     return []
 
 
+def event_clip(story, folder, root=ROOT / "my-media" / "events"):
+    """Only a reviewed clip explicitly paired with a cited URL can represent this event."""
+    manifest = root / "sources.yaml"
+    if not manifest.is_file():
+        return []
+    records = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
+    cited = {(beat.get("evidence") or {}).get("source") for beat in story["beats"]}
+    for index, source in enumerate(story.get("sources", [])):
+        if index not in cited:
+            continue
+        url = source.get("url", "")
+        item = records.get(url)
+        if not url.startswith("https://") or not isinstance(item, dict) or item.get("approved") is not True:
+            continue
+        name = item.get("file", "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+[.]mp4", name) or not item.get("credit") or not item.get("rights"):
+            continue
+        path = root / name
+        if not path.is_file() or path.is_symlink():
+            continue
+        cut(path, max(0., float(item.get("start", 0))), Path(folder) / "broll0.mp4")
+        check = cv2.VideoCapture(str(Path(folder) / "broll0.mp4"))
+        try:
+            if check.get(cv2.CAP_PROP_FRAME_COUNT) < 90 or not check.read()[0]:
+                continue
+        finally:
+            check.release()
+        return [dict(file="broll0.mp4", term=path.stem, credit=item["credit"], rights=item["rights"],
+                     url=url, own=True, event=True, beat=0)]
+    return []
+
+
+def subject_clip(story, folder):
+    """Try one literal subject from the news title, using the existing public-domain filter."""
+    from . import footage as archive
+    raw = Path(folder) / "cutaway.mp4"
+    if raw.exists():
+        return []
+    try:
+        query = dict(story, hook=story.get("hook") or "")
+        text = " ".join([story.get("title") or "", query["hook"], story["beats"][0]["text"]])
+        # Limit extra searches to concrete subjects literally named in the opening.
+        subject = re.search(r"\b(server rooms?|data cent(?:er|re)s?|robotic arms?|humanoid robots?|"
+                            r"semiconductors?|graphics cards?|microchips?|supercomputers?|3D printers?|"
+                            r"self-driving cars?|industrial robots?|computer chips?)\b", text, re.I)
+        if subject:
+            query.update(template="explore", place=subject.group())
+        clip = archive.discover(query, Path(folder))
+        if clip:
+            parts = best_parts(raw, most=1)
+            if parts:
+                cut(raw, parts[0], Path(folder) / "broll0.mp4")
+                return [dict(file="broll0.mp4", term=clip["title"], credit=clip["credit"],
+                             rights=clip["terms"], url=clip["url"], beat=0)]
+        return []
+    finally:
+        raw.unlink(missing_ok=True)
+
+
 def prepare(story, folder, minutes=9):
     """Footage for every beat. A beat without any borrows its neighbour's pictures."""
     if story.get("broll") is not None or story.get("domain") not in ("AI", "World", "Trending") or os.environ.get("NIS_STOCK") == "off":
@@ -411,18 +464,25 @@ def prepare(story, folder, minutes=9):
     if game := sport.setting(story):              # nothing from outside the sport, even when its own pictures run out
         usual = [game] * 12 + [sport.ANY] * 4
 
+    if not story.get("paid") and story.get("template") != "shop" and minutes > 0:
+        try:
+            got.extend(event_clip(story, folder))
+            if not got and not game and not own(story.get("title", "") + " " + story["beats"][0]["text"]):
+                got.extend(subject_clip(story, folder))
+            seen.update(c["url"] for c in got)
+        except Exception as exc:
+            print("Opening clip skipped:", type(exc).__name__)
+
     def find(name, beat):
         if len(got) >= 14 or time.time() > stop or name == sport.ANY and len(got) >= 4:      # four of its own: they return, no neutral ones
             return 0
         new = []
         try:
-            if moving and name in library()[0]:
+            new = footage(name, folder, len(got), seen, rng)
+            if not new and moving and name in library()[0]:
                 new = _fetch(name, moving, folder, len(got), seen, 1)
-            # Rotate the reviewed photo and clip pools instead of replaying the same clip first.
-            order = (picture, footage) if rng.random() < .5 else (footage, picture)
-            for lookup in order:
-                if not new:
-                    new = lookup(name, folder, len(got), seen, rng)
+            if not new:
+                new = picture(name, folder, len(got), seen, rng)
         except Exception as exc:                 # footage must never stop an edition
             print(f"Footage skipped for {name!r}: {type(exc).__name__} {str(exc)[:90]}")
         got.extend(dict(n, beat=beat) for n in new)
@@ -430,8 +490,9 @@ def prepare(story, folder, minutes=9):
 
     used = set()
     for i, b in enumerate(story["beats"]):
-        mine = 0
-        for f, credit in own((story.get("title", "") + " " if i == 0 else "") + b["text"]):       # the owner's pictures come first
+        mine = sum(c["beat"] == i for c in got)
+        matches = own((story.get("title", "") + " " if i == 0 else "") + b["text"])
+        for f, credit in sorted(matches, key=lambda pair: pair[0].suffix.lower() != ".mp4"):
             if f not in used and mine < 2:
                 try:
                     new = use_own(f, credit, folder, len(got))
@@ -444,7 +505,11 @@ def prepare(story, folder, minutes=9):
             quote = (b.get("evidence") or {}).get("quote", "")
             choices = list(dict.fromkeys(choices + by_words(b["text"]) + fitting(by_words(quote), story, b["text"])))[:5]
             used_terms = {c["term"] for c in got}
-            choices.sort(key=lambda name: name in used_terms)
+            scenes_by_name, places_by_name = library()
+            def rank(name):
+                entry = scenes_by_name.get(name) or places_by_name.get(name) or {}
+                return name in used_terms, not bool(entry.get("clips"))
+            choices.sort(key=rank)
         for name in choices:
             mine += find(name, i) if mine < 2 else 0
         while not mine and usual:
@@ -455,4 +520,6 @@ def prepare(story, folder, minutes=9):
     story["broll"] = got
     for c in got:
         if c["url"] and c["url"] not in {p["url"] for p in story.setdefault("photos", [])}:
-            story["photos"].append(dict(title=c["term"], url=c["url"], credit="File footage: " + c["credit"]))
+            kind = "Event footage" if c.get("event") else "File photo" if c["file"].endswith(".jpg") else "File footage"
+            credit = " · ".join(filter(None, [c["credit"], c.get("rights")]))
+            story["photos"].append(dict(title=c["term"], url=c["url"], credit=f"{kind}: {credit}"))

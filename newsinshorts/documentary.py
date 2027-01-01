@@ -18,7 +18,7 @@ W, H, FPS = R.W, R.H, R.FPS
 LEFT, WIDE = 72, 850               # text column: clear of the Shorts buttons on the right
 BASE = 1500                        # text ends here: clear of the Shorts title at the bottom
 SPOKEN = (255, 214, 10)
-FADE = 7                           # frames of dissolve between shots
+FADE = 5                           # dissolve only between stills
 PROOF = 3.4                        # seconds the source page is shown
 POST = 4.2                         # seconds the original posts are shown
 INSET, ROUND = 28, 46              # the frame: distance from the edge, corner radius
@@ -29,8 +29,8 @@ INK, PAPER = (12, 13, 18), (250, 250, 252)
 def grade():
     """Darker top and lower half, so white text reads on any footage. A multiply mask, made once."""
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-    v = 1 - .22 * np.clip(((x / W - .5) / .72) ** 2 + ((y / H - .45) / .8) ** 2, 0, 1)
-    v *= 1 - .56 * np.clip((y - 780) / 520, 0, 1) ** 1.2
+    v = 1 - .10 * np.clip(((x / W - .5) / .72) ** 2 + ((y / H - .45) / .8) ** 2, 0, 1)
+    v *= 1 - .56 * np.clip((y - 870) / 430, 0, 1) ** 1.2
     v *= 1 - .50 * np.clip((430 - y) / 430, 0, 1)
     return cv2.merge([(v * 255).astype(np.uint8)] * 3)
 
@@ -343,8 +343,7 @@ def heading(story):
 
 
 @lru_cache(20)
-def file_label(credit, drawn=False):
-    line = ("Footage: " if drawn else "File footage: ") + credit
+def file_label(line):
     f, _ = R.fit_copy(line, "text", "en", 780, 1, 25)
     return R.text_layer(lambda d: d.text((8, 6), line, font=f, fill=(226, 228, 232)), 800, 44, shadow=True)
 
@@ -390,8 +389,8 @@ class Documentary:
         for i, b in enumerate(self.beats):
             lang = "en" if b.get("caption_en") else self.lang
             # The hook stays whole and large; other lines come in phrases of up to three rows.
-            groups = [words(b)] if i == 0 and len(words(b)) <= 13 else R.chunk(words(b), max_words=9, max_chars=46)
-            self.text.append([Typed(g, lang, 104 if i == 0 else 82, 5 if i == 0 else 3, block=i == 0) for g in groups if g])
+            groups = [words(b)] if i == 0 and len(words(b)) <= 9 else R.chunk(words(b), max_words=7, max_chars=36)
+            self.text.append([Typed(g, lang, 88 if i == 0 else 76, 4 if i == 0 else 3, block=i == 0) for g in groups if g])
         self.chapters = [chapter(b, self.lang, story.get("domain"), self.beats[i - 1]) if i else None for i, b in enumerate(self.beats)]
         self.cues = [(self.beats[0]["_start"] + .05, "impact")] + [(b["_start"], "whoosh") for b in self.beats[1:]]
         first = self.beats[0]
@@ -399,26 +398,30 @@ class Documentary:
 
     def _shots(self, story, root):
         """The edit: which picture runs from when to when."""
-        own, every = {}, []
+        own, every, priority = {}, [], {}
         self.anime, self.drawn = bool(story.get("anime")), set()
         for c in story.get("broll") or []:
             if not re.fullmatch(r"broll\d+\.(?:mp4|jpg)", c.get("file", "")) or not (root / c["file"]).is_file():
                 continue
             drawn = self.anime and not c.get("own")            # the owner's pictures show named people: never redrawn
             shot = (Moving if c["file"].endswith("mp4") else Still)(root / c["file"], drawn)
-            if isinstance(shot, Moving) and shot.length < 2:
+            if isinstance(shot, Moving) and (shot.length < 3 or shot.clip.read(0) is None):
                 continue
             if drawn:
                 self.drawn.add(shot)
-            item = (shot, c.get("credit", "").removeprefix("Stock footage: "))
+            kind = ("Illustration" if drawn else "Event footage" if c.get("event") else
+                    "File footage" if isinstance(shot, Moving) else "File photo")
+            priority[shot] = (not c.get("event"), not c.get("own"), not isinstance(shot, Moving))
+            item = (shot, kind + " · " + c.get("credit", "").removeprefix("Stock footage: "))
             own.setdefault(c.get("beat", len(every)), []).append(item)
-            every.append(item)
+            if not c.get("event"):
+                every.append(item)
         self.field = None if every else Field(self.seed, {"World": "amber", "Trending": "iris"}.get(story.get("domain"), "model"))
         self.edit, loan = [], 0
         for i, b in enumerate(self.beats):
-            mine = list(own.get(i) or [])
+            mine = sorted(own.get(i, []), key=lambda item: priority[item[0]])
             need = max(1, round(b["_dur"] / 3.2))                  # a new picture about every three seconds
-            while every and len(mine) < min(need, len(every)):     # borrow, never the picture that is on screen now
+            while every and len(mine) < need and any(item not in mine for item in every):     # borrow, never the picture that is on screen now
                 last = mine[-1] if mine else (self.edit[-1][2] if self.edit else None)
                 pick = next((every[(loan + j) % len(every)] for j in range(len(every)) if every[(loan + j) % len(every)] not in mine and every[(loan + j) % len(every)] is not last), every[loan % len(every)])
                 loan = every.index(pick) + 1
@@ -479,14 +482,14 @@ class Documentary:
         return cards, proofs
 
     def picture(self, t):
-        if not self.edit:
+        if not self.edit or (self.field is not None and t >= self.edit[-1][1]):
             f = self.field.frame(t, 0)
             return f, "", False
         k = max(0, sum(t >= a for a, _, _ in self.edit) - 1)
         a, b, (shot, credit) = self.edit[k]
         f = shot.frame(t - a, b - a, k)
         n = (t - a) * FPS
-        if k and n < FADE:
+        if k and n < FADE and isinstance(shot, Still) and isinstance(self.edit[k - 1][2][0], Still):
             pa, pb, (before, _) = self.edit[k - 1]
             old = before.frame(t - pa, pb - pa, k - 1) if before is not shot else None
             if f is None or old is None:
@@ -513,26 +516,30 @@ class Documentary:
         card = table or self.cards.get(i)
         proof = self.proofs.get(i)
         hold = b["_dur"] if table else min(PROOF if proof else POST, b["_dur"])
-        active = 0 <= elapsed < hold
+        # Let the shot establish the subject before showing the cited document.
+        delay = min(1.25, max(0., b["_dur"] - 2.2)) if self.edit and not table else 0.
+        hold = min(hold, b["_dur"] - delay)
+        local = elapsed - delay
+        active = 0 <= local < hold
         head = self.head
         if active and proof:
             page, head = proof
             # The captured article itself fills the background during its highlight.
-            capture = page.frame(elapsed, hold)
-            k = R.ease(elapsed / .25) * R.ease((hold - elapsed) / .25)
+            capture = page.frame(local, hold)
+            k = R.ease(local / .25) * R.ease((hold - local) / .25)
             f = cv2.addWeighted(f, 1 - k, capture, k, 0)
-            if k >= 1:
+            if k > .5:
                 credit = ""
         elif active and card:
-            f = cv2.convertScaleAbs(f, alpha=1 - .38 * R.ease(elapsed / .3))
+            f = cv2.convertScaleAbs(f, alpha=1 - .38 * R.ease(local / .3))
         f = cv2.multiply(f, grade(), scale=1 / 255)
         if active and card:
-            out = R.ease((hold - elapsed) / .25)
+            out = R.ease((hold - local) / .25)
             clean = f.copy() if out < 1 else None
             if table:
                 table.draw(f, elapsed, 300, 0, 1.)
             else:
-                card.draw(f, elapsed, 685 - card.h / 2, 1.2 if i % 2 else -1.2)
+                card.draw(f, local, 685 - card.h / 2, 1.2 if i % 2 else -1.2)
             if clean is not None:
                 f = cv2.addWeighted(clean, 1 - out, f, out, 0)
         self._progress(f, t)
@@ -549,7 +556,7 @@ class Documentary:
                     p = R.out_expo(min(1., max(0., elapsed) / .45))
                     R.blend(f, self.chapters[i], LEFT - 28 - round(60 * (1 - p)), y - 62, p)
         if credit:
-            R.blend(f, file_label(credit, drawn), LEFT - 8, 1532)
+            R.blend(f, file_label(credit), LEFT - 8, 1532)
         if i == len(self.beats) - 1:                         # the closing question: ask once, with the button in view
             invite(f, self.ask, elapsed)
         return framed(f, self.story.get("domain"))

@@ -1,0 +1,10 @@
+# Optional footage cleared for public distribution. Keep event clips here, away
+# from keyword matching in my-media. Use the exact cited article URL as key.
+# The first approved match opens the reel with up to six seconds of silent video.
+# Supply at least three seconds after start. Review the vertical crop first.
+# "https://example.org/announcement":
+#   file: demo.mp4
+#   start: 1.5
+#   approved: true
+#   credit: Example newsroom
+#   rights: Owned by channel
