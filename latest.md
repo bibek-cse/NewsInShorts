@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Trump raises tariffs on Canadian auto parts to 35%
+1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/trump-raises-tariffs-on-canadian-cars-an-613355.html)
+
+Trump raised tariffs on Canadian vehicles and parts. The rate increases from 25% to 35%. This move reignited trade tensions between the two nations. Canada's Prime Minister Carney called the tariffs unjustified, The Guardian reports. The tariffs apply to non-US content in USMCA goods. Lower rates are offered for automakers expanding US production, Hindustan Times reports.
+
+Sources: [Hindustan Times: Trump raises tariffs on Canadian cars and auto parts from 25% to 35%, offers lower rates for US production](https://www.hindustantimes.com/world-news/us-news/trump-raises-tariffs-on-canadian-cars-and-auto-parts-from-25-to-35-offers-lower-rates-for-us-production-101798758944474.html); [The Guardian: Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war](https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts)
+
 ### New Year storms bring chaos to California
 1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/floods-mudslides-and-a-tornado-new-year-475b45.html)
 
@@ -80,13 +87,6 @@ Sources: [The Straits Times: At least 6 killed as boat capsizes off Ecuador’s 
 The match ended with a 2-0 scoreline. United sat bottom of the table on Christmas Day. Both goals resulted from well-worked corners. Pochettino's team registered a clean sheet.
 
 Sources: [CNA: Man Utd beat Forest to climb out of Premier League relegation zone](https://www.channelnewsasia.com/world/manchester-united-beat-forest-premier-league-6738631); [Al Jazeera: Manchester United beat Nottingham Forest 2-0 to move out of relegation zone](https://www.aljazeera.com/sports/2026/12/27/manchester-united-beat-nottingham-forest-2-0-to-move-out-of-relegation-zone?traffic_source=rss)
-
-### Serbia votes amid factory blasts and political shifts
-27 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/serbia-votes-in-presidential-election-in-95ae49.html)
-
-Voting is underway in Serbia's presidential election. Deadly blasts hit the Prva Iskra factory in Baric. Moscow has denied any involvement in the blasts. The student movement is expected to gain another victory.
-
-Sources: [The Hindu: Serbia votes in presidential election in the wake of deadly factory blasts](https://www.thehindu.com/news/international/serbia-votes-in-presidential-election-in-the-wake-of-deadly-factory-blasts/article71861466.ece); [ABC News: Serbia votes in presidential election in the wake of deadly factory blasts](https://abcnews.com/International/wireStory/serbia-votes-presidential-election-wake-deadly-factory-blasts-139192629); [Al Jazeera: Serbia heads to presidential polls in shadow of deadly factory blasts](https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss)
 
 More headlines:
 
