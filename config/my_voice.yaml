@@ -1,9 +1,9 @@
 # The owner's own voice, cloned from a watermarked sample he recorded for this purpose.
 # The sample is never in this repository. It lives in the VOICE_REFERENCE Actions secret (docs/MY-VOICE.md).
-mode: "off"             # off: Diya reads everything. auto: shared out as below. solo or mix: every Short in that way
+mode: auto              # off: Diya reads everything. auto: shared out as below. solo or mix: every Short in that way
 solo: 50                # of 100 Shorts, this many are read entirely in his voice
 mix: 35                 # this many are shared line by line with Diya; the rest stay with Diya
-languages: [en, hi]     # Chatterbox does not speak Bengali, so Bengali stays with Diya
+languages: [en]         # Hindi stays with Diya by choice; Bengali too, because Chatterbox does not speak it
 credit: NewsInShorts    # the name shown as "Voice by ..."
 likeness: 0.78          # measured with tools/voice_scale.py: the same person 0.93, a good clone 0.86 to 0.91, strangers 0.60 to 0.64
 heard: {en: 0.8, hi: 0.55}    # how much of the sentence a speech recogniser must hear back
