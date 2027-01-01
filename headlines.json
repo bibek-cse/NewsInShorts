@@ -2,6 +2,13 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+   "url": "https://www.nasa.gov/news-release/nasa/",
+   "publisher": "NASA",
+   "section": "World",
+   "published": "2027-01-01T03:02:03Z"
+  },
+  {
    "title": "What’s Up: January 2027 Skywatching Tips from NASA",
    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
    "publisher": "NASA",
@@ -21,6 +28,27 @@
    "publisher": "NASA",
    "section": "World",
    "published": "2026-12-31T15:38:20Z"
+  },
+  {
+   "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+   "url": "https://arxiv.org/abs/2612.47348",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
+   "title": "SUTRA: Sound Upstream Trajectories Reinforce Accuracy",
+   "url": "https://arxiv.org/abs/2612.47325",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
+  },
+  {
+   "title": "FATE: Finetuning Vision Foundation Models to Unleash the Unified Test-Time Learning Ability",
+   "url": "https://arxiv.org/abs/2612.47253",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2026-12-31T05:00:00Z"
   },
   {
    "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
@@ -324,45 +352,113 @@
    "published": "2026-12-28T08:20:05Z"
   },
   {
-   "title": "WSTC Grand Final: Eight teams qualify for the quarterfinals",
-   "url": "https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/",
-   "publisher": "FIDE",
+   "title": "Russia and Ukraine enter 48-hour New Year's ceasefire, swap hundreds more prisoners",
+   "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-enter-48-hour-new-years-ceasefire-swap-hundreds-more-prisoners",
+   "publisher": "NPR + ABC News + CBS News + PBS News",
    "section": "World",
-   "published": "2026-12-27T18:00:53Z"
+   "published": "2027-01-01T00:22:07Z",
+   "reports": [
+    {
+     "publisher": "NPR",
+     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
+     "url": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Russia and Ukraine enter 48-hour New Year's ceasefire, swap hundreds more prisoners",
+     "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-enter-48-hour-new-years-ceasefire-swap-hundreds-more-prisoners"
+    }
+   ]
   },
   {
-   "title": "Dedicated cryptanalysis safeguards for Gemini",
-   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-   "publisher": "Google DeepMind",
-   "section": "AI",
-   "published": "2026-12-27T14:50:31Z"
-  },
-  {
-   "title": "GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning",
-   "url": "https://arxiv.org/abs/2612.39907",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
-   "url": "https://arxiv.org/abs/2612.40054",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-25T05:00:00Z"
-  },
-  {
-   "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-   "url": "https://www.channelnewsasia.com/world/us-intelligence-has-not-found-cuba-developing-missiles-cited-trump-sources-say-6744316",
-   "publisher": "Hindustan Times + The Hindu + The Japan Times + CNA",
+   "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+   "url": "https://www.channelnewsasia.com/world/us-trump-cold-war-era-communist-control-act-outlaw-6745371",
+   "publisher": "The Straits Times + The Hindu + CNA",
    "section": "World",
-   "published": "2026-12-31T21:45:37Z",
+   "published": "2027-01-01T03:13:09Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+     "url": "https://www.straitstimes.com/world/united-states/trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-communist-party"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+     "url": "https://www.thehindu.com/news/international/trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-communist-party/article71878018.ece"
+    },
+    {
+     "publisher": "CNA",
+     "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+     "url": "https://www.channelnewsasia.com/world/us-trump-cold-war-era-communist-control-act-outlaw-6745371"
+    }
+   ]
+  },
+  {
+   "title": "Trump announces 15 percent tariff on copper imports to US",
+   "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us",
+   "publisher": "Hindustan Times + Taipei Times + Al Jazeera",
+   "section": "World",
+   "published": "2027-01-01T01:41:26Z",
    "reports": [
     {
      "publisher": "Hindustan Times",
-     "title": "US intelligence has not found that Cuba is developing missiles cited by President Trump: Report",
-     "url": "https://www.hindustantimes.com/world-news/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-president-donald-trump-report-101798697172779.html"
+     "title": "Trump announces 15% tariff on refined copper imports from January 1, plans to double it in 2028",
+     "url": "https://www.hindustantimes.com/world-news/us-news/trump-announces-15-tariff-on-refined-copper-imports-from-january-1-plans-to-double-it-in-2028-101798735997017.html"
     },
+    {
+     "publisher": "Taipei Times",
+     "title": "US announces 15 percent tariff on refined copper",
+     "url": "https://www.taipeitimes.com/News/biz/archives/2027/01/01/2003870410"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Trump announces 15 percent tariff on copper imports to US",
+     "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us"
+    }
+   ]
+  },
+  {
+   "title": "Trump announces Lee Zeldin as acting U.S. Ambassador to the UN",
+   "url": "https://www.thehindu.com/news/international/trump-announces-lee-zeldin-as-acting-us-ambassador-to-the-un/article71878013.ece",
+   "publisher": "NDTV + Al Jazeera + The Hindu",
+   "section": "World",
+   "published": "2026-12-31T23:28:26Z",
+   "reports": [
+    {
+     "publisher": "NDTV",
+     "title": "Trump Announces Lee Zeldin As Acting US Ambassador To UN",
+     "url": "https://www.ndtv.com/world-news/trump-announces-lee-zeldin-as-acting-us-ambassador-to-un-12536579"
+    },
+    {
+     "publisher": "Al Jazeera",
+     "title": "Trump taps EPA chief Lee Zeldin as acting US ambassador to United Nations",
+     "url": "https://www.aljazeera.com/news/2026/12/31/trump-taps-epa-chief-lee-zeldin-as-acting-us-ambassador-to-united-nations"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Trump announces Lee Zeldin as acting U.S. Ambassador to the UN",
+     "url": "https://www.thehindu.com/news/international/trump-announces-lee-zeldin-as-acting-us-ambassador-to-the-un/article71878013.ece"
+    }
+   ]
+  },
+  {
+   "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+   "url": "https://www.channelnewsasia.com/world/cuba-us-intelligence-not-developing-missiles-6744316",
+   "publisher": "The Hindu + The Japan Times + CNA",
+   "section": "World",
+   "published": "2026-12-31T21:45:00Z",
+   "reports": [
     {
      "publisher": "The Hindu",
      "title": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report",
@@ -376,7 +472,7 @@
     {
      "publisher": "CNA",
      "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-     "url": "https://www.channelnewsasia.com/world/us-intelligence-has-not-found-cuba-developing-missiles-cited-trump-sources-say-6744316"
+     "url": "https://www.channelnewsasia.com/world/cuba-us-intelligence-not-developing-missiles-6744316"
     }
    ]
   },
@@ -429,11 +525,163 @@
    ]
   },
   {
-   "title": "Trump says US working to get stranded Americans out of Cuba",
-   "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
-   "publisher": "The Straits Times + BBC News",
+   "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
+   "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks",
+   "publisher": "Al Jazeera + The Japan Times",
    "section": "World",
-   "published": "2026-12-31T21:46:27Z",
+   "published": "2027-01-01T03:22:00Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Iran war live: Trump says ‘nothing imminent’ on Iran as US weighs options",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes"
+    },
+    {
+     "publisher": "The Japan Times",
+     "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
+     "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks"
+    }
+   ]
+  },
+  {
+   "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
+   "url": "https://www.thehindu.com/news/international/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments/article71878923.ece",
+   "publisher": "The Straits Times + The Hindu",
+   "section": "World",
+   "published": "2027-01-01T03:16:09Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
+     "url": "https://www.straitstimes.com/world/europe/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
+     "url": "https://www.thehindu.com/news/international/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments/article71878923.ece"
+    }
+   ]
+  },
+  {
+   "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
+   "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece",
+   "publisher": "Hindustan Times + The Hindu",
+   "section": "World",
+   "published": "2027-01-01T02:41:21Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "Crashes, floods, mudslides: New Year's storms cause chaos across California",
+     "url": "https://www.hindustantimes.com/world-news/us-news/crashes-floods-mudslides-new-year-s-storms-cause-chaos-across-california-101798754795306.html"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Floods, mudslides and a tornado: New Year's storms cause chaos across California",
+     "url": "https://www.thehindu.com/news/international/floods-mudslides-and-tornado-in-california/article71878867.ece"
+    }
+   ]
+  },
+  {
+   "title": "Macron says 'history will judge' his 10 years as president in last New Year's Eve address",
+   "url": "https://www.pbs.org/newshour/world/macron-says-history-will-judge-his-10-years-as-president-in-last-new-years-eve-address",
+   "publisher": "ABC News + PBS News",
+   "section": "World",
+   "published": "2027-01-01T01:37:12Z",
+   "reports": [
+    {
+     "publisher": "ABC News",
+     "title": "Macron says in farewell NYE address that 'history will judge' his 10 years in power",
+     "url": "https://abcnews.com/International/wireStory/macron-farewell-new-years-eve-address-history-judge-139287021"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Macron says 'history will judge' his 10 years as president in last New Year's Eve address",
+     "url": "https://www.pbs.org/newshour/world/macron-says-history-will-judge-his-10-years-as-president-in-last-new-years-eve-address"
+    }
+   ]
+  },
+  {
+   "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
+   "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25",
+   "publisher": "The Japan Times + The Straits Times",
+   "section": "World",
+   "published": "2027-01-01T00:10:00Z",
+   "reports": [
+    {
+     "publisher": "The Japan Times",
+     "title": "U.S. raises tariff on Canadian autos, intensifying trade war",
+     "url": "https://www.japantimes.co.jp/business/2027/01/01/economy/us-raises-tariff-canadian-cars"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
+     "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25"
+    }
+   ]
+  },
+  {
+   "title": "Xi calls on more people in Taiwan to join 'reunification' cause in New Year message",
+   "url": "https://www.pbs.org/newshour/world/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message",
+   "publisher": "The Hindu + PBS News",
+   "section": "World",
+   "published": "2027-01-01T00:06:35Z",
+   "reports": [
+    {
+     "publisher": "The Hindu",
+     "title": "Xi calls on more people in Taiwan to join ’reunification’ cause in New Year message",
+     "url": "https://www.thehindu.com/news/international/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message/article71877677.ece"
+    },
+    {
+     "publisher": "PBS News",
+     "title": "Xi calls on more people in Taiwan to join 'reunification' cause in New Year message",
+     "url": "https://www.pbs.org/newshour/world/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message"
+    }
+   ]
+  },
+  {
+   "title": "Trump raises tariffs on Canadian cars and auto parts from 25% to 35%, offers lower rates for US production",
+   "url": "https://www.hindustantimes.com/world-news/us-news/trump-raises-tariffs-on-canadian-cars-and-auto-parts-from-25-to-35-offers-lower-rates-for-us-production-101798758944474.html",
+   "publisher": "The Guardian + Hindustan Times",
+   "section": "World",
+   "published": "2026-12-31T23:57:50Z",
+   "reports": [
+    {
+     "publisher": "The Guardian",
+     "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+     "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts"
+    },
+    {
+     "publisher": "Hindustan Times",
+     "title": "Trump raises tariffs on Canadian cars and auto parts from 25% to 35%, offers lower rates for US production",
+     "url": "https://www.hindustantimes.com/world-news/us-news/trump-raises-tariffs-on-canadian-cars-and-auto-parts-from-25-to-35-offers-lower-rates-for-us-production-101798758944474.html"
+    }
+   ]
+  },
+  {
+   "title": "Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged",
+   "url": "https://www.thehindu.com/news/international/russia-ukraine-trade-accusations-of-breaking-new-year-truce-as-700-pows-are-exchanged/article71878011.ece",
+   "publisher": "The Straits Times + The Hindu",
+   "section": "World",
+   "published": "2026-12-31T23:37:08Z",
+   "reports": [
+    {
+     "publisher": "The Straits Times",
+     "title": "Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged",
+     "url": "https://www.straitstimes.com/world/europe/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged",
+     "url": "https://www.thehindu.com/news/international/russia-ukraine-trade-accusations-of-breaking-new-year-truce-as-700-pows-are-exchanged/article71878011.ece"
+    }
+   ]
+  },
+  {
+   "title": "Trump 'briefed that Cuban drones could target his Florida estate'",
+   "url": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984",
+   "publisher": "The Straits Times + Sky News",
+   "section": "World",
+   "published": "2026-12-31T21:22:00Z",
    "reports": [
     {
      "publisher": "The Straits Times",
@@ -441,14 +689,14 @@
      "url": "https://www.straitstimes.com/world/middle-east/trump-says-he-was-briefed-on-israeli-intelligence-that-cuban-drones-could-target-florida-estate-nbc"
     },
     {
-     "publisher": "BBC News",
-     "title": "Trump says US working to get stranded Americans out of Cuba",
-     "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o"
+     "publisher": "Sky News",
+     "title": "Trump 'briefed that Cuban drones could target his Florida estate'",
+     "url": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984"
     }
    ]
   },
   {
-   "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+   "title": "UN condemns drone strike that killed Al Jazeera cameraman in Sudan",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan",
    "publisher": "BBC News + Al Jazeera",
    "section": "World",
@@ -461,27 +709,8 @@
     },
     {
      "publisher": "Al Jazeera",
-     "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+     "title": "UN condemns drone strike that killed Al Jazeera cameraman in Sudan",
      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan"
-    }
-   ]
-  },
-  {
-   "title": "Ex-Panama president Martinelli sentenced to 10 years for money laundering",
-   "url": "https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering",
-   "publisher": "ABC News + Al Jazeera",
-   "section": "World",
-   "published": "2026-12-31T16:58:52Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
-     "url": "https://abcnews.com/International/wireStory/panamas-president-martinelli-sentenced-10-years-prison-odebrecht-139273589"
-    },
-    {
-     "publisher": "Al Jazeera",
-     "title": "Ex-Panama president Martinelli sentenced to 10 years for money laundering",
-     "url": "https://www.aljazeera.com/news/2026/12/31/ex-panama-president-martinelli-sentenced-to-10-years-for-money-laundering"
     }
    ]
   },
@@ -505,25 +734,6 @@
    ]
   },
   {
-   "title": "Cuba strikes: Trump's military action faces backlash at home",
-   "url": "https://www.france24.com/en/video/20261231-cuba-strikes-trump-s-military-action-faces-backlash-at-home",
-   "publisher": "The Hindu + France 24",
-   "section": "World",
-   "published": "2026-12-31T14:51:28Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Trump has formally notified Congress of Cuba strikes; calls attack ‘limited, measured, planned’",
-     "url": "https://www.thehindu.com/news/international/trump-has-formally-notified-congress-of-cuba-strikes-calls-attack-limited-measured-planned/article71874357.ece"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Cuba strikes: Trump's military action faces backlash at home",
-     "url": "https://www.france24.com/en/video/20261231-cuba-strikes-trump-s-military-action-faces-backlash-at-home"
-    }
-   ]
-  },
-  {
    "title": "Bus crash on highway in northeast Turkey kills 23 people",
    "url": "https://www.france24.com/en/video/20261231-bus-crash-on-highway-in-northeast-turkey-kills-23-people",
    "publisher": "The Guardian + France 24",
@@ -539,139 +749,6 @@
      "publisher": "France 24",
      "title": "Bus crash on highway in northeast Turkey kills 23 people",
      "url": "https://www.france24.com/en/video/20261231-bus-crash-on-highway-in-northeast-turkey-kills-23-people"
-    }
-   ]
-  },
-  {
-   "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-   "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
-   "publisher": "NPR + ABC News",
-   "section": "World",
-   "published": "2026-12-31T13:06:15Z",
-   "reports": [
-    {
-     "publisher": "NPR",
-     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
-    }
-   ]
-  },
-  {
-   "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
-   "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566",
-   "publisher": "The Straits Times + CNA",
-   "section": "World",
-   "published": "2026-12-31T10:52:00Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
-     "url": "https://www.straitstimes.com/world/middle-east/iran-says-new-us-attack-would-threaten-the-whole-region"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
-     "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566"
-    }
-   ]
-  },
-  {
-   "title": "Kering CEO apologises for saying Gucci's biggest spenders were milked 'like cows'",
-   "url": "https://www.thehindu.com/news/international/kering-ceo-apologises-for-saying-guccis-biggest-spenders-were-milked-like-cows/article71875380.ece",
-   "publisher": "The Guardian + The Hindu",
-   "section": "World",
-   "published": "2026-12-31T05:57:21Z",
-   "reports": [
-    {
-     "publisher": "The Guardian",
-     "title": "Gucci boss apologises after saying top customers ‘milked like cows’ – video",
-     "url": "https://www.theguardian.com/business/video/2026/dec/31/gucci-boss-luca-de-meo-apologises-after-saying-top-customers-milked-like-cows-kering-video"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Kering CEO apologises for saying Gucci's biggest spenders were milked 'like cows'",
-     "url": "https://www.thehindu.com/news/international/kering-ceo-apologises-for-saying-guccis-biggest-spenders-were-milked-like-cows/article71875380.ece"
-    }
-   ]
-  },
-  {
-   "title": "World bids farewell to year of war, AI fears and climate devastation",
-   "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196",
-   "publisher": "The Japan Times + CNA",
-   "section": "World",
-   "published": "2026-12-31T04:52:27Z",
-   "reports": [
-    {
-     "publisher": "The Japan Times",
-     "title": "World bids farewell to year of war, AI fears and climate devastation",
-     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/world-year-war-ai-climate"
-    },
-    {
-     "publisher": "CNA",
-     "title": "World bids farewell to year of war, AI fears and climate devastation",
-     "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196"
-    }
-   ]
-  },
-  {
-   "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-   "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
-   "publisher": "CNA + The Hindu",
-   "section": "World",
-   "published": "2026-12-31T04:16:21Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-     "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-     "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece"
-    }
-   ]
-  },
-  {
-   "title": "Xi tells Putin will 'maintain close exchanges' in 2027",
-   "url": "https://www.channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166",
-   "publisher": "The Hindu + CNA",
-   "section": "World",
-   "published": "2026-12-31T03:58:14Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Xi Jinping tells Vladimir Putin will ‘maintain close exchanges’ in 2027: state media",
-     "url": "https://www.thehindu.com/news/international/xi-jinping-tells-vladimir-putin-will-maintain-close-exchanges-in-2027-state-media/article71875178.ece"
-    },
-    {
-     "publisher": "CNA",
-     "title": "Xi tells Putin will 'maintain close exchanges' in 2027",
-     "url": "https://www.channelnewsasia.com/east-asia/xi-putin-maintain-close-exchanges-2027-6744166"
-    }
-   ]
-  },
-  {
-   "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-   "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine",
-   "publisher": "CBS News + The Japan Times",
-   "section": "World",
-   "published": "2026-12-31T01:26:00Z",
-   "reports": [
-    {
-     "publisher": "CBS News",
-     "title": "Ukraine, Russia begin New Year's ceasefire after deadly strikes",
-     "url": "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce"
-    },
-    {
-     "publisher": "The Japan Times",
-     "title": "New Year ceasefire between Russia and Ukraine begins after deadly strikes",
-     "url": "https://www.japantimes.co.jp/news/2026/12/31/world/politics/new-year-ceasefire-russia-ukraine"
     }
    ]
   }
