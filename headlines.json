@@ -9,6 +9,20 @@
    "published": "2027-01-01T18:55:27Z"
   },
   {
+   "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+   "url": "https://arxiv.org/abs/2612.49257",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-01T05:00:00Z"
+  },
+  {
+   "title": "Manina-4B-HD-2.0: Pure Native GUI Grounding with Coordinate GRPO and Foveated Refinement",
+   "url": "https://arxiv.org/abs/2612.49343",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-01T05:00:00Z"
+  },
+  {
    "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
    "url": "https://arxiv.org/abs/2612.49247",
    "publisher": "arXiv",
@@ -338,45 +352,50 @@
    "published": "2026-12-29T05:00:00Z"
   },
   {
-   "title": "Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models",
-   "url": "https://arxiv.org/abs/2612.41550",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "Training Deep Networks as Teams of Reinforcement Learning Agents",
-   "url": "https://arxiv.org/abs/2612.41475",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "Macron says 'history will judge' his decade in power in final New Year address",
-   "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address",
-   "publisher": "ABC News + PBS News + Euronews + RFI",
+   "title": "Venezuela opposition leader calls for protests demanding elections in 2027",
+   "url": "https://www.straitstimes.com/world/venezuela-opposition-leader-calls-for-protests-demanding-elections-in-2027",
+   "publisher": "Al Jazeera + Hindustan Times + The Straits Times",
    "section": "World",
-   "published": "2027-01-01T08:19:20Z",
+   "published": "2027-01-02T00:08:00Z",
    "reports": [
     {
-     "publisher": "ABC News",
-     "title": "Macron says in farewell NYE address that 'history will judge' his 10 years in power",
-     "url": "https://abcnews.com/International/wireStory/macron-farewell-new-years-eve-address-history-judge-139287021"
+     "publisher": "Al Jazeera",
+     "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
+     "url": "https://www.aljazeera.com/news/2027/1/1/venezuelan-opposition-leader-machado-calls-for-protests-demanding-elections"
     },
     {
-     "publisher": "PBS News",
-     "title": "Macron says 'history will judge' his 10 years as president in last New Year's Eve address",
-     "url": "https://www.pbs.org/newshour/world/macron-says-history-will-judge-his-10-years-as-president-in-last-new-years-eve-address"
+     "publisher": "Hindustan Times",
+     "title": "Venezuela opposition leader Machado calls for January 23 protests demanding 2027 presidential election",
+     "url": "https://www.hindustantimes.com/world-news/venezuela-opposition-leader-machado-calls-for-january-23-protests-demanding-2027-presidential-election-101798836849227.html"
     },
     {
-     "publisher": "Euronews",
-     "title": "'History will judge my years in office', French president Emmanuel Macron says in final New Year address",
-     "url": "https://www.euronews.com/2027/01/01/history-will-judge-my-years-in-office-french-president-emmanuel-macron-says-in-final-new-y"
+     "publisher": "The Straits Times",
+     "title": "Venezuela opposition leader calls for protests demanding elections in 2027",
+     "url": "https://www.straitstimes.com/world/venezuela-opposition-leader-calls-for-protests-demanding-elections-in-2027"
+    }
+   ]
+  },
+  {
+   "title": "Littler to face Humphries in huge semi-final clash",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o",
+   "publisher": "Sky Sports + The Guardian + BBC News",
+   "section": "World",
+   "published": "2027-01-02T00:03:42Z",
+   "reports": [
+    {
+     "publisher": "Sky Sports",
+     "title": "Littler beats Cross in thriller to set up Humphries showdown",
+     "url": "https://www.skysports.com/darts/news/12040/13629113/world-darts-championship-luke-littler-books-luke-humphries-semi-final-after-beating-rob-cross-in-alexandra-palace-thriller"
     },
     {
-     "publisher": "RFI",
-     "title": "Macron says 'history will judge' his decade in power in final New Year address",
-     "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address"
+     "publisher": "The Guardian",
+     "title": "Luke Littler sets up heavyweight PDC world darts semi-final against Luke Humphries",
+     "url": "https://www.theguardian.com/sport/2027/jan/01/darts-pdc-world-championships-luke-humphries-littler-rob-cross-ross-smith-ryan-joyce"
+    },
+    {
+     "publisher": "BBC News",
+     "title": "Littler to face Humphries in huge semi-final clash",
+     "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o"
     }
    ]
   },
@@ -385,7 +404,7 @@
    "url": "https://www.channelnewsasia.com/world/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks-6746091",
    "publisher": "The Japan Times + The Hindu + CNA",
    "section": "World",
-   "published": "2027-01-01T19:54:44Z",
+   "published": "2027-01-01T19:54:00Z",
    "reports": [
     {
      "publisher": "The Japan Times",
@@ -477,50 +496,116 @@
    ]
   },
   {
-   "title": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
-   "url": "https://news.sky.com/story/donald-trump-reignites-trade-war-by-raising-tariffs-on-canadian-cars-and-auto-parts-13629038",
-   "publisher": "The Guardian + Hindustan Times + Sky News",
+   "title": "Explosions Heard In Dubai Amid Fresh US-Israel Strikes On Iran",
+   "url": "https://www.ndtv.com/world-news/explosions-heard-in-dubai-amid-fresh-us-israel-strikes-on-iran-12540360",
+   "publisher": "Hindustan Times + NDTV",
    "section": "World",
-   "published": "2027-01-01T07:28:00Z",
+   "published": "2027-01-02T01:50:37Z",
    "reports": [
     {
-     "publisher": "The Guardian",
-     "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
-     "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts"
-    },
-    {
      "publisher": "Hindustan Times",
-     "title": "Trump raises tariffs on Canadian cars and auto parts from 25% to 35%, offers lower rates for US production",
-     "url": "https://www.hindustantimes.com/world-news/us-news/trump-raises-tariffs-on-canadian-cars-and-auto-parts-from-25-to-35-offers-lower-rates-for-us-production-101798758944474.html"
+     "title": "US-Iran war LIVE: Explosions heard in Dubai, sirens sound in Kuwait after US-Israel strikes on Iran",
+     "url": "https://www.hindustantimes.com/world-news/us-iran-israel-war-live-updates-uae-jordan-dubai-news-jordan-saudi-trump-eisenkot-mojtaba-khamenei-strikes-attack-alert-101798850952853.html"
     },
     {
-     "publisher": "Sky News",
-     "title": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
-     "url": "https://news.sky.com/story/donald-trump-reignites-trade-war-by-raising-tariffs-on-canadian-cars-and-auto-parts-13629038"
+     "publisher": "NDTV",
+     "title": "Explosions Heard In Dubai Amid Fresh US-Israel Strikes On Iran",
+     "url": "https://www.ndtv.com/world-news/explosions-heard-in-dubai-amid-fresh-us-israel-strikes-on-iran-12540360"
     }
    ]
   },
   {
-   "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
-   "url": "https://www.channelnewsasia.com/world/us-trump-cold-war-era-communist-control-act-outlaw-6745371",
-   "publisher": "The Straits Times + The Hindu + CNA",
+   "title": "President Trump says US and Israel have launched joint campaign against Iran",
+   "url": "https://abcnews.com/International/wireStory/president-trump-us-israel-launched-joint-campaign-iran-139302281",
+   "publisher": "Al Jazeera + ABC News",
    "section": "World",
-   "published": "2027-01-01T03:13:09Z",
+   "published": "2027-01-02T00:08:13Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Trump says US and Israel have resumed strikes on Iran",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/trump-says-us-and-israel-have-resumed-strikes-on-iran"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "President Trump says US and Israel have launched joint campaign against Iran",
+     "url": "https://abcnews.com/International/wireStory/president-trump-us-israel-launched-joint-campaign-iran-139302281"
+    }
+   ]
+  },
+  {
+   "title": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+   "url": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089",
+   "publisher": "The Straits Times + NDTV",
+   "section": "World",
+   "published": "2027-01-01T22:47:15Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
-     "url": "https://www.straitstimes.com/world/united-states/trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-communist-party"
+     "title": "UK pulls diplomatic staff from Iran on security grounds",
+     "url": "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds"
     },
     {
-     "publisher": "The Hindu",
-     "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
-     "url": "https://www.thehindu.com/news/international/trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-communist-party/article71878018.ece"
-    },
+     "publisher": "NDTV",
+     "title": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+     "url": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089"
+    }
+   ]
+  },
+  {
+   "title": "US chip curbs on China set to become law, risking renewed trade tensions",
+   "url": "https://www.straitstimes.com/world/united-states/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions",
+   "publisher": "CNA + The Straits Times",
+   "section": "World",
+   "published": "2027-01-01T22:36:05Z",
+   "reports": [
     {
      "publisher": "CNA",
-     "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
-     "url": "https://www.channelnewsasia.com/world/us-trump-cold-war-era-communist-control-act-outlaw-6745371"
+     "title": "US chip curbs on China set to become law, risking renewed trade tensions",
+     "url": "https://www.channelnewsasia.com/world/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-6745901"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "US chip curbs on China set to become law, risking renewed trade tensions",
+     "url": "https://www.straitstimes.com/world/united-states/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions"
+    }
+   ]
+  },
+  {
+   "title": "18 Killed, Including 2 Children, In Israeli Strikes On Gaza",
+   "url": "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047",
+   "publisher": "France 24 + NDTV",
+   "section": "World",
+   "published": "2027-01-01T22:20:27Z",
+   "reports": [
+    {
+     "publisher": "France 24",
+     "title": "Israeli strikes in Gaza kill at least 18, including two children, in grisly start to 2027",
+     "url": "https://www.france24.com/en/middle-east/20270101-israeli-strikes-in-gaza-kill-15-including-two-children-in-grisly-start-to-2027"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "18 Killed, Including 2 Children, In Israeli Strikes On Gaza",
+     "url": "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047"
+    }
+   ]
+  },
+  {
+   "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026",
+   "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471",
+   "publisher": "PBS News + ABC News",
+   "section": "World",
+   "published": "2027-01-01T20:18:21Z",
+   "reports": [
+    {
+     "publisher": "PBS News",
+     "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
+     "url": "https://www.pbs.org/newshour/world/number-of-migrants-arriving-in-uk-after-crossing-english-channel-fell-to-6-year-low-in-2026"
+    },
+    {
+     "publisher": "ABC News",
+     "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026",
+     "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471"
     }
    ]
   },
@@ -540,25 +625,6 @@
      "publisher": "CNA",
      "title": "Israeli strikes in Gaza kill 20 in highest daily toll under Eisenkot",
      "url": "https://www.channelnewsasia.com/world/israeli-strikes-in-gaza-kill-20-in-highest-daily-toll-under-eisenkot-6746051"
-    }
-   ]
-  },
-  {
-   "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
-   "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471",
-   "publisher": "PBS News + ABC News",
-   "section": "World",
-   "published": "2027-01-01T17:15:12Z",
-   "reports": [
-    {
-     "publisher": "PBS News",
-     "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
-     "url": "https://www.pbs.org/newshour/world/number-of-migrants-arriving-in-uk-after-crossing-english-channel-fell-to-6-year-low-in-2026"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
-     "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471"
     }
    ]
   },
@@ -597,25 +663,6 @@
      "publisher": "PBS News",
      "title": "Trump boosts tariff on autos from Canada to 35% in latest protectionist move",
      "url": "https://www.pbs.org/newshour/world/trump-boosts-tariff-on-autos-from-canada-to-35-in-latest-protectionist-move"
-    }
-   ]
-  },
-  {
-   "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
-   "url": "https://www.pbs.org/newshour/nation/cuba-signals-potential-for-dialogue-after-u-s-strikes-as-havana-sees-increased-military-presence",
-   "publisher": "The Hindu + PBS News",
-   "section": "World",
-   "published": "2027-01-01T14:05:55Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
-     "url": "https://www.thehindu.com/news/international/cuba-signals-potential-for-dialogue-after-us-strikes-as-havana-sees-increased-military-presence/article71878850.ece"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
-     "url": "https://www.pbs.org/newshour/nation/cuba-signals-potential-for-dialogue-after-u-s-strikes-as-havana-sees-increased-military-presence"
     }
    ]
   },
@@ -677,78 +724,40 @@
    ]
   },
   {
-   "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-   "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131",
-   "publisher": "PBS News + ABC News",
+   "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
+   "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+   "publisher": "ABC News + Euronews",
    "section": "World",
-   "published": "2027-01-01T08:58:20Z",
+   "published": "2027-01-01T09:27:06Z",
    "reports": [
-    {
-     "publisher": "PBS News",
-     "title": "Russia and Ukraine enter 48-hour New Year's ceasefire, swap hundreds more prisoners",
-     "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-enter-48-hour-new-years-ceasefire-swap-hundreds-more-prisoners"
-    },
     {
      "publisher": "ABC News",
      "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
      "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
-    }
-   ]
-  },
-  {
-   "title": "US planning commission approves Trump's DC golf course project despite public opposition",
-   "url": "https://www.euronews.com/2027/01/01/us-planning-commission-approves-trumps-dc-golf-course-project-despite-public-opposition",
-   "publisher": "The Hindu + Euronews",
-   "section": "World",
-   "published": "2027-01-01T07:13:41Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Planning commission approves Trump's DC golf course project despite overwhelming public opposition",
-     "url": "https://www.thehindu.com/news/international/planning-commission-approves-trumps-dc-golf-course-project-despite-overwhelming-public-opposition/article71878875.ece"
     },
     {
      "publisher": "Euronews",
-     "title": "US planning commission approves Trump's DC golf course project despite public opposition",
-     "url": "https://www.euronews.com/2027/01/01/us-planning-commission-approves-trumps-dc-golf-course-project-despite-public-opposition"
+     "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
+     "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce"
     }
    ]
   },
   {
-   "title": "Russia and Ukraine mark the New Year after trading accusations of breaking truce",
-   "url": "https://www.japantimes.co.jp/news/2027/01/01/world/russia-ukraine-new-year-truce",
-   "publisher": "The Hindu + The Japan Times",
+   "title": "Macron says 'history will judge' his decade in power in final New Year address",
+   "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address",
+   "publisher": "Euronews + RFI",
    "section": "World",
-   "published": "2027-01-01T01:01:00Z",
+   "published": "2027-01-01T08:19:20Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged",
-     "url": "https://www.thehindu.com/news/international/russia-ukraine-trade-accusations-of-breaking-new-year-truce-as-700-pows-are-exchanged/article71878011.ece"
+     "publisher": "Euronews",
+     "title": "'History will judge my years in office', French president Emmanuel Macron says in final New Year address",
+     "url": "https://www.euronews.com/2027/01/01/history-will-judge-my-years-in-office-french-president-emmanuel-macron-says-in-final-new-y"
     },
     {
-     "publisher": "The Japan Times",
-     "title": "Russia and Ukraine mark the New Year after trading accusations of breaking truce",
-     "url": "https://www.japantimes.co.jp/news/2027/01/01/world/russia-ukraine-new-year-truce"
-    }
-   ]
-  },
-  {
-   "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
-   "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25",
-   "publisher": "The Japan Times + The Straits Times",
-   "section": "World",
-   "published": "2027-01-01T00:10:00Z",
-   "reports": [
-    {
-     "publisher": "The Japan Times",
-     "title": "U.S. raises tariff on Canadian autos, intensifying trade war",
-     "url": "https://www.japantimes.co.jp/business/2027/01/01/economy/us-raises-tariff-canadian-cars"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "US raises tariff on Canadian autos to 35% from 25%, intensifying trade war",
-     "url": "https://www.straitstimes.com/world/united-states/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25"
+     "publisher": "RFI",
+     "title": "Macron says 'history will judge' his decade in power in final New Year address",
+     "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address"
     }
    ]
   }

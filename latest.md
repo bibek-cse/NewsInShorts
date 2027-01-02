@@ -184,6 +184,8 @@ Sources: [Arena: Arena Leaderboard Dataset (CC BY 4.0)](https://huggingface.co/d
 
 More headlines:
 
+- Akili: Recognition of Prior Exposure Under Bounded Language Model Memory ([arXiv](https://arxiv.org/abs/2612.49257))
+- Manina-4B-HD-2.0: Pure Native GUI Grounding with Coordinate GRPO and Foveated Refinement ([arXiv](https://arxiv.org/abs/2612.49343))
 - An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR ([arXiv](https://arxiv.org/abs/2612.49247))
 - Explainable Machine Learning for Non-Technical Loss Detection in Power Systems ([arXiv](https://arxiv.org/abs/2612.49254))
 - MatDuet: Agentic Procedural Material Extraction from Generative Video Models ([arXiv](https://arxiv.org/abs/2612.49288))
@@ -194,8 +196,6 @@ More headlines:
 - CausalMix: Benchmarking Hybrid Causal Discovery with Language Models ([arXiv](https://arxiv.org/abs/2612.47348))
 - SUTRA: Sound Upstream Trajectories Reinforce Accuracy ([arXiv](https://arxiv.org/abs/2612.47325))
 - FATE: Finetuning Vision Foundation Models to Unleash the Unified Test-Time Learning Ability ([arXiv](https://arxiv.org/abs/2612.47253))
-- Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents ([arXiv](https://arxiv.org/abs/2612.47277))
-- Multi-Hop Memory Propagation Attacks in Multi-Agent Systems ([arXiv](https://arxiv.org/abs/2612.47304))
 
 ## Trending on GitHub
 
