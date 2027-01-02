@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Record Real or Fake?</title><link rel="icon" href="icon.svg">
+<style>
+:root{--ink:#101117;--card:#1a1c25;--line:#2c2f3c;--soft:#a9aec0;--red:#e62129;--gold:#ffd60a;--green:#40d0a0}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--ink);color:#fafafc;font:17px/1.5 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:680px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px}p{margin:0 0 14px}.soft{color:var(--soft);font-size:15px}
+button,.button{font:600 17px/1.2 system-ui,sans-serif;min-height:52px;padding:14px 20px;border:0;border-radius:14px;background:#2a2d3a;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--red)}.wide{width:100%}
+ol.parts{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+ol.parts button{width:100%;justify-content:flex-start;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);padding:14px 16px}
+ol.parts .dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-size:15px}
+ol.parts .done .dot{background:var(--green);border-color:var(--green);color:#0c1512}
+ol.parts small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
+#stage{position:fixed;inset:0;background:var(--ink);display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
+#stage.on{display:flex}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:var(--soft);font-size:15px}
+.live{display:inline-flex;align-items:center;gap:8px}.live i{width:12px;height:12px;border-radius:50%;background:var(--soft)}.recording .live i{background:var(--red);animation:b 1.2s infinite}@keyframes b{50%{opacity:.25}}
+#card{flex:1;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:14px 0;max-width:680px;width:100%;margin:0 auto}
+#now{font-size:clamp(25px,7vw,38px);line-height:1.32;font-weight:650;margin:auto 0 0}#next{font-size:18px;color:#7d8296;margin:0 0 auto}
+#tag{align-self:flex-start;background:var(--gold);color:#151515;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px;display:none;margin-top:auto}.ask #tag{display:block}.ask #now{margin-top:0}
+#hint{color:var(--soft);font-size:17px;margin:0}
+.bar{height:8px;border-radius:4px;background:#262936;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--green)}
+.row{display:flex;gap:10px;margin-top:12px;max-width:680px;width:100%;margin-inline:auto}.row button{flex:1}.row .main{flex:2}
+audio{width:100%;margin:4px 0 0}#say{min-height:1.5em;color:var(--gold)}a{color:#ffb4ae}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main id="home"><h1 id="title">Loading the script…</h1><p class="soft" id="about"></p><p id="say" role="status"></p>
+<ol class="parts" id="parts"></ol>
+<div id="finish" hidden><button class="main wide" id="save">Save recording</button>
+<p class="soft" style="margin-top:14px">Then <a id="up" target="_blank" rel="noopener">upload that file to GitHub</a> and tap <b>Commit changes</b>. The video is made and scheduled by itself. The recording is public on GitHub, like the video.</p></div>
+<p class="soft">Your recording stays on this phone until you upload it. Use a quiet room and hold the phone about 20 cm away.</p></main>
+<section id="stage" aria-label="Recording"><div class="top"><span class="live"><i></i><span id="clock">Ready</span></span><span id="where"></span></div>
+<div class="bar" aria-hidden="true"><i id="level"></i></div>
+<div id="card"><span id="tag">In your own words</span><p id="now" aria-live="polite"></p><p id="hint"></p><p id="next"></p><audio id="play" controls hidden></audio></div>
+<div class="row" id="keys"></div></section>
+<script>
+const REPO="bibek-cse/NewsInShorts",$=i=>document.getElementById(i);
+let pack,takes={},db,rec,stream,part,at=0,marks=[],t0=0,chunks=[],timer,meter,kind="";
+const words=s=>s.trim().split(/\s+/).length;
+const secs=s=>Math.round(s.cards.reduce((n,c)=>n+(c.ask?40:words(c.say)/125*60),0));
+const nice=n=>n<60?n+" sec":Math.floor(n/60)+" min"+(n%60?" "+n%60+" sec":"");
+const open=()=>new Promise(r=>{try{const q=indexedDB.open("record",1);q.onupgradeneeded=()=>q.result.createObjectStore("takes");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const store=(k,v)=>new Promise(r=>{if(!db)return r();try{const t=db.transaction("takes","readwrite"),s=t.objectStore("takes");v?s.put(v,k):s.delete(k);t.oncomplete=r;t.onerror=r}catch(e){r()}});
+const kept=()=>new Promise(r=>{if(!db)return r({});const o={};try{const q=db.transaction("takes").objectStore("takes").openCursor();q.onsuccess=()=>{const c=q.result;if(c){if(c.key.startsWith(pack.week+"/"))o[c.key.split("/")[1]]=c.value;c.continue()}else r(o)};q.onerror=()=>r(o)}catch(e){r(o)}});
+async function start(){
+  try{const r=await fetch(`https://raw.githubusercontent.com/${REPO}/weekly/current.json?t=${Date.now()}`);if(!r.ok)throw 0;pack=await r.json()}
+  catch(e){$("title").textContent="No script yet";$("about").textContent="A new script is prepared every Saturday morning. Please check your connection, or come back later.";return}
+  db=await open();takes=await kept();
+  $("title").textContent=`${pack.show} #${pack.number}`;
+  $("up").href=`https://github.com/${REPO}/upload/main/my-voice`;list()}
+function list(){
+  const total=pack.sections.reduce((n,s)=>n+secs(s),0),done=pack.sections.filter(s=>takes[s.id]).length;
+  $("about").textContent=`${pack.sections.length} parts, about ${nice(total)}. ${done?done+" recorded. ":""}Tap a part to record it. You can redo any part.`;
+  $("parts").replaceChildren(...pack.sections.map((s,i)=>{const li=document.createElement("li"),b=document.createElement("button"),d=document.createElement("span"),x=document.createElement("span"),m=document.createElement("small");
+    d.className="dot";d.textContent=takes[s.id]?"✓":i+1;x.textContent=s.title;m.textContent=takes[s.id]?"Recorded. Tap to hear it or do it again":`About ${nice(secs(s))}`;x.append(m);if(takes[s.id])b.className="done";b.append(d,x);b.onclick=()=>enter(i);li.append(b);return li}));
+  $("finish").hidden=!done||!takes.open;$("save").textContent=done<pack.sections.length?`Save recording (${done} of ${pack.sections.length} parts)`:"Save recording"}
+function keys(...k){$("keys").replaceChildren(...k.map(([text,go,main])=>{const b=document.createElement("button");b.textContent=text;if(main)b.className="main";b.onclick=go;return b}))}
+function show(i){const c=part.cards[i],n=part.cards[i+1];$("stage").classList.toggle("ask",!!c.ask);$("now").textContent=c.ask||c.say;$("hint").textContent=c.ask?`For example: ${c.hint}. About 40 seconds.`:"";$("next").textContent=n?"Next: "+(n.ask?"your own view":n.say):"";$("where").textContent=`${i+1} of ${part.cards.length}`}
+function enter(i){part=pack.sections[i];at=0;$("say").textContent="";$("stage").classList.add("on");$("home").inert=true;const had=takes[part.id];$("clock").textContent=part.title;show(0);$("play").hidden=!had;if(had){$("play").src=URL.createObjectURL(had.blob)}
+  keys(["Back",leave],[had?"Record again":"Start recording",go,1])}
+function leave(){stop(true);$("stage").classList.remove("on","ask");$("home").inert=false;list()}
+async function go(){
+  $("play").pause();$("play").hidden=true;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true,channelCount:1}})}
+  catch(e){leave();$("say").textContent="The microphone is blocked. Allow it for this page in your browser settings, then try again.";return}
+  kind=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus"].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));
+  if(!kind){leave();$("say").textContent="This browser cannot record. Please open the page in Chrome or Safari.";return}
+  chunks=[];marks=[0];at=0;rec=new MediaRecorder(stream,{mimeType:kind,audioBitsPerSecond:96000});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstart=()=>{t0=performance.now();$("stage").classList.add("recording")};rec.start(1000);
+  try{window.wake=await navigator.wakeLock?.request("screen")}catch(e){}
+  show(0);step();timer=setInterval(()=>{const n=Math.floor((performance.now()-t0)/1000);$("clock").textContent=`Recording ${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`},250);
+  try{meter=new (window.AudioContext||webkitAudioContext)();const a=meter.createAnalyser(),d=new Uint8Array(512);a.fftSize=512;meter.createMediaStreamSource(stream).connect(a);(function f(){if(!rec)return;a.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));$("level").style.width=Math.min(100,m*1.4)+"%";requestAnimationFrame(f)})()}catch(e){}}
+function step(){const end=at===part.cards.length-1;keys(["Start over",()=>{stop(true);go()}],[end?"Finish":"Next",end?finish:()=>{at++;marks.push(Math.round(performance.now()-t0));show(at);step()},1])}
+function stop(drop){clearInterval(timer);$("stage").classList.remove("recording");$("level").style.width=0;const r=rec;rec=null;if(r&&r.state!=="inactive"){if(drop)r.ondataavailable=null;r.stop()}stream?.getTracks().forEach(t=>t.stop());stream=null;meter?.close?.();meter=null;window.wake?.release?.().catch(()=>{})}
+function finish(){const r=rec,m=marks,p=part;if(!r)return;keys(["Saving…",()=>{}]);
+  r.onstop=async()=>{const blob=new Blob(chunks,{type:kind.split(";")[0]});takes[p.id]={blob,marks:m};await store(pack.week+"/"+p.id,takes[p.id]);$("clock").textContent="Recorded";$("play").hidden=false;$("play").src=URL.createObjectURL(blob);
+    const i=pack.sections.findIndex((s,k)=>!takes[s.id]);keys(["Do it again",go],i<0?["All done",leave,1]:["Next part",()=>enter(i),1])};stop()}
+/* one zip file, stored without compression, because sound is compressed already */
+const table=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(const x of b)c=table[(c^x)&255]^(c>>>8);return ~c>>>0};
+function zip(files){const out=[],dir=[];let pos=0;for(const [name,data] of files){const n=new TextEncoder().encode(name),c=crc(data),h=new DataView(new ArrayBuffer(30)),d=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);h.setUint32(14,c,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,n.length,true);
+  d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(14,33,true);d.setUint32(16,c,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,n.length,true);d.setUint32(42,pos,true);
+  out.push(h.buffer,n,data);dir.push(d.buffer,n);pos+=30+n.length+data.length}
+  const size=dir.reduce((s,x)=>s+(x.byteLength??x.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,pos,true);
+  return new Blob([...out,...dir,e.buffer],{type:"application/zip"})}
+async function bundle(){const files=[],parts=[];for(const s of pack.sections){const t=takes[s.id];if(!t)continue;const ext=t.blob.type.includes("mp4")?"m4a":t.blob.type.includes("ogg")?"ogg":"webm",file=`${s.id}.${ext}`;files.push([file,new Uint8Array(await t.blob.arrayBuffer())]);parts.push({id:s.id,file,marks:t.marks})}
+  files.unshift(["recording.json",new TextEncoder().encode(JSON.stringify({week:pack.week,parts}))]);return zip(files)}
+$("save").onclick=async()=>{const b=await bundle(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`voice-${pack.week}.zip`;document.body.append(a);a.click();a.remove();$("say").textContent=`Saved voice-${pack.week}.zip (${(b.size/1e6).toFixed(1)} MB) in your downloads.`+(b.size>24.5e6?" It is larger than GitHub accepts (25 MB). Please record shorter answers.":"")};
+addEventListener("beforeunload",e=>{if(rec)e.preventDefault()});start();
+</script></body></html>
