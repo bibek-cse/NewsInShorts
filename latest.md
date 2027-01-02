@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Artemis III SLS rocket rolls out for testing
+2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/artemis-iii-sls-short-stack-rolls-out-fafa2d.html)
+
+The short stack configuration includes the core stage and twin solid rocket boosters. This short stack will undergo a tanking test to evaluate hardware and procedures. Four astronauts will go into low Earth orbit on Orion with Artemis III. This mission prepares for future crewed lunar landings with test systems.
+
+Sources: [NASA: Artemis III SLS Short Stack Rolls Out](https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/)
+
 ### Iran fires missiles at Israel following US-Israeli strikes
 2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/iran-fires-missiles-at-israel-in-retalia-5e889c.html)
 
@@ -81,13 +88,6 @@ China's Foreign Minister criticized a US attack on Cuba, Al Jazeera reports. Chi
 
 Sources: [Al Jazeera: China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties](https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss); [CNA: Chinese foreign minister hails 'historic' year in US ties](https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846)
 
-### US chip export controls threaten U.S.-China ties
-29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/what-to-know-about-how-new-u-s-chip-expo-dfad9e.html)
-
-New U.S. chip export controls are set to become law in January. These measures affect U.S. chipmakers and leaders in Japan and South Korea. The package includes the MATCH Act, AI Overwatch Act, and Chip Security Act. Restrictions tighten on advanced chipmaking equipment exports to China.
-
-Sources: [PBS News: What to know about how new U.S. chip export controls may affect China and the world](https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world); [ABC News: What to know about how new US chip export curbs would impact China and the world](https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989)
-
 More headlines:
 
 - FIDE January 2027 rating list published ([FIDE](https://www.fide.com/fide-january-2027-rating-list-published/))
@@ -104,6 +104,13 @@ More headlines:
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
 
 ## AI News
+
+### How China is building its AI industry
+2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-china-is-building-its-ai-industry-204c74.html)
+
+China's AI industry involves companies, universities, and the military working together. State planning guides firms, shielding them from foreign competition for advantages. Companies must ensure AI content upholds CCP ideology and safeguards user data. Companies are required to limit the use of data deemed "unsafe" and test models. Chinese AI models often express views closely aligned with the CCP and government. Models with open weights allow others to bypass many of the required restrictions.
+
+Sources: [Wikipedia: Artificial intelligence industry in China](https://en.wikipedia.org/wiki/Artificial_intelligence_industry_in_China)
 
 ### Which AI model leads right now?
 1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/which-ai-model-leads-right-now-768ad5.html)
@@ -174,13 +181,6 @@ Sources: [Google AI for Developers: Google AI Studio](https://aistudio.google.co
 First, text must be converted to numbers because algorithms process numbers, not text. A vocabulary is chosen, and unique integer indices are assigned to each vocabulary entry. Then, an embedding is associated with that integer index, preparing it for processing. GPTs are initially pre-trained to predict the next word from a large amount of data. These models are often fine-tuned afterward to follow instructions and act as assistants. The model is generally based on the transformer architecture, which processes relationships simultaneously.
 
 Sources: [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model)
-
-### Which AI model leads right now?
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/which-ai-model-leads-right-now-7820b6.html)
-
-For everyday chat, GPT-6.3 Astra by OpenAI leads, but Gemini 4 Carbon is almost level. For building websites, GPT-6.3 Astra by OpenAI leads, ahead of Claude Opus 5.6. For long agent tasks, Claude Fable 5.2 by Anthropic leads, ahead of GPT-6.3 Astra. For making pictures, GPT-Image-2.5 Sunburst by OpenAI leads, ahead of GPT-Image-2.6 Sunburst. For making video, Muse Video 2 by Meta leads, but Dreamina Seedance 2.6 (720p) is almost level. These rankings change often, so test two models on your own task.
-
-Sources: [Arena: Arena Leaderboard Dataset (CC BY 4.0)](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)
 
 More headlines:
 
