@@ -2,6 +2,27 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs",
+   "url": "https://arxiv.org/abs/2612.49306",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-02T05:00:00Z"
+  },
+  {
+   "title": "Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision",
+   "url": "https://arxiv.org/abs/2612.49322",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-02T05:00:00Z"
+  },
+  {
+   "title": "Rigorous Knowledge and Efficient Queries for Trustworthy AI, Proceedings of the 5th Workshop on Logic and Practice of Programming (LPOP)",
+   "url": "https://arxiv.org/abs/2612.49312",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-02T05:00:00Z"
+  },
+  {
    "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
    "url": "https://arxiv.org/abs/2612.49295",
    "publisher": "arXiv",
@@ -93,6 +114,13 @@
    "published": "2027-01-01T03:02:03Z"
   },
   {
+   "title": "wan-video-cost-comparison: Explore AI video tools and reviews at https://aicompanionexplorer.com . Compare Wan 2.2 text-to-video and image-to-video runs by cost per usable second.",
+   "url": "https://github.com/indahcajames65/wan-video-cost-comparison",
+   "publisher": "GitHub",
+   "section": "Trending",
+   "published": "2026-12-31T20:44:38Z"
+  },
+  {
    "title": "What’s Up: January 2027 Skywatching Tips from NASA",
    "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
    "publisher": "NASA",
@@ -112,6 +140,13 @@
    "publisher": "NASA",
    "section": "World",
    "published": "2026-12-31T15:38:20Z"
+  },
+  {
+   "title": "OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads.",
+   "url": "https://github.com/chayanforyou/OpenScanner",
+   "publisher": "GitHub",
+   "section": "Trending",
+   "published": "2026-12-31T10:15:46Z"
   },
   {
    "title": "unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed.",
@@ -317,41 +352,6 @@
    "published": "2026-12-30T00:00:00Z"
   },
   {
-   "title": "NASA Awards Program Analysis, Support Services Contract",
-   "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
-   "publisher": "NASA",
-   "section": "World",
-   "published": "2026-12-29T21:05:59Z"
-  },
-  {
-   "title": "FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders",
-   "url": "https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/",
-   "publisher": "FIDE",
-   "section": "World",
-   "published": "2026-12-29T21:01:14Z"
-  },
-  {
-   "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
-   "url": "https://arxiv.org/abs/2612.41563",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights",
-   "url": "https://arxiv.org/abs/2612.41547",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "Visual Grounding and Explainability for Prompt-Driven Radiology Report Generation",
-   "url": "https://arxiv.org/abs/2612.41567",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
    "title": "A look at the ‘mother of all bombs’ that the US military says it used against Iran",
    "url": "https://www.channelnewsasia.com/world/us-iran-war-mother-all-bombs-gbu-43-massive-ordnance-6746551",
    "publisher": "The Hindu + The Straits Times + CNA",
@@ -376,17 +376,107 @@
    ]
   },
   {
+   "title": "Trump says strikes in Iran will continue until \"total victory\"",
+   "url": "https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran",
+   "publisher": "Al Jazeera + CBS News",
+   "section": "World",
+   "published": "2027-01-02T16:12:32Z",
+   "reports": [
+    {
+     "publisher": "Al Jazeera",
+     "title": "Trump says military strikes on Iran will continue until ‘total victory’",
+     "url": "https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference"
+    },
+    {
+     "publisher": "CBS News",
+     "title": "Trump says strikes in Iran will continue until \"total victory\"",
+     "url": "https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran"
+    }
+   ]
+  },
+  {
+   "title": "Trump says huge new attacks aim to destroy Iran’s military",
+   "url": "https://www.straitstimes.com/world/middle-east/trump-says-huge-new-attacks-aim-to-destroy-irans-military",
+   "publisher": "CNA + The Straits Times",
+   "section": "World",
+   "published": "2027-01-02T15:56:00Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Trump says huge new attacks aim to destroy Iran's military",
+     "url": "https://www.channelnewsasia.com/world/us-israel-strikes-iran-leader-killed-6746776"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Trump says huge new attacks aim to destroy Iran’s military",
+     "url": "https://www.straitstimes.com/world/middle-east/trump-says-huge-new-attacks-aim-to-destroy-irans-military"
+    }
+   ]
+  },
+  {
+   "title": "Trump says war only ends when US has 'destroyed Iran's war machine'",
+   "url": "https://www.france24.com/en/trump-says-war-only-ends-when-us-has-destroyed-iran-s-war-machine",
+   "publisher": "Hindustan Times + France 24",
+   "section": "World",
+   "published": "2027-01-02T15:09:47Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "'We are not leaving’: Trump says US military will continue striking Iran until its war machine is destroyed",
+     "url": "https://www.hindustantimes.com/world-news/we-are-not-leaving-trump-says-us-military-will-continue-striking-iran-until-its-war-machine-is-destroyed-101798897361738.html"
+    },
+    {
+     "publisher": "France 24",
+     "title": "Trump says war only ends when US has 'destroyed Iran's war machine'",
+     "url": "https://www.france24.com/en/trump-says-war-only-ends-when-us-has-destroyed-iran-s-war-machine"
+    }
+   ]
+  },
+  {
+   "title": "Air travel chaos deepens in Middle East after renewed US-Iran hostilities",
+   "url": "https://www.straitstimes.com/world/europe/air-travel-chaos-deepens-in-middle-east-after-renewed-us-iran-hostilities",
+   "publisher": "CNA + The Straits Times",
+   "section": "World",
+   "published": "2027-01-02T13:43:16Z",
+   "reports": [
+    {
+     "publisher": "CNA",
+     "title": "Air travel chaos spreads in Middle East after renewed US-Iran hostilities",
+     "url": "https://www.channelnewsasia.com/world/us-iran-strikes-air-travel-chaos-middle-east-6746746"
+    },
+    {
+     "publisher": "The Straits Times",
+     "title": "Air travel chaos deepens in Middle East after renewed US-Iran hostilities",
+     "url": "https://www.straitstimes.com/world/europe/air-travel-chaos-deepens-in-middle-east-after-renewed-us-iran-hostilities"
+    }
+   ]
+  },
+  {
+   "title": "Ali Khamenei To Saeed Jalili: Key Iranian Figures Killed In Israel-US Blitz",
+   "url": "https://www.ndtv.com/world-news/ali-khamenei-to-ali-larijani-irans-key-figures-killed-since-war-against-us-israel-began-12541899",
+   "publisher": "Hindustan Times + NDTV",
+   "section": "World",
+   "published": "2027-01-02T11:32:02Z",
+   "reports": [
+    {
+     "publisher": "Hindustan Times",
+     "title": "From Supreme Leader Ali Khamenei to Ali Larijani and Saeed Jalili: Iran's key figures killed since war began",
+     "url": "https://www.hindustantimes.com/world-news/from-supreme-leader-ali-khamenei-to-ali-larijani-and-saeed-jalili-irans-key-figures-killed-since-war-began-101798878049373.html"
+    },
+    {
+     "publisher": "NDTV",
+     "title": "Ali Khamenei To Saeed Jalili: Key Iranian Figures Killed In Israel-US Blitz",
+     "url": "https://www.ndtv.com/world-news/ali-khamenei-to-ali-larijani-irans-key-figures-killed-since-war-against-us-israel-began-12541899"
+    }
+   ]
+  },
+  {
    "title": "U.S. and Israel launch joint campaign against Iran as unpopular war intensifies anew",
    "url": "https://www.thehindu.com/news/international/usa-america-israel-strike-iran-updates-january-2-2027/article71881676.ece",
-   "publisher": "The Straits Times + The Korea Herald + The Hindu",
+   "publisher": "The Korea Herald + The Hindu",
    "section": "World",
    "published": "2027-01-02T06:04:48Z",
    "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
-     "url": "https://www.straitstimes.com/world/middle-east/trump-says-us-and-israel-have-launched-joint-campaign-against-iran"
-    },
     {
      "publisher": "The Korea Herald",
      "title": "US, Israel launch joint campaign against Iran as unpopular war intensifies again",
@@ -400,102 +490,40 @@
    ]
   },
   {
-   "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
-   "url": "https://abcnews.com/International/wireStory/ukraine-russian-attacks-kill-6-sides-trade-accusations-139296576",
-   "publisher": "The Hindu + PBS News + ABC News",
+   "title": "Littler to face Humphries in titanic semi-final tie",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o",
+   "publisher": "The Guardian + BBC News",
    "section": "World",
-   "published": "2027-01-01T17:20:55Z",
+   "published": "2027-01-02T00:03:42Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
-     "url": "https://www.thehindu.com/news/international/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations/article71879908.ece"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
-     "url": "https://www.pbs.org/newshour/world/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations"
-    },
-    {
-     "publisher": "ABC News",
-     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
-     "url": "https://abcnews.com/International/wireStory/ukraine-russian-attacks-kill-6-sides-trade-accusations-139296576"
-    }
-   ]
-  },
-  {
-   "title": "Littler 'might not' play in 2027 Premier League",
-   "url": "https://www.bbc.co.uk/sport/darts/articles/cm877j51n4djo",
-   "publisher": "Sky Sports + BBC News",
-   "section": "World",
-   "published": "2027-01-02T07:59:25Z",
-   "reports": [
-    {
-     "publisher": "Sky Sports",
-     "title": "Littler reveals doubts over Premier League Darts participation",
-     "url": "https://www.skysports.com/darts/news/12040/13629252/luke-littler-reveals-doubts-over-premier-league-darts-2027-participation-after-reaching-world-championship-semi-finals"
+     "publisher": "The Guardian",
+     "title": "Luke Littler sets up heavyweight PDC world darts semi-final against Luke Humphries",
+     "url": "https://www.theguardian.com/sport/2027/jan/01/darts-pdc-world-championships-luke-humphries-littler-rob-cross-ross-smith-ryan-joyce"
     },
     {
      "publisher": "BBC News",
-     "title": "Littler 'might not' play in 2027 Premier League",
-     "url": "https://www.bbc.co.uk/sport/darts/articles/cm877j51n4djo"
+     "title": "Littler to face Humphries in titanic semi-final tie",
+     "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o"
     }
    ]
   },
   {
-   "title": "Iran says ex-nuclear negotiator Saeed Jalili killed in U.S.-Israel strikes",
-   "url": "https://www.thehindu.com/news/international/iran-says-ex-nuclear-negotiator-saeed-jalili-killed-in-us-israel-strikes/article71882589.ece",
-   "publisher": "NDTV + The Hindu",
-   "section": "World",
-   "published": "2027-01-02T06:06:06Z",
-   "reports": [
-    {
-     "publisher": "NDTV",
-     "title": "Iran's Former Nuclear Negotiator Saeed Jalili Killed In US-Israeli Airstrikes",
-     "url": "https://www.ndtv.com/world-news/us-iran-israel-war-irans-former-nuclear-negotiator-saeed-jalili-killed-in-us-israeli-airstrikes-12540802"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Iran says ex-nuclear negotiator Saeed Jalili killed in U.S.-Israel strikes",
-     "url": "https://www.thehindu.com/news/international/iran-says-ex-nuclear-negotiator-saeed-jalili-killed-in-us-israel-strikes/article71882589.ece"
-    }
-   ]
-  },
-  {
-   "title": "US chip curbs on China set to become law, risking renewed trade tensions",
-   "url": "https://www.straitstimes.com/world/united-states/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions",
-   "publisher": "CNA + The Straits Times",
-   "section": "World",
-   "published": "2027-01-01T22:36:05Z",
-   "reports": [
-    {
-     "publisher": "CNA",
-     "title": "US chip curbs on China set to become law, risking renewed trade tensions",
-     "url": "https://www.channelnewsasia.com/world/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-6745901"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "US chip curbs on China set to become law, risking renewed trade tensions",
-     "url": "https://www.straitstimes.com/world/united-states/us-chip-curbs-on-china-set-to-become-law-risking-renewed-trade-tensions"
-    }
-   ]
-  },
-  {
-   "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026",
-   "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471",
+   "title": "Here's where things stand as US-Iran tensions rise again",
+   "url": "https://abcnews.com/International/wireStory/things-stand-us-iran-tensions-rise-139301163",
    "publisher": "PBS News + ABC News",
    "section": "World",
-   "published": "2027-01-01T20:18:21Z",
+   "published": "2027-01-01T20:51:20Z",
    "reports": [
     {
      "publisher": "PBS News",
-     "title": "Number of migrants arriving in UK after crossing English Channel fell to 6-year low in 2026",
-     "url": "https://www.pbs.org/newshour/world/number-of-migrants-arriving-in-uk-after-crossing-english-channel-fell-to-6-year-low-in-2026"
+     "title": "Where things stand as U.S.-Iran tensions rise again",
+     "url": "https://www.pbs.org/newshour/world/where-things-stand-as-u-s-iran-tensions-rise-again"
     },
     {
      "publisher": "ABC News",
-     "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026",
-     "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471"
+     "title": "Here's where things stand as US-Iran tensions rise again",
+     "url": "https://abcnews.com/International/wireStory/things-stand-us-iran-tensions-rise-139301163"
     }
    ]
   },
@@ -519,40 +547,21 @@
    ]
   },
   {
-   "title": "Israeli strikes in Gaza kill 20 in highest daily toll under Eisenkot",
-   "url": "https://www.channelnewsasia.com/world/israeli-strikes-in-gaza-kill-20-in-highest-daily-toll-under-eisenkot-6746051",
-   "publisher": "The Hindu + CNA",
+   "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+   "url": "https://abcnews.com/International/wireStory/ukraine-russian-attacks-kill-6-sides-trade-accusations-139296576",
+   "publisher": "PBS News + ABC News",
    "section": "World",
-   "published": "2027-01-01T18:39:29Z",
+   "published": "2027-01-01T17:20:55Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "Israeli strikes kill at least 18 in Gaza, highest daily toll under Eisenkot",
-     "url": "https://www.thehindu.com/news/international/israeli-strikes-in-gaza-kill-13-including-two-children-rescue-services/article71879624.ece"
+     "publisher": "PBS News",
+     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://www.pbs.org/newshour/world/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations"
     },
     {
-     "publisher": "CNA",
-     "title": "Israeli strikes in Gaza kill 20 in highest daily toll under Eisenkot",
-     "url": "https://www.channelnewsasia.com/world/israeli-strikes-in-gaza-kill-20-in-highest-daily-toll-under-eisenkot-6746051"
-    }
-   ]
-  },
-  {
-   "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
-   "url": "https://www.france24.com/en/survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire",
-   "publisher": "The Guardian + France 24",
-   "section": "World",
-   "published": "2027-01-01T15:08:50Z",
-   "reports": [
-    {
-     "publisher": "The Guardian",
-     "title": "Crans-Montana bereaved have ‘right to justice’, says Swiss president on anniversary of fire",
-     "url": "https://www.theguardian.com/world/2027/jan/01/crans-montana-fire-anniversary-switzerland"
-    },
-    {
-     "publisher": "France 24",
-     "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
-     "url": "https://www.france24.com/en/survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire"
+     "publisher": "ABC News",
+     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://abcnews.com/International/wireStory/ukraine-russian-attacks-kill-6-sides-trade-accusations-139296576"
     }
    ]
   }

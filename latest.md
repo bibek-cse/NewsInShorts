@@ -99,9 +99,9 @@ More headlines:
 - TB 26-11: Woven Fabric for Use in a High Oxygen Environment ([NASA](https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/))
 - Snowy Chicago ([NASA](https://www.nasa.gov/image-article/snowy-chicago/))
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions-2/))
-- NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
-- FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
 - A look at the ‘mother of all bombs’ that the US military says it used against Iran ([The Hindu](https://www.thehindu.com/news/international/a-look-at-mother-of-all-bombs-that-us-military-says-it-used-against-iran/article71882658.ece), [The Straits Times](https://www.straitstimes.com/world/middle-east/a-look-at-the-mother-of-all-bombs-that-the-us-military-says-it-used-against-iran), [CNA](https://www.channelnewsasia.com/world/us-iran-war-mother-all-bombs-gbu-43-massive-ordnance-6746551))
+- Trump says strikes in Iran will continue until "total victory" ([Al Jazeera](https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference), [CBS News](https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran))
+- Trump says huge new attacks aim to destroy Iran’s military ([CNA](https://www.channelnewsasia.com/world/us-israel-strikes-iran-leader-killed-6746776), [The Straits Times](https://www.straitstimes.com/world/middle-east/trump-says-huge-new-attacks-aim-to-destroy-irans-military))
 
 ## AI News
 
@@ -184,6 +184,9 @@ Sources: [Google AI for Developers: Google AI Studio](https://aistudio.google.co
 
 More headlines:
 
+- Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs ([arXiv](https://arxiv.org/abs/2612.49306))
+- Continuous Oversight, Selective Deliberation: Event-Triggered Metareasoning for Judgment Revision ([arXiv](https://arxiv.org/abs/2612.49322))
+- Rigorous Knowledge and Efficient Queries for Trustworthy AI, Proceedings of the 5th Workshop on Logic and Practice of Programming (LPOP) ([arXiv](https://arxiv.org/abs/2612.49312))
 - Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns ([arXiv](https://arxiv.org/abs/2612.49295))
 - Scaling Predictive Coding to Large Language Models ([arXiv](https://arxiv.org/abs/2612.49276))
 - On the reliability of introspective self-reports in language models ([arXiv](https://arxiv.org/abs/2612.49305))
@@ -193,9 +196,6 @@ More headlines:
 - Explainable Machine Learning for Non-Technical Loss Detection in Power Systems ([arXiv](https://arxiv.org/abs/2612.49254))
 - MatDuet: Agentic Procedural Material Extraction from Generative Video Models ([arXiv](https://arxiv.org/abs/2612.49288))
 - SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference ([arXiv](https://arxiv.org/abs/2612.49216))
-- A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models ([arXiv](https://arxiv.org/abs/2612.49175))
-- XLoom: Weaving One Shared Transformer Through Encoder and Decoder for 0.1M-Parameter Crack Segmentation ([arXiv](https://arxiv.org/abs/2612.49219))
-- AI-powered approach could unlock more powerful magnets for fusion energy ([MIT News](https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231))
 
 ## Trending on GitHub
 
@@ -236,4 +236,6 @@ Sources: [GitHub: smooth: A bar, home panel, Start and window switcher for Windo
 
 More headlines:
 
+- wan-video-cost-comparison: Explore AI video tools and reviews at https://aicompanionexplorer.com . Compare Wan 2.2 text-to-video and image-to-video runs by cost per usable second. ([GitHub](https://github.com/indahcajames65/wan-video-cost-comparison))
+- OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads. ([GitHub](https://github.com/chayanforyou/OpenScanner))
 - unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed. ([GitHub](https://github.com/yasirnoori/unslop-dashboard))
