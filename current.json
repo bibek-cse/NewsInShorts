@@ -1,0 +1,288 @@
+{
+ "week": "2026-W53",
+ "number": 1,
+ "made": 1798876120,
+ "presenter": {
+  "name": "Deepfake researcher",
+  "role": "News In Shorts",
+  "hello": "I research how to detect deepfakes."
+ },
+ "show": "Real or Fake?",
+ "minutes": 8.8,
+ "sections": [
+  {
+   "id": "open",
+   "chip": "THIS WEEK",
+   "title": "Real or Fake?",
+   "list": [
+    "Jaishankar's Quantum AI video is a deepfake",
+    "Jane Fonda video claiming 'ashamed of America' is fake",
+    "Jaiswal video is doctored; remarks about India are false"
+   ],
+   "cards": [
+    {
+     "say": "Three viral posts. Millions of phones. Were they real, or fake?"
+    },
+    {
+     "say": "I research how to detect deepfakes. This is Real or Fake, on News In Shorts."
+    },
+    {
+     "say": "We look at what was shared, how it was checked, and what you can do yourself."
+    },
+    {
+     "say": "And stay to the end for one check you can use today: ask for a side view."
+    }
+   ]
+  },
+  {
+   "id": "case-1",
+   "chip": "CASE 1",
+   "title": "Jaishankar's Quantum AI video is a deepfake.",
+   "verdict": "DEEPFAKE",
+   "source": {
+    "publisher": "Factly",
+    "title": "This viral video of MEA S. Jaishankar promoting a Quantum AI scheme promising Rs. 80,000 daily is a deepfake",
+    "url": "https://factly.in/this-viral-video-of-mea-s-jaishankar-promoting-a-quantum-ai-scheme-promising-rs-80000-daily-is-a-deepfake/",
+    "date": "31 Dec 2026"
+   },
+   "story": "weekly-2026-w53-case-1",
+   "cards": [
+    {
+     "say": "Case one. Jaishankar's Quantum AI video is a deepfake."
+    },
+    {
+     "say": "A viral video claimed External Affairs Minister S. Jaishankar announced a Quantum AI scheme promising Rs 80,000 daily.",
+     "beat": 0,
+     "quote": "promising daily earnings of up to Rs 80,000 through automated trading."
+    },
+    {
+     "say": "A reverse image search linked the video to an original Asia Society upload from 29 September 2026.",
+     "beat": 1,
+     "quote": "A reverse image search of keyframes from the viral video led us to an original video uploaded on the Asia Society YouTube channel on 29 September 2026,"
+    },
+    {
+     "say": "The Hiya AI detection tool flagged the video, indicating it contained deepfake content.",
+     "beat": 2,
+     "quote": "Hiya AI detection also flagged the video as deepfake content."
+    },
+    {
+     "say": "Searches of MEA's official accounts yielded no mention of the alleged scheme or remarks.",
+     "beat": 3,
+     "quote": "as well as S Jaishankar’s official social media accounts (here, here, and here), but found no mention of the alleged scheme or the remarks attributed to him."
+    },
+    {
+     "say": "The original footage showed Jaishankar discussing global affairs at the Asia Society.",
+     "beat": 4,
+     "quote": "Distinguished Fellow at the Asia Society Policy Institute, about global affairs, changing US policies and trade, ongoing conflicts, and India’s relations with the US, China, and Japan."
+    },
+    {
+     "ask": "What would a detector find easy here, and what would confuse it?",
+     "hint": "WhatsApp compression, low light, a face seen from the side"
+    },
+    {
+     "ask": "Do you trust this check? What else would you want to test?",
+     "hint": "a better copy, a second tool, the original source"
+    }
+   ]
+  },
+  {
+   "id": "case-2",
+   "chip": "CASE 2",
+   "title": "Jane Fonda video claiming 'ashamed of America' is fake.",
+   "verdict": "AI-GENERATED",
+   "source": {
+    "publisher": "Lead Stories",
+    "title": "FAKE Video Shows Jane Fonda Saying She Is 'Truly Ashamed Of America' -- Post Labeled It AI-Generated",
+    "url": "https://leadstories.com/hoax-alert/2026/12/fact-check-jane-fonda-did-not-say-she-is-truly-ashamed-of-america.html",
+    "date": "31 Dec 2026"
+   },
+   "story": "weekly-2026-w53-case-2",
+   "cards": [
+    {
+     "say": "Case two. Jane Fonda video claiming 'ashamed of America' is fake."
+    },
+    {
+     "say": "A viral video claimed actress Jane Fonda said she was \"truly ashamed of America.\"",
+     "beat": 0,
+     "quote": "The video shared in the post seemed to show Fonda saying:"
+    },
+    {
+     "say": "Lead Stories determined this video was not true, noting AI-generated labels.",
+     "beat": 1,
+     "quote": "No, that's not true: The clip was initially shared with an AI-generated label and two AI-detection tools estimated also that it was likely AI-generated."
+    },
+    {
+     "say": "AI-detection tools estimated the video was likely AI-generated, with one at 73%.",
+     "beat": 2,
+     "quote": "FauxLens estimated the probability that the video was AI-generated at 73%:"
+    },
+    {
+     "say": "Sightengine estimated the file was 86% likely to be AI-generated, a technical finding.",
+     "beat": 3,
+     "quote": "Sightengine estimated that the file was 86% likely to be AI-generated:"
+    },
+    {
+     "say": "Searches across Google News found no reports matching the post's claim.",
+     "beat": 4,
+     "quote": "A search across Google News for the keywords \"Jane Fonda\" and \"ashamed of America\" (archived here) returned no reports showing she said what the post claimed."
+    },
+    {
+     "say": "Lead Stories also found no evidence in ProQuest U.S. Newsstream.",
+     "beat": 5,
+     "quote": "That did return any matches, either:"
+    },
+    {
+     "ask": "If this clip reached your phone, where would you pause it first, and why?",
+     "hint": "mouth, eyes, hairline, a turn to the side"
+    },
+    {
+     "ask": "What would a detector find easy here, and what would confuse it?",
+     "hint": "WhatsApp compression, low light, a face seen from the side"
+    }
+   ]
+  },
+  {
+   "id": "case-3",
+   "chip": "CASE 3",
+   "title": "Jaiswal video is doctored; remarks about India are false.",
+   "verdict": "MANIPULATED",
+   "source": {
+    "publisher": "Newschecker",
+    "title": "Viral Video Of MEA Spokesperson’s Remarks On Sheikh Hasina’s India Stay Is Doctored",
+    "url": "https://newschecker.in/fact-check/viral-video-of-mea-spokespersons-remarks-on-sheikh-hasinas-india-stay-is-doctored",
+    "date": "30 Dec 2026"
+   },
+   "story": "weekly-2026-w53-case-3",
+   "cards": [
+    {
+     "say": "Case three. Jaiswal video is doctored; remarks about India are false."
+    },
+    {
+     "say": "A viral video claimed MEA spokesperson Randhir Jaiswal said India prioritized stability over people.",
+     "beat": 0,
+     "quote": "A video has gone viral on social media purportedly showing MEA spokesperson Randhir Jaiswal saying that India made a serious mistake by prioritising Sheikh Hasina’s political stability over understanding the people of Bangladesh."
+    },
+    {
+     "say": "A reverse image search led to an ANI video showing Jaiswal in the same setting.",
+     "beat": 1,
+     "quote": "A reverse image search of keyframes led us to an ANI video dated December 29, 2026."
+    },
+    {
+     "say": "Analysis with Hiya Deepfake Voice Detector flagged the audio as likely deepfake.",
+     "beat": 2,
+     "quote": "We analysed the audio using the Hiya Deepfake Voice Detector, which flagged it as likely deepfake."
+    },
+    {
+     "say": "Hive Moderation also indicated a high probability of AI-generated content in the video.",
+     "beat": 3,
+     "quote": "We also analysed the video using Hive Moderation, which indicated a high probability of AI-generated or deepfake content."
+    },
+    {
+     "say": "The original footage showed Jaiswal discussing Hasina's attempted return to Bangladesh.",
+     "beat": 4,
+     "quote": "The original footage shows Jaiswal responding to questions about Sheikh Hasina’s attempted return to Bangladesh."
+    },
+    {
+     "ask": "Do you trust this check? What else would you want to test?",
+     "hint": "a better copy, a second tool, the original source"
+    },
+    {
+     "ask": "If this clip reached your phone, where would you pause it first, and why?",
+     "hint": "mouth, eyes, hairline, a turn to the side"
+    }
+   ]
+  },
+  {
+   "id": "lesson",
+   "chip": "TRY THIS",
+   "title": "Ask for a side view",
+   "points": [
+    "Turn the head fully to the side",
+    "Pass a hand across the face",
+    "Watch the jaw, ears and glasses"
+   ],
+   "story": "weekly-2026-w53-lesson",
+   "cards": [
+    {
+     "say": "Here is a check you can use on a live video call."
+    },
+    {
+     "say": "Many face-swap tools learn mostly from faces that look at the camera."
+    },
+    {
+     "say": "A full side view is harder, because half of the face is hidden."
+    },
+    {
+     "say": "So ask the person to turn their head all the way to the side, and to pass a hand across their face."
+    },
+    {
+     "say": "Watch the jaw line, the ears and the glasses for flicker or bending."
+    },
+    {
+     "say": "It is a clue, not proof. Newer tools handle side views better every year."
+    },
+    {
+     "ask": "Tell people what you have seen in your own work on side views.",
+     "hint": "one example, in plain words"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "chip": "AI THIS WEEK",
+   "title": "AI news in one minute",
+   "story": "weekly-2026-w53-news",
+   "cards": [
+    {
+     "say": "First, The Japan Times reports: Hacker stole code from two Google AI models. A hacker stole software code from two Gemini AI models. The theft involved Gemini 4 Hydrogen and Gemini 4 Carbon.",
+     "item": 0,
+     "line": "Hacker stole code from two Google AI models",
+     "source": {
+      "publisher": "The Japan Times",
+      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
+      "date": "30 Dec 2026",
+      "outlet": false
+     }
+    },
+    {
+     "say": "Next, The Verge reports: Friend's AI pendant now runs errands for $999. The package now costs users $999 per month. The service can now browse the internet and make purchases.",
+     "item": 1,
+     "line": "Friend's AI pendant now runs errands for $999",
+     "source": {
+      "publisher": "The Verge",
+      "title": "Friend’s AI pendant is now $999 per month",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+      "date": "23 Dec 2026",
+      "outlet": false
+     }
+    },
+    {
+     "say": "And, arXiv reports: LLMs struggle with real-world chemistry problems. Large language models excel at coding and theorem proving. However, they still struggle with real-world natural science problems.",
+     "item": 2,
+     "line": "LLMs struggle with real-world chemistry problems.",
+     "source": {
+      "publisher": "arXiv",
+      "title": "OrganicBench: Can Large Language Models Reason Like Chemists?",
+      "url": "https://arxiv.org/abs/2612.48086",
+      "date": "30 Dec 2026",
+      "outlet": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "chip": "YOUR TURN",
+   "title": "Seen something suspicious?",
+   "cards": [
+    {
+     "say": "Seen a video this week that you are not sure about? Write it in the comments, and I may check it next time."
+    },
+    {
+     "say": "Subscribe for a new check every week. And before you share: stop, look, and search."
+    }
+   ]
+  }
+ ]
+}
