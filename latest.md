@@ -101,7 +101,7 @@ More headlines:
 - FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions-2/))
 - NASA Awards Program Analysis, Support Services Contract ([NASA](https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/))
 - FIDE World Blitz Championship 2026 Day 1: Hans Niemann and Song Yuxin, surprise leaders ([FIDE](https://www.fide.com/fide-world-blitz-championship-2026-day-1-hans-niemann-and-song-yuxin-surprise-leaders/))
-- FIDE Extraordinary General Assembly 2026: List of decisions ([FIDE](https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/))
+- A look at the ‘mother of all bombs’ that the US military says it used against Iran ([The Hindu](https://www.thehindu.com/news/international/a-look-at-mother-of-all-bombs-that-us-military-says-it-used-against-iran/article71882658.ece), [The Straits Times](https://www.straitstimes.com/world/middle-east/a-look-at-the-mother-of-all-bombs-that-the-us-military-says-it-used-against-iran), [CNA](https://www.channelnewsasia.com/world/us-iran-war-mother-all-bombs-gbu-43-massive-ordnance-6746551))
 
 ## AI News
 
@@ -184,6 +184,9 @@ Sources: [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_l
 
 More headlines:
 
+- Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns ([arXiv](https://arxiv.org/abs/2612.49295))
+- Scaling Predictive Coding to Large Language Models ([arXiv](https://arxiv.org/abs/2612.49276))
+- On the reliability of introspective self-reports in language models ([arXiv](https://arxiv.org/abs/2612.49305))
 - Akili: Recognition of Prior Exposure Under Bounded Language Model Memory ([arXiv](https://arxiv.org/abs/2612.49257))
 - Manina-4B-HD-2.0: Pure Native GUI Grounding with Coordinate GRPO and Foveated Refinement ([arXiv](https://arxiv.org/abs/2612.49343))
 - An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR ([arXiv](https://arxiv.org/abs/2612.49247))
@@ -193,9 +196,6 @@ More headlines:
 - A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models ([arXiv](https://arxiv.org/abs/2612.49175))
 - XLoom: Weaving One Shared Transformer Through Encoder and Decoder for 0.1M-Parameter Crack Segmentation ([arXiv](https://arxiv.org/abs/2612.49219))
 - AI-powered approach could unlock more powerful magnets for fusion energy ([MIT News](https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231))
-- CausalMix: Benchmarking Hybrid Causal Discovery with Language Models ([arXiv](https://arxiv.org/abs/2612.47348))
-- SUTRA: Sound Upstream Trajectories Reinforce Accuracy ([arXiv](https://arxiv.org/abs/2612.47325))
-- FATE: Finetuning Vision Foundation Models to Unleash the Unified Test-Time Learning Ability ([arXiv](https://arxiv.org/abs/2612.47253))
 
 ## Trending on GitHub
 
@@ -233,3 +233,7 @@ Sources: [GitHub: superdesk: Tokenized stocks next to the real share price, and 
 Smooth replaces the taskbar, Start menu, and Alt+Tab functions. This is a native program, written in Rust, and it's drawn by the Windows compositor. The bar has islands for apps, weather, memory, and network info.
 
 Sources: [GitHub: smooth: A bar, home panel, Start and window switcher for Windows 11, written in Rust](https://github.com/fursonek/smooth)
+
+More headlines:
+
+- unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed. ([GitHub](https://github.com/yasirnoori/unslop-dashboard))

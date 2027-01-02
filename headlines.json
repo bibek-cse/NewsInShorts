@@ -2,6 +2,27 @@
  "description": "Latest headlines seen on the sources we follow, with links to the originals.",
  "items": [
   {
+   "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+   "url": "https://arxiv.org/abs/2612.49295",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-02T05:00:00Z"
+  },
+  {
+   "title": "Scaling Predictive Coding to Large Language Models",
+   "url": "https://arxiv.org/abs/2612.49276",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-02T05:00:00Z"
+  },
+  {
+   "title": "On the reliability of introspective self-reports in language models",
+   "url": "https://arxiv.org/abs/2612.49305",
+   "publisher": "arXiv",
+   "section": "AI",
+   "published": "2027-01-02T05:00:00Z"
+  },
+  {
    "title": "FIDE January 2027 rating list published",
    "url": "https://www.fide.com/fide-january-2027-rating-list-published/",
    "publisher": "FIDE",
@@ -91,6 +112,13 @@
    "publisher": "NASA",
    "section": "World",
    "published": "2026-12-31T15:38:20Z"
+  },
+  {
+   "title": "unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed.",
+   "url": "https://github.com/yasirnoori/unslop-dashboard",
+   "publisher": "GitHub",
+   "section": "Trending",
+   "published": "2026-12-31T07:01:02Z"
   },
   {
    "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
@@ -303,20 +331,6 @@
    "published": "2026-12-29T21:01:14Z"
   },
   {
-   "title": "FIDE Extraordinary General Assembly 2026: List of decisions",
-   "url": "https://www.fide.com/fide-extraordinary-general-assembly-2026-list-of-decisions/",
-   "publisher": "FIDE",
-   "section": "World",
-   "published": "2026-12-29T17:09:02Z"
-  },
-  {
-   "title": "Dramatic, Colorful Scene in Orion A",
-   "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
-   "publisher": "NASA",
-   "section": "World",
-   "published": "2026-12-29T15:23:02Z"
-  },
-  {
    "title": "Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework",
    "url": "https://arxiv.org/abs/2612.41563",
    "publisher": "arXiv",
@@ -338,112 +352,50 @@
    "published": "2026-12-29T05:00:00Z"
   },
   {
-   "title": "AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health",
-   "url": "https://arxiv.org/abs/2612.41541",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "GSAC: Guided Soft Actor Critic using Heterogeneous Demonstrations",
-   "url": "https://arxiv.org/abs/2612.41519",
-   "publisher": "arXiv",
-   "section": "AI",
-   "published": "2026-12-29T05:00:00Z"
-  },
-  {
-   "title": "Venezuela opposition leader calls for protests demanding elections in 2027",
-   "url": "https://www.straitstimes.com/world/venezuela-opposition-leader-calls-for-protests-demanding-elections-in-2027",
-   "publisher": "Al Jazeera + Hindustan Times + The Straits Times",
+   "title": "A look at the ‘mother of all bombs’ that the US military says it used against Iran",
+   "url": "https://www.channelnewsasia.com/world/us-iran-war-mother-all-bombs-gbu-43-massive-ordnance-6746551",
+   "publisher": "The Hindu + The Straits Times + CNA",
    "section": "World",
-   "published": "2027-01-02T00:08:00Z",
+   "published": "2027-01-02T06:13:00Z",
    "reports": [
     {
-     "publisher": "Al Jazeera",
-     "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
-     "url": "https://www.aljazeera.com/news/2027/1/1/venezuelan-opposition-leader-machado-calls-for-protests-demanding-elections"
-    },
-    {
-     "publisher": "Hindustan Times",
-     "title": "Venezuela opposition leader Machado calls for January 23 protests demanding 2027 presidential election",
-     "url": "https://www.hindustantimes.com/world-news/venezuela-opposition-leader-machado-calls-for-january-23-protests-demanding-2027-presidential-election-101798836849227.html"
+     "publisher": "The Hindu",
+     "title": "A look at ‘mother of all bombs’ that U.S. Military says it used against Iran",
+     "url": "https://www.thehindu.com/news/international/a-look-at-mother-of-all-bombs-that-us-military-says-it-used-against-iran/article71882658.ece"
     },
     {
      "publisher": "The Straits Times",
-     "title": "Venezuela opposition leader calls for protests demanding elections in 2027",
-     "url": "https://www.straitstimes.com/world/venezuela-opposition-leader-calls-for-protests-demanding-elections-in-2027"
-    }
-   ]
-  },
-  {
-   "title": "Littler to face Humphries in huge semi-final clash",
-   "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o",
-   "publisher": "Sky Sports + The Guardian + BBC News",
-   "section": "World",
-   "published": "2027-01-02T00:03:42Z",
-   "reports": [
-    {
-     "publisher": "Sky Sports",
-     "title": "Littler beats Cross in thriller to set up Humphries showdown",
-     "url": "https://www.skysports.com/darts/news/12040/13629113/world-darts-championship-luke-littler-books-luke-humphries-semi-final-after-beating-rob-cross-in-alexandra-palace-thriller"
-    },
-    {
-     "publisher": "The Guardian",
-     "title": "Luke Littler sets up heavyweight PDC world darts semi-final against Luke Humphries",
-     "url": "https://www.theguardian.com/sport/2027/jan/01/darts-pdc-world-championships-luke-humphries-littler-rob-cross-ross-smith-ryan-joyce"
-    },
-    {
-     "publisher": "BBC News",
-     "title": "Littler to face Humphries in huge semi-final clash",
-     "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o"
-    }
-   ]
-  },
-  {
-   "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-   "url": "https://www.channelnewsasia.com/world/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks-6746091",
-   "publisher": "The Japan Times + The Hindu + CNA",
-   "section": "World",
-   "published": "2027-01-01T19:54:00Z",
-   "reports": [
-    {
-     "publisher": "The Japan Times",
-     "title": "Trump says ‘nothing imminent’ on Iran strikes as Tehran seeks regional talks",
-     "url": "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-     "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece"
+     "title": "A look at the ‘mother of all bombs’ that the US military says it used against Iran",
+     "url": "https://www.straitstimes.com/world/middle-east/a-look-at-the-mother-of-all-bombs-that-the-us-military-says-it-used-against-iran"
     },
     {
      "publisher": "CNA",
-     "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-     "url": "https://www.channelnewsasia.com/world/trump-says-nothing-imminent-iran-strikes-tehran-seeks-regional-talks-6746091"
+     "title": "A look at the ‘mother of all bombs’ that the US military says it used against Iran",
+     "url": "https://www.channelnewsasia.com/world/us-iran-war-mother-all-bombs-gbu-43-massive-ordnance-6746551"
     }
    ]
   },
   {
-   "title": "Cuba says drones built at bombed military site were strictly for defense",
-   "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece",
-   "publisher": "The Straits Times + Hindustan Times + The Hindu",
+   "title": "U.S. and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+   "url": "https://www.thehindu.com/news/international/usa-america-israel-strike-iran-updates-january-2-2027/article71881676.ece",
+   "publisher": "The Straits Times + The Korea Herald + The Hindu",
    "section": "World",
-   "published": "2027-01-01T18:58:23Z",
+   "published": "2027-01-02T06:04:48Z",
    "reports": [
     {
      "publisher": "The Straits Times",
-     "title": "Drones built at bombed military site were strictly for defence, says Cuba",
-     "url": "https://www.straitstimes.com/world/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense"
+     "title": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+     "url": "https://www.straitstimes.com/world/middle-east/trump-says-us-and-israel-have-launched-joint-campaign-against-iran"
     },
     {
-     "publisher": "Hindustan Times",
-     "title": "Cuba says drones built at bombed military site were strictly for defense",
-     "url": "https://www.hindustantimes.com/world-news/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense-101798820385929.html"
+     "publisher": "The Korea Herald",
+     "title": "US, Israel launch joint campaign against Iran as unpopular war intensifies again",
+     "url": "https://www.koreaherald.com/article/10986207"
     },
     {
      "publisher": "The Hindu",
-     "title": "Cuba says drones built at bombed military site were strictly for defense",
-     "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece"
+     "title": "U.S. and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+     "url": "https://www.thehindu.com/news/international/usa-america-israel-strike-iran-updates-january-2-2027/article71881676.ece"
     }
    ]
   },
@@ -472,83 +424,40 @@
    ]
   },
   {
-   "title": "Raúl Castro says Cuba can 'overcome all obstacles' in first remarks since US attack",
-   "url": "https://www.euronews.com/2027/01/01/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack",
-   "publisher": "France 24 + The Straits Times + Euronews",
+   "title": "Littler 'might not' play in 2027 Premier League",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/cm877j51n4djo",
+   "publisher": "Sky Sports + BBC News",
    "section": "World",
-   "published": "2027-01-01T09:03:58Z",
+   "published": "2027-01-02T07:59:25Z",
    "reports": [
     {
-     "publisher": "France 24",
-     "title": "Raul Castro says Cuba will 'overcome obstacles' as Trump predicts Castro family's exit",
-     "url": "https://www.france24.com/en/americas/20270101-raul-castro-says-cuba-can-overcome-as-trump-warns-castros-will-leave"
+     "publisher": "Sky Sports",
+     "title": "Littler reveals doubts over Premier League Darts participation",
+     "url": "https://www.skysports.com/darts/news/12040/13629252/luke-littler-reveals-doubts-over-premier-league-darts-2027-participation-after-reaching-world-championship-semi-finals"
     },
     {
-     "publisher": "The Straits Times",
-     "title": "Castro says Cuba can ‘overcome all obstacles’ in first message since US strike",
-     "url": "https://www.straitstimes.com/world/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack"
-    },
-    {
-     "publisher": "Euronews",
-     "title": "Raúl Castro says Cuba can 'overcome all obstacles' in first remarks since US attack",
-     "url": "https://www.euronews.com/2027/01/01/raul-castro-says-cuba-can-overcome-all-obstacles-in-first-remarks-since-us-attack"
+     "publisher": "BBC News",
+     "title": "Littler 'might not' play in 2027 Premier League",
+     "url": "https://www.bbc.co.uk/sport/darts/articles/cm877j51n4djo"
     }
    ]
   },
   {
-   "title": "Explosions Heard In Dubai Amid Fresh US-Israel Strikes On Iran",
-   "url": "https://www.ndtv.com/world-news/explosions-heard-in-dubai-amid-fresh-us-israel-strikes-on-iran-12540360",
-   "publisher": "Hindustan Times + NDTV",
+   "title": "Iran says ex-nuclear negotiator Saeed Jalili killed in U.S.-Israel strikes",
+   "url": "https://www.thehindu.com/news/international/iran-says-ex-nuclear-negotiator-saeed-jalili-killed-in-us-israel-strikes/article71882589.ece",
+   "publisher": "NDTV + The Hindu",
    "section": "World",
-   "published": "2027-01-02T01:50:37Z",
+   "published": "2027-01-02T06:06:06Z",
    "reports": [
-    {
-     "publisher": "Hindustan Times",
-     "title": "US-Iran war LIVE: Explosions heard in Dubai, sirens sound in Kuwait after US-Israel strikes on Iran",
-     "url": "https://www.hindustantimes.com/world-news/us-iran-israel-war-live-updates-uae-jordan-dubai-news-jordan-saudi-trump-eisenkot-mojtaba-khamenei-strikes-attack-alert-101798850952853.html"
-    },
     {
      "publisher": "NDTV",
-     "title": "Explosions Heard In Dubai Amid Fresh US-Israel Strikes On Iran",
-     "url": "https://www.ndtv.com/world-news/explosions-heard-in-dubai-amid-fresh-us-israel-strikes-on-iran-12540360"
-    }
-   ]
-  },
-  {
-   "title": "President Trump says US and Israel have launched joint campaign against Iran",
-   "url": "https://abcnews.com/International/wireStory/president-trump-us-israel-launched-joint-campaign-iran-139302281",
-   "publisher": "Al Jazeera + ABC News",
-   "section": "World",
-   "published": "2027-01-02T00:08:13Z",
-   "reports": [
-    {
-     "publisher": "Al Jazeera",
-     "title": "Trump says US and Israel have resumed strikes on Iran",
-     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/trump-says-us-and-israel-have-resumed-strikes-on-iran"
+     "title": "Iran's Former Nuclear Negotiator Saeed Jalili Killed In US-Israeli Airstrikes",
+     "url": "https://www.ndtv.com/world-news/us-iran-israel-war-irans-former-nuclear-negotiator-saeed-jalili-killed-in-us-israeli-airstrikes-12540802"
     },
     {
-     "publisher": "ABC News",
-     "title": "President Trump says US and Israel have launched joint campaign against Iran",
-     "url": "https://abcnews.com/International/wireStory/president-trump-us-israel-launched-joint-campaign-iran-139302281"
-    }
-   ]
-  },
-  {
-   "title": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
-   "url": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089",
-   "publisher": "The Straits Times + NDTV",
-   "section": "World",
-   "published": "2027-01-01T22:47:15Z",
-   "reports": [
-    {
-     "publisher": "The Straits Times",
-     "title": "UK pulls diplomatic staff from Iran on security grounds",
-     "url": "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
-     "url": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089"
+     "publisher": "The Hindu",
+     "title": "Iran says ex-nuclear negotiator Saeed Jalili killed in U.S.-Israel strikes",
+     "url": "https://www.thehindu.com/news/international/iran-says-ex-nuclear-negotiator-saeed-jalili-killed-in-us-israel-strikes/article71882589.ece"
     }
    ]
   },
@@ -572,25 +481,6 @@
    ]
   },
   {
-   "title": "18 Killed, Including 2 Children, In Israeli Strikes On Gaza",
-   "url": "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047",
-   "publisher": "France 24 + NDTV",
-   "section": "World",
-   "published": "2027-01-01T22:20:27Z",
-   "reports": [
-    {
-     "publisher": "France 24",
-     "title": "Israeli strikes in Gaza kill at least 18, including two children, in grisly start to 2027",
-     "url": "https://www.france24.com/en/middle-east/20270101-israeli-strikes-in-gaza-kill-15-including-two-children-in-grisly-start-to-2027"
-    },
-    {
-     "publisher": "NDTV",
-     "title": "18 Killed, Including 2 Children, In Israeli Strikes On Gaza",
-     "url": "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047"
-    }
-   ]
-  },
-  {
    "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026",
    "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471",
    "publisher": "PBS News + ABC News",
@@ -606,6 +496,25 @@
      "publisher": "ABC News",
      "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026",
      "url": "https://abcnews.com/International/wireStory/number-migrants-arriving-uk-after-crossing-english-channel-139298471"
+    }
+   ]
+  },
+  {
+   "title": "Cuba says drones built at bombed military site were strictly for defense",
+   "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece",
+   "publisher": "CBS News + The Hindu",
+   "section": "World",
+   "published": "2027-01-01T18:58:23Z",
+   "reports": [
+    {
+     "publisher": "CBS News",
+     "title": "Cuba says drones at military site bombed by U.S. were defensive",
+     "url": "https://www.cbsnews.com/news/cuba-says-drones-bombed-military-site-defensive"
+    },
+    {
+     "publisher": "The Hindu",
+     "title": "Cuba says drones built at bombed military site were strictly for defense",
+     "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece"
     }
    ]
   },
@@ -629,135 +538,21 @@
    ]
   },
   {
-   "title": "EU ban on Russian LNG imports comes into effect",
-   "url": "https://www.straitstimes.com/world/europe/eu-ban-on-russian-lng-imports-comes-into-effect",
-   "publisher": "The Hindu + The Straits Times",
+   "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
+   "url": "https://www.france24.com/en/survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire",
+   "publisher": "The Guardian + France 24",
    "section": "World",
-   "published": "2027-01-01T14:52:27Z",
+   "published": "2027-01-01T15:08:50Z",
    "reports": [
     {
-     "publisher": "The Hindu",
-     "title": "EU ban on Russian LNG imports comes into effect",
-     "url": "https://www.thehindu.com/news/international/eu-ban-on-russian-lng-imports-comes-into-effect/article71880752.ece"
+     "publisher": "The Guardian",
+     "title": "Crans-Montana bereaved have ‘right to justice’, says Swiss president on anniversary of fire",
+     "url": "https://www.theguardian.com/world/2027/jan/01/crans-montana-fire-anniversary-switzerland"
     },
     {
-     "publisher": "The Straits Times",
-     "title": "EU ban on Russian LNG imports comes into effect",
-     "url": "https://www.straitstimes.com/world/europe/eu-ban-on-russian-lng-imports-comes-into-effect"
-    }
-   ]
-  },
-  {
-   "title": "Trump boosts tariff on autos from Canada to 35% in latest protectionist move",
-   "url": "https://www.pbs.org/newshour/world/trump-boosts-tariff-on-autos-from-canada-to-35-in-latest-protectionist-move",
-   "publisher": "The Hindu + PBS News",
-   "section": "World",
-   "published": "2027-01-01T14:23:29Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
-     "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece"
-    },
-    {
-     "publisher": "PBS News",
-     "title": "Trump boosts tariff on autos from Canada to 35% in latest protectionist move",
-     "url": "https://www.pbs.org/newshour/world/trump-boosts-tariff-on-autos-from-canada-to-35-in-latest-protectionist-move"
-    }
-   ]
-  },
-  {
-   "title": "England to host Ireland, France and Italy ahead of 2027 Rugby World Cup",
-   "url": "https://www.skysports.com/rugby-union/news/12040/13629058/england-to-host-ireland-france-and-italy-at-twickenhams-allianz-stadium-this-year-ahead-of-2027-rugby-world-cup",
-   "publisher": "BBC News + Sky Sports",
-   "section": "World",
-   "published": "2027-01-01T10:50:00Z",
-   "reports": [
-    {
-     "publisher": "BBC News",
-     "title": "England face Ireland, France and Italy in World Cup warm-ups",
-     "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cmdxxkl1kkwlo"
-    },
-    {
-     "publisher": "Sky Sports",
-     "title": "England to host Ireland, France and Italy ahead of 2027 Rugby World Cup",
-     "url": "https://www.skysports.com/rugby-union/news/12040/13629058/england-to-host-ireland-france-and-italy-at-twickenhams-allianz-stadium-this-year-ahead-of-2027-rugby-world-cup"
-    }
-   ]
-  },
-  {
-   "title": "Iran to host regional summit as US weighs new attacks",
-   "url": "https://www.straitstimes.com/world/middle-east/iran-to-host-regional-summit-as-us-weighs-new-attacks",
-   "publisher": "The Hindu + The Straits Times",
-   "section": "World",
-   "published": "2027-01-01T10:20:00Z",
-   "reports": [
-    {
-     "publisher": "The Hindu",
-     "title": "Iran to host regional summit as U.S. weighs new attacks",
-     "url": "https://www.thehindu.com/news/international/iran-to-host-regional-summit-as-us-weighs-new-attacks/article71879716.ece"
-    },
-    {
-     "publisher": "The Straits Times",
-     "title": "Iran to host regional summit as US weighs new attacks",
-     "url": "https://www.straitstimes.com/world/middle-east/iran-to-host-regional-summit-as-us-weighs-new-attacks"
-    }
-   ]
-  },
-  {
-   "title": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 people dead and 13 missing",
-   "url": "https://www.thehindu.com/news/international/flash-floods-hit-indonesias-sulawesi-island-leaving-at-least-4-people-dead-and-13-missing/article71879636.ece",
-   "publisher": "ABC News + The Hindu",
-   "section": "World",
-   "published": "2027-01-01T09:58:26Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 dead and 13 missing",
-     "url": "https://abcnews.com/International/wireStory/flash-floods-hit-indonesias-sulawesi-island-leaving-4-139296098"
-    },
-    {
-     "publisher": "The Hindu",
-     "title": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 people dead and 13 missing",
-     "url": "https://www.thehindu.com/news/international/flash-floods-hit-indonesias-sulawesi-island-leaving-at-least-4-people-dead-and-13-missing/article71879636.ece"
-    }
-   ]
-  },
-  {
-   "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
-   "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
-   "publisher": "ABC News + Euronews",
-   "section": "World",
-   "published": "2027-01-01T09:27:06Z",
-   "reports": [
-    {
-     "publisher": "ABC News",
-     "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://abcnews.com/International/wireStory/russia-ukraine-enter-2-day-new-year-ceasefire-139277131"
-    },
-    {
-     "publisher": "Euronews",
-     "title": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
-     "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce"
-    }
-   ]
-  },
-  {
-   "title": "Macron says 'history will judge' his decade in power in final New Year address",
-   "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address",
-   "publisher": "Euronews + RFI",
-   "section": "World",
-   "published": "2027-01-01T08:19:20Z",
-   "reports": [
-    {
-     "publisher": "Euronews",
-     "title": "'History will judge my years in office', French president Emmanuel Macron says in final New Year address",
-     "url": "https://www.euronews.com/2027/01/01/history-will-judge-my-years-in-office-french-president-emmanuel-macron-says-in-final-new-y"
-    },
-    {
-     "publisher": "RFI",
-     "title": "Macron says 'history will judge' his decade in power in final New Year address",
-     "url": "https://www.rfi.fr/en/france/20270101-france-s-macron-says-history-will-judge-his-record-in-final-new-year-s-address"
+     "publisher": "France 24",
+     "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
+     "url": "https://www.france24.com/en/survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire"
     }
    ]
   }
