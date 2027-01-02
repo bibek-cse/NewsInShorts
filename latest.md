@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### US-Iran tensions rise amid war warnings.
+2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/here-s-where-things-stand-as-us-iran-ten-9f9a62.html)
+
+Concerns about war between the U.S. and Iran are rising again, ABC News reports. Donald Trump, the U.S. President, and Tehran have both issued warnings. Iran has increased attacks on commercial shipping in the Strait of Hormuz. The U.S. blockade of Iranian ports continues applying economic pain. Iran's top diplomat stated they are ready for war, PBS News reports. Mediated talks between the two sides have indicated they stalled.
+
+Sources: [ABC News: Here's where things stand as US-Iran tensions rise again](https://abcnews.com/International/wireStory/things-stand-us-iran-tensions-rise-139301163); [PBS News: Where things stand as U.S.-Iran tensions rise again](https://www.pbs.org/newshour/world/where-things-stand-as-u-s-iran-tensions-rise-again)
+
 ### Artemis III SLS rocket rolls out for testing
 2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/artemis-iii-sls-short-stack-rolls-out-fafa2d.html)
 
@@ -80,13 +87,6 @@ Sources: [The Hindu: Pentagon says China has advanced its military capabilities 
 The festival is an ancient pre-Christian ritual. The tradition has drawn criticism from animal rights groups. The celebrations culminate in Comanesti on December 30, Euronews reports.
 
 Sources: [Euronews: Hundreds dance in real bearskins at Romania's centuries-old Dancing Bears Festival](https://www.euronews.com/video/2026/12/29/hundreds-dance-in-real-bearskins-at-romanias-centuries-old-dancing-bears-festival); [ABC News: Romania’s dancing bears pound the streets as ancient ritual returns for New Year](https://abcnews.com/International/wireStory/romanias-dancing-bears-pound-streets-ancient-ritual-returns-139228599)
-
-### Wang slams US Cuba attack, hails US ties
-29 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/china-s-wang-slams-us-attack-on-cuba-but-20901e.html)
-
-China's Foreign Minister criticized a US attack on Cuba, Al Jazeera reports. Chinese Foreign Minister Wang Yi made the statement. The two largest economies navigated a shaky trade truce, CNA reports. This truce was extended by six months until July. Wang also stressed US-China relations have stabilized. High-level engagement occurred between Trump and Xi.
-
-Sources: [Al Jazeera: China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties](https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss); [CNA: Chinese foreign minister hails 'historic' year in US ties](https://www.channelnewsasia.com/east-asia/china-foreign-minister-wang-yi-hails-historic-us-ties-6740846)
 
 More headlines:
 
