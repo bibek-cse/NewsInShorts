@@ -105,6 +105,13 @@ More headlines:
 
 ## AI News
 
+### Mouse movement AI: 98.7% target accuracy.
+2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/imitating-human-mouse-movement-with-diff-519f4d.html)
+
+Diffusion models can create strong behavior-cloning policies because they retain human behavior variety. Researchers re-implemented this method using the SapiMouse dataset for human mouse movement. A 20-step diffusion policy reached 98.7 percent of targets with a human-like speed profile. A mean squared error policy, however, produced movements that were too straight and too short. The final method combines a clipped sampler with action chunking at the paper's noise level. On held-out test users, this lowered the detector's AUC from 0.905 to 0.889.
+
+Sources: [arXiv: Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control](https://arxiv.org/abs/2612.49391)
+
 ### How China is building its AI industry
 2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-china-is-building-its-ai-industry-204c74.html)
 
@@ -174,13 +181,6 @@ Sources: [The Verge: Friend’s AI pendant is now $999 per month](https://www.th
 Prompt design involves making natural language requests for good responses. You can give the model clear instructions as a question or a task. Inputs can be a question, a task, an entity, or partial content. When providing partial content, the model can continue or complete it. You can also specify constraints, telling the model what not to do.
 
 Sources: [Google AI for Developers: Google AI Studio](https://aistudio.google.com/docs/prompting-strategies)
-
-### How does ChatGPT write its answers?
-25 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/how-does-chatgpt-write-its-answers-26038b.html)
-
-First, text must be converted to numbers because algorithms process numbers, not text. A vocabulary is chosen, and unique integer indices are assigned to each vocabulary entry. Then, an embedding is associated with that integer index, preparing it for processing. GPTs are initially pre-trained to predict the next word from a large amount of data. These models are often fine-tuned afterward to follow instructions and act as assistants. The model is generally based on the transformer architecture, which processes relationships simultaneously.
-
-Sources: [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model)
 
 More headlines:
 
