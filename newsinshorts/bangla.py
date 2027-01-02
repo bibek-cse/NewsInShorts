@@ -9,6 +9,7 @@ from .hindi import by_translator, values
 
 def edition(story, ask, translate=None):
     st = copy.deepcopy(story)
+    st.pop("narrator", None)                    # who read the English one says nothing about this one
     original = [story["hook"]] + [b["text"] for b in story["beats"][1:]]
     lines = by_translator(original, ask, translate, "bn") if translate else by_writer(original, ask)
     for beat, line in zip(st["beats"], lines):

@@ -349,7 +349,7 @@ function source() {
   let html='<h3>'+esc(title(s))+'</h3>';
   if (s.preprint) html+='<p>This is an arXiv preprint. Peer review has not been verified.</p>';
   if (!s.brief) {
-    html+='<p>'+esc(s.text)+'</p><p>Narrated by an AI voice'+(s.music?'<br>Music: “'+esc(s.music.title)+'” by '+esc(s.music.artist)+', '+esc(s.music.licence):'')+'</p>';
+    html+='<p>'+esc(s.text)+'</p><p>'+(s.narrator&&s.narrator!=='Diya'&&s.lang!=='bn'?'Voice by '+esc(s.narrator):'Narrated by an AI voice')+(s.music?'<br>Music: “'+esc(s.music.title)+'” by '+esc(s.music.artist)+', '+esc(s.music.licence):'')+'</p>';
     for (const photo of s.photos||[]) {
       if (photo.credit) html+='<p>'+esc(photo.credit)+'</p>';
     }

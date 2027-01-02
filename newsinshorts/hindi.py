@@ -120,6 +120,7 @@ def by_translator(en, ask, translate, lang="hi"):
 def edition(story, ask, translate=None):
     """The same short in Hindi. Lines that a person wrote in Hindi (text_hi) are used as they are; the rest are translated and checked."""
     st = copy.deepcopy(story)
+    st.pop("narrator", None)                    # who read the English one says nothing about this one
     beats = st["beats"]
     if not all(b.get("text_hi") for b in beats):
         en = [b["text"] for b in beats]

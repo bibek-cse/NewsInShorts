@@ -25,7 +25,8 @@ Every line is compared with the sample, and a speech recogniser writes down what
 
 ## Good to know
 
-- YouTube is told that the narration is synthetic, and the description says that the voice is a clone used with consent. Keep both.
+- A Short with your voice says "Voice by NewsInShorts", or "Voice by Diya and NewsInShorts" for a mix, and never "AI voice" or "synthetic narration": not in the video, the app, the story page or the YouTube description. Shorts read only by Diya keep that wording.
+- The altered-content setting on YouTube stays on for every upload. YouTube does not ask for it when you [clone your own voice](https://support.google.com/youtube/answer/14328491), but India's IT Rules of February 2026 count a voice clone as synthetic content that the uploader declares.
 - To add Hindi later, put `hi` in `languages`. The sample was spoken in English, so record a clear 15-second Hindi sample first.
 - To remove the voice: delete the secret. Shorts already published keep theirs.
 

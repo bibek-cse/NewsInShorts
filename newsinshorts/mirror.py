@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 from datetime import timezone
-from . import relabel
+from . import reader, relabel
 from .ai import allowed
 from .discovery import title_of, keywords, hashtags, kind, KIND
 
@@ -77,7 +77,7 @@ def metadata(s, privacy, signals=None, more=""):
     lines += [s["hook"], "", s["text"], "", *([more] if more and lang == "en" else []), ASK.get(lang, ASK["en"]) + " " + "https://www.youtube.com/" + HANDLE + "?sub_confirmation=1", "", "Sources", *sources, *credits, "",
               *([credit(s["music"])] if s.get("music") else []),
               *(["Backgrounds: real photos and footage, redrawn in an anime style by our own software. Source pages are shown unchanged."] if s.get("anime") else []),
-              *(["Our presenter's own voice, cloned with his consent, reads some or all of this Short."] if s.get("narrator") else []),
+              f"Original explainers. Sources on screen. Voice by {s['narrator']}. AI-assisted summary." if reader.owner(s) else
               "Original explainers. Sources on screen. Synthetic narration and AI-assisted summary.", REF + s["id"], "", hashtags(s)]
     description = nameless("\n".join(lines).replace("<", "").replace(">", ""))
     if len(description.encode()) > 5000:

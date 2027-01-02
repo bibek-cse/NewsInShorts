@@ -11,6 +11,7 @@ import json
 import re
 import time
 from pathlib import Path
+from . import reader
 
 BASE = "https://bibek-cse.github.io/NewsInShorts/"
 MEDIA = "https://raw.githubusercontent.com/bibek-cse/NewsInShorts/gh-pages/media/"
@@ -68,7 +69,7 @@ h1{font-size:clamp(27px,4.4vw,46px);line-height:1.14;margin:8px 0 14px;letter-sp
 COLOR = {"World": "#ffb020", "AI": "#a78bfa", "Trending": "#22c55e"}
 
 
-def shell(lang, title, desc, url, body, head="", color="#ff514f"):
+def shell(lang, title, desc, url, body, head="", color="#ff514f", made="Scripts and narration"):
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{esc(url)}">
@@ -77,7 +78,7 @@ def shell(lang, title, desc, url, body, head="", color="#ff514f"):
 {head}<style>:root{{--c:{color}}}{STYLE}</style></head><body>
 <header><a class="brand" href="{BASE}"><img src="{BASE}logo.svg" width="32" height="32" alt="">NewsInShorts</a><a href="{BASE}news/">All stories</a><a href="{CHANNEL}">YouTube</a></header>
 <main>{body}</main>
-<footer class="dim">NewsInShorts makes short explainers from official sources and news agencies. Scripts and narration are made with AI and every line is checked against the quoted source. <a href="{BASE}privacy.html">Privacy</a> · <a href="{BASE}llms.txt">For AI agents</a></footer>
+<footer class="dim">NewsInShorts makes short explainers from official sources and news agencies. {made} are made with AI and every line is checked against the quoted source. <a href="{BASE}privacy.html">Privacy</a> · <a href="{BASE}llms.txt">For AI agents</a></footer>
 </body></html>
 """
 
@@ -103,7 +104,7 @@ def story_page(s, family, more):
 <div class="row"><a class="btn" href="{BASE}#{s['id']}">Watch in the app</a>{f'<a class="btn alt" href="{y}">Watch on YouTube</a>' if y else ''}</div>
 <h2>Sources</h2>{refs}{post}</div></article>
 <h2>More stories</h2>{cards(more)}"""
-    return shell(s["lang"], f"{title} | NewsInShorts", summary(s), url, body, head, COLOR[s["domain"]])
+    return shell(s["lang"], f"{title} | NewsInShorts", summary(s), url, body, head, COLOR[s["domain"]], "Scripts" if reader.owner(s) else "Scripts and narration")
 
 
 def cards(rows, prefix=""):
