@@ -4,6 +4,13 @@ Short, sourced news. Each story links its original reports; cite those for facts
 
 ## Global News
 
+### Iran fires missiles at Israel following US-Israeli strikes
+2 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/iran-fires-missiles-at-israel-in-retalia-5e889c.html)
+
+Iran retaliated by firing missiles towards Israel. Iran warned the US and Israel of heavy consequences, Hindustan Times reports. US and Israel struck Iranian military assets in the operation. Israeli authorities urged residents to move to protected spaces.
+
+Sources: [Al Jazeera: Iran fires missiles at Israel in retaliation to US-Israeli strikes](https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss); [Hindustan Times: Iran warns US and Israel of 'heavy consequences' after joint strikes on Tehran](https://www.hindustantimes.com/world-news/iran-warns-us-and-israel-of-heavy-consequences-after-joint-strikes-on-tehran-101798850828936.html)
+
 ### DC planning commission approves Trump's golf course project
 1 Jan 2027 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/us-planning-commission-approves-trump-s-8adadd.html)
 
@@ -80,13 +87,6 @@ Sources: [Al Jazeera: China’s Wang slams US attack on Cuba but hails ‘histor
 New U.S. chip export controls are set to become law in January. These measures affect U.S. chipmakers and leaders in Japan and South Korea. The package includes the MATCH Act, AI Overwatch Act, and Chip Security Act. Restrictions tighten on advanced chipmaking equipment exports to China.
 
 Sources: [PBS News: What to know about how new U.S. chip export controls may affect China and the world](https://www.pbs.org/newshour/world/what-to-know-about-how-new-u-s-chip-export-controls-may-affect-china-and-the-world); [ABC News: What to know about how new US chip export curbs would impact China and the world](https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989)
-
-### Bangladesh bars former PM Hasina’s return.
-28 Dec 2026 · [Story and video](https://bibek-cse.github.io/NewsInShorts/news/bangladesh-bars-former-prime-minister-sh-9a6037.html)
-
-Sheikh Hasina attempted to return from India to Bangladesh, ABC News reports. She was prevented from entering her homeland at the border. The attempt unleashed violence killing at least seven people. She stated she will try to return again, RFI reports.
-
-Sources: [ABC News: Bangladesh bars former Prime Minister Sheikh Hasina’s return as deadly violence erupts](https://abcnews.com/International/wireStory/ousted-bangladesh-prime-minister-sheikh-hasina-turned-back-139204143); [RFI: Ousted Bangladesh PM Hasina says blocked from returning home](https://www.rfi.fr/en/international/20261227-ousted-bangladesh-pm-hasina-says-blocked-from-returning-home)
 
 More headlines:
 
